@@ -144,6 +144,7 @@ const Account = {
     }
     await this.client.auth.signOut({ scope: "local" });
     this.user = null;
+    if (typeof Classes !== "undefined") Classes.clear();
     Store.reset();
     this.message = "Signed out. Your progress is safe in your account.";
     location.hash = "#/settings";

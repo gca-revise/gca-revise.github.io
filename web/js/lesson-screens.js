@@ -245,6 +245,16 @@ Object.assign(Screens, {
       if (last) Celebrate.display(run.bonus ? `Set complete! <span class="celebrate-num">+${run.bonus} points</span>` : "Set complete!", 50);
       else Celebrate.modelComplete();
     }
+    // Signed-in students in a class: the class leaderboard, with their row moving up.
+    const showBoard = !lesson.revise && typeof Classes !== "undefined" && Classes.signedIn();
+    if (showBoard && !run.boardShown) {
+      run.boardShown = true;
+      const gained = (played ? s.points + (c.earned || 0) : 0) + bonus;
+      setTimeout(() => Classes.showMove(gained).then(() => setTimeout(() => {
+        const slot = document.querySelector("[data-board-move]");
+        if (slot) run.boardHtml = slot.innerHTML;
+      }, 2500)), 0);
+    }
     const heading = last ? (lesson.revise ? "Revision finished!" : "Set complete!") : `Step ${lesson.section + 1} done!`;
     const message = last
       ? (lesson.revise
@@ -278,6 +288,7 @@ Object.assign(Screens, {
           ${tiles ? `<div class="done-grid"><div class="tiles">${tiles}</div></div>` : ""}
           ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what you got wrong (${missed.count})</button>${missed.html}` : ""}
           ${lesson.revise ? "" : `<p class="points-line">Points this week: <b>${Points.weekly()}</b> · Lifetime: <b>${Points.lifetime()}</b></p>`}
+          ${showBoard ? `<div data-board-move>${run.boardHtml || ""}</div>` : ""}
           <div class="done-btns">${buttons}</div>
         </main>
       </div>`;

@@ -154,6 +154,7 @@ const Screens = {
         </a>`;
     }).join("");
 
+    if (typeof Classes !== "undefined") setTimeout(() => Classes.touch(), 0);
     const techItems = Data.techniqueItems();
     const techLearned = techItems.filter((w) => retired.has(w.id)).length;
     return `
@@ -173,6 +174,7 @@ const Screens = {
       <main class="wrap">
         ${Screens.dueCard()}
         ${Screens.pointsCard()}
+        ${typeof Classes !== "undefined" ? Classes.homeCard() : ""}
         <h2 class="label">Your texts</h2>
         <div class="text-grid">${cards}</div>
         <h2 class="label">Across all texts</h2>
@@ -216,6 +218,13 @@ const Screens = {
         </section>`;
     }
     const saved = user ? "Your progress is saved to your account." : "Your progress is saved only on this device.";
+    if (typeof Classes !== "undefined") setTimeout(() => Classes.touch(), 0);
+    const teacher = typeof Classes !== "undefined" && Classes.isTeacher() ? `
+        <section class="card backup-card">
+          <h2>Class results</h2>
+          <p>See how much each student in your classes has done this week.</p>
+          <div class="pills"><a class="pill primary" href="#/teacher">Open class results</a></div>
+        </section>` : "";
     return `
       <header class="page-head" style="--accent:#222C69;--tint:#E3E7F6">
         <div class="wrap head-inner">
@@ -232,6 +241,7 @@ const Screens = {
       </header>
       <main class="wrap">
         ${account}
+        ${teacher}
         <section class="card backup-card">
           <h2>Sound</h2>
           ${Sound.buttonHtml()}

@@ -891,3 +891,40 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
 /* "Due today" card at the top of the home screen */
 .due-card { margin: 0 0 22px; border-color: var(--navy); }
 .due-card .pill.primary { min-width: 120px; justify-content: center; }
+
+/* ---------- Class leaderboard ---------- */
+.class-card { display: block; margin: 0 0 22px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; color: inherit; text-decoration: none; }
+.class-card:hover { border-color: var(--navy); }
+.class-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.class-card-place { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+.class-card-go { font-size: 14px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.lb-mini, .lb-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lb-mini li, .lb-row {
+  display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px;
+  background: var(--bg); font-weight: 600; position: relative;
+}
+.lb-mini li.me, .lb-row.me { background: var(--navy); color: #fff; z-index: 1; }
+.lb-rank { width: 28px; height: 28px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; background: #fff; color: var(--navy); }
+.lb-medal-1 { background: #F2C230; color: #5A4300; }
+.lb-medal-2 { background: #C9CFDA; color: #333B4D; }
+.lb-medal-3 { background: #D99A62; color: #4A2A0C; }
+.lb-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-pts { font-weight: 800; font-variant-numeric: tabular-nums; }
+.lb-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+.lb-card h2 { font-size: 20px; }
+.lb-move { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 16px 0; text-align: left; }
+.lb-move h2 { font-size: 19px; color: var(--navy); }
+.lb-move .points-label a { color: var(--navy); font-weight: 700; }
+.lb-sliding, .lb-sliding .lb-rank { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.lb-row.me.lb-sliding { box-shadow: 0 6px 18px rgba(34, 44, 105, .35); }
+
+/* ---------- Teacher: class results ---------- */
+.results-card h2 { font-size: 20px; margin-top: 4px; }
+.results-summary { margin: 6px 0 12px; }
+.results-scroll { overflow-x: auto; }
+table.results { width: 100%; border-collapse: collapse; font-size: 15px; }
+.results th, .results td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.results th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.results .num { text-align: right; font-variant-numeric: tabular-nums; }
+.results tr.met td:nth-child(3) { color: #17724B; font-weight: 700; }
+.results-email { display: block; font-size: 12px; color: var(--muted); }

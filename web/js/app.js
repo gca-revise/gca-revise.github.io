@@ -249,6 +249,10 @@ function route() {
     window.scrollTo(0, 0);
     Backup.fillCode();
     return;
+  } else if (parts[0] === "leaderboard" && parts.length === 1) {
+    html = Classes.boardScreen();
+  } else if (parts[0] === "teacher" && parts.length === 1) {
+    html = Classes.teacherScreen(0);
   } else if (parts[0] === "settings" && parts.length === 1) {
     html = Screens.settings();
   } else if (parts[0] === "account" && parts.length === 1) {
