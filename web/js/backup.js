@@ -125,7 +125,7 @@ const Backup = {
       <header class="page-head" style="--accent:#222C69;--tint:#E3E7F6">
         <div class="wrap head-inner">
           <div class="head-top">
-            <a class="back" href="#/" aria-label="Back to all texts">${backIcon}</a>
+            <a class="back" href="#/settings" aria-label="Back to settings">${backIcon}</a>
             <a class="brand-link" href="#/" aria-label="GCA Revise home">
               <img class="crest-small" src="img/crest.png" alt="School crest">
               <span class="head-brand">GCA Revise</span>

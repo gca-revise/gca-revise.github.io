@@ -249,6 +249,8 @@ function route() {
     window.scrollTo(0, 0);
     Backup.fillCode();
     return;
+  } else if (parts[0] === "settings" && parts.length === 1) {
+    html = Screens.settings();
   } else if (parts[0] === "account" && parts.length === 1) {
     html = Account.screen();
   } else if (parts[0] === "techniques" && parts.length === 1) {
@@ -270,7 +272,7 @@ function route() {
 }
 
 // Clicks: the Learn the set / Revise everything switch, Next word, and Practise again.
-// The Sound button lives outside the screens, so it listens on the whole page.
+// The Sound switch (on the Settings screen).
 document.addEventListener("click", (event) => {
   if (event.target.closest("[data-sound]")) Sound.toggle();
 });
@@ -400,6 +402,6 @@ document.addEventListener("keydown", (event) => {
 
 window.addEventListener("hashchange", route);
 
-Data.load().then(() => { Sound.draw(); route(); }).catch((err) => {
+Data.load().then(() => { route(); }).catch((err) => {
   app.innerHTML = `<main class="wrap"><div class="card"><h2>Sorry, something went wrong</h2><p>${esc(err.message)}</p></div></main>`;
 });

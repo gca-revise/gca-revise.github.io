@@ -154,7 +154,7 @@ const Account = {
     this.user = null;
     Store.reset();
     this.message = "Signed out. Your progress is safe in your account.";
-    location.hash = "#/";
+    location.hash = "#/settings";
     if (typeof route === "function") route();
   },
 
@@ -165,20 +165,9 @@ const Account = {
     if (line) line.textContent = text;
   },
 
-  // The line in the home screen footer.
-  html() {
-    if (!this.enabled || !this.client) return "";
-    if (this.user) {
-      return `<span class="account" data-account>Signed in: your progress is saved to your account. <a class="link-btn" href="#/account">Account</a></span>`;
-    }
-    const note = this.message ? `<br><span class="account-msg">${esc(this.message)}</span>` : "";
-    return `<span class="account" data-account><a class="link-btn" href="#/account">Sign in to save your progress</a>${note}</span>`;
-  },
-
-  // Redraw just the sign-in area (keeps the rest of the page as it is).
+  // Redraw the Settings screen if it is showing (sign-in state changed).
   draw() {
-    const slot = document.querySelector("[data-account]");
-    if (slot) slot.outerHTML = this.html();
+    if (location.hash === "#/settings" && typeof route === "function") route();
   },
 
   // The "#/account" screen: sign in, or (once signed in) change password and sign out.
@@ -187,7 +176,7 @@ const Account = {
       <header class="page-head" style="--accent:#222C69;--tint:#E3E7F6">
         <div class="wrap head-inner">
           <div class="head-top">
-            <a class="back" href="#/" aria-label="Back to all texts">${backIcon}</a>
+            <a class="back" href="#/settings" aria-label="Back to settings">${backIcon}</a>
             <a class="brand-link" href="#/" aria-label="GCA Revise home">
               <img class="crest-small" src="img/crest.png" alt="School crest">
               <span class="head-brand">GCA Revise</span>

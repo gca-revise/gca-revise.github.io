@@ -28,6 +28,7 @@ function progressBar(done, total) {
   return `<div class="bar" role="img" aria-label="${done} of ${total} learned"><span style="width:${pct}%"></span></div>`;
 }
 
+const gearIcon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>`;
 const backIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>`;
 const penIcon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#222C69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z"></path></svg>`;
 
@@ -164,6 +165,7 @@ const Screens = {
             <p class="sub">Pick a text and start revising.</p>
           </div>
         </a>
+        <a class="settings-btn" href="#/settings" aria-label="Settings">${gearIcon}</a>
       </header>
       <main class="wrap">
         ${Screens.dueCard()}
@@ -180,12 +182,66 @@ const Screens = {
         </a>
         <h2 class="label">Your league</h2>
         ${Screens.leagueCard()}
-      </main>
-      <footer class="home-foot">
-        ${typeof Account !== "undefined" && Account.html() || "<span>Your progress is saved only on this device.</span>"}
-        <a class="link-btn" href="#/backup">Save or restore my progress</a>
-        <button type="button" class="link-btn" data-reset>Reset my progress</button>
-      </footer>`;
+      </main>`;
+  },
+
+  // Settings: account, sound and progress, in one place (opened from the gear on the home screen).
+  settings() {
+    const signin = typeof Account !== "undefined" && Account.enabled && Account.client;
+    const user = signin && Account.user;
+    const msg = signin && Account.message ? `<p class="backup-msg" role="status">${esc(Account.message)}</p>` : "";
+    let account = "";
+    if (user) {
+      account = `
+        <section class="card backup-card">
+          <h2>Account</h2>
+          <p>Signed in as <strong>${esc(user.email || "")}</strong>. Your progress is saved to your account.</p>
+          <div class="pills">
+            <a class="pill" href="#/account">Change password</a>
+            <button type="button" class="pill primary" data-signout>Sign out</button>
+          </div>
+          <p class="backup-note">On a shared computer, always sign out when you finish.</p>
+          ${msg}
+        </section>`;
+    } else if (signin) {
+      account = `
+        <section class="card backup-card">
+          <h2>Account</h2>
+          <p>Sign in with your school email to save your progress, whichever computer you use.</p>
+          <div class="pills"><a class="pill primary" href="#/account">Sign in</a></div>
+          ${msg}
+        </section>`;
+    }
+    const saved = user ? "Your progress is saved to your account." : "Your progress is saved only on this device.";
+    return `
+      <header class="page-head" style="--accent:#222C69;--tint:#E3E7F6">
+        <div class="wrap head-inner">
+          <div class="head-top">
+            <a class="back" href="#/" aria-label="Back to home">${backIcon}</a>
+            <a class="brand-link" href="#/" aria-label="GCA Revise home">
+              <img class="crest-small" src="img/crest.png" alt="School crest">
+              <span class="head-brand">GCA Revise</span>
+            </a>
+          </div>
+          <h1>Settings</h1>
+          <p class="sub">Your account, sound and progress.</p>
+        </div>
+      </header>
+      <main class="wrap">
+        ${account}
+        <section class="card backup-card">
+          <h2>Sound</h2>
+          ${Sound.buttonHtml()}
+        </section>
+        <section class="card backup-card">
+          <h2>Your progress</h2>
+          <p>${saved}</p>
+          <div class="pills">
+            <a class="pill" href="#/backup">Save or restore my progress</a>
+            <button type="button" class="pill danger" data-reset>Reset my progress</button>
+          </div>
+        </section>
+      </main>`;
   },
 
   // Header shared by "inside a text" and Techniques.

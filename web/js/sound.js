@@ -67,24 +67,17 @@ const Sound = {
     }
   },
 
-  // The speaker button.
+  // The on/off switch shown on the Settings screen.
   buttonHtml() {
     const on = this.enabled();
-    const icon = on
-      ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>`
-      : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M17 9l5 6"></path><path d="M22 9l-5 6"></path></svg>`;
-    return `<button type="button" class="sound-btn" data-sound aria-pressed="${on}" aria-label="${on ? "Sound is on. Tap to turn off" : "Sound is off. Tap to turn on"}">${icon}</button>`;
+    return `<button type="button" class="switch-row" data-sound role="switch" aria-checked="${on}">
+      <span>Sound effects</span><span class="switch" aria-hidden="true"><span></span></span>
+      <span class="switch-word">${on ? "On" : "Off"}</span></button>`;
   },
 
-  // Draw (or redraw) the button once, outside the screens, so it stays put as screens change.
   draw() {
-    let holder = document.getElementById("sound-holder");
-    if (!holder) {
-      holder = document.createElement("div");
-      holder.id = "sound-holder";
-      document.body.appendChild(holder);
-    }
-    holder.innerHTML = this.buttonHtml();
+    const btn = document.querySelector("[data-sound]");
+    if (btn) btn.outerHTML = this.buttonHtml();
   },
 
   toggle() {
