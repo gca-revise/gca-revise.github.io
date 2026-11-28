@@ -266,11 +266,34 @@ const Classes = {
 
   // ---------- Teacher: Class results ----------
   // view: 0 = this week's points, 1 = last week's, "book" = the markbook.
+  // The class comes first: everything below shows only the chosen class.
+  teacherView: 0,
+  teacherClass: null,
+
+  teacherClasses() {
+    return (this.mine || []).filter((c) => c.role === "teacher").map((c) => c.class_name);
+  },
+
   teacherScreen(view = 0) {
-    setTimeout(() => (view === "book" ? this.fillMarkbook() : this.fillTeacher(view)), 0);
+    this.teacherView = view;
+    const classes = this.teacherClasses();
+    if (!classes.includes(this.teacherClass)) this.teacherClass = classes[0] || null;
+    setTimeout(async () => {
+      // Opened directly (e.g. after a refresh): load the class list first, then draw again.
+      if (!this.mine && this.signedIn()) {
+        await this.refresh(true);
+        if (this.mine && location.hash === "#/teacher") {
+          document.getElementById("app").innerHTML = this.teacherScreen(view);
+          return;
+        }
+      }
+      if (view === "book") this.fillMarkbook(); else this.fillTeacher(view);
+    }, 0);
     const tab = (v, label) => `<button type="button" class="pill${view === v ? " primary" : ""}" data-teacher-week="${v}">${label}</button>`;
+    const classPills = classes.map((c) => `<button type="button" class="pill${c === this.teacherClass ? " primary" : ""}" data-teacher-class="${esc(c)}">${esc(c)}</button>`).join("");
     return this.head("Class results", "How much each student has done, and how well.", "#/settings") + `
       <main class="wrap">
+        ${classes.length ? `<div class="teacher-classes"><h2 class="label">Class</h2><div class="pills" role="group" aria-label="Which class">${classPills}</div></div>` : ""}
         <div class="pills" role="group" aria-label="What to show">
           ${tab(0, "This week")}${tab(1, "Last week")}${tab("book", "Markbook")}
         </div>
@@ -350,7 +373,8 @@ const Classes = {
     const itemsBySet = Object.fromEntries(sets.map((st) => [st.id, this.setItems(st)]));
     const picker = texts.map((t) => `<button type="button" class="pill${t.id === this.bookText ? " primary" : ""}" data-book-text="${esc(t.id)}">${esc(t.name)}</button>`).join("");
     const byClass = {};
-    this.bookRows.forEach((r) => { (byClass[r.class_name] = byClass[r.class_name] || []).push(r); });
+    this.bookRows.filter((r) => !this.teacherClass || r.class_name === this.teacherClass)
+      .forEach((r) => { (byClass[r.class_name] = byClass[r.class_name] || []).push(r); });
     const tables = Object.entries(byClass).map(([name, list]) => {
       const head = sets.map((st) => `<th class="book-set"><button type="button" class="book-set-btn${this.bookSet === st.id ? " on" : ""}" data-book-set="${esc(st.id)}">${esc(st.name)}</button></th>`).join("");
       const body = list.map((r) => {
@@ -445,7 +469,8 @@ const Classes = {
 
   resultsHtml(rows, weeksAgo) {
     const byClass = {};
-    rows.forEach((r) => { (byClass[r.class_name] = byClass[r.class_name] || []).push(r); });
+    rows.filter((r) => !this.teacherClass || r.class_name === this.teacherClass)
+      .forEach((r) => { (byClass[r.class_name] = byClass[r.class_name] || []).push(r); });
     const monday = new Date(Points.weekKey());
     monday.setDate(monday.getDate() - 7 * weeksAgo);
     const weekName = `week starting ${monday.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}`;
@@ -480,6 +505,13 @@ document.addEventListener("click", (event) => {
   if (week) {
     const v = week.dataset.teacherWeek;
     document.getElementById("app").innerHTML = Classes.teacherScreen(v === "book" ? "book" : Number(v));
+    return;
+  }
+  const cls = event.target.closest("[data-teacher-class]");
+  if (cls) {
+    Classes.teacherClass = cls.dataset.teacherClass;
+    Classes.bookSet = null;
+    document.getElementById("app").innerHTML = Classes.teacherScreen(Classes.teacherView);
     return;
   }
   const text = event.target.closest("[data-book-text]");
