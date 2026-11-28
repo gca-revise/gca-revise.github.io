@@ -790,6 +790,17 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   check("moving up: no climb, no 'moved up' title", !Classes.moveHtml(after, after).includes("moved up"));
 }
 
+{
+  // ---- Time spent per set ----
+  const saved = Store.load();
+  Store.save({});
+  Store.addTime("set-a", 20); Store.addTime("set-a", 15.4); Store.addTime("set-b", 0); Store.addTime("", 30);
+  const t = Store.load().time || {};
+  check("time: seconds add up per set", t["set-a"] === 35);
+  check("time: nothing saved for zero seconds or no set", !("set-b" in t) && !("" in t));
+  Store.save(saved);
+}
+
 // ---- Show results ----
 const failed = results.filter((r) => !r.ok).length;
 document.getElementById("summary").textContent =

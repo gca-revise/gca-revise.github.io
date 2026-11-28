@@ -265,16 +265,153 @@ const Classes = {
   },
 
   // ---------- Teacher: Class results ----------
-  teacherScreen(weeksAgo = 0) {
-    setTimeout(() => this.fillTeacher(weeksAgo), 0);
-    return this.head("Class results", "How much each student has done.", "#/settings") + `
+  // view: 0 = this week's points, 1 = last week's, "book" = the markbook.
+  teacherScreen(view = 0) {
+    setTimeout(() => (view === "book" ? this.fillMarkbook() : this.fillTeacher(view)), 0);
+    const tab = (v, label) => `<button type="button" class="pill${view === v ? " primary" : ""}" data-teacher-week="${v}">${label}</button>`;
+    return this.head("Class results", "How much each student has done, and how well.", "#/settings") + `
       <main class="wrap">
-        <div class="pills" role="group" aria-label="Which week">
-          <button type="button" class="pill${weeksAgo === 0 ? " primary" : ""}" data-teacher-week="0">This week</button>
-          <button type="button" class="pill${weeksAgo === 1 ? " primary" : ""}" data-teacher-week="1">Last week</button>
+        <div class="pills" role="group" aria-label="What to show">
+          ${tab(0, "This week")}${tab(1, "Last week")}${tab("book", "Markbook")}
         </div>
         <section class="card results-card" data-results><p class="lb-note">Loading...</p></section>
       </main>`;
+  },
+
+  // ---------- Teacher: markbook (Century-style: a column per set) ----------
+  bookText: null,
+  bookRows: null,
+  bookSet: null,
+
+  async fillMarkbook() {
+    const box = document.querySelector("[data-results]");
+    if (!box) return;
+    if (!this.signedIn()) {
+      box.innerHTML = `<p>Sign in with your teacher account to see the markbook.</p>`;
+      return;
+    }
+    const res = await Account.client.rpc("teacher_markbook");
+    const now = document.querySelector("[data-results]");
+    if (!now) return;
+    if (res.error) {
+      now.innerHTML = `<p>Could not load the markbook. Check your internet connection and try again.</p>`;
+      return;
+    }
+    this.bookRows = res.data;
+    this.drawMarkbook();
+  },
+
+  textsWithSets() {
+    return Data.texts.filter((t) => Data.setsFor(t.id).length);
+  },
+
+  // Every item a set asks about, once each: [{id, label}].
+  setItems(set) {
+    const seen = new Set(), out = [];
+    for (const part of Data.lessonSteps(set)) {
+      for (const it of part.items) {
+        if (seen.has(it.id) || it.model) continue;
+        seen.add(it.id);
+        out.push({ id: it.id, label: (it.quote && it.quote.quote) || it.word || it.label || it.id });
+      }
+    }
+    return out;
+  },
+
+  // One student's results for one set.
+  cell(progress, set, items) {
+    const p = progress || {};
+    const status = Data.lessonProgress(set, new Set(p.retired || []), p.lessons || {});
+    let right = 0, wrong = 0;
+    for (const it of items) {
+      const st = (p.stats || {})[it.id];
+      if (st) { right += st.right || 0; wrong += st.wrong || 0; }
+    }
+    const tried = right + wrong;
+    return {
+      done: status.done, total: status.total, complete: status.complete,
+      pct: tried ? Math.round((right / tried) * 100) : null,
+      secs: (p.time || {})[set.id] || 0,
+    };
+  },
+
+  minutes(secs) {
+    if (!secs) return "";
+    const m = Math.round(secs / 60);
+    return m < 60 ? `${m}m` : `${Math.floor(m / 60)}h ${m % 60}m`;
+  },
+
+  drawMarkbook() {
+    const box = document.querySelector("[data-results]");
+    if (!box || !this.bookRows) return;
+    const texts = this.textsWithSets();
+    if (!this.bookText || !texts.some((t) => t.id === this.bookText)) this.bookText = texts[0] && texts[0].id;
+    const sets = Data.setsFor(this.bookText);
+    const itemsBySet = Object.fromEntries(sets.map((st) => [st.id, this.setItems(st)]));
+    const picker = texts.map((t) => `<button type="button" class="pill${t.id === this.bookText ? " primary" : ""}" data-book-text="${esc(t.id)}">${esc(t.name)}</button>`).join("");
+    const byClass = {};
+    this.bookRows.forEach((r) => { (byClass[r.class_name] = byClass[r.class_name] || []).push(r); });
+    const tables = Object.entries(byClass).map(([name, list]) => {
+      const head = sets.map((st) => `<th class="book-set"><button type="button" class="book-set-btn${this.bookSet === st.id ? " on" : ""}" data-book-set="${esc(st.id)}">${esc(st.name)}</button></th>`).join("");
+      const body = list.map((r) => {
+        const cells = sets.map((st) => this.cell(r.progress, st, itemsBySet[st.id]));
+        const complete = cells.filter((c) => c.complete).length;
+        const tried = cells.filter((c) => c.pct !== null);
+        const avg = tried.length ? Math.round(tried.reduce((n, c) => n + c.pct, 0) / tried.length) : null;
+        const secs = cells.reduce((n, c) => n + c.secs, 0);
+        const tds = cells.map((c) => {
+          const cls = c.complete ? "book-done" : c.done || c.pct !== null ? "book-part" : "book-none";
+          const steps = c.complete ? "✓" : `${c.done}/${c.total}`;
+          return `<td class="${cls}"><span class="book-pct">${c.pct === null ? "" : c.pct + "%"}</span><span class="book-steps">${steps}</span></td>`;
+        }).join("");
+        return `<tr><td class="book-name"><b>${esc(r.first_name || "?")}</b><span class="results-email">${esc(r.email || "")}</span></td>
+          <td class="num">${r.ever_signed_in ? `${complete}/${sets.length}` : "Not signed in"}</td>
+          <td class="num">${avg === null ? "" : avg + "%"}</td>
+          <td class="num">${this.minutes(secs)}</td>${tds}</tr>`;
+      }).join("");
+      return `
+        <h2>${esc(name)}</h2>
+        <div class="results-scroll">
+          <table class="results book">
+            <thead><tr><th>Student</th><th class="num">Sets done</th><th class="num">% right</th><th class="num">Time</th>${head}</tr></thead>
+            <tbody>${body}</tbody>
+          </table>
+        </div>
+        ${this.bookSet && sets.some((st) => st.id === this.bookSet) ? this.hardest(list, Data.setById(this.bookSet), itemsBySet[this.bookSet]) : ""}`;
+    }).join("");
+    box.innerHTML = `
+      <div class="pills book-texts" role="group" aria-label="Which text">${picker}</div>
+      <p class="lb-note">Green: set complete. Amber: started. The % is right answers out of all answers in that set; the small figure is steps done. Time is counted from 28 November. Tap a set's name to see what the class found hardest.</p>
+      ${tables}`;
+  },
+
+  // A set's items, hardest first across the class (needs at least 3 answers to count).
+  // The same quote asked in different steps (its gap, typing it) counts as one line.
+  hardest(list, set, items) {
+    const byLabel = {};
+    for (const it of items) (byLabel[it.label] = byLabel[it.label] || []).push(it.id);
+    const rows = Object.entries(byLabel).map(([label, ids]) => {
+      let right = 0, wrong = 0;
+      const who = new Set();
+      list.forEach((r, n) => {
+        for (const id of ids) {
+          const st = ((r.progress || {}).stats || {})[id];
+          if (st && (st.right || st.wrong)) { right += st.right || 0; wrong += st.wrong || 0; who.add(n); }
+        }
+      });
+      return { label, right, wrong, people: who.size, pct: right + wrong ? Math.round((right / (right + wrong)) * 100) : null };
+    }).filter((x) => x.right + x.wrong >= 3).sort((a, b) => a.pct - b.pct).slice(0, 10);
+    const body = rows.length
+      ? rows.map((x) => `<tr><td>${esc(x.label)}</td><td class="num">${x.pct}%</td><td class="num">${x.wrong}</td><td class="num">${x.people}</td></tr>`).join("")
+      : `<tr><td colspan="4">Not enough answers yet.</td></tr>`;
+    return `
+      <section class="book-hard">
+        <h3>${esc(set.name)}: what the class found hardest</h3>
+        <table class="results">
+          <thead><tr><th>Word or quote</th><th class="num">% right</th><th class="num">Wrong answers</th><th class="num">Students</th></tr></thead>
+          <tbody>${body}</tbody>
+        </table>
+      </section>`;
   },
 
   async fillTeacher(weeksAgo) {
@@ -341,7 +478,12 @@ const Classes = {
 document.addEventListener("click", (event) => {
   const week = event.target.closest("[data-teacher-week]");
   if (week) {
-    const app = document.getElementById("app");
-    app.innerHTML = Classes.teacherScreen(Number(week.dataset.teacherWeek));
+    const v = week.dataset.teacherWeek;
+    document.getElementById("app").innerHTML = Classes.teacherScreen(v === "book" ? "book" : Number(v));
+    return;
   }
+  const text = event.target.closest("[data-book-text]");
+  if (text) { Classes.bookText = text.dataset.bookText; Classes.bookSet = null; Classes.drawMarkbook(); return; }
+  const set = event.target.closest("[data-book-set]");
+  if (set) { Classes.bookSet = Classes.bookSet === set.dataset.bookSet ? null : set.dataset.bookSet; Classes.drawMarkbook(); }
 });

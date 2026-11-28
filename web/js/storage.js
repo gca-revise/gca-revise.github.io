@@ -84,6 +84,15 @@ const Store = {
     this.save(state);
   },
 
+  // Active seconds spent in each set ({setId: seconds}; "other" for practice outside sets).
+  addTime(key, seconds) {
+    if (!key || !(seconds > 0)) return;
+    const state = this.load();
+    state.time = state.time || {};
+    state.time[key] = Math.round((state.time[key] || 0) + seconds);
+    this.save(state);
+  },
+
   // Ids of words the student has learned (retired).
   retiredIds() {
     return new Set(this.load().retired || []);

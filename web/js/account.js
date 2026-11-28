@@ -43,6 +43,13 @@ const Account = {
     if (a.pts || b.pts) out.pts = Points.merge(a.pts, b.pts);
     // "Due today" review dates from either side are kept.
     if ((a.review || b.review) && typeof Review !== "undefined") out.review = Review.merge(a.review, b.review);
+    // Time per set: keep the larger figure from either side.
+    if (a.time || b.time) {
+      out.time = {};
+      for (const k of new Set([...Object.keys(a.time || {}), ...Object.keys(b.time || {})])) {
+        out.time[k] = Math.max((a.time || {})[k] || 0, (b.time || {})[k] || 0);
+      }
+    }
     for (const id of new Set([...Object.keys(a.stats || {}), ...Object.keys(b.stats || {})])) {
       const x = (a.stats || {})[id] || {};
       const y = (b.stats || {})[id] || {};

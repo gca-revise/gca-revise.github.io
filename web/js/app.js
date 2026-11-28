@@ -275,6 +275,32 @@ function route() {
   window.scrollTo(0, 0);
 }
 
+// Time spent: while a quiz is open, each tap or key press adds the time since the last one,
+// up to a minute (so walking away from the screen does not count). Saved per set.
+const Activity = {
+  MAX_GAP: 60,
+  last: 0,
+  key: null,
+  pending: 0,
+  tick() {
+    const key = run ? (run.lesson ? run.lesson.setId : "other") : null;
+    const now = Date.now() / 1000;
+    if (key && key === this.key && this.last) {
+      const gap = now - this.last;
+      if (gap > 0) this.pending += Math.min(gap, this.MAX_GAP);
+    }
+    // Save in chunks of 15 seconds or more, and whenever the student moves to another set.
+    if (this.key && (key !== this.key || this.pending >= 15)) {
+      Store.addTime(this.key, this.pending);
+      this.pending = 0;
+    }
+    this.key = key;
+    this.last = key ? now : 0;
+  },
+};
+document.addEventListener("click", () => Activity.tick(), true);
+document.addEventListener("keydown", () => Activity.tick(), true);
+
 // Clicks: the Learn the set / Revise everything switch, Next word, and Practise again.
 // The Sound switch (on the Settings screen).
 document.addEventListener("click", (event) => {
