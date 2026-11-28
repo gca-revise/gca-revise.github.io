@@ -165,7 +165,10 @@ const Screens = {
             <p class="sub">Pick a text and start revising.</p>
           </div>
         </a>
-        <a class="settings-btn" href="#/settings" aria-label="Settings">${gearIcon}</a>
+        <div class="head-actions">
+          ${typeof Account !== "undefined" && Account.enabled && Account.client && !Account.user ? `<a class="pill primary" href="#/account">Sign in</a>` : ""}
+          <a class="settings-btn" href="#/settings" aria-label="Settings">${gearIcon}</a>
+        </div>
       </header>
       <main class="wrap">
         ${Screens.dueCard()}

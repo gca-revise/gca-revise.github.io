@@ -1,13 +1,12 @@
 // Optional sign-in (school email + a password the teacher hands out), so progress follows a
 // student from computer to computer. Accounts are made by the teacher with make_accounts.py;
 // nobody can sign up on the site.
-// Hidden from everyone unless this browser has been switched on by visiting  /?signin=on
-// (turn off again with /?signin=off). Nobody who is not signed in sees any change.
+// On for everyone (switched on 28 Nov 2026). Signing in is optional: without it, progress is
+// saved on the device as before.
 // The key below is the public (publishable) one; it is safe to keep in the repo.
 const Account = {
   URL: "https://flfywjedhwbvdiukvkoo.supabase.co",
   KEY: "sb_publishable_Sc4qcjCbhrzajryE78W8eA_EZ0dI7NS",
-  FLAG: "gca-signin",
   MIN_PASSWORD: 10,
 
   client: null,
@@ -16,14 +15,7 @@ const Account = {
   pushTimer: null,
 
   init() {
-    const flag = new URLSearchParams(location.search).get("signin");
-    try {
-      if (flag === "on") localStorage.setItem(this.FLAG, "1");
-      if (flag === "off") localStorage.removeItem(this.FLAG);
-      this.enabled = localStorage.getItem(this.FLAG) === "1";
-    } catch (e) {
-      this.enabled = false;
-    }
+    this.enabled = true;
     if (!this.enabled || !window.supabase) return;
     this.client = window.supabase.createClient(this.URL, this.KEY);
     this.client.auth.onAuthStateChange((event, session) => {
@@ -165,9 +157,9 @@ const Account = {
     if (line) line.textContent = text;
   },
 
-  // Redraw the Settings screen if it is showing (sign-in state changed).
+  // Redraw the home or Settings screen if showing (sign-in state changed).
   draw() {
-    if (location.hash === "#/settings" && typeof route === "function") route();
+    if (["", "#", "#/", "#/settings"].includes(location.hash) && typeof route === "function") route();
   },
 
   // The "#/account" screen: sign in, or (once signed in) change password and sign out.
