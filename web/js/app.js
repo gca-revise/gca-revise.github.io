@@ -203,9 +203,14 @@ function keepQuoteInView() {
 
 function route() {
   run = null;
+  if (typeof Games !== "undefined") Games.stop();
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   let html;
-  if (parts.length === 0) {
+  if (parts[0] === "play" && typeof Games !== "undefined") {
+    // Hidden mini-game mock-ups (not linked from anywhere students see).
+    Games.route(parts.slice(1));
+    return;
+  } else if (parts.length === 0) {
     html = Screens.home();
   } else if (parts[0] === "review" && parts.length === 1) {
     startReview();
@@ -425,9 +430,11 @@ app.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (!run || run.phase !== "question" || run.kind !== "choose") return;
   if (event.ctrlKey || event.metaKey || event.altKey) return;
-  const index = "1234".indexOf(event.key);
-  if (index < 0 || !run.session.options[index]) return;
-  chooseOption(run.session.options[index].id);
+  // Only the single keys 1 to 4 (an empty key would match position 0), and only if there are options.
+  const options = run.session && Array.isArray(run.session.options) ? run.session.options : [];
+  const index = event.key && event.key.length === 1 ? "1234".indexOf(event.key) : -1;
+  if (index < 0 || !options[index]) return;
+  chooseOption(options[index].id);
 });
 
 window.addEventListener("hashchange", route);

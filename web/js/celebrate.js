@@ -28,15 +28,16 @@ const Celebrate = {
     this.display("Paragraph complete!", 50);
   },
 
-  display(bannerHtml, size) {
+  // quiet: no cheer (e.g. moving down a league).
+  display(bannerHtml, size, quiet) {
     this.clear();
     const layer = document.createElement("div");
     layer.id = "celebrate";
     layer.setAttribute("role", "status");
     layer.innerHTML = `<div class="celebrate-banner">${bannerHtml}</div>`;
     document.body.appendChild(layer);
-    if (typeof Sound !== "undefined") Sound.cheer();
-    if (!this.reducedMotion()) this.confetti(layer, size);
+    if (!quiet && typeof Sound !== "undefined") Sound.cheer();
+    if (size && !this.reducedMotion()) this.confetti(layer, size);
     this.timer = setTimeout(() => this.clear(), 3200);
   },
 

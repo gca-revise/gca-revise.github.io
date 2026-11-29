@@ -114,7 +114,10 @@ Object.assign(Screens, {
     const action = status.complete
       ? `<a class="pill primary big" href="#/text/${set.text}/set/${set.id}/${first}/revise">Revise this set again</a>
          <p class="set-note">One quick pass through each step. Your progress is not changed.</p>`
-      : `<a class="pill primary big" href="#/text/${set.text}/set/${set.id}/${status.next.key}">${status.done === 0 ? "Start" : "Continue"}: step ${status.nextIndex + 1}, ${esc(status.next.name)}</a>`;
+      : status.next
+        ? `<a class="pill primary big" href="#/text/${set.text}/set/${set.id}/${status.next.key}">${status.done === 0 ? "Start" : "Continue"}: step ${status.nextIndex + 1}, ${esc(status.next.name)}</a>`
+        // A set with no steps (none of its quotes or words could be found): say so instead of crashing.
+        : `<p class="set-note">This set has nothing to practise yet.</p>`;
     const words = set.vocab.map((id) => Data.vocab.find((w) => w.id === id)).filter(Boolean);
     const quotes = set.quotes.map((id) => Data.quotes.find((q) => q.id === id)).filter(Boolean);
     return `

@@ -31,7 +31,7 @@ Object.assign(Screens, {
       }).join("");
       return `<p class="model-part">${p.label ? `<span class="model-label">${esc(p.label)}</span>` : ""}${body}</p>`;
     }).join("");
-    const bank = m.gaps.slice().sort((a, b) => a.localeCompare(b)).map((w) => `<button type="button" class="bank-word" data-word="${esc(w)}">${esc(w)}</button>`).join("");
+    const bank = m.gaps.slice().sort((a, b) => a.localeCompare(b)).map((w) => `<button type="button" class="bank-word" data-word="${esc(w)}" aria-pressed="false">${esc(w)}</button>`).join("");
     return `
       ${Screens.pageHead("Complete the paragraph", m.title, look.colour, look.tint)}
       <main class="wrap" style="--accent:${look.colour};--tint:${look.tint}">
@@ -120,10 +120,11 @@ app.addEventListener("click", (event) => {
   let justDragged = false;
 
   const free = (chip) => chip && chip.classList.remove("used");
+  // (aria-pressed tells screen readers which word is picked.)
   const choose = (chip) => {
-    if (selected) selected.classList.remove("picked");
+    if (selected) { selected.classList.remove("picked"); selected.setAttribute("aria-pressed", "false"); }
     selected = chip;
-    if (chip) chip.classList.add("picked");
+    if (chip) { chip.classList.add("picked"); chip.setAttribute("aria-pressed", "true"); }
   };
   // Put a bank word in a gap. The gap's old word goes back to the bank; so does this word's old gap.
   const place = (chip, input) => {
@@ -169,6 +170,9 @@ app.addEventListener("click", (event) => {
       drag = { chip, x: event.clientX, y: event.clientY, ghost: null, id: event.pointerId };
       return;
     }
+    // A word picked on an earlier paragraph (now gone from the page) is forgotten, so it is never
+    // dropped into this paragraph's gaps.
+    if (selected && !selected.isConnected) selected = null;
     // A word is picked and a gap is tapped: fill it (and keep the keyboard closed).
     const input = event.target.closest(".gap-input");
     if (input && selected && !input.readOnly) {

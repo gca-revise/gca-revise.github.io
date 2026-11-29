@@ -18,12 +18,14 @@
 <ul id="results"></ul>
 <script src="js/storage.js"></script>
 <script src="js/engine.js"></script>
+<script src="js/data.js"></script>
 <script src="js/backup.js"></script>
 <script src="js/celebrate.js"></script>
 <script src="js/points.js"></script>
 <script src="js/streak.js"></script>
 <script src="js/review.js"></script>
 <script src="js/classes.js"></script>
+<script src="js/games.js"></script>
 <script>
 const results = [];
 function check(name, condition) { results.push({ name, ok: !!condition }); }
@@ -38,6 +40,7 @@ check("capitals ignored", Engine.isCorrect("AMBITION", "Ambition"));
 check("extra spaces ignored", Engine.isCorrect("  free   will ", "Free will"));
 check("accents ignored (facade)", Engine.isCorrect("facade", "Façade"));
 check("hyphen or space both fine", Engine.isCorrect("self fulfilling prophecy", "Self-fulfilling prophecy"));
+check("dashes count as spaces, accents dropped", Engine.normalise("Self\u2013fulfilling\u2014proph\u00e9cy") === "self fulfilling prophecy");
 check("hyphen typed, space in word", Engine.isCorrect("cliff-hanger", "Cliff-hanger"));
 check("bracket optional", Engine.isCorrect("post traumatic stress disorder", "Post-traumatic stress disorder (PTSD)"));
 check("bracket included also fine", Engine.isCorrect("post-traumatic stress disorder (ptsd)", "Post-traumatic stress disorder (PTSD)"));
@@ -815,6 +818,144 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
 }
 
 {
+  // ---- Weekly leagues (must match league_zone and league_move in the database) ----
+  check("league zone: a third of the group, at most 5",
+    [30, 29, 9, 6, 2, 1].map((n) => Classes.zoneSize(n)).join() === "5,5,3,2,0,0");
+  check("league: 1st and 5th of 29 are in the promotion zone, 6th is not",
+    Classes.zoneOf(0, 29, 5, 300, 100) === "up" && Classes.zoneOf(4, 29, 5, 200, 100) === "up" && Classes.zoneOf(5, 29, 5, 200, 100) === "");
+  check("league: 25th of 29 in Gold is in the relegation zone, 24th is not",
+    Classes.zoneOf(24, 29, 5, 20, 100) === "down" && Classes.zoneOf(23, 29, 5, 20, 100) === "");
+  check("league: no safety net from Gold up", Classes.zoneOf(28, 29, 5, 150, 100) === "down");
+  check("league: bottom of Silver with the target reached is safe", Classes.zoneOf(28, 29, 4, 100, 100) === "safe");
+  check("league: bottom of Silver below the target drops", Classes.zoneOf(28, 29, 4, 99, 100) === "down");
+  check("league: nobody drops out of Wood or rises above Diamond",
+    Classes.zoneOf(28, 29, 1, 0, 100) === "" && Classes.zoneOf(0, 29, 9, 900, 100) === "");
+  check("league: a group of 2 has no zones", Classes.zoneOf(0, 2, 3, 50, 100) === "" && Classes.zoneOf(1, 2, 3, 0, 100) === "");
+  check("league: names follow the ladder", Classes.leagueName(1) === "Wood" && Classes.leagueName(5) === "Gold" && Classes.leagueName(9) === "Diamond");
+  check("league: not in a group yet gives no board", Classes.leagueBoard({ eligible: true, league: 3, target: 100, board: null }) === null);
+  const lb = Classes.leagueBoard({ eligible: true, league: 3, target: 100,
+    board: [{ first_name: "Ann", points: 50, is_me: false }, { first_name: "Me", points: 0, is_me: true }] });
+  check("league: the group board finds my place", lb && lb.rows.length === 2 && lb.rows[lb.me].is_me);
+  check("league: top of the group says 'your group'", Classes.chase({ ...lb, me: 0, rows: [lb.rows[lb.me], lb.rows[1 - lb.me]] }).includes("your group"));
+  check("league: zone lines explain each zone", Classes.zoneLine("up", 100).includes("promotion") && Classes.zoneLine("down", 100).includes("relegation") && Classes.zoneLine("safe", 100).includes("100 points") && Classes.zoneLine("", 100) === "");
+  check("league: not signed in means no weekly league", Classes.myLeague() === null || Classes.myLeague() === false);
+}
+
+{
+  // ---- Empty sets ----
+  // An empty set (e.g. a typed address for a set with nothing in it) must finish straight away, not crash.
+  let ok = true;
+  for (const mode of ["free", "learn"]) {
+    for (const kind of ["type", "choose"]) {
+      try {
+        const s = new Session({ items: [], mode, kind });
+        if (s.next() !== null || s.current !== null) ok = false;
+      } catch (e) { ok = false; }
+    }
+  }
+  check("empty set: next() returns nothing in every mode (no crash)", ok);
+}
+
+{
+  // ---- Saving when the browser refuses ----
+  const saved = Store.load();
+  Store.save({ marker: 1 });
+  const realSet = Storage.prototype.setItem;
+  Storage.prototype.setItem = function () { throw new Error("full"); };
+  Store.save({ marker: 2 });
+  check("save refused (storage full): this visit still sees the newest progress", Store.load().marker === 2);
+  Storage.prototype.setItem = realSet;
+  Store.save({ marker: 3 });
+  check("save works again afterwards", Store.load().marker === 3 && JSON.parse(localStorage.getItem(Store.KEY)).marker === 3);
+  // A damaged save (not a plain object) is read as nothing saved, so progress can still be recorded.
+  let shapesOk = true;
+  for (const bad of ["[1,2]", "5", "\"text\"", "null"]) {
+    localStorage.setItem(Store.KEY, bad);
+    const st = Store.load();
+    if (!st || typeof st !== "object" || Array.isArray(st)) shapesOk = false;
+  }
+  check("damaged save (a list, number or text) is read as an empty save", shapesOk);
+  Store.save(saved);
+}
+
+{
+  // ---- Points: a damaged save ----
+  const saved = Store.load();
+  Store.save({ pts: { life: "40", week: Points.weekKey(), wk: null, earned: "w1", sets: 7 } });
+  let ok = true;
+  try {
+    const won = Points.forAnswer("w9", true, true, 0);
+    const p = Points.read();
+    ok = won === 1 && p.life === 41 && p.wk === 1 && p.earned.includes("w9") && Array.isArray(p.sets);
+  } catch (e) { ok = false; }
+  check("points: a damaged points save does not crash a right answer", ok);
+  Store.save(saved);
+}
+
+{
+  // ---- Saved progress helpers ----
+  const saved = Store.load();
+  Store.save({});
+  check("mode: Learn the set unless Revise everything was chosen", Store.getMode() === "learn");
+  Store.setMode("free");
+  check("mode: Revise everything is remembered", Store.getMode() === "free");
+  Store.setMode("something-odd");
+  check("mode: anything else counts as Learn the set", Store.getMode() === "learn");
+  Store.recordAnswer("a", false); Store.recordAnswer("b", false); Store.recordAnswer("b", true, true); Store.recordAnswer("c", true);
+  const missed = Store.missedIds();
+  check("missed: last answer wrong and not learned", missed.has("a") && !missed.has("b") && !missed.has("c") && missed.size === 1);
+  Store.recordAnswer("d", true, false, 1);
+  check("choice counts: right multiple-choice answers are kept per item", Store.choiceCounts().d === 1 && !("a" in Store.choiceCounts()));
+  Store.setLessonFlag("set1", "match"); Store.setLessonFlag("set1", "qmatch");
+  check("lesson flags: both steps saved for the set", Store.lessonFlags().set1.match === true && Store.lessonFlags().set1.qmatch === true);
+  Store.setLessonWrong("set1", "choose", ["x"]); Store.setLessonWrong("set1", "type", []);
+  check("lesson wrong list: kept per step", Store.lessonWrong("set1").choose[0] === "x" && Store.lessonWrong("set1").type.length === 0 && Store.lessonWrong("nope") === null);
+  Store.reset();
+  check("reset: everything forgotten", Store.retiredIds().size === 0 && Store.getMode() === "learn" && Object.keys(Store.lessonFlags()).length === 0);
+  check("model bonus: not paid yet", !Points.modelBonusPaid("set1"));
+  const first = Points.modelBonus("set1"), again = Points.modelBonus("set1");
+  check("model bonus: paid once, never twice", first === Points.MODEL_BONUS && again === 0 && Points.modelBonusPaid("set1"));
+  check("model bonus: kept apart from the set bonus", Points.setBonus("set1") === Points.SET_BONUS);
+  Store.save(saved);
+}
+
+{
+  // ---- Lesson rules (data.js) with made-up data ----
+  const keep = { quotes: Data.quotes, vocab: Data.vocab, models: Data.models, techniques: Data.techniques };
+  check("where a quote is from: act and scene", Data.quoteWhere({ act: "1", scene: "3" }) === "Act 1 Scene 3" && Data.quoteWhere({ act: "2" }) === "Act 2");
+  check("where a quote is from: chapter number or name", Data.quoteWhere({ chapter: "4" }) === "Chapter 4" && Data.quoteWhere({ chapter: "Epilogue" }) === "Epilogue" && Data.quoteWhere({ chapter: "Various" }) === "");
+  check("who said it: no speaker for poems", Data.quoteWho({ text: "power-conflict", speaker: "Speaker" }) === "" && Data.quoteWho({ text: "macbeth", speaker: " Banquo " }) === "Banquo");
+  check("item ids: prefixes are stripped to find the quote or word", (() => {
+    Data.quotes = [{ id: "mac-1-01", text: "macbeth", quote: "Fair is foul" }];
+    Data.vocab = [{ id: "ambition", word: "Ambition", texts: ["macbeth"] }];
+    const ok = Data.entryFor("mg:mac-1-01").quote.id === "mac-1-01" && Data.entryFor("qm:mac-1-01").quote
+      && Data.entryFor("tv:ambition").word.id === "ambition" && Data.entryFor("tech-simile") === null;
+    return ok;
+  })());
+  // A character set: every quote by the same speaker, so the quotes are matched to their notes instead.
+  const qs = Array.from({ length: 4 }, (_, i) => ({ id: `q${i}`, text: "macbeth", quote: `Quote ${i}`, speaker: "Macbeth", act: "1", note: `Shows thing ${i}` }));
+  const qm = Data.quoteMatchItems(qs);
+  check("match the quote: one speaker means quotes are matched to what they show", qm.length === 4 && qm.every((i) => i.kind === "meaning"));
+  check("match the quote: nothing to match gives no items", Data.quoteMatchItems([{ id: "z", text: "macbeth", quote: "Only", speaker: "X" }]).length === 0);
+  // A small set: two key words and nothing else gives Choose it, Match, Type it.
+  Data.quotes = []; Data.models = []; Data.techniques = [];
+  Data.vocab = [{ id: "v1", word: "Tyrant", definition: "a cruel ruler", texts: ["macbeth"] }, { id: "v2", word: "Regicide", definition: "killing a king", texts: ["macbeth"] }];
+  const set = { id: "s1", text: "macbeth", quotes: [], vocab: ["v1", "v2", "missing-word"] };
+  const steps = Data.lessonSteps(set);
+  check("lesson steps: only the parts with something to ask, missing words skipped",
+    steps.map((x) => x.key).join(",") === "choose,match,typeword" && steps[0].items.length === 2);
+  check("lesson steps: Choose it and Match share a section", steps[0].section === steps[1].section && steps[0].nextSame && !steps[1].nextSame);
+  const none = Data.lessonProgress(set, new Set(), {});
+  check("lesson progress: nothing done at the start", none.done === 0 && none.total === 2 && !none.complete && none.steps[0].key === "choose");
+  const half = Data.lessonProgress(set, new Set(["v1", "v2"]), {});
+  check("lesson progress: a section is not done until its match flag is saved", half.done === 0 && half.steps[0].key === "match");
+  const all = Data.lessonProgress(set, new Set(["v1", "v2", "tv:v1", "tv:v2"]), { s1: { match: true } });
+  check("lesson progress: complete when every section is done", all.complete && all.done === 2);
+  check("lesson progress: an empty set is never complete", !Data.lessonProgress({ id: "e", text: "macbeth", quotes: [], vocab: [] }, new Set(), {}).complete);
+  Object.assign(Data, keep);
+}
+
+{
   // ---- Time spent per set ----
   const saved = Store.load();
   Store.save({});
@@ -823,6 +964,97 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   check("time: seconds add up per set", t["set-a"] === 35);
   check("time: nothing saved for zero seconds or no set", !("set-b" in t) && !("" in t));
   Store.save(saved);
+}
+
+{
+  // ---- Mini-games (mock-ups, js/games.js) ----
+  // A repeatable "random" so the checks give the same result every time.
+  const seeded = (seed) => () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  check("games: gap word ignores capitals and punctuation", Games.checkGap("  FOUL! ", "foul"));
+  check("games: gap word forgives a one-letter slip in a long word", Games.checkGap("ambitous", "ambitious"));
+  check("games: gap word does not forgive a short-word slip", !Games.checkGap("fowl", "foul"));
+  check("games: blank or different gap word is wrong", !Games.checkGap("   ", "foul") && !Games.checkGap("fair", "foul"));
+
+  let ok = true;
+  for (let i = 0; i < 30; i++) {
+    const opts = Games.options("Macbeth", ["Banquo", "Macbeth", "banquo", "Duncan", "Lady Macbeth", "Ross", "Malcolm!"], [], 4, seeded(i + 1));
+    const keys = opts.map(Engine.normalise);
+    if (opts.length !== 4 || opts.filter((o) => o === "Macbeth").length !== 1 || new Set(keys).size !== keys.length) ok = false;
+  }
+  check("games: options have exactly one right answer and no repeats", ok);
+  const themed = Games.options("Guilt", ["Guilt", "Ambition", "Fate", "Kingship"], ["Fate"], 4, seeded(3));
+  check("games: other right answers are never offered as wrong options", !themed.includes("Fate") && themed.includes("Guilt") && themed.length === 3);
+  check("games: a small pool gives fewer options, never repeats", Games.options("A", ["A", "B"], [], 4, seeded(5)).length === 2);
+
+  const quotes = [
+    { id: "q1", text: "t", speaker: "Ann", poem: "", quote: "The cat sat on the mat", gap_word: "cat", technique_matches: [] },
+    { id: "q2", text: "t", speaker: "Bob", poem: "", quote: "No gap here", gap_word: "missing", technique_matches: [] },
+    { id: "q3", text: "t", speaker: "Title", poem: "", quote: "A title", gap_word: "title", technique_matches: [] },
+    { id: "q4", text: "t", speaker: "Cat", poem: "", quote: "Dogs bark loudly", gap_word: "bark", technique_matches: [] },
+    { id: "q5", text: "other", speaker: "Dan", poem: "", quote: "Elsewhere words", gap_word: "words", technique_matches: [] },
+  ];
+  const sprint = Games.sprintItems(quotes, "t");
+  check("games: sprint uses only quotes in the text whose gap word is in the quote", sprint.map((s) => s.id).join() === "q1,q3,q4");
+  check("games: sprint gap pieces hide the word", sprint[0].pieces.some((p) => p.gap && p.text === "cat"));
+
+  const sets = [
+    { text: "t", kind: "theme", name: "Power", quotes: ["q1", "q4"] },
+    { text: "t", kind: "theme", name: "Love", quotes: ["q1"] },
+    { text: "t", kind: "theme", name: "Fate", quotes: [] },
+    { text: "t", kind: "theme", name: "Nature", quotes: ["q2"] },
+    { text: "t", kind: "theme", name: "War", quotes: ["q2"] },
+    { text: "t", kind: "character", name: "Ann", quotes: ["q3"] },
+  ];
+  const chain = Games.chainItems(quotes, sets, "t", ["Eve"]);
+  check("games: chain skips quotes with no theme or a 'Title' speaker", chain.map((c) => c.id).join() === "q1,q2,q4");
+  check("games: chain speaker list skips 'Title' and adds the character list", !chain[0].whoPool.includes("Title") && chain[0].whoPool.includes("Eve"));
+  check("games: chain themes only use theme sets with quotes", !chain[0].themePool.includes("Fate") && !chain[0].themePool.includes("Ann"));
+  let linksOk = true;
+  for (let i = 0; i < 20; i++) {
+    const links = Games.chainLinks(chain[0], null, seeded(i + 7));
+    const theme = links[1];
+    if (links.length !== 2 || links[0].answer !== "Ann" || links[0].options.filter((o) => o === "Ann").length !== 1) linksOk = false;
+    // q1 fits Power and Love: the other one must never be offered as a wrong option.
+    if (theme.options.filter((o) => o === "Power" || o === "Love").length !== 1 || !theme.options.includes(theme.answer)) linksOk = false;
+    if (theme.options.length < 3) linksOk = false;
+  }
+  check("games: each chain link has one right answer and at least 3 options", linksOk);
+
+  check("games: multiplier grows with chains in a row, up to 5", Games.multiplier(0) === 1 && Games.multiplier(1) === 1 && Games.multiplier(3) === 3 && Games.multiplier(9) === 5);
+  let st = { score: 0, row: 0, best: 0 };
+  st = Games.scoreChain(st, true);   // 10 x1
+  st = Games.scoreChain(st, true);   // 10 x2
+  st = Games.scoreChain(st, true);   // 10 x3
+  check("games: three chains in a row score 10 + 20 + 30", st.score === 60 && st.row === 3 && st.gained === 30);
+  st = Games.scoreChain(st, false);
+  check("games: a broken chain scores nothing and resets the run", st.score === 60 && st.row === 0 && st.gained === 0 && st.best === 3);
+  st = Games.scoreChain(st, true);
+  check("games: after a break the multiplier starts again at 1", st.score === 70 && st.best === 3);
+
+  check("games: rain speeds up but has a floor", Games.rainFallTime(0) > Games.rainFallTime(5) && Games.rainFallTime(100) === 3.5);
+  check("games: rain is slower with reduced motion", Games.rainFallTime(0, true) > Games.rainFallTime(0) && Games.rainFallTime(100, true) === 6);
+  const rainWords = [
+    { id: "a", word: "Ambition", definition: "Ambition is a strong wish to succeed." },
+    { id: "b", word: "Guilt", definition: "A feeling of having done wrong." },
+    { id: "c", word: "Tyrant", definition: "A cruel ruler." },
+    { id: "d", word: "Hubris", definition: "Too much pride." },
+  ];
+  let rainOk = true;
+  for (let i = 0; i < 20; i++) {
+    const wave = Games.rainWave(rainWords, seeded(i + 11), "a");
+    if (wave.target.id === "a" || wave.labels.length !== 3 || wave.labels.filter((l) => l === wave.target.word).length !== 1 || new Set(wave.labels).size !== 3) rainOk = false;
+  }
+  check("games: a rain wave has 3 different words, one right, not the last word again", rainOk);
+  const amb = Games.rainWave([rainWords[0], rainWords[1]], () => 0);
+  check("games: the meaning never names the word", amb.target.id === "a" && !/ambition/i.test(amb.meaning));
+
+  const savedBest = localStorage.getItem(Games.bestKey("test"));
+  localStorage.removeItem(Games.bestKey("test"));
+  check("games: best scores are kept under gca-play- keys", Games.bestKey("sprint").startsWith("gca-play-"));
+  check("games: a first score is a new best", Games.saveBest("test", "t", 5) && Games.getBest("test", "t") === 5);
+  check("games: a lower score is not a new best", !Games.saveBest("test", "t", 3) && Games.getBest("test", "t") === 5);
+  check("games: bests are kept per text", Games.getBest("test", "other") === 0);
+  if (savedBest === null) localStorage.removeItem(Games.bestKey("test")); else localStorage.setItem(Games.bestKey("test"), savedBest);
 }
 
 // ---- Show results ----

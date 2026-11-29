@@ -5,10 +5,16 @@ const Store = {
 
   // A copy kept in memory, so things still work for this visit if the browser refuses to save.
   memory: {},
+  // True when the last save was refused (e.g. the browser's storage is full). The memory copy is then
+  // the newest, so it is read instead of the older copy still in the browser.
+  saveFailed: false,
 
   load() {
+    if (this.saveFailed) return this.memory;
     try {
-      return JSON.parse(localStorage.getItem(this.KEY)) || this.memory;
+      const saved = JSON.parse(localStorage.getItem(this.KEY));
+      // Anything other than a plain object (a damaged or tampered save) is treated as nothing saved.
+      return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : this.memory;
     } catch (e) {
       return this.memory;
     }
@@ -20,8 +26,10 @@ const Store = {
     if (!fromSync && typeof Account !== "undefined") Account.queuePush(state);
     try {
       localStorage.setItem(this.KEY, JSON.stringify(state));
+      this.saveFailed = false;
     } catch (e) {
-      // Saving is a convenience; carry on without it.
+      // Saving is a convenience; carry on without it (the memory copy keeps this visit going).
+      this.saveFailed = true;
     }
   },
 

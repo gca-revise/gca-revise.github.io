@@ -6,9 +6,9 @@ const Engine = {
   normalise(text) {
     return String(text)
       .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")   // accent marks (written as codes so the file works in any encoding)
       .toLowerCase()
-      .replace(/[-‐-―]/g, " ")
+      .replace(/[-\u2010-\u2015]/g, " ")   // hyphens and dashes
       .replace(/[^a-z0-9 ]/g, "")
       .replace(/\s+/g, " ")
       .trim();
@@ -30,8 +30,13 @@ const Engine = {
     if (word.endsWith("ies") && !word.endsWith("ities") && word.length - 3 >= 3) {
       word = word.slice(0, -3) + "y";
     }
-    const ordered = Engine.SUFFIXES.slice().sort((a, b) => b.length - a.length);
-    for (const suffix of ordered) {
+    // Longest endings first. Sorted once and kept (this runs thousands of times when options are made);
+    // sorted again only if the SUFFIXES list is changed.
+    if (Engine._suffixesFrom !== Engine.SUFFIXES) {
+      Engine._suffixesFrom = Engine.SUFFIXES;
+      Engine._suffixesSorted = Engine.SUFFIXES.slice().sort((a, b) => b.length - a.length);
+    }
+    for (const suffix of Engine._suffixesSorted) {
       // A plain "s" is not trimmed from words that end in "ss" (transgress, stress).
       if (suffix === "s" && word.endsWith("ss")) continue;
       if (word.endsWith(suffix) && word.length - suffix.length >= 4) {
@@ -292,6 +297,12 @@ class Session {
       this.bag.shift();
     }
     if (this.bag.length === 0) this.refill();
+    // Nothing to ask at all (an empty set in Revise everything): finish instead of crashing.
+    if (this.bag.length === 0) {
+      this.current = null;
+      this.options = null;
+      return null;
+    }
     this.current = this.bag.shift();
     this.asked.add(this.current.id);
     this.lastId = this.current.id;

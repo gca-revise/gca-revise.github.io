@@ -43,16 +43,24 @@ const Points = {
   },
 
   // The saved points, with the weekly part reset if a new week has started.
+  // A damaged save (a number written as text, a list that is not a list) is read as zero or empty,
+  // so a right answer never crashes the game.
   read() {
-    const saved = Store.load().pts || {};
+    const raw = Store.load().pts;
+    const saved = raw && typeof raw === "object" ? raw : {};
+    const num = (x) => {
+      const n = typeof x === "number" || typeof x === "string" ? Number(x) : 0;
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    };
+    const list = (x) => (Array.isArray(x) ? x : []);
     const week = this.weekKey();
     const sameWeek = saved.week === week;
     return {
-      life: saved.life || 0,
+      life: num(saved.life),
       week,
-      wk: sameWeek ? saved.wk || 0 : 0,
-      earned: sameWeek ? saved.earned || [] : [],
-      sets: saved.sets || [],   // sets whose completion bonus has been paid (kept for good)
+      wk: sameWeek ? num(saved.wk) : 0,
+      earned: sameWeek ? list(saved.earned) : [],
+      sets: list(saved.sets),   // sets whose completion bonus has been paid (kept for good)
     };
   },
 
@@ -77,7 +85,9 @@ const Points = {
     if (n > 0 && typeof Streak !== "undefined") Streak.mark();
     // Reaching a new rank gets its own banner (it replaces a streak banner if both happen at once).
     const before = this.rank(p.life).name, after = this.rank(p.life + n);
-    if (after.name !== before) Celebrate.display(`New league: <span class="celebrate-num">${after.name} League</span>!`, 100);
+    // (Students in weekly leagues move league on Mondays instead, so they don't get this banner.)
+    const weekly = typeof Classes !== "undefined" && Classes.myLeague();
+    if (after.name !== before && !weekly) Celebrate.display(`New league: <span class="celebrate-num">${after.name} League</span>!`, 100);
     return n;
   },
 

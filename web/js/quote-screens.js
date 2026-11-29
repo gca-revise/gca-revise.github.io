@@ -144,7 +144,7 @@ Object.assign(Screens, {
             ${learn ? `<div class="mc-row"><span class="mc-chip">Choose the answer${Screens.dots(have, needed, "var(--run-fill)", "var(--run-line)")}</span><span class="mc-hint">${have} of ${needed} right answers</span></div>` : ""}
             <div class="mc-banner">
               <span class="mc-banner-icon">${right ? checkIconSmall : crossIconSmall}</span>
-              <span class="mc-banner-text">${right ? "Correct!" : "Not quite"}</span>
+              <span class="mc-banner-text" id="fb-result">${right ? "Correct!" : "Not quite"}</span>
               ${right ? `<span class="mc-banner-side">+1 point · Streak ${s.streak}</span>` : `<span class="mc-banner-side">No points this time</span>`}
             </div>
             <div class="fb-quote">
@@ -157,7 +157,7 @@ Object.assign(Screens, {
             ${chips}
             <p class="fb-note mc-note">${message}</p>
             <div class="mc-actions">
-              <button type="button" class="fb-btn" data-action="next">${finished ? "See your results" : "Next quote"}</button>
+              <button type="button" class="fb-btn" data-action="next" aria-describedby="fb-result">${finished ? "See your results" : "Next quote"}</button>
               <a class="fb-link" href="${Screens.backHref(run)}">Stop for now</a>
             </div>
           </div>
@@ -243,7 +243,7 @@ Object.assign(Screens, {
         ${Screens.runBar(run, false)}
         <main class="fb">
           <div class="fb-icon">${right ? checkIcon : crossIcon}</div>
-          <h1>${right ? "Correct!" : near ? "Almost!" : "Not quite"}</h1>
+          <h1 id="fb-result">${right ? "Correct!" : near ? "Almost!" : "Not quite"}</h1>
           ${right ? "" : `<p class="fb-def">You wrote: <del>${esc(r.typed)}</del></p>`}
           <div class="fb-quote fb-quote-wide">
             <p class="q-quote">“${Screens.quoteHtml(q, run, true)}”</p>
@@ -253,7 +253,7 @@ Object.assign(Screens, {
           ${Screens.modelBox(q)}
           ${chips}
           <p class="fb-note">${message}</p>
-          <button type="button" class="fb-btn" data-action="next">${finished ? "See your results" : "Next quote"}</button>
+          <button type="button" class="fb-btn" data-action="next" aria-describedby="fb-result">${finished ? "See your results" : "Next quote"}</button>
           <a class="fb-link" href="${Screens.backHref(run)}">Stop for now</a>
         </main>
       </div>`;

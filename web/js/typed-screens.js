@@ -168,7 +168,7 @@ Object.assign(Screens, {
         ${Screens.runBar(run, false)}
         <main class="fb">
           <div class="fb-icon">${right ? checkIcon : crossIcon}</div>
-          <h1>${right ? "Correct!" : near ? "Almost!" : "Not quite"}</h1>
+          <h1 id="fb-result">${right ? "Correct!" : near ? "Almost!" : "Not quite"}</h1>
           ${right
             ? `<p class="fb-def">${esc(w.definition)}</p><div class="fb-word">${esc(w.word)}</div>`
             : `<p class="fb-def">You wrote: <del>${esc(r.typed)}</del></p>
@@ -178,7 +178,7 @@ Object.assign(Screens, {
           ${sentence}
           ${chips}
           <p class="fb-note">${note}</p>
-          <button type="button" class="fb-btn" data-action="next">${finished ? "See your results" : "Next word"}</button>
+          <button type="button" class="fb-btn" data-action="next" aria-describedby="fb-result">${finished ? "See your results" : "Next word"}</button>
           <a class="fb-link" href="${Screens.backHref(run)}">Stop for now</a>
         </main>
       </div>`;
@@ -345,7 +345,7 @@ Object.assign(Screens, {
             ${learn ? `<div class="mc-row"><span class="mc-chip">Choose the answer${Screens.dots(have, needed, "var(--run-fill)", "var(--run-line)")}</span><span class="mc-hint">${have} of ${needed} right answers</span></div>` : ""}
             <div class="mc-banner">
               <span class="mc-banner-icon">${right ? checkIconSmall : crossIconSmall}</span>
-              <span class="mc-banner-text">${right ? "Correct!" : "Not quite"}</span>
+              <span class="mc-banner-text" id="fb-result">${right ? "Correct!" : "Not quite"}</span>
               ${right ? `<span class="mc-banner-side">+1 point · Streak ${s.streak}</span>` : `<span class="mc-banner-side">No points this time</span>`}
             </div>
             <p class="mc-def">${esc(w.definition)}</p>
@@ -354,7 +354,7 @@ Object.assign(Screens, {
             ${chips}
             <p class="fb-note mc-note">${note}</p>
             <div class="mc-actions">
-              <button type="button" class="fb-btn" data-action="next">${finished ? "See your results" : "Next word"}</button>
+              <button type="button" class="fb-btn" data-action="next" aria-describedby="fb-result">${finished ? "See your results" : "Next word"}</button>
               <a class="fb-link" href="${Screens.backHref(run)}">Stop for now</a>
             </div>
           </div>

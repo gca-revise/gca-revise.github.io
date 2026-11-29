@@ -1,5 +1,5 @@
-// Classes: the class leaderboard (first names and this week's points, own class only) and the
-// teacher's Class results. Only for signed-in accounts that make_accounts.py has put in a class.
+// Classes: the class leaderboard (first names and this week's points, own class only), the weekly
+// leagues (Duolingo-style groups across classes) and the teacher's Class results. Only for signed-in accounts that make_accounts.py has put in a class.
 // The database functions (supabase/migrations/20261128000000_classes_and_leaderboard.sql) decide
 // what each person may see; this file only shows it.
 const Classes = {
@@ -9,9 +9,11 @@ const Classes = {
   board: null,      // this week's leaderboard rows [{class_name, first_name, points, is_me}]
   boardAt: 0,
   loading: null,
+  league: null,     // weekly league: {eligible, league, target, week, last, board} (see league_info)
+  boardTab: "league",
 
   clear() {
-    this.forUser = null; this.mine = null; this.board = null; this.boardAt = 0; this.loading = null;
+    this.forUser = null; this.mine = null; this.board = null; this.boardAt = 0; this.loading = null; this.league = null;
   },
 
   signedIn() {
@@ -26,26 +28,30 @@ const Classes = {
     if (this.loading) return this.loading;
     this.loading = (async () => {
       const userId = Account.user.id;
-      const before = JSON.stringify([this.mine, this.board]);
+      const before = JSON.stringify([this.mine, this.board, this.league]);
       try {
         const mine = await Account.client.rpc("my_classes");
         if (mine.error) throw mine.error;
-        let board = { data: [] };
+        let board = { data: [] }, league = { data: null };
         if (mine.data.some((c) => c.role === "student")) {
           board = await Account.client.rpc("class_leaderboard");
           if (board.error) throw board.error;
+          league = await Account.client.rpc("league_info");
+          if (league.error) league = { data: null };  // leagues are extra: the class board still shows
         }
         if (!this.signedIn() || Account.user.id !== userId) return false;
         this.forUser = userId;
         this.mine = mine.data;
         this.board = board.data;
+        this.league = league.data;
         this.boardAt = Date.now();
       } catch (e) {
         return false;  // offline, or the database is not ready: show nothing new
       } finally {
         this.loading = null;
       }
-      return JSON.stringify([this.mine, this.board]) !== before;
+      this.mondayBanner();
+      return JSON.stringify([this.mine, this.board, this.league]) !== before;
     })();
     return this.loading;
   },
@@ -87,7 +93,7 @@ const Classes = {
 
   // A line about what to do next: who to overtake, or that you are top.
   chase(b) {
-    if (b.me === 0) return b.rows.length > 1 ? "You're top of the class this week!" : "You're the first on the board this week!";
+    if (b.me === 0) return b.rows.length > 1 ? `You're top of ${b.where || "the class"} this week!` : "You're the first on the board this week!";
     const ahead = b.rows[b.me - 1];
     const gap = ahead.points - b.rows[b.me].points + 1;
     return `${plural(gap, "point")} to overtake ${esc(ahead.first_name || "the next person")}.`;
@@ -117,6 +123,8 @@ const Classes = {
   redraw() {
     const card = document.querySelector("[data-class-card]");
     if (card) card.outerHTML = this.homeCard();
+    const lcard = document.querySelector("[data-league-card]");
+    if (lcard && typeof Screens !== "undefined") lcard.outerHTML = Screens.leagueCard();
     if (location.hash === "#/settings" && typeof route === "function") route();
     if (location.hash === "#/leaderboard") this.fillBoard();
   },
@@ -145,15 +153,24 @@ const Classes = {
       </header>`;
   },
 
-  boardScreen() {
+  boardScreen(tab) {
+    if (tab) this.boardTab = tab;
     setTimeout(() => { this.fillBoard(); this.refresh(true).then(() => this.fillBoard()); }, 0);
-    return this.head("Class leaderboard", "This week's points. Starts again every Monday.") + `
-      <main class="wrap"><section class="card lb-card" data-board><p class="lb-note">Loading...</p></section></main>`;
+    return this.head("Leaderboard", "This week's points. Starts again every Monday.") + `
+      <main class="wrap"><div class="pills lb-tabs" role="group" aria-label="Which leaderboard" data-board-tabs></div>
+      <section class="card lb-card" data-board><p class="lb-note">Loading...</p></section></main>`;
   },
 
   fillBoard() {
     const box = document.querySelector("[data-board]");
     if (!box) return;
+    const tabs = document.querySelector("[data-board-tabs]");
+    const hasLeague = !!this.myLeague();
+    if (tabs) {
+      const t = (v, label) => `<button type="button" class="pill${this.boardTab === v ? " primary" : ""}" aria-pressed="${this.boardTab === v}" data-board-tab="${v}">${label}</button>`;
+      tabs.innerHTML = hasLeague ? t("league", "League") + t("class", "Class") : "";
+    }
+    if (hasLeague && this.boardTab === "league") { this.fillLeague(box); return; }
     if (!this.signedIn()) {
       box.innerHTML = `<p>Sign in to see your class leaderboard.</p><div class="pills"><a class="pill primary" href="#/account">Sign in</a></div>`;
       return;
@@ -170,9 +187,9 @@ const Classes = {
       <p class="lb-note">Only your class can see this board, and only first names are shown.</p>`;
   },
 
-  rowHtml(r, i, pointsShown = r.points) {
+  rowHtml(r, i, pointsShown = r.points, extra = "") {
     const medal = i < 3 ? ` lb-medal-${i + 1}` : "";
-    return `<li class="lb-row${r.is_me ? " me" : ""}" data-key="${r.is_me ? "me" : esc(r.first_name) + i}">
+    return `<li class="lb-row${r.is_me ? " me" : ""}${extra}" data-key="${r.is_me ? "me" : esc(r.first_name) + i}">
       <span class="lb-rank${medal}">${i + 1}</span>
       <span class="lb-name">${esc(r.first_name || "?")}${r.is_me ? " (you)" : ""}</span>
       <span class="lb-pts"${r.is_me ? " data-my-points" : ""}>${pointsShown}</span></li>`;
@@ -264,6 +281,120 @@ const Classes = {
     requestAnimationFrame(step);
   },
 
+  // ---------- Weekly leagues (Duolingo-style) ----------
+  // The database (supabase/migrations/20261129120000_weekly_leagues.sql) makes the groups and does the
+  // Monday moves; the zone rule below matches league_zone and league_move there.
+  myLeague() {
+    const l = this.signedIn() && this.league;
+    return l && l.eligible ? l : null;
+  },
+
+  leagueName(n) {
+    return (Points.RANKS[n - 1] || Points.RANKS[0])[0];
+  },
+
+  // How many move up (and down) in a group of n: a third, at most 5.
+  zoneSize(n) {
+    return Math.min(5, Math.floor(n / 3));
+  },
+
+  // The zone for place i (0 = top): "up", "down", "safe" (bottom, but target reached in leagues 1 to 4) or "".
+  zoneOf(i, n, league, points, target) {
+    const z = this.zoneSize(n);
+    if (i < z) return league < 9 ? "up" : "";
+    if (i >= n - z && league > 1) return league <= 4 && points >= target ? "safe" : "down";
+    return "";
+  },
+
+  // This week's group, with my points from this device if they are ahead. Null if not in a group yet.
+  leagueBoard(l = this.myLeague()) {
+    if (!l || !Array.isArray(l.board) || !l.board.some((r) => r.is_me)) return null;
+    return this.withLocalPoints({ name: `${this.leagueName(l.league)} League`, where: "your group", rows: l.board.map((r) => ({ ...r, first_name: r.first_name || "?" })) });
+  },
+
+  zoneLine(zone, target) {
+    return {
+      up: "You're in the promotion zone: finish here to move up on Monday!",
+      down: "You're in the relegation zone: earn points to climb out before Sunday night.",
+      safe: `You're near the bottom, but safe: you've reached ${target} points this week.`,
+    }[zone] || "";
+  },
+
+  // The "Your league" card on the home screen.
+  leagueCard() {
+    const l = this.myLeague();
+    const name = this.leagueName(l.league);
+    const b = this.leagueBoard(l);
+    let place, line;
+    if (!b) {
+      place = "Not in a group yet";
+      line = `Earn a point to join this week's ${esc(name)} League group.`;
+    } else {
+      const n = b.rows.length;
+      const zone = this.zoneOf(b.me, n, l.league, b.rows[b.me].points, l.target);
+      place = `${this.ordinal(b.me + 1)} of ${n} in your group`;
+      line = this.zoneLine(zone, l.target) || (this.zoneSize(n) ? this.chase(b) : "Your group is small, so nobody moves this week.");
+    }
+    const safety = l.league <= 4 ? ` In this league, reach ${l.target} points in a week and you can't drop.` : "";
+    return `
+      <a class="league-card league-card-link" href="#/leaderboard" aria-label="Your league" data-league-card>
+        ${Screens.leagueGem(l.league)}
+        <div class="league-body">
+          <div class="league-kicker">League ${l.league} of ${Points.RANKS.length}</div>
+          <div class="league-name">${esc(name)} League</div>
+          <div class="class-card-place league-place">${place}</div>
+          <div class="points-label">${line}</div>
+          <p class="league-help">Each Monday the top of your group moves up a league and the bottom moves down. A week with no points drops you a league.${safety}</p>
+        </div>
+      </a>`;
+  },
+
+  // The League tab of the leaderboard screen, with the promotion and relegation zones marked.
+  fillLeague(box) {
+    const l = this.myLeague();
+    const name = this.leagueName(l.league);
+    const b = this.leagueBoard(l);
+    if (!b) {
+      box.innerHTML = `
+        <h2>${esc(name)} League</h2>
+        <p>Earn a point to join this week's ${esc(name)} League group. You'll race up to 30 students in the same league.</p>`;
+      return;
+    }
+    const n = b.rows.length, z = this.zoneSize(n);
+    const items = [];
+    b.rows.forEach((r, i) => {
+      if (z && i === n - z && l.league > 1) items.push(`<li class="lb-zone lb-zone-down">Relegation zone</li>`);
+      const zone = this.zoneOf(i, n, l.league, r.points, l.target);
+      items.push(this.rowHtml(r, i, r.points, zone ? ` zone-${zone}` : ""));
+      if (z && i === z - 1 && l.league < 9) items.push(`<li class="lb-zone lb-zone-up">Promotion zone</li>`);
+    });
+    const zone = this.zoneOf(b.me, n, l.league, b.rows[b.me].points, l.target);
+    const rules = z
+      ? `Top ${z} move up and bottom ${z} move down on Monday.${l.league <= 4 ? ` Reach ${l.target} points and you're safe from dropping.` : ""}`
+      : "Your group is small, so nobody moves this week.";
+    box.innerHTML = `
+      <h2>${esc(name)} League</h2>
+      <p class="points-label">You're <b>${this.ordinal(b.me + 1)}</b> of ${n}. ${this.zoneLine(zone, l.target) || this.chase(b)}</p>
+      <ol class="lb-list">${items.join("")}</ol>
+      <p class="lb-note">${rules} Groups can mix students from different classes. Only first names are shown.</p>`;
+  },
+
+  // Monday: how last week went, shown once per week on this device.
+  mondayBanner() {
+    const l = this.myLeague();
+    if (!l || !l.last || typeof Celebrate === "undefined") return;
+    const key = `gca-league-seen-${Account.user.id}`;
+    try {
+      if (localStorage.getItem(key) === l.last.week) return;
+      localStorage.setItem(key, l.last.week);
+    } catch (e) { return; }
+    const name = `${esc(this.leagueName(l.league))} League`;
+    if (l.last.change > 0) Celebrate.display(`Promoted! Welcome to the <span class="celebrate-num">${name}</span>`, 100);
+    else if (l.last.change < 0 && l.last.place == null) Celebrate.display(`No points last week, so you've dropped to the ${name}. Earn points to climb back!`, 0, true);
+    else if (l.last.change < 0) Celebrate.display(`You've moved down to the ${name}. You can climb back this week!`, 0, true);
+    else Celebrate.display(`You stayed in the ${name}. ${l.last.place ? `You finished ${this.ordinal(l.last.place)} of ${l.last.size}.` : ""}`, 0, true);
+  },
+
   // ---------- Teacher: Class results ----------
   // view: 0 = this week's points, 1 = last week's, "book" = the markbook.
   // The class comes first: everything below shows only the chosen class.
@@ -289,16 +420,32 @@ const Classes = {
       }
       if (view === "book") this.fillMarkbook(); else this.fillTeacher(view);
     }, 0);
-    const tab = (v, label) => `<button type="button" class="pill${view === v ? " primary" : ""}" data-teacher-week="${v}">${label}</button>`;
-    const classPills = classes.map((c) => `<button type="button" class="pill${c === this.teacherClass ? " primary" : ""}" data-teacher-class="${esc(c)}">${esc(c)}</button>`).join("");
+    const tab = (v, label) => `<button type="button" class="pill${view === v ? " primary" : ""}" aria-pressed="${view === v}" data-teacher-week="${v}">${label}</button>`;
+    const classPills = classes.map((c) => `<button type="button" class="pill${c === this.teacherClass ? " primary" : ""}" aria-pressed="${c === this.teacherClass}" data-teacher-class="${esc(c)}">${esc(c)}</button>`).join("");
     return this.head("Class results", "How much each student has done, and how well.", "#/settings") + `
       <main class="wrap">
         ${classes.length ? `<div class="teacher-classes"><h2 class="label">Class</h2><div class="pills" role="group" aria-label="Which class">${classPills}</div></div>` : ""}
+        ${this.leagueSwitch()}
         <div class="pills" role="group" aria-label="What to show">
           ${tab(0, "This week")}${tab(1, "Last week")}${tab("book", "Markbook")}
         </div>
         <section class="card results-card" data-results><p class="lb-note">Loading...</p></section>
       </main>`;
+  },
+
+  // On/off switch for weekly leagues in the chosen class.
+  leagueSwitch() {
+    const c = (this.mine || []).find((x) => x.role === "teacher" && x.class_name === this.teacherClass);
+    if (!c || typeof c.leagues !== "boolean") return "";
+    return `<p class="league-switch">Weekly leagues for ${esc(c.class_name)}: <b>${c.leagues ? "on" : "off"}</b>
+      <button type="button" class="pill" data-league-switch="${c.leagues ? "off" : "on"}">Turn ${c.leagues ? "off" : "on"}</button></p>`;
+  },
+
+  async switchLeagues(turnOn) {
+    const res = await Account.client.rpc("set_class_leagues", { cls: this.teacherClass, turn_on: turnOn });
+    await this.refresh(true);
+    if (location.hash === "#/teacher") document.getElementById("app").innerHTML = this.teacherScreen(this.teacherView);
+    if (res.error || !res.data) alert("Could not change the league setting. Check your internet connection and try again.");
   },
 
   // ---------- Teacher: markbook (Century-style: a column per set) ----------
@@ -371,12 +518,12 @@ const Classes = {
     if (!this.bookText || !texts.some((t) => t.id === this.bookText)) this.bookText = texts[0] && texts[0].id;
     const sets = Data.setsFor(this.bookText);
     const itemsBySet = Object.fromEntries(sets.map((st) => [st.id, this.setItems(st)]));
-    const picker = texts.map((t) => `<button type="button" class="pill${t.id === this.bookText ? " primary" : ""}" data-book-text="${esc(t.id)}">${esc(t.name)}</button>`).join("");
+    const picker = texts.map((t) => `<button type="button" class="pill${t.id === this.bookText ? " primary" : ""}" aria-pressed="${t.id === this.bookText}" data-book-text="${esc(t.id)}">${esc(t.name)}</button>`).join("");
     const byClass = {};
     this.bookRows.filter((r) => !this.teacherClass || r.class_name === this.teacherClass)
       .forEach((r) => { (byClass[r.class_name] = byClass[r.class_name] || []).push(r); });
     const tables = Object.entries(byClass).map(([name, list]) => {
-      const head = sets.map((st) => `<th class="book-set"><button type="button" class="book-set-btn${this.bookSet === st.id ? " on" : ""}" data-book-set="${esc(st.id)}">${esc(st.name)}</button></th>`).join("");
+      const head = sets.map((st) => `<th class="book-set"><button type="button" class="book-set-btn${this.bookSet === st.id ? " on" : ""}" aria-pressed="${this.bookSet === st.id}" data-book-set="${esc(st.id)}">${esc(st.name)}</button></th>`).join("");
       const body = list.map((r) => {
         const cells = sets.map((st) => this.cell(r.progress, st, itemsBySet[st.id]));
         const complete = cells.filter((c) => c.complete).length;
@@ -501,6 +648,10 @@ const Classes = {
 };
 
 document.addEventListener("click", (event) => {
+  const tab = event.target.closest("[data-board-tab]");
+  if (tab) { Classes.boardTab = tab.dataset.boardTab; Classes.fillBoard(); return; }
+  const sw = event.target.closest("[data-league-switch]");
+  if (sw) { Classes.switchLeagues(sw.dataset.leagueSwitch === "on"); return; }
   const week = event.target.closest("[data-teacher-week]");
   if (week) {
     const v = week.dataset.teacherWeek;

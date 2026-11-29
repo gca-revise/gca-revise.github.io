@@ -55,10 +55,12 @@ const Screens = {
   },
 
   // The student's league, shown at the bottom of the home screen.
+  // Signed-in students in a class with leagues get the weekly league card instead (classes.js).
   leagueCard() {
+    if (typeof Classes !== "undefined" && Classes.myLeague()) return Classes.leagueCard();
     const r = Points.rank();
     return `
-      <section class="league-card" aria-label="Your league">
+      <section class="league-card" aria-label="Your league" data-league-card>
         ${Screens.leagueGem(r.number)}
         <div class="league-body">
           <div class="league-kicker">League ${r.number} of ${r.of}</div>
@@ -379,7 +381,6 @@ const Screens = {
             ["Match them", `#/text/${id}/vocab-match`],
           ])}
         </div>
-        <div class="later"><strong>Coming later: technique analysis</strong><span>Learn the technique used in each ${esc(t.name)} quote.</span></div>
       </main>`;
   },
 
@@ -396,7 +397,6 @@ const Screens = {
       <main class="wrap" style="--accent:${NAVY};--tint:${NAVY_TINT}">
         ${Screens.modeSwitch(Store.getMode())}
         <div class="card-grid">${cards}</div>
-        <div class="later"><strong>Coming later: spot the technique</strong><span>Name the technique used in a quote from any of your texts.</span></div>
       </main>`;
   },
 
