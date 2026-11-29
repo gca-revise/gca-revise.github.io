@@ -39,6 +39,7 @@ const Screens = {
       <section class="points-card" aria-label="Your points">
         <div class="points-box"><div class="points-num">${Points.weekly()}</div><div class="points-label">Points this week</div></div>
         <div class="points-box"><div class="points-num">${Points.lifetime()}</div><div class="points-label">Lifetime points</div></div>
+        ${typeof Streak === "undefined" ? "" : `<div class="points-box${Streak.doneToday() ? " streak-on" : ""}"><div class="points-num">${Streak.current()}</div><div class="points-label">${Streak.current() && !Streak.doneToday() ? "Days in a row: practise today!" : "Days in a row"}</div></div>`}
       </section>`;
   },
 

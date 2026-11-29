@@ -41,6 +41,7 @@ const Account = {
     }
     if (Object.keys(lessons).length) out.lessons = lessons;
     if (a.pts || b.pts) out.pts = Points.merge(a.pts, b.pts);
+    if ((a.streak || b.streak) && typeof Streak !== "undefined") out.streak = Streak.merge(a.streak, b.streak);
     // "Due today" review dates from either side are kept.
     if ((a.review || b.review) && typeof Review !== "undefined") out.review = Review.merge(a.review, b.review);
     // Time per set: keep the larger figure from either side.

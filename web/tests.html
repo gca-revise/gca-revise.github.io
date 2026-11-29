@@ -21,6 +21,7 @@
 <script src="js/backup.js"></script>
 <script src="js/celebrate.js"></script>
 <script src="js/points.js"></script>
+<script src="js/streak.js"></script>
 <script src="js/review.js"></script>
 <script src="js/classes.js"></script>
 <script>
@@ -623,6 +624,28 @@ check("celebration milestones are 5, 10, 20, 50, 100, then every 50 up to 5000",
   check("ranks: 0 points is Wood, 50 is Stone, 3000+ is Diamond", Points.rank(0).name === "Wood" && Points.rank(49).name === "Wood" && Points.rank(50).name === "Stone" && Points.rank(99999).name === "Diamond");
   const r = Points.rank(100);
   check("rank shows points to the next rank and progress", r.next === "Bronze" && r.toNext === 50 && r.pct === 50 && Points.rank(99999).next === null);
+  Store.save(saved);
+}
+
+// Daily streak
+{
+  const saved = Store.load();
+  Store.save({});
+  check("streak: nothing done yet is 0", Streak.current("2026-11-29") === 0);
+  check("streak: first day starts at 1", Streak.mark("2026-11-29") === 1 && Streak.current("2026-11-29") === 1);
+  check("streak: same day again changes nothing", Streak.mark("2026-11-29") === 0 && Streak.current("2026-11-29") === 1);
+  check("streak: still shown the next day before practising", Streak.current("2026-11-30") === 1 && !Streak.doneToday("2026-11-30"));
+  check("streak: next day adds one", Streak.mark("2026-11-30") === 2);
+  check("streak: across a month end", Streak.mark("2026-12-01") === 3 && Streak.best() === 3);
+  check("streak: a missed day shows 0", Streak.current("2026-12-03") === 0);
+  check("streak: after a missed day it restarts at 1, best kept", Streak.mark("2026-12-03") === 1 && Streak.best() === 3);
+  check("streak: earning points marks the day", (Store.save({}), Points.add(1), Streak.doneToday()));
+  check("streak: no points, no mark", (Store.save({}), Points.add(0), !Streak.doneToday()));
+  const m = Streak.merge({ last: "2026-11-30", n: 4, best: 9 }, { last: "2026-12-01", n: 2, best: 2 });
+  check("streak merge: later day wins, best kept", m.last === "2026-12-01" && m.n === 2 && m.best === 9);
+  check("streak merge: same day keeps the longer", Streak.merge({ last: "2026-12-01", n: 2 }, { last: "2026-12-01", n: 5 }).n === 5);
+  check("streak: junk in the save is ignored", Streak.clean({ last: "<b>", n: "x" }).n === 0 && Streak.merge(undefined, { last: 5 }) === undefined);
+  check("streak: milestones", Streak.isMilestone(3) && !Streak.isMilestone(4) && Streak.isMilestone(150));
   Store.save(saved);
 }
 

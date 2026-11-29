@@ -74,6 +74,7 @@ const Points = {
       sets: setId ? Array.from(new Set([...p.sets, setId])) : p.sets,
     };
     Store.save(state);
+    if (n > 0 && typeof Streak !== "undefined") Streak.mark();
     // Reaching a new rank gets its own banner (it replaces a streak banner if both happen at once).
     const before = this.rank(p.life).name, after = this.rank(p.life + n);
     if (after.name !== before) Celebrate.display(`New league: <span class="celebrate-num">${after.name} League</span>!`, 100);
