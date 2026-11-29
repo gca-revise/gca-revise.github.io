@@ -344,7 +344,7 @@ const Classes = {
   // One student's results for one set.
   cell(progress, set, items) {
     const p = progress || {};
-    const status = Data.lessonProgress(set, new Set(p.retired || []), p.lessons || {});
+    const status = Data.lessonProgress(set, new Set(Array.isArray(p.retired) ? p.retired : []), p.lessons || {});
     let right = 0, wrong = 0;
     for (const it of items) {
       const st = (p.stats || {})[it.id];
