@@ -2,7 +2,7 @@
  {
   "id": "mac-model-ambition",
   "text": "macbeth",
-  "title": "Ambition and power: Macbeth's hamartia",
+  "title": "Explore how far Shakespeare presents Macbeth as an ambitious character.",
   "quotes": [
    "mac-1-11",
    "mac-1-06"
@@ -95,7 +95,7 @@
  {
   "id": "mac-model-fate",
   "text": "macbeth",
-  "title": "Fate and the supernatural: Banquo as a foil",
+  "title": "Explore how Shakespeare presents the supernatural in Macbeth.",
   "quotes": [
    "mac-1-04",
    "mac-1-05"
@@ -176,6 +176,106 @@
    "self-fulfilling prophecy",
    "inevitable",
    "teach"
+  ]
+ },
+ {
+  "id": "mac-model-lady",
+  "text": "macbeth",
+  "title": "'Lady Macbeth is a female character who changes during the play.' Explore how far you agree with this view.",
+  "quotes": [
+   "mac-2-05",
+   "mac-5-01"
+  ],
+  "set": "mac-c-lady",
+  "parts": [
+   {
+    "label": "",
+    "text": "Initially, it seems that Lady Macbeth is the stronger of the two, because after the murder of Duncan she stays calm while her husband panics. However, upon closer inspection, Shakespeare suggests that her strength is only an act, and that the guilt she tries to suppress eventually destroys her. In Act 2 Scene 2, she tells Macbeth that \"A little water clears us of this deed.\" The adjective \"little\" makes the murder sound like a small stain that can simply be rinsed away, and so she belittles her husband's terror. This confidence subverts gender expectations, because a Jacobean audience expected women to be gentle and obedient, yet here she is the one who takes charge while Macbeth is too shaken to act. Yet by Act 5 Scene 1, she is sleepwalking and cries, \"Out, damned spot! out, I say!\" Earlier in the play, her imperatives gave orders to evil spirits and to Macbeth himself, but now her desperate command \"Out\" is aimed at a stain that will not obey her, which suggests that she no longer has control even of her own mind. The spot symbolises Duncan's blood and her guilt, which no amount of water can now remove. Furthermore, the exclamative statement conveys her panic, and her speech in this scene is in broken prose rather than verse, which reflects the psychological deterioration of her mind. The contrast between these two moments shows that she does change, from a woman who commands to one who cannot command herself, because the guilt she pushed down has grown until she is consumed by it. Shakespeare wants to warn the audience that those who transgress and rise above their place in the natural order are punished in their minds, even if they are never caught.",
+    "pieces": [
+     {
+      "text": "Initially, it seems that Lady Macbeth is the stronger of the two, because after the murder of Duncan she stays calm while her husband panics. However, upon closer inspection, Shakespeare suggests that her strength is only an act, and that the guilt she tries to "
+     },
+     {
+      "gap": "suppress"
+     },
+     {
+      "text": " eventually destroys her. In Act 2 Scene 2, she tells Macbeth that \"A little water clears us of this deed.\" The adjective \"little\" makes the murder sound like a small stain that can simply be rinsed away, and so she "
+     },
+     {
+      "gap": "belittles"
+     },
+     {
+      "text": " her husband's terror. This confidence "
+     },
+     {
+      "gap": "subverts gender expectations"
+     },
+     {
+      "text": ", because a Jacobean audience expected women to be gentle and obedient, yet here she is the one who takes charge while Macbeth is too shaken to act. Yet by Act 5 Scene 1, she is sleepwalking and cries, \"Out, damned spot! out, I say!\" Earlier in the play, her "
+     },
+     {
+      "gap": "imperatives"
+     },
+     {
+      "text": " gave orders to evil spirits and to Macbeth himself, but now her desperate command \"Out\" is aimed at a stain that will not obey her, which suggests that she no longer has control even of her own mind. The spot "
+     },
+     {
+      "gap": "symbolises"
+     },
+     {
+      "text": " Duncan's blood and her guilt, which no amount of water can now remove. Furthermore, the "
+     },
+     {
+      "gap": "exclamative"
+     },
+     {
+      "text": " statement conveys her panic, and her speech in this scene is in broken prose rather than verse, which reflects the "
+     },
+     {
+      "gap": "psychological deterioration"
+     },
+     {
+      "text": " of her mind. The "
+     },
+     {
+      "gap": "contrast"
+     },
+     {
+      "text": " between these two moments shows that she does change, from a woman who commands to one who cannot command herself, because the guilt she pushed down has grown until she is "
+     },
+     {
+      "gap": "consumed"
+     },
+     {
+      "text": " by it. Shakespeare wants to "
+     },
+     {
+      "gap": "warn"
+     },
+     {
+      "text": " the audience that those who "
+     },
+     {
+      "gap": "transgress"
+     },
+     {
+      "text": " and rise above their place in the natural order are punished in their minds, even if they are never caught."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "suppress",
+   "belittles",
+   "subverts gender expectations",
+   "imperatives",
+   "symbolises",
+   "exclamative",
+   "psychological deterioration",
+   "contrast",
+   "consumed",
+   "transgress",
+   "warn"
   ]
  }
 ]
