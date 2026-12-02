@@ -439,6 +439,14 @@ document.addEventListener("keydown", (event) => {
 
 window.addEventListener("hashchange", route);
 
+// Installable app: the service worker (sw.js) keeps copies so the app opens offline.
+// Skipped on localhost so local testing always shows the latest files (add ?sw=1 to test it locally).
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.search.includes("sw=1"))) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => { /* the site works without it */ });
+  });
+}
+
 Data.load().then(() => { route(); }).catch((err) => {
   app.innerHTML = `<main class="wrap"><div class="card"><h2>Sorry, something went wrong</h2><p>${esc(err.message)}</p></div></main>`;
 });
