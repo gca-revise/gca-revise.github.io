@@ -34,8 +34,10 @@ self.addEventListener("fetch", (event) => {
           const copy = res.clone();
           // Each publish adds ?v=<code> to file addresses; replace the old copy of the same file
           // so the store does not keep growing.
-          caches.open(CACHE).then((cache) =>
-            cache.delete(req, { ignoreSearch: true }).then(() => cache.put(req, copy))
+          event.waitUntil(
+            caches.open(CACHE)
+              .then((cache) => cache.delete(req, { ignoreSearch: true }).then(() => cache.put(req, copy)))
+              .catch(() => {})
           );
         }
         return res;
