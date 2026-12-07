@@ -1784,3 +1784,57 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   .new-home .text-card:active,
   .new-home .tech-card:active { transform: none; }
 }
+
+/* Phase B, step 3: points, streak, Due today, and league cards in the new chunky style (no gems). */
+.new-home .points-box,
+.new-home .due-card,
+.new-home .league-card,
+.new-home .card {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  border-bottom: 5px solid var(--nl-edge);
+  border-radius: 18px;
+  box-shadow: none;
+}
+.new-home .points-num,
+.new-home .due-card h2,
+.new-home .league-name,
+.new-home .card h2 { color: var(--nl-ink); }
+.new-home .points-box.streak-on .points-num { color: var(--nl-fire); }
+.new-home .points-label,
+.new-home .level-hint,
+.new-home .league-kicker,
+.new-home .league-help,
+.new-home .count { color: var(--nl-muted); }
+.new-home .league-card .bar {
+  height: 12px;
+  background: var(--nl-track);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.new-home .league-card .bar > span {
+  background: #7C3AED;
+  border-radius: 999px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3);
+}
+.new-home.theme-dark .league-card .bar > span { background: #A78BFA; }
+.new-home .pill {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  border-bottom: 4px solid var(--nl-edge);
+  border-radius: 14px;
+  font-weight: 800;
+}
+.new-home .pill.primary {
+  background: var(--jewel);
+  color: #FFFFFF;
+  border: none;
+  border-bottom: 4px solid var(--jewel-edge);
+}
+.new-home.theme-dark .pill.danger {
+  background: var(--nl-wrong-bg);
+  color: var(--nl-wrong-ink);
+  border-color: var(--nl-wrong-edge);
+}
