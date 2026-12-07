@@ -158,5 +158,18 @@ const Worlds = {
         6: `<svg width="56" height="56" viewBox="0 0 60 60"><circle cx="30" cy="30" r="16" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/><path d="M30 18l4 12-4 12-4-12z" fill="#22D3EE"/></svg>`,
       },
     },
+
+    "power-conflict": {
+      quote: "Look on my Works, ye Mighty, and despair!",
+      sound: "drums",
+      sky: `
+        <svg class="w-silhouette" viewBox="0 0 390 100" preserveAspectRatio="none"><path d="M0 100V80c50-8 110-4 170-10c70-6 140-2 220 10V100z" fill="#140E0A"/><rect x="278" y="34" width="11" height="44" fill="#2A1D12"/><rect x="302" y="36" width="11" height="42" fill="#2A1D12"/><rect x="272" y="72" width="46" height="10" rx="2" fill="#3A2818"/><path d="M40 80l14-18 14 18M70 82l10-14 10 14" stroke="#291E16" stroke-width="2.5" fill="none"/></svg>`,
+      weather: `<div class="w-flare" aria-hidden="true"></div>`,
+      props: {
+        0: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="16" y="42" width="28" height="8" rx="2" fill="#A57C45"/><rect x="21" y="18" width="7" height="24" fill="#C9A266"/><rect x="32" y="20" width="7" height="22" fill="#C9A266"/></svg>`,
+        3: `<svg width="56" height="56" viewBox="0 0 60 60"><path d="M14 36c0-11 7-18 16-18s16 7 16 18z" fill="#4D5D3B" stroke="#849B68" stroke-width="1.5"/><path d="M10 36h40" stroke="#849B68" stroke-width="3" stroke-linecap="round"/></svg>`,
+        6: `<svg width="56" height="56" viewBox="0 0 60 60"><circle cx="30" cy="30" r="14" fill="#9F1239"/><circle cx="30" cy="30" r="5" fill="#1F2937"/><path d="M30 44v10" stroke="#3F6212" stroke-width="3" stroke-linecap="round"/></svg>`,
+      },
+    },
   },
 };

@@ -2135,3 +2135,24 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-home .world.is-still .w-aurora,
 .reduce-motion .w-aurora { animation: none; }
 @media (prefers-reduced-motion: reduce) { .new-home .w-aurora { animation: none; } }
+
+.new-home .w-power-conflict { --w-bg: #140E0A; --w-sky: linear-gradient(#1A1033 0%, #3B1F5C 45%, #8A3B5C 75%, #D9773A 100%); }
+.new-home .w-flare {
+  position: absolute;
+  left: 55%;
+  top: 22px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(254, 243, 199, .75), rgba(251, 146, 60, .25) 55%, transparent 72%);
+  animation: w-flare 2.8s ease-out forwards;
+}
+@keyframes w-flare {
+  0% { transform: translateY(36px) scale(.5); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(0) scale(1.1); opacity: .2; }
+}
+.new-home .world.is-still .w-flare,
+.reduce-motion .w-flare { animation: none; opacity: .25; }
+@media (prefers-reduced-motion: reduce) { .new-home .w-flare { animation: none; opacity: .25; } }
