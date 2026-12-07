@@ -144,5 +144,19 @@ const Worlds = {
         8: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="14" y="28" width="32" height="20" rx="5" fill="#1F2937" stroke="#475569" stroke-width="1.5"/><path d="M12 22q18-10 36 0" stroke="#0F172A" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="30" cy="38" r="6" fill="#334155" stroke="#94A3B8" stroke-width="1"/></svg>`,
       },
     },
+
+    frankenstein: {
+      quote: "Beware; for I am fearless, and therefore powerful.",
+      sound: "ice",
+      sky: `
+        <div class="w-aurora"></div>
+        <svg class="w-silhouette" viewBox="0 0 390 100" preserveAspectRatio="none"><circle cx="93" cy="24" r="1" fill="#E0F2FE" opacity=".8"/><circle cx="185" cy="18" r="1.2" fill="#E0F2FE" opacity=".6"/><circle cx="280" cy="28" r="1.1" fill="#E0F2FE" opacity=".75"/><circle cx="340" cy="16" r="1" fill="#E0F2FE" opacity=".8"/><path d="M0 100V72l42-22 36 16 44-30 34 26 52-18 46 28 54-38 42 32 40-14v48z" fill="#0E2A40"/><path d="M122 36l34 26v38H88l34-64z" fill="#7FA9C2" opacity=".45"/><path d="M308 34l42 32v34h-76l34-66z" fill="#CFE8F5" opacity=".35"/></svg>`,
+      weather: `<div class="w-snow" aria-hidden="true"></div>`,
+      props: {
+        0: `<svg width="56" height="56" viewBox="0 0 60 60"><path d="M32 8L16 32h12l-2 20 16-24H30z" fill="#22D3EE" stroke="#CFFAFE" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+        3: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="14" y="14" width="32" height="34" rx="3" fill="#7C2D12" stroke="#FDBA74" stroke-width="1.5"/><path d="M22 14v34M28 24h12M28 32h10" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/></svg>`,
+        6: `<svg width="56" height="56" viewBox="0 0 60 60"><circle cx="30" cy="30" r="16" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/><path d="M30 18l4 12-4 12-4-12z" fill="#22D3EE"/></svg>`,
+      },
+    },
   },
 };

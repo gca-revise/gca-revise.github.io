@@ -2112,3 +2112,26 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-home .world.is-still .w-pinklight,
 .reduce-motion .w-pinklight { animation: none; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .new-home .w-pinklight { animation: none; opacity: 0; } }
+
+.new-home .w-frankenstein { --w-bg: #071420; --w-sky: linear-gradient(#050E18, #0E2A40); }
+.new-home .w-aurora {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 8px;
+  height: 95px;
+  background: linear-gradient(120deg, rgba(52, 211, 153, .0), rgba(52, 211, 153, .38) 35%, rgba(34, 211, 238, .35) 65%, rgba(167, 139, 250, 0));
+  filter: blur(12px);
+  animation: w-drift 7s ease-in-out infinite alternate;
+}
+.new-home .w-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(224, 242, 254, .55) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+.new-home .world.is-still .w-aurora,
+.reduce-motion .w-aurora { animation: none; }
+@media (prefers-reduced-motion: reduce) { .new-home .w-aurora { animation: none; } }
