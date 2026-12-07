@@ -2087,3 +2087,28 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-home .world.is-still .w-fog,
 .reduce-motion .w-fog { animation: none; }
 @media (prefers-reduced-motion: reduce) { .new-home .w-fog { animation: none; } }
+
+.new-home .w-inspector { --w-bg: #23131A; --w-sky: linear-gradient(#4A2230, #321823); }
+.new-home .w-window {
+  position: absolute;
+  right: 16px;
+  top: 24px;
+  border-radius: 6px;
+  opacity: .92;
+}
+.new-home .w-pinklight {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 35%, rgba(251, 113, 133, .38), rgba(254, 243, 199, .15) 60%, transparent);
+  animation: w-hardlight 2.2s ease-out forwards;
+}
+@keyframes w-hardlight {
+  0% { opacity: 1; }
+  55% { opacity: 1; background: rgba(255, 255, 255, .28); }
+  100% { opacity: 0; }
+}
+.new-home .world.is-still .w-pinklight,
+.reduce-motion .w-pinklight { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .new-home .w-pinklight { animation: none; opacity: 0; } }

@@ -130,5 +130,19 @@ const Worlds = {
         5: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="14" y="10" width="32" height="40" rx="3" fill="#451A03" stroke="#92400E" stroke-width="1.5"/><circle cx="38" cy="32" r="2.5" fill="#FBBF24"/><rect x="22" y="20" width="16" height="6" rx="1" fill="#78350F"/></svg>`,
       },
     },
+
+    inspector: {
+      quote: "We are members of one body.",
+      sound: "phone",
+      sky: `
+        <svg class="w-window" viewBox="0 0 146 130" width="132" height="118"><rect width="146" height="130" fill="#191321"/><rect x="20" y="16" width="9" height="56" fill="#2E2426"/><rect x="62" y="10" width="10" height="62" fill="#2E2426"/><rect x="106" y="20" width="9" height="52" fill="#2E2426"/><path d="M4 62L18 48v14l14-14v14l14-14v14l14-14v14l14-14v14l14-14v14l14-14v14l14-14v14l14-14v14H4z" fill="#2A1E1C"/><rect x="4" y="62" width="138" height="36" fill="#2A1E1C"/><rect x="14" y="72" width="8" height="9" fill="#FBBF24" opacity=".85"/><rect x="34" y="72" width="8" height="9" fill="#FBBF24" opacity=".85"/><rect x="74" y="72" width="8" height="9" fill="#FBBF24" opacity=".85"/><rect x="114" y="72" width="8" height="9" fill="#FBBF24" opacity=".85"/><rect x="2" y="2" width="142" height="126" fill="none" stroke="#4A3426" stroke-width="4"/></svg>`,
+      weather: `<div class="w-pinklight" aria-hidden="true"></div>`,
+      props: {
+        0: `<svg width="56" height="56" viewBox="0 0 60 60"><path d="M26 14v10c0 3-10 5-10 12v14q0 5 5 5h18q5 0 5-5V36c0-7-10-9-10-12V14z" fill="#9F1239" stroke="#FDE68A" stroke-width="1.5"/><rect x="24" y="10" width="12" height="4" rx="1.5" fill="#FBBF24"/></svg>`,
+        2: `<svg width="56" height="56" viewBox="0 0 60 60"><circle cx="30" cy="34" r="14" fill="none" stroke="#FBBF24" stroke-width="5"/><path d="M25 18l5-6 5 6-5 5z" fill="#E0F2FE" stroke="#93C5FD" stroke-width="1"/></svg>`,
+        5: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="14" y="16" width="32" height="28" rx="2" fill="#F5F5F4" stroke="#78716C" stroke-width="2"/><rect x="18" y="20" width="24" height="18" fill="#A8A29E"/><circle cx="30" cy="27" r="4" fill="#57534E"/></svg>`,
+        8: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="14" y="28" width="32" height="20" rx="5" fill="#1F2937" stroke="#475569" stroke-width="1.5"/><path d="M12 22q18-10 36 0" stroke="#0F172A" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="30" cy="38" r="6" fill="#334155" stroke="#94A3B8" stroke-width="1"/></svg>`,
+      },
+    },
   },
 };
