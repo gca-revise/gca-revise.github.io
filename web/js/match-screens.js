@@ -33,7 +33,7 @@ Object.assign(Screens, {
     }
     const rows = g.left.map((w, i) => Screens.matchCell(g, "w", w) + Screens.matchCell(g, "m", g.right[i])).join("");
     return `
-      <div class="run q match" style="--accent:${look.colour};--tint:${look.tint}">
+      <div class="run q match" data-text="${esc(run.textId)}" style="--accent:${look.colour};--tint:${look.tint}">
         ${Screens.runBar(run, true)}
         <main class="run-main">
           <div class="run-left">
@@ -61,7 +61,7 @@ Object.assign(Screens, {
       `<div class="md-row"><span class="md-word">${esc(w.word)}</span><span class="md-def">${esc(w.definition)}</span></div>`).join("");
     const slipText = g.slips === 1 ? "1 slip" : `${g.slips} slips`;
     return `
-      <div class="run ${perfect ? "right" : "near"} match-done">
+      <div class="run ${perfect ? "right" : "near"} match-done" data-text="${esc(run.textId)}">
         <main class="md-main">
           <div class="fb-icon">${perfect ? checkIcon : `<span class="md-flag">!</span>`}</div>
           <h1>${perfect ? "All matched!" : "Round complete"}</h1>

@@ -42,6 +42,30 @@ const Sound = {
     }
   },
 
+  // A gentle, low two-note tone for a wrong answer, soft enough for a classroom.
+  miss() {
+    if (!this.enabled()) return;
+    try {
+      const ctx = this.audio();
+      if (!ctx) return;
+      const start = ctx.currentTime;
+      [[260, 0], [196, 0.1]].forEach(([pitch, delay]) => {
+        const tone = ctx.createOscillator();
+        const volume = ctx.createGain();
+        tone.type = "sine";
+        tone.frequency.value = pitch;
+        volume.gain.setValueAtTime(0.0001, start + delay);
+        volume.gain.exponentialRampToValueAtTime(0.09, start + delay + 0.02);
+        volume.gain.exponentialRampToValueAtTime(0.0001, start + delay + 0.25);
+        tone.connect(volume).connect(ctx.destination);
+        tone.start(start + delay);
+        tone.stop(start + delay + 0.3);
+      });
+    } catch (e) {
+      // Sound is a nice extra; carry on without it.
+    }
+  },
+
   // A longer rising run of notes for a streak milestone.
   cheer() {
     if (!this.enabled()) return;

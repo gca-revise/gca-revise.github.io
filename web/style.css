@@ -1098,3 +1098,548 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .account-form .privacy-tick { display: flex; flex-direction: row; gap: 10px; align-items: flex-start; font-weight: 600; line-height: 1.4; }
 .privacy-tick input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: #222C69; }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; color: #222C69; text-decoration: underline; cursor: pointer; text-align: left; }
+
+/* ===== New look (redesign), only with ?new=on — see plan-question-screens.md =====
+   Step 1: colour names. Each colour has one name, so dark mode only has to change the values here. */
+.new-look {
+  --nl-page: #FFFFFF;
+  --nl-ink: #1F2937;
+  --nl-muted: #6B7280;
+  --nl-tile: #FFFFFF;
+  --nl-edge: #E5E7EB;
+  --nl-quote-bg: #FFF7ED;
+  --nl-track: #E5E7EB;
+  --nl-fill: #F59E0B;
+  --nl-fire: #C2410C;
+  --nl-fire-text: #B45309;
+  --nl-right-bg: #D1FAE5;
+  --nl-right-edge: #10B981;
+  --nl-right-ink: #065F46;
+  --nl-right-btn: #059669;
+  --nl-wrong-bg: #FFE4E6;
+  --nl-wrong-edge: #F43F5E;
+  --nl-wrong-ink: #9F1239;
+  --nl-wrong-btn: #E11D48;
+  --jewel: #4F46E5;
+  --jewel-edge: #3730A3;
+}
+.new-look [data-text="macbeth"]        { --jewel: #C81E45; --jewel-edge: #8F1430; }
+.new-look [data-text="inspector"]      { --jewel: #D97706; --jewel-edge: #92400E; }
+.new-look [data-text="jekyll-hyde"]    { --jewel: #059669; --jewel-edge: #065F46; }
+.new-look [data-text="frankenstein"]   { --jewel: #0891B2; --jewel-edge: #0E7490; }
+.new-look [data-text="power-conflict"] { --jewel: #7C3AED; --jewel-edge: #5B21B6; }
+.new-look [data-text="techniques"]     { --jewel: #4F46E5; --jewel-edge: #3730A3; }
+
+/* Dark mode (?theme=dark): brighter jewels and dark tiles. */
+.new-look.theme-dark {
+  --nl-page: #0F172A;
+  --nl-ink: #F1F5F9;
+  --nl-muted: #94A3B8;
+  --nl-tile: #1E293B;
+  --nl-edge: #334155;
+  --nl-quote-bg: #1E293B;
+  --nl-track: #334155;
+  --nl-fire: #FB923C;
+  --nl-fire-text: #FBBF24;
+  --nl-right-bg: #064E3B;
+  --nl-right-edge: #34D399;
+  --nl-right-ink: #D1FAE5;
+  --nl-right-btn: #10B981;
+  --nl-wrong-bg: #4C0519;
+  --nl-wrong-edge: #FB7185;
+  --nl-wrong-ink: #FFE4E6;
+  --nl-wrong-btn: #F43F5E;
+}
+.new-look.theme-dark [data-text="macbeth"]        { --jewel: #FB7185; }
+.new-look.theme-dark [data-text="inspector"]      { --jewel: #FBBF24; }
+.new-look.theme-dark [data-text="jekyll-hyde"]    { --jewel: #34D399; }
+.new-look.theme-dark [data-text="frankenstein"]   { --jewel: #22D3EE; }
+.new-look.theme-dark [data-text="power-conflict"] { --jewel: #A78BFA; }
+.new-look.theme-dark [data-text="techniques"]     { --jewel: #A5B4FC; }
+
+/* Step 2: new top bar (close button, glowing jewel progress bar, flame + ON FIRE counter). */
+.new-look .nl-bar {
+  background: var(--nl-page);
+  padding: 16px 20px 10px;
+}
+.new-look .nl-bar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.new-look .nl-close {
+  color: var(--nl-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex: none;
+}
+.new-look .nl-close:hover { color: var(--nl-ink); }
+.new-look .nl-close:focus-visible { outline: 3px solid var(--jewel); outline-offset: 2px; }
+.new-look .nl-track {
+  flex: 1;
+  height: 18px;
+  background: var(--nl-track);
+  border-radius: 999px;
+  overflow: hidden;
+  animation: nl-glow 1.6s ease-in-out infinite;
+}
+.new-look .nl-fill {
+  height: 100%;
+  background: var(--jewel);
+  border-radius: 999px;
+  box-shadow: inset 0 5px 0 rgba(255, 255, 255, .35);
+  transition: width .4s ease;
+}
+.new-look .nl-revising {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--nl-muted);
+  text-align: center;
+}
+.new-look .nl-fire {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--nl-fire);
+  flex: none;
+}
+.new-look .nl-onfire {
+  max-width: 1100px;
+  margin: 4px auto 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--nl-fire-text);
+  text-align: center;
+  letter-spacing: .02em;
+}
+@keyframes nl-glow {
+  0%, 100% { box-shadow: 0 0 0 transparent; }
+  50% { box-shadow: 0 0 12px color-mix(in srgb, var(--jewel) 65%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-look .nl-track { animation: none; }
+  .new-look .nl-fill { transition: none; }
+}
+@media (min-width: 760px) {
+  .new-look .nl-bar {
+    padding: 14px 24px 12px;
+    border-bottom: 2px solid var(--nl-edge);
+  }
+}
+
+/* Step 3: chunky "pressable" answer buttons for multiple choice. */
+.new-look .choices { gap: 12px; }
+.new-look .choice {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  border-bottom: 5px solid var(--nl-edge);
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-weight: 800;
+  transition: transform .08s ease, border-color .12s ease;
+}
+.new-look button.choice:hover {
+  border-color: var(--jewel);
+}
+.new-look button.choice:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+.new-look button.choice:focus-visible {
+  outline: 3px solid var(--jewel);
+  outline-offset: 2px;
+}
+.new-look .letter {
+  background: var(--nl-edge);
+  color: var(--nl-ink);
+}
+.new-look .letter.ok { background: var(--nl-right-btn); color: #FFFFFF; }
+.new-look .letter.bad { background: var(--nl-wrong-btn); color: #FFFFFF; }
+.new-look .choice.is-right {
+  background: var(--nl-right-bg);
+  border: 2px solid var(--nl-right-edge);
+  border-bottom: 5px solid var(--nl-right-edge);
+  padding: 14px 18px;
+}
+.new-look .choice.is-right .choice-text,
+.new-look .choice.is-right .choice-tag { color: var(--nl-right-ink); }
+.new-look .choice.is-wrong {
+  background: var(--nl-wrong-bg);
+  border: 2px solid var(--nl-wrong-edge);
+  border-bottom: 5px solid var(--nl-wrong-edge);
+  padding: 14px 18px;
+}
+.new-look .choice.is-wrong .choice-text {
+  color: var(--nl-wrong-ink);
+  text-decoration: none;
+}
+.new-look .choice.is-wrong .choice-tag { color: var(--nl-wrong-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .new-look .choice { transition: none; }
+  .new-look button.choice:active { transform: none; }
+}
+
+/* Step 4: slide-up feedback tray. */
+.new-look .nl-has-tray { background: var(--nl-page); color: var(--nl-ink); }
+.new-look .nl-has-tray .run-main { padding-bottom: 240px; }
+.new-look .nl-has-tray .mc-def { color: var(--nl-ink); font-weight: 700; font-size: 18px; }
+.new-look .nl-tray {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 18px 20px max(24px, env(safe-area-inset-bottom));
+  animation: nl-up .25s ease-out;
+}
+.new-look .nl-tray.is-right {
+  background: var(--nl-right-bg);
+  color: var(--nl-right-ink);
+  border-top: 2px solid var(--nl-right-edge);
+}
+.new-look .nl-tray.is-wrong {
+  background: var(--nl-wrong-bg);
+  color: var(--nl-wrong-ink);
+  border-top: 2px solid var(--nl-wrong-edge);
+}
+.new-look .nl-tray-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.new-look .nl-tray-head {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.new-look .nl-tray-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.new-look .nl-tray-ctx,
+.new-look .nl-tray-note { margin: 0; }
+.new-look .nl-tray-btn {
+  margin-top: 6px;
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: transform .08s ease;
+}
+.new-look .nl-tray.is-right .nl-tray-btn {
+  background: var(--nl-right-btn);
+  border-bottom: 5px solid var(--nl-right-ink);
+}
+.new-look .nl-tray.is-wrong .nl-tray-btn {
+  background: var(--nl-wrong-btn);
+  border-bottom: 5px solid var(--nl-wrong-ink);
+}
+.new-look.theme-dark .nl-tray.is-right .nl-tray-btn {
+  color: #022C22;
+  border-bottom-color: #047857;
+}
+.new-look.theme-dark .nl-tray.is-wrong .nl-tray-btn {
+  border-bottom-color: #9F1239;
+}
+.new-look .nl-tray-btn:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+.new-look .nl-tray-btn:focus-visible {
+  outline: 3px solid var(--jewel);
+  outline-offset: 2px;
+}
+.new-look .nl-tray-stop {
+  align-self: center;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: inherit;
+  opacity: .85;
+  text-decoration: underline;
+}
+@keyframes nl-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-look .nl-tray { animation: none; }
+  .new-look .nl-tray-btn { transition: none; }
+  .new-look .nl-tray-btn:active { transform: none; }
+}
+
+/* Step 5: bigger typed-answer box and chunky Check button. */
+.new-look .answer label { color: var(--nl-muted); }
+.new-look .answer input {
+  min-height: 62px;
+  padding: 14px 18px;
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: 16px;
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  border-bottom: 5px solid var(--nl-edge);
+}
+.new-look .answer input:focus {
+  outline: 3px solid var(--jewel);
+  outline-offset: 2px;
+  box-shadow: none;
+  border-color: var(--jewel);
+}
+.new-look .check-btn {
+  min-height: 62px;
+  border-radius: 16px;
+  background: var(--jewel);
+  color: #FFFFFF;
+  border: none;
+  border-bottom: 5px solid var(--jewel-edge);
+  font-weight: 800;
+  transition: transform .08s ease;
+}
+.new-look .check-btn:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+.new-look .nl-typed-pill {
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.new-look .nl-typed-pill.is-right {
+  background: var(--nl-right-bg);
+  color: var(--nl-right-ink);
+  border: 2px solid var(--nl-right-edge);
+  border-bottom: 5px solid var(--nl-right-edge);
+}
+.new-look .nl-typed-pill.is-wrong {
+  background: var(--nl-wrong-bg);
+  color: var(--nl-wrong-ink);
+  border: 2px solid var(--nl-wrong-edge);
+  border-bottom: 5px solid var(--nl-wrong-edge);
+}
+@media (min-width: 760px) {
+  .new-look .answer input { height: 68px; font-size: 24px; }
+  .new-look .check-btn { height: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-look .check-btn { transition: none; }
+  .new-look .check-btn:active { transform: none; }
+}
+
+/* Step 6: matching cards and model paragraph word-bank tiles get the same chunky feel. */
+.new-look .m-cell {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  border-bottom: 5px solid var(--nl-edge);
+  border-radius: 16px;
+  transition: transform .08s ease, border-color .12s ease;
+}
+.new-look .m-cell:hover:not(:disabled) { border-color: var(--jewel); }
+.new-look .m-cell:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+.new-look .m-cell:focus-visible {
+  outline: 3px solid var(--jewel);
+  outline-offset: 2px;
+}
+.new-look .m-cell.sel {
+  border: 2px solid var(--jewel);
+  border-bottom: 5px solid var(--jewel-edge);
+  padding: 10px 12px;
+  color: var(--jewel);
+}
+.new-look .m-cell.done {
+  background: var(--nl-right-bg);
+  border: 2px solid var(--nl-right-edge);
+  border-bottom: 5px solid var(--nl-right-edge);
+  color: var(--nl-right-ink);
+}
+.new-look .m-cell.slip {
+  background: var(--nl-wrong-bg);
+  border: 2px solid var(--nl-wrong-edge);
+  border-bottom: 5px solid var(--nl-wrong-edge);
+  color: var(--nl-wrong-ink);
+}
+.new-look .md-next {
+  background: var(--jewel);
+  color: #FFFFFF;
+  border-radius: 16px;
+  border-bottom: 5px solid var(--jewel-edge);
+  font-weight: 800;
+}
+.new-look .bank-word {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  border-bottom: 4px solid var(--nl-edge);
+  border-radius: 12px;
+  font-weight: 700;
+  transition: transform .08s ease, border-color .12s ease;
+}
+.new-look .bank-word:hover { border-color: var(--jewel); }
+.new-look .bank-word:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+.new-look .bank-word[aria-pressed="true"] {
+  border-color: var(--jewel);
+  border-bottom-color: var(--jewel-edge);
+  color: var(--jewel);
+}
+.new-look .gap-input {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border-color: var(--nl-edge);
+}
+.new-look .gap-input:focus {
+  outline: 2px solid var(--jewel);
+  border-color: var(--jewel);
+}
+@media (min-width: 760px) {
+  .new-look .m-cell.sel { padding: 12px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-look .m-cell, .new-look .bank-word { transition: none; }
+  .new-look .m-cell:active:not(:disabled), .new-look .bank-word:active { transform: none; }
+}
+
+/* Step 7: end-of-set screen (big score hero, chunky tiles and buttons). */
+.new-look .run.done {
+  background: radial-gradient(120% 45% at 50% 0%, color-mix(in srgb, var(--jewel) 16%, transparent), transparent 70%), var(--nl-page);
+  color: var(--nl-ink);
+}
+.new-look .done-head p,
+.new-look .points-line,
+.new-look .done-plain { color: var(--nl-muted); }
+.new-look .nl-score-hero {
+  background: var(--nl-tile);
+  border: 2px solid var(--nl-edge);
+  border-bottom: 5px solid var(--nl-edge);
+  border-radius: 22px;
+  padding: 20px 24px;
+  text-align: center;
+}
+.new-look .nl-score-big {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 1.05;
+  color: var(--jewel);
+}
+.new-look .nl-score-unit { font-size: 24px; font-weight: 700; }
+.new-look .nl-score-sub { margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--nl-muted); }
+.new-look .run.done .tile {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  border-bottom: 5px solid var(--nl-edge);
+}
+.new-look .run.done .tile-label { color: var(--nl-muted); }
+.new-look .run.done .tricky {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  border-radius: 20px;
+}
+.new-look .run.done .done-main-btn {
+  background: var(--jewel);
+  color: #FFFFFF;
+  border: none;
+  border-bottom: 5px solid var(--jewel-edge);
+  border-radius: 16px;
+}
+.new-look .run.done .done-outline {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  border-bottom: 5px solid var(--nl-edge);
+}
+.new-look .run.done .done-main-btn:active,
+.new-look .run.done .done-outline:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-look .run.done .done-main-btn:active,
+  .new-look .run.done .done-outline:active { transform: none; }
+}
+
+/* Step 8: full question-screen surface + dark mode (faint jewel glow at top, dark cards). */
+.new-look .run {
+  background: var(--nl-page);
+  color: var(--nl-ink);
+}
+.new-look .q-card,
+.new-look .side-card,
+.new-look .mc-chip,
+.new-look .chips .chip,
+.new-look .fb-quote {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  box-shadow: none;
+}
+.new-look .fb-source,
+.new-look .gap-filled { color: var(--jewel); }
+.new-look .gap-blank { border-bottom-color: var(--jewel); }
+.new-look .q-label,
+.new-look .side-label,
+.new-look .mc-hint,
+.new-look .hint,
+.new-look .kbd-hint { color: var(--nl-muted); }
+.new-look .q-quote {
+  background: var(--nl-quote-bg);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+.new-look .text-pill {
+  background: color-mix(in srgb, var(--jewel) 14%, transparent);
+  color: var(--jewel);
+}
+.new-look .text-pill .dot { background: var(--jewel); }
+
+.new-look.theme-dark .run {
+  background: radial-gradient(120% 40% at 50% 0%, color-mix(in srgb, var(--jewel) 22%, transparent), transparent 70%), var(--nl-page);
+}
+.new-look.theme-dark .nl-bar {
+  background: transparent;
+}
+.new-look.theme-dark .q-text,
+.new-look.theme-dark .side-big,
+.new-look.theme-dark .side-num,
+.new-look.theme-dark .m-head h1 { color: #FFFFFF; }
+.new-look.theme-dark .m-head p { color: var(--nl-muted); }
+.new-look.theme-dark .m-status {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border-color: var(--nl-edge);
+}

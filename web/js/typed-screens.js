@@ -8,6 +8,9 @@ const checkIconSmall = `<svg width="18" height="18" viewBox="0 0 24 24" fill="no
 const crossIconSmall = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
 const flameIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="#B8790A" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>`;
 
+const nlCloseIcon = `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
+const nlFireIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4-1-6 1-9.5z" fill="#F97316" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+
 Object.assign(Screens, {
   // Where the back arrow and "Stop for now" go.
   backHref(run) {
@@ -49,6 +52,19 @@ Object.assign(Screens, {
     return run.textId === "techniques" ? "technique" : "word";
   },
 
+  // Slide-up feedback tray used in the new look (?new=on).
+  nlTray({ right, headline, body, btnLabel, backHref }) {
+    return `
+      <div class="nl-tray ${right ? "is-right" : "is-wrong"}">
+        <div class="nl-tray-inner">
+          <div class="nl-tray-head" id="fb-result">${esc(headline)}</div>
+          ${body ? `<div class="nl-tray-body">${body}</div>` : ""}
+          <button type="button" class="nl-tray-btn" data-action="next" aria-describedby="fb-result">${esc(btnLabel)}</button>
+          ${backHref ? `<a class="nl-tray-stop" href="${backHref}">Stop for now</a>` : ""}
+        </div>
+      </div>`;
+  },
+
   // Top strip with the title and how many words are learned.
   runBar(run, withBack) {
     const t = Data.text(run.textId);
@@ -63,6 +79,18 @@ Object.assign(Screens, {
     const title = reviewTitle || lessonTitle || `${run.textId === "techniques" ? `Techniques${Data.techniqueSet(run.setId).id === "all" ? "" : " · " + Data.techniqueSet(run.setId).name}` : `${t.name} · ${run.subject === "quote" ? (run.level === "master" ? "Quotes · Master it" : "Quotes") : "Key vocab"}`}${s.mode === "free" ? " (revise everything)" : ""}`;
     // Revising (nothing is saved): no progress bar, just how it is going this visit.
     const revising = s.mode === "free";
+    if (typeof Look !== "undefined" && Look.isNew) {
+      const streak = typeof s.streak === "number" ? s.streak : 0;
+      const close = withBack
+        ? `<a class="nl-close" href="${Screens.backHref(run)}" aria-label="Back to ${esc(t.name)}">${nlCloseIcon}</a>`
+        : "";
+      const middle = revising && !run.review
+        ? `<div class="nl-revising">Revising everything</div>`
+        : `<div class="nl-track" role="img" aria-label="${learned} of ${total} ${run.review ? "answered" : "learned"}"><div class="nl-fill" style="width:${pct}%"></div></div>`;
+      const fire = `<div class="nl-fire" aria-label="Streak: ${streak}">${nlFireIcon}<span>${streak}</span></div>`;
+      const onFire = streak >= 2 ? `<div class="nl-onfire">ON FIRE · ${streak} IN A ROW</div>` : "";
+      return `<div class="nl-bar"><div class="nl-bar-inner">${close}${middle}${fire}</div>${onFire}</div>`;
+    }
     const counts = run.review
       ? `<span class="run-count-main">${s.right} <span class="run-count-label">right</span></span><span class="run-count-sub">${s.wrong} wrong</span>`
       : typeof s.right === "number"
@@ -96,7 +124,7 @@ Object.assign(Screens, {
     const w = s.current;
     const total = s.items.length;
     return `
-      <div class="run q" style="--accent:${look.colour};--tint:${look.tint}">
+      <div class="run q" data-text="${esc(run.textId)}" style="--accent:${look.colour};--tint:${look.tint}">
         ${Screens.runBar(run, true)}
         <main class="run-main">
           <div class="run-left">
@@ -163,8 +191,45 @@ Object.assign(Screens, {
         ? "This word will come back later. No points this time."
         : "No points this time.";
     }
+    if (typeof Look !== "undefined" && Look.isNew) {
+      const headline = right ? "Spot on! +1 pt" : near ? `Almost! It's ${w.word}` : `Nearly! It's ${w.word}`;
+      const bodyParts = [];
+      if (sentenceHtml) bodyParts.push(`<p class="nl-tray-ctx">${sentenceHtml}</p>`);
+      if (run.textId === "techniques" && w.effect) bodyParts.push(`<p class="nl-tray-ctx">${esc(w.effect)}</p>`);
+      bodyParts.push(`<p class="nl-tray-note">${note}</p>`);
+      return `
+        <div class="run ${right ? "right" : near ? "near" : "wrong"} nl-has-tray" data-text="${esc(run.textId)}">
+          ${Screens.runBar(run, true)}
+          <main class="run-main">
+            <div class="run-left">
+              <section class="q-card">
+                <div class="q-label">Which ${Screens.noun(run)} means</div>
+                <div class="q-text">${esc(Screens.shownDefinition(run, w))}</div>
+                <div class="pill-row"><div class="text-pill"><span class="dot"></span>${esc(Screens.contextName(run))}</div>${Screens.tagPill(w, run.textId)}</div>
+              </section>
+              <div class="nl-typed-pill ${right ? "is-right" : "is-wrong"}">
+                ${right ? esc(w.word) : `You wrote: ${esc(r.typed || "—")}`}
+              </div>
+            </div>
+            <aside class="run-side">
+              <div class="side-card"><div class="side-label">${run.review ? "Answered" : "Learned"}</div><div class="side-big">${s.learnedCount()} of ${s.items.length}</div></div>
+              <div class="side-two">
+                <div class="side-card"><div class="side-label">Streak</div><div class="side-num">${s.streak}</div></div>
+                <div class="side-card"><div class="side-label">Points</div><div class="side-num">${s.points}</div></div>
+              </div>
+            </aside>
+          </main>
+          ${Screens.nlTray({
+            right,
+            headline,
+            body: bodyParts.join(""),
+            btnLabel: finished ? "SEE RESULTS" : (right ? "CONTINUE" : "GOT IT"),
+            backHref: Screens.backHref(run),
+          })}
+        </div>`;
+    }
     return `
-      <div class="run ${right ? "right" : near ? "near" : "wrong"}">
+      <div class="run ${right ? "right" : near ? "near" : "wrong"}" data-text="${esc(run.textId)}">
         ${Screens.runBar(run, false)}
         <main class="fb">
           <div class="fb-icon">${right ? checkIcon : crossIcon}</div>
@@ -184,6 +249,24 @@ Object.assign(Screens, {
       </div>`;
   },
 
+  // Animate [data-countup] numbers from 0 to their target on the end-of-set screen.
+  countUpNumbers() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll("[data-countup]").forEach((el) => {
+      const target = Number(el.getAttribute("data-countup")) || 0;
+      if (target <= 0) return;
+      const start = performance.now();
+      const duration = 600;
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / duration);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      el.textContent = "0";
+      requestAnimationFrame(tick);
+    });
+  },
+
   complete(run) {
     const s = run.session;
     const t = Data.text(run.textId);
@@ -198,8 +281,14 @@ Object.assign(Screens, {
     const trickyRows = tricky.length
       ? tricky.map((x) => `<div class="tricky-row"><span>${esc(x.word)}</span><span>missed ${x.times} time${x.times === 1 ? "" : "s"}</span></div>`).join("")
       : `<div class="tricky-none">No mistakes this time. Brilliant.</div>`;
+    const isNew = typeof Look !== "undefined" && Look.isNew;
+    if (isNew && played) setTimeout(() => Screens.countUpNumbers(), 0);
+    const pct = played && (s.right + s.wrong) ? Math.round((s.right / (s.right + s.wrong)) * 100) : 100;
+    const scoreHero = isNew && played
+      ? `<div class="nl-score-hero"><div class="nl-score-big"><span data-countup="${s.points}">${s.points}</span> <span class="nl-score-unit">pts</span></div><div class="nl-score-sub">${pct}% accuracy · ${s.right} right</div></div>`
+      : "";
     return `
-      <div class="run done">
+      <div class="run done" data-text="${esc(run.textId)}">
         <main class="done-main">
           <div class="done-head">
             <a href="#/" aria-label="GCA Revise home"><img src="img/crest.png" alt="School crest" class="done-crest"></a>
@@ -208,10 +297,11 @@ Object.assign(Screens, {
               <p>${run.textId === "techniques" ? `You've learned all ${total} techniques${Data.techniqueSet(run.setId).id === "all" ? "" : " in " + esc(Data.techniqueSet(run.setId).name)}.` : run.level === "master" ? `You've finished ${{ mgap: "Type the gap", mfinish: "Finish the quote", mtech: "Spot the technique" }[run.game] || "this game"} for all ${total} core quotes in ${esc(t.name)}. A quote is mastered once it is done in all three Master games.` : `You've learned all ${total} ${run.subject === "quote" ? "quotes" : "key vocab words"} in ${esc(t.name)}.`}</p>
             </div>
           </div>
+          ${scoreHero}
           ${played ? `
           <div class="done-grid">
             <div class="tiles">
-              ${tile(s.points, "Points")}
+              ${tile(isNew ? `<span data-countup="${s.points}">${s.points}</span>` : s.points, "Points")}
               ${tile(s.bestStreak, "Best streak")}
               ${tile(s.right, "Right", "#17724B")}
               ${tile(s.wrong, "Wrong along the way", "#B42A47", true)}
@@ -278,7 +368,7 @@ Object.assign(Screens, {
         <span class="letter">${i + 1}</span><span class="choice-text">${esc(o.word)}</span>
       </button>`).join("");
     return `
-      <div class="run q mc" style="--accent:${look.colour};--tint:${look.tint}">
+      <div class="run q mc" data-text="${esc(run.textId)}" style="--accent:${look.colour};--tint:${look.tint}">
         ${Screens.runBar(run, true)}
         <main class="run-main">
           <div class="run-left">
@@ -337,8 +427,33 @@ Object.assign(Screens, {
     const chips = right
       ? `<div class="chips"><span class="chip">+1 point</span><span class="chip">Streak ${s.streak}</span></div>`
       : "";
+    if (typeof Look !== "undefined" && Look.isNew) {
+      const headline = right ? "Spot on! +1 pt" : `Nearly! It's ${w.word}`;
+      const bodyParts = [];
+      if (sentenceHtml) bodyParts.push(`<p class="nl-tray-ctx">${sentenceHtml}</p>`);
+      if (run.textId === "techniques" && w.effect) bodyParts.push(`<p class="nl-tray-ctx">${esc(w.effect)}</p>`);
+      bodyParts.push(`<p class="nl-tray-note">${note}</p>`);
+      return `
+        <div class="run ${right ? "right" : "wrong"} mc-fb nl-has-tray" data-text="${esc(run.textId)}">
+          ${Screens.runBar(run, true)}
+          <main class="run-main">
+            <div class="run-left">
+              <p class="mc-def">${esc(w.definition)}</p>
+              <div class="choices">${rows}</div>
+            </div>
+            ${Screens.choiceSide(run, have)}
+          </main>
+          ${Screens.nlTray({
+            right,
+            headline,
+            body: bodyParts.join(""),
+            btnLabel: finished ? "SEE RESULTS" : (right ? "CONTINUE" : "GOT IT"),
+            backHref: Screens.backHref(run),
+          })}
+        </div>`;
+    }
     return `
-      <div class="run ${right ? "right" : "wrong"} mc-fb">
+      <div class="run ${right ? "right" : "wrong"} mc-fb" data-text="${esc(run.textId)}">
         ${Screens.runBar(run, false)}
         <main class="run-main">
           <div class="run-left">

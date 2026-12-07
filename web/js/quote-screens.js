@@ -54,7 +54,7 @@ Object.assign(Screens, {
         <span class="letter">${i + 1}</span><span class="choice-text">${esc(o.word)}</span>
       </button>`).join("");
     return `
-      <div class="run q mc" style="--accent:${look.colour};--tint:${look.tint}">
+      <div class="run q mc" data-text="${esc(run.textId)}" style="--accent:${look.colour};--tint:${look.tint}">
         ${Screens.runBar(run, true)}
         <main class="run-main">
           <div class="run-left">
@@ -136,8 +136,35 @@ Object.assign(Screens, {
     const chips = right
       ? `<div class="chips"><span class="chip">+1 point</span><span class="chip">Streak ${s.streak}</span></div>`
       : "";
+    if (typeof Look !== "undefined" && Look.isNew) {
+      const headline = right ? "Spot on! +1 pt" : `Nearly! It's ${item.answer}`;
+      const bodyParts = [`<p class="nl-tray-ctx">${source}</p>`];
+      if (run.sentence) bodyParts.push(`<p class="nl-tray-ctx">${esc(run.sentence)}</p>`);
+      bodyParts.push(`<p class="nl-tray-note">${message}</p>`);
+      return `
+        <div class="run ${right ? "right" : "wrong"} mc-fb nl-has-tray" data-text="${esc(run.textId)}">
+          ${Screens.runBar(run, true)}
+          <main class="run-main">
+            <div class="run-left">
+              <div class="fb-quote">
+                <p class="q-quote">“${Screens.quoteHtml(q, run, true)}”</p>
+                <p class="fb-source">${source}</p>
+              </div>
+              <div class="choices">${rows}</div>
+            </div>
+            ${Screens.choiceSide(run, have)}
+          </main>
+          ${Screens.nlTray({
+            right,
+            headline,
+            body: bodyParts.join(""),
+            btnLabel: finished ? "SEE RESULTS" : (right ? "CONTINUE" : "GOT IT"),
+            backHref: Screens.backHref(run),
+          })}
+        </div>`;
+    }
     return `
-      <div class="run ${right ? "right" : "wrong"} mc-fb">
+      <div class="run ${right ? "right" : "wrong"} mc-fb" data-text="${esc(run.textId)}">
         ${Screens.runBar(run, false)}
         <main class="run-main">
           <div class="run-left">
@@ -176,7 +203,7 @@ Object.assign(Screens, {
     const total = s.items.length;
     const finish = run.game === "mfinish";
     return `
-      <div class="run q" style="--accent:${look.colour};--tint:${look.tint}">
+      <div class="run q" data-text="${esc(run.textId)}" style="--accent:${look.colour};--tint:${look.tint}">
         ${Screens.runBar(run, true)}
         <main class="run-main">
           <div class="run-left">
@@ -238,8 +265,43 @@ Object.assign(Screens, {
     const chips = right
       ? `<div class="chips"><span class="chip">+1 point</span><span class="chip">Streak ${s.streak}</span></div>`
       : "";
+    if (typeof Look !== "undefined" && Look.isNew) {
+      const headline = right ? "Spot on! +1 pt" : near ? `Almost! It's ${item.answer}` : `Nearly! It's ${item.answer}`;
+      const bodyParts = [`<p class="nl-tray-ctx">${speaker}${esc(Screens.quoteSource(q))}</p>`];
+      if (run.sentence) bodyParts.push(`<p class="nl-tray-ctx">${esc(run.sentence)}</p>`);
+      bodyParts.push(`<p class="nl-tray-note">${message}</p>`);
+      return `
+        <div class="run ${right ? "right" : near ? "near" : "wrong"} nl-has-tray" data-text="${esc(run.textId)}">
+          ${Screens.runBar(run, true)}
+          <main class="run-main">
+            <div class="run-left">
+              <div class="fb-quote fb-quote-wide">
+                <p class="q-quote">“${Screens.quoteHtml(q, run, true)}”</p>
+                <p class="fb-source">${speaker}${esc(Screens.quoteSource(q))}</p>
+              </div>
+              <div class="nl-typed-pill ${right ? "is-right" : "is-wrong"}">
+                ${right ? esc(item.answer) : `You wrote: ${esc(r.typed || "—")}`}
+              </div>
+            </div>
+            <aside class="run-side">
+              <div class="side-card"><div class="side-label">${run.review ? "Answered" : "Learned"}</div><div class="side-big">${s.learnedCount()} of ${s.items.length}</div></div>
+              <div class="side-two">
+                <div class="side-card"><div class="side-label">Streak</div><div class="side-num">${s.streak}</div></div>
+                <div class="side-card"><div class="side-label">Points</div><div class="side-num">${s.points}</div></div>
+              </div>
+            </aside>
+          </main>
+          ${Screens.nlTray({
+            right,
+            headline,
+            body: bodyParts.join(""),
+            btnLabel: finished ? "SEE RESULTS" : (right ? "CONTINUE" : "GOT IT"),
+            backHref: Screens.backHref(run),
+          })}
+        </div>`;
+    }
     return `
-      <div class="run ${right ? "right" : near ? "near" : "wrong"}">
+      <div class="run ${right ? "right" : near ? "near" : "wrong"}" data-text="${esc(run.textId)}">
         ${Screens.runBar(run, false)}
         <main class="fb">
           <div class="fb-icon">${right ? checkIcon : crossIcon}</div>

@@ -34,7 +34,7 @@ Object.assign(Screens, {
     const bank = m.gaps.slice().sort((a, b) => a.localeCompare(b)).map((w) => `<button type="button" class="bank-word" data-word="${esc(w)}" aria-pressed="false">${esc(w)}</button>`).join("");
     return `
       ${Screens.pageHead("Complete the paragraph", m.title, look.colour, look.tint)}
-      <main class="wrap" style="--accent:${look.colour};--tint:${look.tint}">
+      <main class="wrap" data-text="${esc(textId)}" style="--accent:${look.colour};--tint:${look.tint}">
         <form id="model-form" class="model-box model-gaps" autocomplete="off"${lesson ? " data-lesson" : ""}>
           <p class="model-title">Word bank (alphabetical, each used once)</p>
           <p class="bank-help">Type into the gaps, or drag a word into a gap, or tap a word and then tap a gap. Double-tap a gap to empty it.</p>

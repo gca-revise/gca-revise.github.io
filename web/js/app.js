@@ -381,6 +381,8 @@ function finishAnswer(result, choiceCount) {
   if (result.correct) {
     Sound.ding();
     Celebrate.check(run.session.streak);
+  } else {
+    Sound.miss();
   }
   run.last = result;
   run.sentence = pickSentence(word, run.textId);
@@ -422,6 +424,7 @@ app.addEventListener("click", (event) => {
       run.wrongIds.add(run.session.slip.meaningId);
     }
     if (outcome === "match") Sound.ding();
+    else if (outcome === "slip") Sound.miss();
     // A perfect round adds one to the streak; celebrate a milestone.
     if (outcome === "match" && run.session.roundDone && run.session.slips === 0) {
       if (run.session.mode === "learn") run.earned = (run.earned || 0) + Points.forMatchRound(run.session.words.map((w) => w.id), run.session.streak);
