@@ -91,6 +91,20 @@ const Sound = {
     }
   },
 
+  // Play a world sound file (webm with m4a fallback), only if sound is on.
+  playFile(name) {
+    if (!this.enabled()) return;
+    try {
+      const a = new Audio();
+      const ext = a.canPlayType("audio/webm; codecs=opus") ? "webm" : "m4a";
+      a.src = `audio/${name}.${ext}`;
+      a.volume = 0.55;
+      a.play().catch(() => {});
+    } catch (e) {
+      // Sound is a nice extra; carry on without it.
+    }
+  },
+
   // The on/off switch shown on the Settings screen.
   buttonHtml() {
     const on = this.enabled();

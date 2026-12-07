@@ -402,6 +402,9 @@ const Screens = {
   text(id) {
     const t = Data.text(id);
     if (!t) return Screens.notFound();
+    if (typeof Look !== "undefined" && Look.isHome && typeof Worlds !== "undefined" && Worlds.has(id)) {
+      return Worlds.render(id);
+    }
     const look = TEXT_LOOK[id];
     const retired = Store.retiredIds();
     const words = Data.wordsFor(id);

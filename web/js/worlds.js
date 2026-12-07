@@ -1,0 +1,120 @@
+// Phase D: the five text worlds, behind ?new=on (.new-home).
+// Each world has a picture header, an opening animation + sound (once per visit, respecting
+// Sound and Reduce motion), and a winding trail of stepping stones for its sets.
+const Worlds = {
+  OFFSETS: [-56, -24, 16, 48, 22, -26, -54, -14, 32, 52, 14, -28, -50, -10, 34],
+  _played: null,
+
+  has(id) {
+    return !!this.DEFS[id];
+  },
+
+  reduced() {
+    return typeof Look !== "undefined" && Look.reduceMotion
+      ? Look.reduceMotion()
+      : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  },
+
+  playIntro(id) {
+    const def = this.DEFS[id];
+    if (!def) return;
+    if (this._played === id) return;
+    this._played = id;
+    if (def.sound && typeof Sound !== "undefined") Sound.playFile(def.sound);
+  },
+
+  trail(textId, def) {
+    const sets = Data.setsFor(textId);
+    const activeIdx = sets.findIndex((s) => !Screens.setStatus(s).complete);
+    const stones = sets.map((s, i) => {
+      const st = Screens.setStatus(s);
+      const isDone = st.complete;
+      const isCurrent = i === activeIdx || (activeIdx === -1 && i === sets.length - 1);
+      const x = this.OFFSETS[i % this.OFFSETS.length];
+      const stateClass = isDone ? "is-done" : isCurrent ? "is-current" : "is-future";
+      const icon = isDone
+        ? `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>`
+        : `<span class="w-num">${i + 1}</span>`;
+      const startBadge = isCurrent ? `<span class="w-start">START</span>` : "";
+      const prop = def.props && def.props[i] ? `<div class="w-prop ${x >= 0 ? "is-left" : "is-right"}" aria-hidden="true">${def.props[i]}</div>` : "";
+      return `
+        <div class="w-step" style="--wx:${x}px">
+          ${prop}
+          <a class="w-stone ${stateClass}" href="#/text/${esc(textId)}/set/${esc(s.id)}" aria-label="${esc(s.name)} (${isDone ? "complete" : isCurrent ? "next" : "upcoming"})">
+            ${startBadge}
+            <span class="w-disc">${icon}</span>
+            <span class="w-label">${esc(s.name)}</span>
+          </a>
+        </div>`;
+    }).join("");
+    return `<div class="w-trail">${stones}</div>`;
+  },
+
+  practiseMore(id) {
+    const retired = Store.retiredIds();
+    const words = Data.wordsFor(id);
+    const quotes = Data.quoteItemsAll(id);
+    const quotesLearned = quotes.filter((qi) => retired.has(qi.id)).length;
+    const learned = words.filter((w) => retired.has(w.id)).length;
+    return `
+      <section class="w-more wrap">
+        <h2 class="label">Practise everything</h2>
+        ${Screens.modeSwitch(Store.getMode())}
+        ${Screens.modelCard(id)}
+        <div class="card-grid">
+          ${Screens.revisitCard(id)}
+          ${Screens.quotesCard(id, quotesLearned, quotes.length, retired)}
+          ${Screens.modeCard("Key vocab", learned, words.length, "word", [
+            ["Type it", `#/text/${id}/vocab-type`],
+            ["Choose it", `#/text/${id}/vocab-choose`],
+            ["Match them", `#/text/${id}/vocab-match`],
+          ])}
+        </div>
+      </section>`;
+  },
+
+  render(id) {
+    const t = Data.text(id);
+    const def = this.DEFS[id];
+    if (!t || !def) return "";
+    const reduce = this.reduced();
+    setTimeout(() => this.playIntro(id), 120);
+    return `
+      <div class="world w-${esc(id)}${reduce ? " is-still" : ""}" data-text="${esc(id)}">
+        <header class="w-head">
+          <div class="w-sky" aria-hidden="true">${def.sky}</div>
+          <div class="w-head-inner">
+            <a class="w-back" href="#/" aria-label="Back to all texts">
+              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+            </a>
+            <div class="w-title-wrap">
+              <h1>${esc(t.name)}</h1>
+              <p class="w-quote">“${esc(def.quote)}”</p>
+            </div>
+          </div>
+          ${def.weather || ""}
+        </header>
+        <div class="w-body">
+          ${this.trail(id, def)}
+        </div>
+        ${this.practiseMore(id)}
+      </div>`;
+  },
+
+  DEFS: {
+    macbeth: {
+      quote: "Fair is foul, and foul is fair.",
+      sound: "thunder",
+      sky: `
+        <svg class="w-bolt" width="44" height="80" viewBox="0 0 22 40"><path d="M13 0 4 20h7l-5 20 14-26h-8l5-14z" fill="#FDE68A"/></svg>
+        <svg class="w-silhouette" viewBox="0 0 390 100" preserveAspectRatio="none"><path d="M0 100V80c40-10 70-14 110-6c30 5 60 4 90-2c50-10 120-6 190 8V100z" fill="#14121F"/><path d="M210 100Q240 80 262 80L322 78Q342 82 356 100Z" fill="#07060B"/><rect x="232" y="64" width="96" height="18" fill="#07060B"/><rect x="224" y="48" width="16" height="34" fill="#07060B"/><rect x="318" y="52" width="16" height="30" fill="#07060B"/><rect x="260" y="38" width="36" height="44" fill="#07060B"/><path d="M288 26L293 12L298 26Z" fill="#07060B"/><rect x="268" y="47" width="2.2" height="5.5" fill="#FBBF24" opacity=".65"/><rect x="282" y="47" width="2.2" height="5.5" fill="#FBBF24" opacity=".65"/><rect x="275" y="58" width="2.2" height="5.5" fill="#FBBF24" opacity=".65"/></svg>`,
+      weather: `<div class="w-rain" aria-hidden="true"></div><div class="w-flash" aria-hidden="true"></div>`,
+      props: {
+        0: `<svg width="62" height="62" viewBox="0 0 60 60"><ellipse cx="30" cy="48" rx="18" ry="12" fill="#1F2937" stroke="#475569" stroke-width="1.5"/><ellipse cx="30" cy="36" rx="14" ry="4" fill="#065F46"/><circle class="cbub" cx="25" cy="36" r="2.2" fill="#34D399"/><circle class="cbub b2" cx="33" cy="35" r="2.5" fill="#6EE7B7"/><path class="csteam s1" d="M24 30Q22 20 26 12" stroke="#94A3B8" stroke-width="2" fill="none" stroke-linecap="round"/><path class="csteam s2" d="M32 30Q34 20 30 12" stroke="#94A3B8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+        2: `<svg width="56" height="56" viewBox="0 0 60 60"><path d="M12 42L16 20l10 10 4-14 4 14 10-10 4 22z" fill="#F59E0B" stroke="#92400E" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="42" width="32" height="6" rx="2" fill="#D97706"/><circle cx="30" cy="34" r="3" fill="#C81E45"/></svg>`,
+        4: `<svg width="58" height="58" viewBox="0 0 60 60"><g transform="rotate(-25 30 30)"><path d="M30 8L33 18V38H27V18Z" fill="#E2E8F0" stroke="#475569" stroke-width="1"/><path d="M30 10L32 22Q30 24 28 21Z" fill="#B91C1C"/><rect x="22" y="38" width="16" height="3.5" rx="1.5" fill="#78716C"/><rect x="28" y="41.5" width="4" height="10" fill="#451A03"/></g></svg>`,
+        7: `<svg width="58" height="58" viewBox="0 0 60 60"><ellipse cx="30" cy="50" rx="15" ry="4" fill="#F59E0B" stroke="#92400E" stroke-width="1"/><rect x="25" y="22" width="10" height="26" rx="2" fill="#F5F5F4"/><path d="M30 10Q34 15 32 19Q30 21 28 19Q26 15 30 10Z" fill="#FBBF24"/></svg>`,
+      },
+    },
+  },
+};
