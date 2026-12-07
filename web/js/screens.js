@@ -275,6 +275,18 @@ const Screens = {
           <h2>Sound</h2>
           ${Sound.buttonHtml()}
         </section>
+        ${typeof Look !== "undefined" && Look.isHome ? `
+        <section class="card backup-card">
+          <h2>Display</h2>
+          <button type="button" class="switch-row" data-theme-toggle role="switch" aria-checked="${Look.dark}">
+            <span>Dark mode</span><span class="switch" aria-hidden="true"><span></span></span>
+            <span class="switch-word">${Look.dark ? "On" : "Off"}</span>
+          </button>
+          <button type="button" class="switch-row" data-motion-toggle role="switch" aria-checked="${Look.reduceMotion()}">
+            <span>Reduce motion</span><span class="switch" aria-hidden="true"><span></span></span>
+            <span class="switch-word">${Look.reduceMotion() ? "On" : "Off"}</span>
+          </button>
+        </section>` : ""}
         <section class="card backup-card">
           <h2>Your progress</h2>
           <p>${saved}</p>

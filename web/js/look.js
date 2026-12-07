@@ -20,6 +20,27 @@ const Look = {
     root.toggle("new-look", this.isNew);
     root.toggle("new-home", this.isHome);
     root.toggle("theme-dark", this.dark);
+    root.toggle("reduce-motion", this.reduceMotion());
+  },
+
+  setDark(on) {
+    try { localStorage.setItem("gca-theme", on ? "dark" : "light"); } catch (e) {}
+    this.dark = this.isNew && !!on;
+    document.documentElement.classList.toggle("theme-dark", this.dark);
+  },
+
+  reduceMotion() {
+    try {
+      const saved = localStorage.getItem("gca-reduce-motion");
+      if (saved === "on") return true;
+      if (saved === "off") return false;
+    } catch (e) {}
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  },
+
+  setReduceMotion(on) {
+    try { localStorage.setItem("gca-reduce-motion", on ? "on" : "off"); } catch (e) {}
+    document.documentElement.classList.toggle("reduce-motion", !!on);
   },
 };
 Look.init();

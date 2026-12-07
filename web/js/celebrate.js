@@ -11,6 +11,7 @@ const Celebrate = {
   },
 
   reducedMotion() {
+    if (typeof Look !== "undefined" && Look.reduceMotion) return Look.reduceMotion();
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   },
 

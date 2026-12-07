@@ -251,7 +251,10 @@ Object.assign(Screens, {
 
   // Animate [data-countup] numbers from 0 to their target on the end-of-set screen.
   countUpNumbers() {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduce = typeof Look !== "undefined" && Look.reduceMotion
+      ? Look.reduceMotion()
+      : (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (reduce) return;
     document.querySelectorAll("[data-countup]").forEach((el) => {
       const target = Number(el.getAttribute("data-countup")) || 0;
       if (target <= 0) return;

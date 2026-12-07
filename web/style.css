@@ -1838,3 +1838,32 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   color: var(--nl-wrong-ink);
   border-color: var(--nl-wrong-edge);
 }
+
+/* Phase C: Settings switches + user-toggled .reduce-motion class. */
+.new-home .switch-row + .switch-row { margin-top: 12px; }
+.new-home .switch-row[aria-checked="true"] .switch { background: var(--jewel); }
+.new-home .switch-row[aria-checked="false"] .switch { background: var(--nl-edge); }
+.new-home.theme-dark .switch-row { color: var(--nl-ink); }
+.new-home.theme-dark .switch-word { color: var(--nl-muted); }
+.new-home.theme-dark .backup-card p,
+.new-home.theme-dark .backup-note { color: var(--nl-muted); }
+
+.reduce-motion.new-look .nl-track,
+.reduce-motion.new-look .nl-tray { animation: none; }
+.reduce-motion.new-look .nl-fill,
+.reduce-motion.new-look .choice,
+.reduce-motion.new-look .nl-tray-btn,
+.reduce-motion.new-look .check-btn,
+.reduce-motion.new-look .m-cell,
+.reduce-motion.new-look .bank-word,
+.reduce-motion.new-home .text-card,
+.reduce-motion.new-home .tech-card { transition: none; }
+.reduce-motion.new-look button.choice:active,
+.reduce-motion.new-look .nl-tray-btn:active,
+.reduce-motion.new-look .check-btn:active,
+.reduce-motion.new-look .m-cell:active:not(:disabled),
+.reduce-motion.new-look .bank-word:active,
+.reduce-motion.new-look .run.done .done-main-btn:active,
+.reduce-motion.new-look .run.done .done-outline:active,
+.reduce-motion.new-home .text-card:active,
+.reduce-motion.new-home .tech-card:active { transform: none; }

@@ -325,6 +325,14 @@ document.addEventListener("keydown", () => Activity.tick(), true);
 // The Sound switch (on the Settings screen).
 document.addEventListener("click", (event) => {
   if (event.target.closest("[data-sound]")) Sound.toggle();
+  if (event.target.closest("[data-theme-toggle]") && typeof Look !== "undefined") {
+    Look.setDark(!Look.dark);
+    route();
+  }
+  if (event.target.closest("[data-motion-toggle]") && typeof Look !== "undefined") {
+    Look.setReduceMotion(!Look.reduceMotion());
+    route();
+  }
 });
 
 app.addEventListener("click", (event) => {
