@@ -1704,3 +1704,83 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 @media (min-width: 760px) {
   .new-home .nl-tabbar { justify-content: center; gap: 28px; }
 }
+
+/* Phase B, step 2: home screen surface + chunky text cards with jewel icons and thick progress bars. */
+.new-home body {
+  background: var(--nl-page);
+  color: var(--nl-ink);
+}
+.new-home .home-head {
+  background: var(--nl-page);
+  border-bottom: 2px solid var(--nl-edge);
+  color: var(--nl-ink);
+}
+.new-home .home-head h1,
+.new-home .tc-name,
+.new-home .tech-name { color: var(--nl-ink); }
+.new-home .home-head .sub,
+.new-home .tc-tag,
+.new-home .tc-learned,
+.new-home .label { color: var(--nl-muted); }
+.new-home .settings-btn {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+}
+.new-home .text-card,
+.new-home .tech-card {
+  background: var(--nl-tile);
+  color: var(--nl-ink);
+  border: 2px solid var(--nl-edge);
+  border-bottom: 5px solid var(--nl-edge);
+  border-radius: 18px;
+  box-shadow: none;
+  transition: transform .08s ease, border-color .12s ease;
+}
+.new-home .text-card:hover,
+.new-home .tech-card:hover { border-color: var(--jewel); }
+.new-home .text-card:active,
+.new-home .tech-card:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+.new-home .text-card .badge,
+.new-home .tech-card .tech-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--jewel);
+  border-bottom: 4px solid var(--jewel-edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.new-home.theme-dark .text-card[data-text="macbeth"]        { --jewel: #C81E45; }
+.new-home.theme-dark .text-card[data-text="inspector"]      { --jewel: #D97706; }
+.new-home.theme-dark .text-card[data-text="jekyll-hyde"]    { --jewel: #059669; }
+.new-home.theme-dark .text-card[data-text="frankenstein"]   { --jewel: #0891B2; }
+.new-home.theme-dark .text-card[data-text="power-conflict"] { --jewel: #7C3AED; }
+.new-home.theme-dark .tech-card[data-text="techniques"]     { --jewel: #4F46E5; }
+.new-home.theme-dark .text-card .badge,
+.new-home.theme-dark .tech-card .tech-icon {
+  box-shadow: 0 0 16px rgba(255, 255, 255, .12);
+}
+.new-home .text-card .bar,
+.new-home .tech-card .bar {
+  height: 12px;
+  background: var(--nl-track);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.new-home .text-card .bar > span,
+.new-home .tech-card .bar > span {
+  background: var(--jewel);
+  border-radius: 999px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-home .text-card,
+  .new-home .tech-card { transition: none; }
+  .new-home .text-card:active,
+  .new-home .tech-card:active { transform: none; }
+}

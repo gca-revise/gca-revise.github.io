@@ -9,6 +9,14 @@ const TEXT_LOOK = {
   "power-conflict": { badge: "P&C", colour: "#555C6B", tint: "#E8EAEE" },
   "techniques": { badge: "T", colour: "#222C69", tint: "#E3E7F6" },
 };
+const TEXT_ICONS = {
+  "macbeth": `<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8l4 4 5-7 5 7 4-4-2 10H5z"/><path d="M5 21h14"/></svg>`,
+  "inspector": `<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M14.8 14.8 20.5 20.5" stroke="#451A03" stroke-width="4"/><circle cx="10" cy="10" r="6" fill="#BAE6FD" fill-opacity=".6" stroke="#FFFFFF" stroke-width="2.4"/><path d="M7 8.5a3.5 3.5 0 0 1 2.5-2.3" stroke="#FFFFFF" stroke-width="1.8"/></svg>`,
+  "jekyll-hyde": `<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/></svg>`,
+  "frankenstein": `<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>`,
+  "power-conflict": `<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(45 12 12)"><path d="M12 0.8L13.4 3.4V16.6H10.6V3.4Z"/><path d="M8.2 16.6H15.8M12 16.6V20.8"/><circle cx="12" cy="22.2" r="1.2"/></g><g transform="rotate(-45 12 12)" stroke="#7C3AED" stroke-width="3.2" fill="#7C3AED"><path d="M13.6 0.3C16.9 3.6 16.5 9.6 14.3 14.7L12 16.1L10.3 14.4C9.1 9.4 9.9 3.9 13.6 0.3Z"/><path d="M12 15.6V20.4M10.9 20.2H13.1L12 23.4Z"/></g><g transform="rotate(-45 12 12)"><path d="M13.6 0.3C16.9 3.6 16.5 9.6 14.3 14.7L12 16.1L10.3 14.4C9.1 9.4 9.9 3.9 13.6 0.3Z" fill="#FFFFFF" stroke="none"/><path d="M13.4 2Q12.3 8 12 16" stroke="#7C3AED" stroke-width=".9"/><path d="M16.4 5.6L14.6 6.9M16 9.8L14.1 10.9M10.1 6.6L11.6 7.6M9.9 10.6L11.3 11.4" stroke="#7C3AED" stroke-width=".9"/><path d="M12 15.6V20.4"/><path d="M10.9 20.2H13.1L12 23.4Z" fill="#FFFFFF" stroke-width="1"/></g></svg>`,
+  "techniques": `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z"></path></svg>`,
+};
 const NAVY = "#222C69";
 const NAVY_TINT = "#E3E7F6";
 
@@ -159,15 +167,17 @@ const Screens = {
 
   home() {
     const retired = Store.retiredIds();
+    const isHome = typeof Look !== "undefined" && Look.isHome;
     const cards = Data.texts.map((t) => {
       const look = TEXT_LOOK[t.id];
       const words = Data.wordsFor(t.id);
       const learned = words.filter((w) => retired.has(w.id)).length;
+      const badge = isHome && TEXT_ICONS[t.id] ? TEXT_ICONS[t.id] : esc(look.badge);
       return `
-        <a class="text-card" href="#/text/${t.id}" style="--accent:${look.colour}">
-          <div class="badge">${esc(look.badge)}</div>
+        <a class="text-card" data-text="${esc(t.id)}" href="#/text/${t.id}" style="--accent:${look.colour}">
+          <div class="badge">${badge}</div>
           <div class="tc-name">${esc(t.name)}</div>
-          <div class="tc-tag">Quotes + vocab</div>
+          <div class="tc-tag">${isHome ? `${learned} / ${words.length} words` : "Quotes + vocab"}</div>
           ${progressBar(learned, words.length)}
           <div class="tc-learned">${learned} of ${plural(words.length, "word")} learned</div>
         </a>`;
@@ -197,10 +207,10 @@ const Screens = {
         <h2 class="label">Your texts</h2>
         <div class="text-grid">${cards}</div>
         <h2 class="label">Across all texts</h2>
-        <a class="tech-card" href="#/techniques">
-          <div class="tech-icon">${penIcon}</div>
+        <a class="tech-card" data-text="techniques" href="#/techniques">
+          <div class="tech-icon">${isHome ? TEXT_ICONS.techniques : penIcon}</div>
           <div class="tech-name">Techniques</div>
-          <div class="tech-tag">simile, metaphor...</div>
+          <div class="tech-tag">${isHome ? `${techLearned} / ${techItems.length} learned` : "simile, metaphor..."}</div>
           ${progressBar(techLearned, techItems.length)}
           <div class="tc-learned">${techLearned} of ${techItems.length} learned</div>
         </a>
