@@ -206,6 +206,12 @@ function route() {
   if (typeof Games !== "undefined") Games.stop();
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   let html;
+  // Signed in but not yet agreed to the privacy statement: ask first (only the statement itself can be read).
+  if (typeof Privacy !== "undefined" && Privacy.mustAgree() && parts[0] !== "privacy") {
+    app.innerHTML = Privacy.agreeScreen();
+    window.scrollTo(0, 0);
+    return;
+  }
   if (parts[0] === "play" && typeof Games !== "undefined") {
     // Hidden mini-game mock-ups (not linked from anywhere students see).
     Games.route(parts.slice(1));
@@ -260,6 +266,8 @@ function route() {
     html = Classes.teacherScreen(0);
   } else if (parts[0] === "settings" && parts.length === 1) {
     html = Screens.settings();
+  } else if (parts[0] === "privacy" && parts.length === 1) {
+    html = Privacy.screen();
   } else if (parts[0] === "account" && parts.length === 1) {
     html = Account.screen();
   } else if (parts[0] === "techniques" && parts.length === 1) {

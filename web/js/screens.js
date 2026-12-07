@@ -257,6 +257,11 @@ const Screens = {
             <button type="button" class="pill danger" data-reset>Reset my progress</button>
           </div>
         </section>
+        <section class="card backup-card">
+          <h2>Privacy</h2>
+          <p>What GCA Revise keeps about you, who can see it, and the rules for using the site.</p>
+          <div class="pills"><a class="pill" href="#/privacy">Privacy statement</a></div>
+        </section>
       </main>`;
   },
 

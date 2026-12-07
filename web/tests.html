@@ -16,6 +16,8 @@
 <h1>Rule checks</h1>
 <div id="summary">Running...</div>
 <ul id="results"></ul>
+<script src="js/account.js"></script>
+<script src="js/privacy.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/data.js"></script>
@@ -1057,14 +1059,126 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   if (savedBest === null) localStorage.removeItem(Games.bestKey("test")); else localStorage.setItem(Games.bestKey("test"), savedBest);
 }
 
+// ---- Account merge, plain-English sign-in errors, and backup safety guards ----
+{
+  check("account: stays offline in rule checks when Supabase library is absent", Account.client === null && Account.user === null);
+  const a = {
+    retired: ["w1"],
+    stats: { w1: { right: 3, wrong: 1, choiceRight: 2 }, w2: { right: 1, wrong: 2 } },
+    lessons: { s1: { match: true } },
+    pts: { life: 10, week: "2026-11-30", wk: 4, earned: ["w1"], sets: ["s1"] },
+    streak: { last: "2026-12-01", n: 2, best: 5 },
+    review: { w1: { s: 2, d: "2026-12-05" } },
+    time: { s1: 40, s2: 10 },
+  };
+  const b = {
+    retired: ["w2"],
+    stats: { w1: { right: 2, wrong: 4, choiceRight: 1 }, w2: { right: 5, wrong: 0 } },
+    lessons: { s1: { qmatch: true }, s2: { match: true } },
+    pts: { life: 15, week: "2026-11-30", wk: 6, earned: ["w2"], sets: ["s2:model"] },
+    streak: { last: "2026-12-02", n: 3, best: 3 },
+    review: { w2: { s: 1, d: "2026-12-03" } },
+    time: { s1: 25, s3: 15 },
+  };
+  const merged = Account.merge(a, b);
+  check("account merge: keeps learned items and lesson flags from both devices",
+    merged.retired.length === 2 && merged.lessons.s1.match && merged.lessons.s1.qmatch && merged.lessons.s2.match);
+  check("account merge: keeps higher right/wrong counts, choice counts and time per set",
+    merged.stats.w1.right === 3 && merged.stats.w1.wrong === 4 && merged.stats.w1.choiceRight === 2
+    && merged.stats.w2.right === 5 && merged.time.s1 === 40 && merged.time.s2 === 10 && merged.time.s3 === 15);
+  check("account merge: merges points, daily streak and Due today items",
+    merged.pts.life === 15 && merged.pts.wk === 6 && merged.pts.sets.includes("s1") && merged.pts.sets.includes("s2:model")
+    && merged.streak.n === 3 && merged.streak.best === 5 && !!merged.review.w1 && !!merged.review.w2);
+
+  // Dangerous JavaScript object keys in pasted backup codes are refused.
+  const polluted = JSON.parse('{"v":1,"r":[],"s":{"__proto__":[1,0,0]}}');
+  check("backup: rejects dangerous __proto__ key in stats", Backup.unpack(polluted) === null);
+  check("backup: rejects dangerous constructor key in retired list", Backup.unpack({ v: 1, r: ["constructor"], s: {} }) === null);
+  check("backup: rejects dangerous prototype key in lessons", Backup.unpack({ v: 1, r: [], s: {}, l: ["prototype:match"] }) === null);
+
+  // Restoring a backup adds to what is already on this computer rather than wiping it.
+  const saved = Store.load();
+  Store.save({ retired: ["existing"], stats: { existing: { right: 2, wrong: 0 } } });
+  Backup.restore({ retired: ["restored"], stats: { restored: { right: 1, wrong: 0 } } });
+  check("backup restore: adds to existing device progress instead of overwriting",
+    Store.retiredIds().has("existing") && Store.retiredIds().has("restored"));
+  Store.save(saved);
+
+  // Sign-in error messages never leak raw technical text.
+  check("account explain: rate limit, bad login, weak password and fallback use plain English",
+    Account.explain({ status: 429 }).includes("Too many tries")
+    && Account.explain({ message: "Invalid login credentials" }).includes("do not match")
+    && Account.explain({ message: "Password should be at least 10 characters" }).includes("stronger password")
+    && Account.explain({ message: "internal stack trace xyz" }) === "That did not work. Please try again, or ask your teacher.");
+}
+
+// ---- Privacy statement and "I agree" screen ----
+{
+  check("privacy: not signed in, nothing to agree", Privacy.needsAgreement(null) === false);
+  check("privacy: signed in, never agreed, must agree", Privacy.needsAgreement({ user_metadata: {} }) === true);
+  check("privacy: agreed to an older wording, must agree again", Privacy.needsAgreement({ user_metadata: { terms_agreed: "2000-01-01" } }) === true);
+  check("privacy: agreed to this wording, no need to ask", Privacy.needsAgreement({ user_metadata: { terms_agreed: Privacy.VERSION } }) === false);
+  check("privacy: no account data in rule checks, so no agree screen", Privacy.mustAgree() === false);
+  const agreeHtml = Privacy.agreeScreen();
+  check("privacy: agree screen has a required tick box and a sign-out choice", /type="checkbox" name="agree" required/.test(agreeHtml) && agreeHtml.includes("data-signout"));
+  check("privacy: agree screen lists the password rule", agreeHtml.includes("not share my password"));
+  const full = Privacy.screen();
+  check("privacy: full statement says London, no other use, and links to Supabase", full.includes("London") && full.includes("anything except helping you revise") && full.includes("https://supabase.com/privacy"));
+  check("privacy: rules section shows the rules", (full.match(/not share my password/g) || []).length === 1);
+}
+
 // ---- Show results ----
-const failed = results.filter((r) => !r.ok).length;
-document.getElementById("summary").textContent =
-  failed === 0 ? `All ${results.length} checks passed` : `${failed} of ${results.length} checks FAILED`;
-document.getElementById("summary").className = failed === 0 ? "pass" : "fail";
-document.getElementById("results").innerHTML = results
-  .map((r) => `<li class="${r.ok ? "pass" : "fail"}">${r.ok ? "PASS" : "FAIL"}: ${r.name}</li>`)
-  .join("");
+function showResults() {
+  const failed = results.filter((r) => !r.ok).length;
+  document.getElementById("summary").textContent =
+    failed === 0 ? `All ${results.length} checks passed` : `${failed} of ${results.length} checks FAILED`;
+  document.getElementById("summary").className = failed === 0 ? "pass" : "fail";
+  document.getElementById("results").innerHTML = results
+    .map((r) => `<li class="${r.ok ? "pass" : "fail"}">${r.ok ? "PASS" : "FAIL"}: ${r.name}</li>`)
+    .join("");
+}
+showResults();
+
+// ---- Async checks: compressed save code round-trip and installable app (PWA) files ----
+(async () => {
+  const saved = Store.load();
+  Store.save({
+    retired: ["ambition", "mac-1-01"],
+    stats: { ambition: { right: 4, wrong: 1, choiceRight: 2 } },
+    lessons: { "mac-t-ambition": { match: true } },
+    pts: { life: 25, week: "2026-11-30", wk: 10 },
+  });
+  const code = await Backup.makeCode();
+  Store.save(saved);
+  const unpacked = await Backup.readCode("  " + code.slice(0, 10) + "\n" + code.slice(10) + " ");
+  check("backup: compressed code survives spaces/newlines and unpacks cleanly",
+    !!unpacked && unpacked.retired.includes("ambition") && unpacked.stats.ambition.right === 4
+    && unpacked.lessons["mac-t-ambition"].match === true && unpacked.pts.life === 25);
+  check("backup: corrupted or non-GCA text returns null instead of crashing",
+    (await Backup.readCode("not-a-code")) === null && (await Backup.readCode("GCA1:!!!notbase64!!!")) === null);
+
+  if (location.protocol.startsWith("http")) {
+    const mRes = await fetch("manifest.webmanifest");
+    const manifest = mRes.ok ? await mRes.json() : null;
+    check("installable app: manifest.webmanifest loads with standalone display and icons",
+      !!manifest && manifest.name === "GCA Revise" && manifest.display === "standalone"
+      && Array.isArray(manifest.icons) && manifest.icons.length >= 3);
+    const iconChecks = manifest
+      ? await Promise.all(manifest.icons.map((ic) => fetch(ic.src).then((r) => r.ok && (r.headers.get("content-type") || "").includes("png"))))
+      : [false];
+    check("installable app: every icon in manifest.webmanifest exists as a PNG image", iconChecks.every(Boolean));
+
+    const swRes = await fetch("sw.js");
+    const swText = swRes.ok ? await swRes.text() : "";
+    check("installable app: sw.js keeps only same-origin GET files and skips tests.html",
+      swRes.ok && swText.includes('req.method !== "GET"') && swText.includes("url.origin !== self.location.origin")
+      && swText.includes('url.pathname.endsWith("/tests.html")') && swText.includes("event.waitUntil"));
+  }
+  showResults();
+})().catch((err) => {
+  check("async checks ran without error: " + (err && err.message), false);
+  showResults();
+});
 </script>
 </body>
 </html>

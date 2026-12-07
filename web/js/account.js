@@ -222,6 +222,7 @@ const Account = {
           </form>
           ${msg}
           <p class="backup-note">Your teacher gives you your password. Forgotten it? Ask your teacher for a new one.</p>
+          <p class="backup-note">Before you sign in, read how we look after your information: <a href="#/privacy">privacy statement</a>.</p>
         </section>
       </main>`;
   },
