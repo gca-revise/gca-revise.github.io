@@ -33,6 +33,22 @@ const backIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" st
 const penIcon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#222C69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z"></path></svg>`;
 
 const Screens = {
+  // Bottom tab bar for the new home/menu look (?new=on).
+  tabBar(active) {
+    const due = typeof Review !== "undefined" && Review.hasAny() ? Math.min(Review.dueCount(), Review.DAILY_CAP) : 0;
+    const tabs = [
+      { id: "learn", href: "#/", label: "Learn", icon: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>` },
+      { id: "review", href: "#/review", label: "Review", badge: due, icon: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>` },
+      { id: "league", href: "#/leaderboard", label: "League", icon: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>` },
+      { id: "me", href: "#/settings", label: "Me", icon: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>` },
+    ];
+    return `<nav class="nl-tabbar" aria-label="Main navigation">${tabs.map((t) => {
+      const isOn = active === t.id;
+      const badge = t.badge ? `<span class="nl-tab-badge" aria-label="${t.badge} due">${t.badge}</span>` : "";
+      return `<a class="nl-tab${isOn ? " is-active" : ""}" href="${t.href}"${isOn ? ` aria-current="page"` : ""}>${t.icon}<span>${t.label}</span>${badge}</a>`;
+    }).join("")}</nav>`;
+  },
+
   // This week's and lifetime points (kept on this device).
   pointsCard() {
     return `

@@ -256,6 +256,7 @@ function route() {
     html = Screens.comingSoon(`#/text/${parts[1]}`, "Back to the text");
   } else if (parts[0] === "backup" && parts.length === 1) {
     html = Backup.screen();
+    if (typeof Look !== "undefined" && Look.isHome) html += Screens.tabBar("me");
     app.innerHTML = html;
     window.scrollTo(0, 0);
     Backup.fillCode();
@@ -283,6 +284,12 @@ function route() {
     html = Screens.comingSoon("#/techniques", "Back to Techniques");
   } else {
     html = Screens.notFound();
+  }
+  if (typeof Look !== "undefined" && Look.isHome) {
+    const tab = parts[0] === "leaderboard" ? "league"
+      : ["settings", "account", "backup", "privacy", "teacher"].includes(parts[0]) ? "me"
+      : "learn";
+    html += Screens.tabBar(tab);
   }
   app.innerHTML = html;
   window.scrollTo(0, 0);

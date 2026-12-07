@@ -14,9 +14,11 @@ const Look = {
   },
   init() {
     this.isNew = this.remember("new", "gca-new-look") !== "off";
+    this.isHome = this.remember("new", "gca-new-look") === "on";
     this.dark = this.isNew && this.remember("theme", "gca-theme") === "dark";
     const root = document.documentElement.classList;
     root.toggle("new-look", this.isNew);
+    root.toggle("new-home", this.isHome);
     root.toggle("theme-dark", this.dark);
   },
 };
