@@ -116,5 +116,19 @@ const Worlds = {
         7: `<svg width="58" height="58" viewBox="0 0 60 60"><ellipse cx="30" cy="50" rx="15" ry="4" fill="#F59E0B" stroke="#92400E" stroke-width="1"/><rect x="25" y="22" width="10" height="26" rx="2" fill="#F5F5F4"/><path d="M30 10Q34 15 32 19Q30 21 28 19Q26 15 30 10Z" fill="#FBBF24"/></svg>`,
       },
     },
+
+    "jekyll-hyde": {
+      quote: "Man is not truly one, but truly two.",
+      sound: "hooves",
+      sky: `
+        <div class="w-moon"></div>
+        <svg class="w-silhouette" viewBox="0 0 390 120" preserveAspectRatio="none"><rect x="0" y="96" width="390" height="24" fill="#0C1A1F"/><path d="M0 96V78h28v-10h12v10h24v-14h14v14h30v-28h16v-12h12v12h16v28h36v-18h14v18h34v-20h20v20h38v-38h16v-16l6-14 6 14v16h14v38h36v-14h18v14V96z" fill="#0B1311"/><circle cx="310" cy="48" r="6" fill="#E9DFB8" opacity=".85"/><rect x="190" y="80" width="3" height="5" fill="#F2C46D" opacity=".7"/><rect x="220" y="82" width="3" height="5" fill="#F2C46D" opacity=".7"/><rect x="330" y="80" width="3" height="5" fill="#F2C46D" opacity=".7"/></svg>`,
+      weather: `<div class="w-fog" aria-hidden="true"></div>`,
+      props: {
+        0: `<svg width="56" height="56" viewBox="0 0 60 60"><path d="M24 10h12M26 10v10l-10 18a4 4 0 0 0 3.5 6h21a4 4 0 0 0 3.5-6l-10-18V10" fill="#064E3B" stroke="#A7F3D0" stroke-width="2" stroke-linejoin="round"/><path d="M18 35h24" stroke="#34D399" stroke-width="2"/><circle cx="28" cy="40" r="2.5" fill="#6EE7B7"/><circle cx="34" cy="38" r="1.8" fill="#A7F3D0"/></svg>`,
+        2: `<svg width="56" height="56" viewBox="0 0 60 60"><ellipse cx="30" cy="46" rx="18" ry="4" fill="#1E293B" stroke="#475569" stroke-width="1"/><path d="M18 44l2-24h20l2 24z" fill="#0F172A" stroke="#475569" stroke-width="1.2"/><rect x="19" y="38" width="22" height="4" fill="#059669"/></svg>`,
+        5: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="14" y="10" width="32" height="40" rx="3" fill="#451A03" stroke="#92400E" stroke-width="1.5"/><circle cx="38" cy="32" r="2.5" fill="#FBBF24"/><rect x="22" y="20" width="16" height="6" rx="1" fill="#78350F"/></svg>`,
+      },
+    },
   },
 };

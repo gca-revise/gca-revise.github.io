@@ -2058,3 +2058,32 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   .new-home .csteam,
   .new-home .cbub { animation: none; }
 }
+
+/* World themes */
+.new-home .w-jekyll-hyde { --w-bg: #151E1C; --w-sky: linear-gradient(#26332F, #172220); }
+.new-home .w-moon {
+  position: absolute;
+  right: 66px;
+  top: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #E2E8F0;
+  opacity: .35;
+  box-shadow: 0 0 36px 14px rgba(226, 232, 240, .18);
+}
+.new-home .w-fog {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 75px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(94, 122, 112, .35), transparent);
+  animation: w-drift 8s ease-in-out infinite alternate;
+}
+@keyframes w-drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+.new-home .world.is-still .w-fog,
+.reduce-motion .w-fog { animation: none; }
+@media (prefers-reduced-motion: reduce) { .new-home .w-fog { animation: none; } }
