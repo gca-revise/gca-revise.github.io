@@ -173,6 +173,17 @@ const Screens = {
       const words = Data.wordsFor(t.id);
       const learned = words.filter((w) => retired.has(w.id)).length;
       const badge = isHome && TEXT_ICONS[t.id] ? TEXT_ICONS[t.id] : esc(look.badge);
+      const sets = isHome ? Data.setsFor(t.id) : [];
+      const setsDone = sets.filter((x) => Screens.setStatus(x).complete).length;
+      if (isHome && sets.length) {
+        return `
+        <a class="text-card" data-text="${esc(t.id)}" href="#/text/${t.id}" style="--accent:${look.colour}">
+          <div class="badge">${badge}</div>
+          <div class="tc-name">${esc(t.name)}</div>
+          <div class="tc-tag">${setsDone} / ${sets.length} sets</div>
+          ${progressBar(setsDone, sets.length)}
+        </a>`;
+      }
       return `
         <a class="text-card" data-text="${esc(t.id)}" href="#/text/${t.id}" style="--accent:${look.colour}">
           <div class="badge">${badge}</div>
@@ -186,6 +197,7 @@ const Screens = {
     if (typeof Classes !== "undefined") setTimeout(() => Classes.touch(), 0);
     const techItems = Data.techniqueItems();
     const techLearned = techItems.filter((w) => retired.has(w.id)).length;
+    if (isHome) return Screens.newHome(cards, techItems, techLearned);
     return `
       <header class="home-head">
         <a class="home-link" href="#/" aria-label="GCA Revise home">
@@ -213,6 +225,40 @@ const Screens = {
           <div class="tech-tag">${isHome ? `${techLearned} / ${techItems.length} learned` : "simile, metaphor..."}</div>
           ${progressBar(techLearned, techItems.length)}
           <div class="tc-learned">${techLearned} of ${techItems.length} learned</div>
+        </a>
+        <h2 class="label">Your league</h2>
+        ${Screens.leagueCard()}
+      </main>`;
+  },
+
+  // The new home screen (?new=on): compact stats strip, then the cards (see Main.dc.html / DarkHome.dc.html).
+  // No gems or quests yet: they do not exist in the app.
+  newHome(cards, techItems, techLearned) {
+    const flame = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="#F97316"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>`;
+    const bolt = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="#F59E0B" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>`;
+    const streak = typeof Streak === "undefined" ? 0 : Streak.current();
+    const r = Points.rank();
+    const signin = typeof Account !== "undefined" && Account.enabled && Account.client && !Account.user
+      ? `<div class="nh-signin-row"><a class="pill primary nh-signin" href="#/account">Sign in</a></div>` : "";
+    const techSets = techItems.length;
+    return `
+      <header class="nh-strip" aria-label="Your stats">
+        <span class="nh-stat nh-streak${typeof Streak !== "undefined" && Streak.doneToday() ? " is-on" : ""}" title="Days in a row">${flame}<b>${streak}</b><span class="nh-unit">${streak === 1 ? "day" : "days"}</span></span>
+        <span class="nh-stat nh-points" title="Points this week">${bolt}<b>${Points.weekly()}</b><span class="nh-unit">this week</span></span>
+        <a class="nh-league" href="#/leaderboard">${esc(r.name)} league</a>
+      </header>
+      <main class="wrap nh-main">
+        ${signin}
+        ${Screens.dueCard()}
+        ${typeof Classes !== "undefined" ? Classes.homeCard() : ""}
+        <h2 class="label">Your texts</h2>
+        <div class="text-grid">${cards}</div>
+        <h2 class="label">Across all texts</h2>
+        <a class="tech-card" data-text="techniques" href="#/techniques">
+          <div class="tech-icon">${TEXT_ICONS.techniques}</div>
+          <div class="tech-name">Techniques</div>
+          <div class="tech-tag">${techLearned} / ${techSets} learned</div>
+          ${progressBar(techLearned, techSets)}
         </a>
         <h2 class="label">Your league</h2>
         ${Screens.leagueCard()}
@@ -269,6 +315,11 @@ const Screens = {
         </div>
       </header>
       <main class="wrap">
+        ${typeof Look !== "undefined" && Look.isHome ? `
+        <section class="me-crest" aria-label="GCA Revise">
+          <img class="me-crest-img" src="img/crest.png" alt="School crest">
+          <div><div class="me-crest-name">GCA Revise</div><div class="me-crest-sub">Lifetime points: <b>${Points.lifetime()}</b></div></div>
+        </section>` : ""}
         ${account}
         ${teacher}
         <section class="card backup-card">

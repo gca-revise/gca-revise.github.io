@@ -1,6 +1,7 @@
 // Phase D: the five text worlds, behind ?new=on (.new-home).
 // Each world has a picture header, an opening animation + sound (once per visit, respecting
 // Sound and Reduce motion), and a winding trail of stepping stones for its sets.
+const HEADER_H = 190;
 const Worlds = {
   OFFSETS: [-56, -24, 16, 48, 22, -26, -54, -14, 32, 52, 14, -28, -50, -10, 34],
   _played: null,
@@ -73,10 +74,142 @@ const Worlds = {
       </section>`;
   },
 
+
+  // ---- Real artwork (web/worlds/<id>.html, copied from the mockups by extract_world_art.py).
+  // A world listed in ART is drawn from that file; the old simple drawings below are used for the rest.
+  ART: new Set(["macbeth", "jekyll-hyde", "inspector", "frankenstein", "power-conflict"]),
+  _artCache: {},
+
+  isArt(id) {
+    return this.ART.has(id);
+  },
+
+  fetchArt(id) {
+    if (!this._artCache[id]) {
+      this._artCache[id] = fetch(`worlds/${id}.html`)
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error("world art " + r.status))));
+    }
+    return this._artCache[id];
+  },
+
+  // The stepping stones, laid out like the mockup (side-to-side steps from the mockup, one stone per set).
+  artTrail(textId, offsets, icons) {
+    const sets = Data.setsFor(textId);
+    const activeIdx = sets.findIndex((s) => !Screens.setStatus(s).complete);
+    let n = 0;
+    return sets.map((s, i) => {
+      const st = Screens.setStatus(s);
+      const isDone = st.complete;
+      const isCurrent = i === activeIdx || (activeIdx === -1 && i === sets.length - 1);
+      const showStart = i === activeIdx;
+      const off = offsets[n % offsets.length];
+      n++;
+      const cls = isDone ? "is-done" : isCurrent ? "is-current" : "is-future";
+      const icon = isDone ? icons.done : isCurrent ? icons.play : icons.lock;
+      const state = isDone ? "complete" : isCurrent ? "next" : "upcoming";
+      return `
+        <div class="ws-step${i === 2 ? " is-slot" : ""}" style="margin-left:${off}px">
+          ${showStart && i >= 2 ? `<div class="ws-start bob" aria-hidden="true">START</div>` : ""}
+          <a class="ws-stone ${cls}" href="#/text/${esc(textId)}/set/${esc(s.id)}" aria-label="${esc(s.name)} (${state})">
+            <span class="ws-disc">${icon || ""}</span>
+            <span class="ws-text">${showStart && i < 2 ? `<span class="ws-start is-inline bob" aria-hidden="true">START</span>` : ""}<span class="ws-label">${esc(s.name)}</span>${isCurrent && s.blurb ? `<span class="ws-sub">${esc(s.blurb)}</span>` : ""}</span>
+          </a>
+        </div>${i === 2 ? `<div class="ws-chest-gap"></div>` : ""}`;
+    }).join("");
+  },
+
+  // Put the copied scene together, then spread the objects out along however many stones this text has.
+  buildArt(host, id, frag) {
+    const tpl = document.createElement("template");
+    tpl.innerHTML = frag;
+    const wa = tpl.content.querySelector(".wa");
+    if (!wa) return;
+    const src = (name) => wa.querySelector(".wa-" + name + "-src");
+    const icons = {};
+    wa.querySelectorAll(".wa-icons-src template").forEach((t) => { icons[t.dataset.icon] = t.innerHTML; });
+    const offsets = (wa.dataset.offsets || "40").split(",").map(Number);
+    host.setAttribute("style", wa.getAttribute("style") || "");
+    host.classList.add("is-built");
+    const style = wa.querySelector("style");
+    const bg = src("ground");
+    host.innerHTML = `
+      <div class="ws-frame">
+        <div class="ws-stage">
+          <div class="ws-defs" aria-hidden="true">${wa.querySelector(".wa-defs").innerHTML}</div>
+          ${src("head").innerHTML}
+          <div class="ws-ground">
+            <div class="ws-art" aria-hidden="true"></div>
+            <div class="ws-lamps" aria-hidden="true">${src("lamps").innerHTML}</div>
+            <div class="ws-trail">${this.artTrail(id, offsets, icons)}</div>
+            <div class="ws-objects" aria-hidden="true">${src("objects").innerHTML}</div>
+          </div>
+          <div class="ws-weather" aria-hidden="true">${src("weather").innerHTML}</div>
+        </div>
+      </div>
+      ${this.practiseMore(id)}`;
+    if (style) host.appendChild(style);
+    // Lay the scene out: the mockup's trail is 560 px tall; stretch the positions to fit this text's trail.
+    const stage = host.querySelector(".ws-stage");
+    const ground = host.querySelector(".ws-ground");
+    const trail = host.querySelector(".ws-trail");
+    const ref = Number(wa.dataset.refTrail) || 560;
+    const k = Math.max(1, (trail.offsetHeight + 18) / ref);
+    const groundH = Math.round(654 * k);
+    ground.style.height = groundH + "px";
+    ground.querySelectorAll("[data-y]").forEach((el) => {
+      el.style.top = Math.round(Number(el.dataset.y) * k) + "px";
+    });
+    const art = host.querySelector(".ws-art");
+    const tiles = Math.ceil(groundH / 654);
+    const bgSvg = bg ? bg.innerHTML : "";
+    let html = "";
+    for (let t = 0; t < tiles; t++) {
+      // The first picture is the real one; the extra ones (for longer trails) are the same picture
+      // flipped, so the join cannot be seen. Their one-off animation classes are dropped.
+      const tile = t === 0 ? bgSvg : bgSvg.replace(/\sclass="[^"]*"/g, "");
+      html += `<div class="ws-tile${t % 2 ? " is-flip" : ""}" style="top:${t * 654}px">${tile}</div>`;
+    }
+    art.innerHTML = html;
+    stage.style.setProperty("--wa-h", HEADER_H + groundH + "px");
+    this.fit(host);
+  },
+
+  // Phone screens are not all 390 px wide: scale the whole scene to fit (up to a sensible size).
+  fit(host) {
+    const frame = host && host.querySelector(".ws-frame");
+    const stage = host && host.querySelector(".ws-stage");
+    if (!frame || !stage) return;
+    const w = Math.min(Math.max(window.innerWidth || 390, 320), 480);
+    const z = w / 390;
+    stage.style.zoom = z;
+    frame.style.width = Math.round(390 * z) + "px";
+  },
+
+  loadArt(id) {
+    const host = document.querySelector(`.world-art[data-text="${id}"]`);
+    if (!host) return;
+    this.fetchArt(id)
+      .then((frag) => {
+        const h = document.querySelector(`.world-art[data-text="${id}"]`);
+        if (h && !h.classList.contains("is-built")) this.buildArt(h, id, frag);
+      })
+      .catch(() => {
+        const h = document.querySelector(`.world-art[data-text="${id}"]`);
+        if (h) h.innerHTML = `<p class="wrap">This world could not load. Go back and try again.</p>`;
+      });
+  },
+
+  renderArt(id) {
+    setTimeout(() => this.loadArt(id), 0);
+    setTimeout(() => this.playIntro(id), 120);
+    return `<div class="world world-art w-${esc(id)}" data-text="${esc(id)}"></div>`;
+  },
+
   render(id) {
     const t = Data.text(id);
     const def = this.DEFS[id];
     if (!t || !def) return "";
+    if (this.isArt(id)) return this.renderArt(id);
     const reduce = this.reduced();
     setTimeout(() => this.playIntro(id), 120);
     return `
@@ -173,3 +306,5 @@ const Worlds = {
     },
   },
 };
+
+window.addEventListener("resize", () => Worlds.fit(document.querySelector(".world-art.is-built")));

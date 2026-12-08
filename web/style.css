@@ -2156,3 +2156,123 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-home .world.is-still .w-flare,
 .reduce-motion .w-flare { animation: none; opacity: .25; }
 @media (prefers-reduced-motion: reduce) { .new-home .w-flare { animation: none; opacity: .25; } }
+
+/* Redesign F1: the new look uses Fredoka (chunky headings) and Nunito (everything else), as in the mockups.
+   Both files are stored in web/fonts/ (no outside links). Both are open-source (SIL Open Font License),
+   variable versions, Latin letters only; their licences sit beside them. */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonts/fredoka-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+}
+.new-look { --nl-font: 'Nunito', 'Figtree', system-ui, sans-serif; --nl-display: 'Fredoka', 'Bricolage Grotesque', system-ui, sans-serif; }
+.new-look body,
+.new-look button,
+.new-look input,
+.new-look textarea,
+.new-look select,
+.new-look *:not(svg *) { font-family: var(--nl-font); }
+.new-look h1, .new-look h2, .new-look h3,
+.new-look .badge, .new-look .tc-name, .new-look .tech-name, .new-look .q-text, .new-look .fb-word,
+.new-look .tile-num, .new-look .side-big, .new-look .side-num, .new-look .mc-banner-text,
+.new-look .md-flag, .new-look .q-quote, .new-look .level h3, .new-look .celebrate-banner,
+.new-look .set-name, .new-look .points-num, .new-look .league-name, .new-look .wrong-title,
+.new-look .g-bar-name strong, .new-look .g-stat-num, .new-look .g-question,
+.new-look .nl-tray-head, .new-look .nl-score-big, .new-look .w-title-wrap h1 { font-family: var(--nl-display); }
+
+/* Redesign F2+: the real world scenes (web/worlds/<id>.html, copied from the mockups by extract_world_art.py).
+   The scene is drawn 390 px wide, as in the mockups, and scaled to the screen by worlds.js.
+   The same in light and dark mode. Stones are drawn by the app (one per set). */
+.new-home .world-art { min-height: 100vh; background: var(--wa-frame, #14121F); color: #F1F5F9; }
+.world-art .ws-frame { margin: 0 auto; overflow: hidden; }
+.world-art .ws-stage { position: relative; width: 390px; overflow: hidden; background: var(--wa-frame); color: #F1F5F9; font-family: var(--nl-font, 'Nunito', system-ui, sans-serif); }
+.world-art .ws-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.world-art .ws-ground { position: relative; z-index: 0; background: var(--wa-ground); padding: 18px 24px 0; overflow: hidden; }
+.world-art .ws-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.world-art .ws-tile { position: absolute; left: 0; width: 390px; height: 654px; }
+.world-art .ws-tile.is-flip { transform: scaleY(-1); }
+.world-art .ws-tile svg { display: block; }
+.world-art .ws-lamps, .world-art .ws-objects { position: absolute; inset: 0; pointer-events: none; }
+.world-art .ws-trail { position: relative; display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px; }
+.world-art .ws-step { position: relative; display: flex; align-items: center; }
+.world-art .ws-step.is-slot { margin-top: 26px; }
+/* The mockup has a treasure-chest slot here (not built yet); keeping its space keeps the stones on the drawn path. */
+.world-art .ws-chest-gap { height: 52px; }
+.world-art .ws-stone { display: flex; align-items: center; gap: 12px; color: #F1F5F9; text-decoration: none; }
+.world-art .ws-stone:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 6px; border-radius: 16px; }
+.world-art .ws-disc {
+  width: 60px; height: 60px; flex: none; border-radius: 50%;
+  background: var(--wa-done); border-bottom: 5px solid var(--wa-done-edge);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .08s;
+}
+.world-art .ws-stone:active .ws-disc { transform: translateY(3px); }
+.world-art .ws-stone.is-current .ws-disc {
+  width: 66px; height: 66px; background: var(--wa-cur); border-bottom: 6px solid var(--wa-cur-edge);
+  box-shadow: var(--wa-cur-glow);
+}
+.world-art .ws-stone.is-future { opacity: var(--wa-lock-opacity, .55); }
+.world-art .ws-stone.is-future .ws-disc { background: var(--wa-lock); border-bottom: 5px solid var(--wa-lock-edge); }
+.world-art .ws-text { display: flex; flex-direction: column; gap: 2px; max-width: 150px; }
+.world-art .ws-label { font-weight: 800; font-size: 14px; line-height: 1.25; }
+.world-art .ws-stone.is-current .ws-label { font-size: 15px; color: var(--wa-cur-name); }
+.world-art .ws-sub { font-size: 12px; color: var(--wa-sub); font-weight: 700; line-height: 1.25; }
+.world-art .ws-start {
+  position: absolute; left: -8px; top: -34px; z-index: 2;
+  background: #FFFFFF; color: var(--wa-start); font-weight: 800; font-size: 13px;
+  border-radius: 10px; padding: 4px 10px; border-bottom: 3px solid #CBD5E1;
+}
+.world-art .ws-start.is-inline { position: static; align-self: flex-start; margin-bottom: 3px; padding: 2px 8px; }
+.world-art .ws-weather { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.world-art .w-more { max-width: 480px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+/* Reduce motion (follows the device unless Settings says otherwise): no sliding or bouncing, no lightning
+   flash (the sky dims gently instead), no moving gun-flashes; rain and snow stay, but stand still. */
+@keyframes ws-gentle { 0%, 100% { opacity: 0; } 50% { opacity: .18; } }
+.reduce-motion .world-art .bob,
+.reduce-motion .world-art .bolt,
+.reduce-motion .world-art .ws-disc { animation: none; }
+.reduce-motion .world-art .bolt { opacity: .35; }
+.reduce-motion .world-art .strikeA,
+.reduce-motion .world-art .strikeB { animation: ws-gentle 3s ease-in-out both; }
+.reduce-motion .world-art .drop,
+.reduce-motion .world-art .flake { animation-play-state: paused; }
+
+/* Redesign F3: new home screen (Main.dc.html / DarkHome.dc.html): stats strip, sleek rows. The crest lives in the Me tab. */
+.new-home .home-head { display: none; }
+.new-home .nh-strip {
+  display: flex; align-items: center; gap: 16px; padding: 14px 20px;
+  background: var(--nl-page); border-bottom: 2px solid var(--nl-edge); position: sticky; top: 0; z-index: 5;
+}
+.new-home .nh-stat { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 18px; color: var(--nl-fire); }
+.new-home .nh-points { color: #B45309; }
+.new-home.theme-dark .nh-points { color: #FBBF24; }
+.new-home .nh-stat b { font-family: var(--nl-display); font-weight: 700; }
+.new-home .nh-unit { font-size: 12px; font-weight: 700; color: var(--nl-muted); }
+.new-home .nh-streak:not(.is-on) svg { opacity: .45; }
+.new-home .nh-league {
+  margin-left: auto; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 14px;
+  background: #EDE9FE; color: #6D28D9;
+}
+.new-home.theme-dark .nh-league { background: #2E2160; color: #C4B5FD; }
+.new-home .nh-main { padding-top: 16px; }
+.new-home .nh-signin-row { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+.new-home .nh-signin { flex: none; width: auto; padding-left: 22px; padding-right: 22px; }
+.new-home .tech-card .tech-tag { color: var(--nl-muted); }
+.new-home .text-card { padding: 12px 16px; row-gap: 8px; grid-template-areas: "badge name tag" "badge bar bar"; grid-template-columns: 48px 1fr auto; }
+.new-home .tech-card { grid-template-areas: "icon name tag" "icon bar bar"; }
+.new-home .text-card .tc-tag, .new-home .tech-card .tech-tag { font-weight: 800; text-align: right; }
+.new-home .text-card .bar, .new-home .tech-card .bar { height: 14px; }
+.new-home .me-crest { display: flex; align-items: center; gap: 16px; margin: 4px 0 18px; }
+.new-home .me-crest-img { width: 64px; height: auto; }
+.new-home .me-crest-name { font-family: var(--nl-display); font-weight: 700; font-size: 26px; color: var(--nl-ink); }
+.new-home .me-crest-sub { color: var(--nl-muted); font-weight: 700; font-size: 14px; }
