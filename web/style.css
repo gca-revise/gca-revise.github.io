@@ -2381,3 +2381,49 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .tile-form .check-btn:disabled { opacity: .45; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .tile-word:active { transform: none; } }
 .reduce-motion .tile-word:active { transform: none; }
+
+/* ---------- Laptop layout, stage 1 (10 Dec): side panel + home (mockups/laptop/Main.dc.html) ---------- */
+.nl-brand, .nh-welcome { display: none; }
+@media (min-width: 1024px) {
+  .new-home body:has(.nl-tabbar) { padding-bottom: 0; padding-left: 260px; }
+  .new-home .nl-tabbar {
+    top: 0; right: auto; width: 260px; box-sizing: border-box;
+    flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 6px;
+    border-top: 0; border-right: 2px solid var(--nl-edge);
+    padding: 28px 20px; overflow-y: auto;
+  }
+  .new-home .nl-brand {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    padding-bottom: 20px; margin-bottom: 14px; border-bottom: 2px solid var(--nl-edge);
+    font-family: var(--nl-display); font-weight: 700; font-size: 26px; color: var(--nl-ink);
+  }
+  .new-home .nl-brand img { width: 104px; height: 128px; object-fit: contain; }
+  .new-home .nl-tab { flex-direction: row; gap: 12px; font-size: 17px; padding: 10px 14px; }
+  .new-home .nl-tab.is-active { padding: 10px 14px; }
+  .new-home .nl-tab-badge { position: static; margin-left: auto; }
+
+  /* A text's world uses the whole screen. */
+  .new-home.on-world body:has(.nl-tabbar) { padding-left: 0; }
+  .new-home.on-world .nl-tabbar { display: none; }
+
+  /* Home */
+  .new-home .nh-welcome, .new-home .nh-strip, .new-home .nh-main { max-width: 1160px; margin-left: auto; margin-right: auto; box-sizing: border-box; width: 100%; }
+  .new-home .nh-welcome { display: block; padding: 40px 48px 0; }
+  .new-home .nh-welcome h1 { font-size: 36px; font-weight: 600; color: var(--nl-ink); }
+  .new-home .nh-welcome p { margin-top: 4px; font-size: 17px; font-weight: 700; color: var(--nl-muted); }
+  .new-home .nh-strip {
+    position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+    padding: 24px 48px 0; background: transparent; border-bottom: 0;
+  }
+  .new-home .nh-stat, .new-home .nh-league {
+    margin: 0; box-sizing: border-box; background: var(--nl-tile); border: 2px solid var(--nl-edge); border-bottom-width: 5px;
+    border-radius: 18px; padding: 16px 20px; gap: 14px; font-size: 28px; line-height: 1.1;
+  }
+  .new-home .nh-stat svg { width: 36px; height: 36px; flex: none; }
+  .new-home .nh-stat { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; }
+  .new-home .nh-stat .nh-unit { margin-top: 6px; }
+  .new-home .nh-unit { font-size: 14px; }
+  .new-home .nh-league { display: flex; align-items: center; font-family: var(--nl-display); font-size: 28px; border-radius: 18px; }
+  .new-home .nh-main { padding: 24px 48px 40px; }
+  .new-home .nh-main .text-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

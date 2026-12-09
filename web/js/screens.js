@@ -50,7 +50,8 @@ const Screens = {
       { id: "league", href: "#/leaderboard", label: "League", icon: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>` },
       { id: "me", href: "#/settings", label: "Me", icon: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>` },
     ];
-    return `<nav class="nl-tabbar" aria-label="Main navigation">${tabs.map((t) => {
+    const brand = `<a class="nl-brand" href="#/" aria-label="GCA Revise home"><img src="img/crest.png" alt="" width="104" height="128"><span>GCA Revise</span></a>`;
+    return `<nav class="nl-tabbar" aria-label="Main navigation">${brand}${tabs.map((t) => {
       const isOn = active === t.id;
       const badge = t.badge ? `<span class="nl-tab-badge" aria-label="${t.badge} due">${t.badge}</span>` : "";
       return `<a class="nl-tab${isOn ? " is-active" : ""}" href="${t.href}"${isOn ? ` aria-current="page"` : ""}>${t.icon}<span>${t.label}</span>${badge}</a>`;
@@ -241,6 +242,7 @@ const Screens = {
       ? `<div class="nh-signin-row"><a class="pill primary nh-signin" href="#/account">Sign in</a></div>` : "";
     const techSets = techItems.length;
     return `
+      <div class="nh-welcome"><h1>Welcome back</h1><p>Pick up where you left off.</p></div>
       <header class="nh-strip" aria-label="Your stats">
         <span class="nh-stat nh-streak${typeof Streak !== "undefined" && Streak.doneToday() ? " is-on" : ""}" title="Days in a row">${flame}<b>${streak}</b><span class="nh-unit">${streak === 1 ? "day" : "days"}</span></span>
         <span class="nh-stat nh-points" title="Points this week">${bolt}<b>${Points.weekly()}</b><span class="nh-unit">this week</span></span>
