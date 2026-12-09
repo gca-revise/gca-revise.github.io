@@ -75,6 +75,121 @@ const Worlds = {
   },
 
 
+
+  // ---- Laptop scenes (screens 1024 px wide and up): web/worlds/wide-<id>.html, made by extract_wide_worlds.py
+  // from the approved laptop mockups. The scene is 1180 px wide beside the 260 px side panel and is
+  // scaled to fit the screen; the trail runs in three rows and each set gets a stone at the mockup's spots.
+  isWide() {
+    return typeof Look !== "undefined" && Look.isHome && (window.innerWidth || 0) >= 1024;
+  },
+  _wideCache: {},
+  fetchWide(id) {
+    if (!this._wideCache[id]) {
+      this._wideCache[id] = fetch(`worlds/wide-${id}.html`)
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error("wide world " + r.status))));
+    }
+    return this._wideCache[id];
+  },
+  renderWide(id) {
+    this._wideShown = true;
+    setTimeout(() => this.loadWide(id), 0);
+    setTimeout(() => this.playIntro(id), 120);
+    return `<div class="world world-wide w-${esc(id)}" data-text="${esc(id)}"></div>`;
+  },
+  loadWide(id) {
+    const find = () => document.querySelector(`.world-wide[data-text="${id}"]`);
+    if (!find()) return;
+    this.fetchWide(id)
+      .then((frag) => {
+        const h = find();
+        if (h && !h.classList.contains("is-built")) this.buildWide(h, id, frag);
+      })
+      .catch(() => {
+        const h = find();
+        if (h) h.innerHTML = `<p class="wrap">This world could not load. Go back and try again.</p>`;
+      });
+  },
+  buildWide(host, id, frag) {
+    const tpl = document.createElement("template");
+    tpl.innerHTML = frag;
+    const ww = tpl.content.querySelector(".ww");
+    if (!ww) return;
+    const src = (name) => ww.querySelector(".ww-" + name + "-src");
+    const T = (name) => { const t = ww.querySelector(".ww-t-" + name); return t ? t.innerHTML : ""; };
+    const headH = Number(ww.dataset.head), groundH = Number(ww.dataset.ground);
+    const spots = ww.dataset.pts.split(";").map((p) => p.split(",")).filter((p) => p[2] !== "chest").map((p) => [Number(p[0]), Number(p[1])]);
+    const sets = Data.setsFor(id);
+    // If the number of sets ever stops matching the drawing, use the tall phone scene instead.
+    if (spots.length !== sets.length) {
+      this._wideShown = false;
+      host.className = "world world-art w-" + id;
+      host.removeAttribute("style");
+      this.fetchArt(id).then((f) => this.buildArt(host, id, f));
+      return;
+    }
+    const activeIdx = sets.findIndex((s) => !Screens.setStatus(s).complete);
+    const nameLabel = (kind, name, blurb) => {
+      const d = document.createElement("div");
+      d.innerHTML = T(kind);
+      const el = d.firstElementChild;
+      if (!el) return "";
+      if (kind === "now_label") { el.children[0].textContent = name; el.children[1].textContent = blurb || ""; }
+      else el.textContent = name;
+      return el.outerHTML;
+    };
+    let done = 0;
+    const stones = sets.map((s, i) => {
+      const st = Screens.setStatus(s);
+      const isDone = st.complete;
+      if (isDone) done++;
+      const isCurrent = i === activeIdx || (activeIdx === -1 && i === sets.length - 1);
+      const [x, y] = spots[i];
+      const state = isDone ? "complete" : isCurrent ? "next" : "upcoming";
+      const href = `#/text/${esc(id)}/set/${esc(s.id)}`;
+      const label = esc(`${s.name} (${state})`);
+      const left = x - 95;
+      if (isCurrent) {
+        const disc = T("now").replace(/href="[^"]*"/, `href="${href}"`).replace(/aria-label="[^"]*"/, `aria-label="${label}"`);
+        return `<div class="ww-stone is-current" style="left:${left}px;top:${y - 32}px">
+          ${i === activeIdx ? `<div class="ww-start" aria-hidden="true">${T("start")}</div>` : ""}
+          <div class="ww-disc" style="margin-top:-4px">${disc}</div>
+          <div class="ww-name" style="margin-top:10px">${nameLabel("now_label", s.name, s.blurb)}</div></div>`;
+      }
+      const disc = T(isDone ? "done" : "lock");
+      return `<div class="ww-stone ${isDone ? "is-done" : "is-future"}" style="left:${left}px;top:${y - 32}px${isDone ? "" : ";opacity:.55"}">
+        <a class="ww-disc" href="${href}" aria-label="${label}">${disc}</a>
+        <div class="ww-name" style="margin-top:7px">${nameLabel("done_label", s.name)}</div></div>`;
+    }).join("");
+    host.classList.add("is-built");
+    host.style.background = ww.dataset.floor;
+    host.innerHTML = `
+      <div class="ww-band" style="background:${ww.dataset.floor}">
+        <div class="ww-frame">
+          <div class="ww-stage" style="height:${headH + groundH}px;background:${ww.dataset.floor}">
+            ${src("defs").innerHTML}
+            ${src("head").innerHTML}
+            <div class="ww-ground" style="height:${groundH}px">${src("ground").innerHTML}${stones}</div>
+            ${src("over").innerHTML}
+          </div>
+        </div>
+      </div>
+      ${this.practiseMore(id)}`;
+    const pill = host.querySelector(".ww-done");
+    if (pill) pill.textContent = `${done} of ${sets.length} sets done`;
+    const style = ww.querySelector("style");
+    if (style) host.appendChild(style);
+    host.dataset.h = headH + groundH;
+    this.fitWide(host);
+  },
+  fitWide(host) {
+    const frame = host && host.querySelector(".ww-frame");
+    const stage = host && host.querySelector(".ww-stage");
+    if (!frame || !stage) return;
+    const z = Math.min(Math.max(((document.documentElement.clientWidth || 1440) - 260) / 1180, 0.6), 1.3);
+    stage.style.zoom = z;
+    frame.style.width = Math.round(1180 * z) + "px";
+  },
+
   // ---- Real artwork (web/worlds/<id>.html, copied from the mockups by extract_world_art.py).
   // A world listed in ART is drawn from that file; the old simple drawings below are used for the rest.
   ART: new Set(["macbeth", "jekyll-hyde", "inspector", "frankenstein", "power-conflict"]),
@@ -281,6 +396,7 @@ const Worlds = {
   },
 
   renderArt(id) {
+    this._wideShown = false;
     setTimeout(() => this.loadArt(id), 0);
     setTimeout(() => this.playIntro(id), 120);
     return `<div class="world world-art w-${esc(id)}" data-text="${esc(id)}"></div>`;
@@ -290,7 +406,7 @@ const Worlds = {
     const t = Data.text(id);
     const def = this.DEFS[id];
     if (!t || !def) return "";
-    if (this.isArt(id)) return this.renderArt(id);
+    if (this.isArt(id)) return this.isWide() ? this.renderWide(id) : this.renderArt(id);
     const reduce = this.reduced();
     setTimeout(() => this.playIntro(id), 120);
     return `
@@ -388,4 +504,10 @@ const Worlds = {
   },
 };
 
-window.addEventListener("resize", () => Worlds.fit(document.querySelector(".world-art.is-built")));
+window.addEventListener("resize", () => {
+  Worlds.fit(document.querySelector(".world-art.is-built"));
+  Worlds.fitWide(document.querySelector(".world-wide.is-built"));
+  // Crossing between phone and laptop width swaps the scene.
+  const onWorld = document.querySelector(".world-art, .world-wide");
+  if (onWorld && Worlds.isWide() !== Worlds._wideShown && typeof route === "function") route();
+});

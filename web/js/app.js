@@ -205,9 +205,6 @@ function route() {
   run = null;
   if (typeof Games !== "undefined") Games.stop();
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-  // On a laptop the text worlds use the whole screen (the side panel is hidden there).
-  document.documentElement.classList.toggle("on-world",
-    parts[0] === "text" && parts.length === 2 && typeof Worlds !== "undefined" && Worlds.has(parts[1]));
   let html;
   // Signed in but not yet agreed to the privacy statement: ask first (only the statement itself can be read).
   if (typeof Privacy !== "undefined" && Privacy.mustAgree() && parts[0] !== "privacy") {

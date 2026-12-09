@@ -2402,10 +2402,6 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   .new-home .nl-tab.is-active { padding: 10px 14px; }
   .new-home .nl-tab-badge { position: static; margin-left: auto; }
 
-  /* A text's world uses the whole screen. */
-  .new-home.on-world body:has(.nl-tabbar) { padding-left: 0; }
-  .new-home.on-world .nl-tabbar { display: none; }
-
   /* Home */
   .new-home .nh-welcome, .new-home .nh-strip, .new-home .nh-main { max-width: 1160px; margin-left: auto; margin-right: auto; box-sizing: border-box; width: 100%; }
   .new-home .nh-welcome { display: block; padding: 40px 48px 0; }
@@ -2427,3 +2423,15 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   .new-home .nh-main { padding: 24px 48px 40px; }
   .new-home .nh-main .text-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Laptop worlds (stage 2): the scene sits beside the side panel, scaled to fit. */
+.world-wide .ww-band { display: flex; justify-content: center; }
+.world-wide .ww-frame { flex: none; }
+.world-wide .ww-stage { position: relative; width: 1180px; overflow: hidden; color: #F1F5F9; font-family: var(--nl-font); }
+.world-wide .ww-ground { position: relative; }
+.world-wide .ww-stone { position: absolute; width: 190px; display: flex; flex-direction: column; align-items: center; }
+.world-wide .ww-disc { display: block; color: inherit; }
+.world-wide .ww-start { position: absolute; top: -46px; left: 50%; transform: translateX(-50%); }
+.world-wide .ww-name { width: 100%; }
+.world-wide a:focus-visible { outline: 3px solid #FDE68A; outline-offset: 3px; border-radius: 50%; }
+.world-wide .w-more { max-width: 1100px; margin: 0 auto; }
