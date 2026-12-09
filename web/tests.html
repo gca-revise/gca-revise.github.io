@@ -1185,43 +1185,30 @@ showResults();
 
   // Install prompt rules
   {
-    const saveInstall = [localStorage.getItem(Install.CARD_KEY)];
-    localStorage.removeItem(Install.CARD_KEY); sessionStorage.removeItem(Install.BANNER_KEY);
+    sessionStorage.removeItem(Install.BANNER_KEY);
     const keepStandalone = Install.isStandalone, keepIOS = Install.isIOS, keepDeferred = Install.deferred;
     Install.isStandalone = () => false; Install.isIOS = () => false; Install.deferred = null;
-    check("install prompt: nothing shown when the browser has not offered an install", Install.mode() === "" && Install.cardHtml() === "");
+    check("install prompt: with no browser offer, the Me card still shows a menu how-to and no banner",
+      Install.mode() === "menu" && Install.cardHtml().includes("Add to Home screen") && !Install.bannerWanted());
     Install.deferred = {};
-    check("install prompt: Install button shown when the browser offers it", Install.mode() === "prompt" && Install.cardHtml().includes("data-install-now"));
-    Install.isStandalone = () => true;
-    check("install prompt: hidden inside the installed app", Install.mode() === "" && Install.cardHtml() === "");
-    Install.isStandalone = () => false;
-    localStorage.setItem(Install.CARD_KEY, "installed");
-    check("install prompt: hidden once installed", Install.mode() === "");
-    localStorage.setItem(Install.CARD_KEY, "never");
-    check("install prompt: hidden after Don't show again", Install.mode() === "");
-    localStorage.removeItem(Install.CARD_KEY);
-    Install.deferred = null; Install.isIOS = () => true;
-    check("install prompt: iPhone gets the how-to card, with no Install button and no banner",
-      Install.mode() === "ios" && Install.cardHtml().includes("Add to Home Screen") && !Install.cardHtml().includes("data-install-now") && !Install.bannerWanted());
-    localStorage.setItem(Install.CARD_KEY, "never");
-    check("install prompt: iPhone card goes away after Don't show again", Install.cardHtml() === "");
-    // Banner: every visit until installed; Not now lasts one visit only
-    localStorage.removeItem(Install.CARD_KEY); sessionStorage.removeItem(Install.BANNER_KEY);
-    Install.isStandalone = () => false; Install.deferred = {};
-    check("install banner: shown on a fresh visit", Install.bannerWanted());
-    localStorage.setItem(Install.CARD_KEY, "never");
-    check("install banner: still shown after the card's Don't show again", Install.bannerWanted());
+    check("install prompt: Install button and banner shown when the browser offers it",
+      Install.mode() === "prompt" && Install.cardHtml().includes("data-install-now") && Install.bannerWanted());
     Install.hideForThisVisit();
-    check("install banner: Not now hides it for this visit", !Install.bannerWanted());
+    check("install prompt: Not now hides the banner for this visit only, the Me card stays",
+      !Install.bannerWanted() && Install.cardHtml().includes("data-install-now"));
     sessionStorage.removeItem(Install.BANNER_KEY);
-    check("install banner: comes back on the next visit", Install.bannerWanted());
-    localStorage.setItem(Install.CARD_KEY, "installed");
-    check("install banner: gone once installed", !Install.bannerWanted());
-    sessionStorage.removeItem(Install.BANNER_KEY);
+    check("install prompt: the banner comes back on the next visit", Install.bannerWanted());
+    Install.isStandalone = () => true;
+    check("install prompt: nothing shown inside the installed app", Install.mode() === "" && Install.cardHtml() === "" && !Install.bannerWanted());
+    Install.isStandalone = () => false;
+    localStorage.setItem("gca-install-card", "installed");
+    check("install prompt: a note saved by an older version cannot hide the prompts", Install.mode() === "prompt" && Install.bannerWanted());
+    localStorage.removeItem("gca-install-card");
+    Install.deferred = null; Install.isIOS = () => true;
+    check("install prompt: iPhone gets the Share how-to, no Install button and no banner",
+      Install.mode() === "ios" && Install.cardHtml().includes("Share") && !Install.cardHtml().includes("data-install-now") && !Install.bannerWanted());
     Install.isStandalone = keepStandalone; Install.isIOS = keepIOS; Install.deferred = keepDeferred;
-    for (const [k, v] of [[Install.CARD_KEY, saveInstall[0]]]) {
-      if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
-    }
+    sessionStorage.removeItem(Install.BANNER_KEY);
   }
 
   if (location.protocol.startsWith("http")) {

@@ -3,23 +3,22 @@
 // Rules:
 //  - Never shown inside the installed app (the page can tell: display-mode "standalone").
 //  - Chrome / Edge / Android only offer the install signal when the app is NOT installed, so the
-//    button simply never appears for someone who already has it.
-//  - iPhone / iPad Safari gives no signal at all, so there we only show a quiet how-to card on the
-//    Me screen (no banner), which the student can switch off for good.
+//    button simply never appears for someone who already has it (and returns if they uninstall).
+//  - iPhone / iPad Safari gives no signal at all, so there we show a how-to on the Me screen only.
+//  - The Me-screen card is always there (outside the installed app): an Install button where the browser
+//    offers it, otherwise a short how-to for the browser menu or Safari's Share button.
 //  - The banner on the home screen shows every time the site opens until the app is installed;
-//    "Not now" hides it for that visit only. "Don't show again" hides the Me-screen card only.
-//  - Installing is remembered on this device. Only flags are stored (no student information).
+//    "Not now" hides it for that visit only.
+//  - Nothing about installing is stored on the device except that one-visit flag.
 const Install = {
-  CARD_KEY: "gca-install-card",     // "never" or "installed"
   BANNER_KEY: "gca-install-banner", // set for this visit only (sessionStorage) when the student taps Not now
   deferred: null,                   // the browser's "can install" signal, held back until a tap
 
   hiddenThisVisit() { try { return !!sessionStorage.getItem(this.BANNER_KEY); } catch (e) { return false; } },
   hideForThisVisit() { try { sessionStorage.setItem(this.BANNER_KEY, "1"); } catch (e) { /* private mode */ } },
 
-  get(key) { try { return localStorage.getItem(key) || ""; } catch (e) { return ""; } },
-  set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } },
-
+  // Only "running inside the installed app" counts as installed. Nothing is remembered on the device,
+  // so uninstalling the app brings the prompts back (the browser stops offering install while it is installed).
   isStandalone() {
     return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
       || window.navigator.standalone === true;
@@ -28,14 +27,14 @@ const Install = {
     const ua = navigator.userAgent || "";
     return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   },
-  installed() { return this.isStandalone() || this.get(this.CARD_KEY) === "installed"; },
+  installed() { return this.isStandalone(); },
 
-  // "prompt" = one tap installs; "ios" = show the how-to; "" = show nothing.
+  // "prompt" = one tap installs; "ios" = Share-button how-to; "menu" = browser menu how-to; "" = inside the app.
   mode() {
-    if (this.installed() || this.get(this.CARD_KEY) === "never") return "";
+    if (this.installed()) return "";
     if (this.deferred) return "prompt";
     if (this.isIOS()) return "ios";
-    return "";
+    return "menu";
   },
 
   // The card on the Me screen.
@@ -44,10 +43,10 @@ const Install = {
     if (!mode) return "";
     const body = mode === "prompt"
       ? `<p>Install GCA Revise on this device. It opens like any other app, with no browser bars, and works even with a weak signal.</p>
-         <div class="pills"><button type="button" class="pill primary" data-install-now>Install GCA Revise</button>
-         <button type="button" class="pill" data-install-never>Don't show again</button></div>`
-      : `<p>Add GCA Revise to your Home Screen so it opens like an app. In Safari, tap the <strong>Share</strong> button (the square with an arrow), then <strong>Add to Home Screen</strong>.</p>
-         <div class="pills"><button type="button" class="pill" data-install-never>Don't show again</button></div>`;
+         <div class="pills"><button type="button" class="pill primary" data-install-now>Install GCA Revise</button></div>`
+      : mode === "ios"
+      ? `<p>Add GCA Revise to your Home Screen so it opens like an app. In Safari, tap the <strong>Share</strong> button (the square with an arrow), then <strong>Add to Home Screen</strong>.</p>`
+      : `<p>Put GCA Revise on your device so it opens like an app. In your browser, open the menu (the three dots), then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>. If you don't see either, you may already have it installed.</p>`;
     return `<section class="card backup-card" data-install-card><h2>Get the app</h2>${body}</section>`;
   },
 
@@ -78,8 +77,7 @@ const Install = {
     this.deferred = null;
     try {
       event.prompt();
-      const choice = await event.userChoice;
-      if (choice && choice.outcome === "accepted") this.set(this.CARD_KEY, "installed");
+      await event.userChoice;
     } catch (e) { /* the browser refused; nothing to do */ }
     this.refresh();
   },
@@ -98,17 +96,13 @@ const Install = {
       if (["", "#", "#/"].includes(location.hash) && typeof route === "function") route();
     });
     window.addEventListener("appinstalled", () => {
-      this.set(this.CARD_KEY, "installed");
       this.deferred = null;
       this.refresh();
     });
+    try { localStorage.removeItem("gca-install-card"); } catch (e) { /* an older version saved "installed" here; it is no longer used */ }
     document.addEventListener("click", (event) => {
       if (event.target.closest("[data-install-now]")) this.install();
       else if (event.target.closest("[data-install-not-now]")) { this.hideForThisVisit(); this.refresh(); }
-      else if (event.target.closest("[data-install-never]")) {
-        this.set(this.CARD_KEY, "never"); // hides the Me-screen card only; the banner keeps coming until installed
-        this.refresh();
-      }
     });
   },
 };
