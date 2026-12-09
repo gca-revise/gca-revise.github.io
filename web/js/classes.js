@@ -171,20 +171,22 @@ const Classes = {
       tabs.innerHTML = hasLeague ? t("league", "League") + t("class", "Class") : "";
     }
     if (hasLeague && this.boardTab === "league") { this.fillLeague(box); return; }
+    // No league yet: show the whole Chain to browse, under whatever else applies.
+    const chain = `<h2 class="league-browse-head">The Great Chain of Being</h2><p class="points-label">Climb leagues as you progress. Each Monday the top of your group climbs a link and the bottom drops a link.${this.signedIn() ? " Leagues is not activated for your class yet." : ""}</p>${this.chainHtml(1, true)}`;
     if (!this.signedIn()) {
-      box.innerHTML = `<p>Sign in to see your class leaderboard.</p><div class="pills"><a class="pill primary" href="#/account">Sign in</a></div>`;
+      box.innerHTML = `<p>Sign in to see your class leaderboard.</p><div class="pills"><a class="pill primary" href="#/account">Sign in</a></div>${chain}`;
       return;
     }
     const b = this.withLocalPoints(this.myBoard());
     if (!b) {
-      box.innerHTML = this.mine ? `<p>You're not in a class leaderboard yet. Ask your teacher.</p>` : `<p class="lb-note">Loading...</p>`;
+      box.innerHTML = chain + (this.mine ? `<p>You're not in a class leaderboard yet. Ask your teacher.</p>` : `<p class="lb-note">Loading...</p>`);
       return;
     }
     box.innerHTML = `
       <h2>${esc(b.name)}</h2>
       <p class="points-label">You're <b>${this.ordinal(b.me + 1)}</b> of ${b.rows.length}. ${this.chase(b)}</p>
       <ol class="lb-list">${b.rows.map((r, i) => this.rowHtml(r, i)).join("")}</ol>
-      <p class="lb-note">Only your class can see this board, and only first names are shown.</p>`;
+      <p class="lb-note">Only your class can see this board, and only first names are shown.</p>${chain}`;
   },
 
   rowHtml(r, i, pointsShown = r.points, extra = "") {
@@ -361,13 +363,13 @@ const Classes = {
     return this.CHAIN_WINDOW / 2 - ((Points.CHAIN.length - n) * 100 + 68);
   },
 
-  chainHtml(current) {
+  chainHtml(current, browse = false) {
     const top = Points.CHAIN.length;
     const rows = [];
     for (let n = top; n >= 1; n--) {
       const [group, colour] = Points.chainGroup(n);
       rows.push(`
-        <li class="gc-row${n === current ? " me" : ""}${n > current ? " above" : ""}" data-chain-link="${n}">
+        <li class="gc-row${!browse && n === current ? " me" : ""}${!browse && n > current ? " above" : ""}" data-chain-link="${n}">
           <span class="gc-joint">${n < top ? `<span class="gc-ring"></span><span class="gc-bar"></span>` : ""}</span>
           <span class="gc-item">
             <span class="gc-badge-box"><img class="gc-badge" src="${Points.badgeSrc(n)}" alt="" width="60" height="60"></span>
@@ -376,10 +378,12 @@ const Classes = {
           </span>
         </li>`);
     }
-    setTimeout(() => this.chainClimb(current), 0);
+    if (!browse) setTimeout(() => this.chainClimb(current), 0);
+    else setTimeout(() => { const w = document.querySelector("[data-chain-browse]"); if (w) w.scrollTop = w.scrollHeight; }, 0);
+    const label = browse ? "The Great Chain of Being, from Rock at the bottom to God at the top." : `The Great Chain of Being, from Rock at the bottom to God at the top. You are on link ${current} of ${top}, ${esc(Points.CHAIN[current - 1])}.`;
     return `
-      <div class="gc-window" style="height:${this.CHAIN_WINDOW}px" role="img" aria-label="The Great Chain of Being, from Rock at the bottom to God at the top. You are on link ${current} of ${top}, ${esc(Points.CHAIN[current - 1])}.">
-        <div class="gc-move" style="transform:translateY(${this.chainY(current)}px)" data-chain-move>
+      <div class="gc-window${browse ? " gc-browse" : ""}" style="height:${this.CHAIN_WINDOW}px" role="img" aria-label="${label}" ${browse ? "data-chain-browse" : ""}>
+        <div class="gc-move" style="${browse ? "" : `transform:translateY(${this.chainY(current)}px)`}" data-chain-move>
           <ol class="gc-swing" aria-hidden="true">${rows.join("")}</ol>
         </div>
       </div>`;

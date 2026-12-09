@@ -2435,3 +2435,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .world-wide .ww-name { width: 100%; }
 .world-wide a:focus-visible { outline: 3px solid #FDE68A; outline-offset: 3px; border-radius: 50%; }
 .world-wide .w-more { max-width: 1100px; margin: 0 auto; }
+
+/* Browsing the whole Chain (no league yet): scroll it, starting at Rock */
+.gc-window.gc-browse { overflow-y: auto; }
+.gc-window.gc-browse::before, .gc-window.gc-browse::after { display: none; }
