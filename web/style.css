@@ -2439,3 +2439,8 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 /* Browsing the whole Chain (no league yet): scroll it, starting at Rock */
 .gc-window.gc-browse { overflow-y: auto; }
 .gc-window.gc-browse::before, .gc-window.gc-browse::after { display: none; }
+
+/* Install banner: one-off bar at the bottom of the home screen */
+#install-banner { position: fixed; left: 12px; right: 12px; bottom: 76px; z-index: 40; display: flex; align-items: center; gap: 8px; flex-direction: row; flex-wrap: wrap; padding: 10px 14px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.18); font-size: 15px; }
+#install-banner span { flex: 1 1 160px; }
+@media (min-width: 1024px) { #install-banner { left: auto; right: 24px; bottom: 24px; max-width: 420px; } }

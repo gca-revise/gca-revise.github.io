@@ -18,6 +18,7 @@
 <ul id="results"></ul>
 <script src="js/account.js"></script>
 <script src="js/privacy.js"></script>
+<script src="js/install.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/data.js"></script>
@@ -1165,6 +1166,34 @@ showResults();
     && unpacked.lessons["mac-t-ambition"].match === true && unpacked.pts.life === 25);
   check("backup: corrupted or non-GCA text returns null instead of crashing",
     (await Backup.readCode("not-a-code")) === null && (await Backup.readCode("GCA1:!!!notbase64!!!")) === null);
+
+  // Install prompt rules
+  {
+    const saveInstall = [localStorage.getItem(Install.CARD_KEY), localStorage.getItem(Install.BANNER_KEY)];
+    localStorage.removeItem(Install.CARD_KEY); localStorage.removeItem(Install.BANNER_KEY);
+    const keepStandalone = Install.isStandalone, keepIOS = Install.isIOS, keepDeferred = Install.deferred;
+    Install.isStandalone = () => false; Install.isIOS = () => false; Install.deferred = null;
+    check("install prompt: nothing shown when the browser has not offered an install", Install.mode() === "" && Install.cardHtml() === "");
+    Install.deferred = {};
+    check("install prompt: Install button shown when the browser offers it", Install.mode() === "prompt" && Install.cardHtml().includes("data-install-now"));
+    Install.isStandalone = () => true;
+    check("install prompt: hidden inside the installed app", Install.mode() === "" && Install.cardHtml() === "");
+    Install.isStandalone = () => false;
+    localStorage.setItem(Install.CARD_KEY, "installed");
+    check("install prompt: hidden once installed", Install.mode() === "");
+    localStorage.setItem(Install.CARD_KEY, "never");
+    check("install prompt: hidden after Don't show again", Install.mode() === "");
+    localStorage.removeItem(Install.CARD_KEY);
+    Install.deferred = null; Install.isIOS = () => true;
+    check("install prompt: iPhone gets the how-to card, with no Install button and no banner",
+      Install.mode() === "ios" && Install.cardHtml().includes("Add to Home Screen") && !Install.cardHtml().includes("data-install-now") && !Install.bannerWanted());
+    localStorage.setItem(Install.CARD_KEY, "never");
+    check("install prompt: iPhone card goes away after Don't show again", Install.cardHtml() === "");
+    Install.isStandalone = keepStandalone; Install.isIOS = keepIOS; Install.deferred = keepDeferred;
+    for (const [k, v] of [[Install.CARD_KEY, saveInstall[0]], [Install.BANNER_KEY, saveInstall[1]]]) {
+      if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+    }
+  }
 
   if (location.protocol.startsWith("http")) {
     const mRes = await fetch("manifest.webmanifest");
