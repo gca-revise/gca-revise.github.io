@@ -6,12 +6,16 @@
 //    button simply never appears for someone who already has it.
 //  - iPhone / iPad Safari gives no signal at all, so there we only show a quiet how-to card on the
 //    Me screen (no banner), which the student can switch off for good.
-//  - "Don't show again" and "Not now" are remembered on this device. Installing is remembered too.
-// Only a flag is stored on the device (no student information).
+//  - The banner on the home screen shows every time the site opens until the app is installed;
+//    "Not now" hides it for that visit only. "Don't show again" hides the Me-screen card only.
+//  - Installing is remembered on this device. Only flags are stored (no student information).
 const Install = {
   CARD_KEY: "gca-install-card",     // "never" or "installed"
-  BANNER_KEY: "gca-install-banner", // "done" (dismissed, or shown and acted on)
+  BANNER_KEY: "gca-install-banner", // set for this visit only (sessionStorage) when the student taps Not now
   deferred: null,                   // the browser's "can install" signal, held back until a tap
+
+  hiddenThisVisit() { try { return !!sessionStorage.getItem(this.BANNER_KEY); } catch (e) { return false; } },
+  hideForThisVisit() { try { sessionStorage.setItem(this.BANNER_KEY, "1"); } catch (e) { /* private mode */ } },
 
   get(key) { try { return localStorage.getItem(key) || ""; } catch (e) { return ""; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } },
@@ -47,9 +51,10 @@ const Install = {
     return `<section class="card backup-card" data-install-card><h2>Get the app</h2>${body}</section>`;
   },
 
-  // A one-off bar at the bottom of the home screen (not on iPhone, which cannot be prompted).
+  // A bar at the bottom of the home screen, every time the site opens until the app is installed.
+  // "Not now" hides it for this visit only. (Not on iPhone, which cannot be prompted.)
   bannerWanted() {
-    return this.mode() === "prompt" && !this.get(this.BANNER_KEY);
+    return !this.installed() && !!this.deferred && !this.hiddenThisVisit();
   },
   syncBanner(onHome) {
     const old = document.getElementById("install-banner");
@@ -69,7 +74,7 @@ const Install = {
   async install() {
     const event = this.deferred;
     if (!event) return;
-    this.set(this.BANNER_KEY, "done");
+    this.hideForThisVisit();
     this.deferred = null;
     try {
       event.prompt();
@@ -99,10 +104,9 @@ const Install = {
     });
     document.addEventListener("click", (event) => {
       if (event.target.closest("[data-install-now]")) this.install();
-      else if (event.target.closest("[data-install-not-now]")) { this.set(this.BANNER_KEY, "done"); this.refresh(); }
+      else if (event.target.closest("[data-install-not-now]")) { this.hideForThisVisit(); this.refresh(); }
       else if (event.target.closest("[data-install-never]")) {
-        this.set(this.CARD_KEY, "never");
-        this.set(this.BANNER_KEY, "done");
+        this.set(this.CARD_KEY, "never"); // hides the Me-screen card only; the banner keeps coming until installed
         this.refresh();
       }
     });

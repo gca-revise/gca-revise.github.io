@@ -1169,8 +1169,8 @@ showResults();
 
   // Install prompt rules
   {
-    const saveInstall = [localStorage.getItem(Install.CARD_KEY), localStorage.getItem(Install.BANNER_KEY)];
-    localStorage.removeItem(Install.CARD_KEY); localStorage.removeItem(Install.BANNER_KEY);
+    const saveInstall = [localStorage.getItem(Install.CARD_KEY)];
+    localStorage.removeItem(Install.CARD_KEY); sessionStorage.removeItem(Install.BANNER_KEY);
     const keepStandalone = Install.isStandalone, keepIOS = Install.isIOS, keepDeferred = Install.deferred;
     Install.isStandalone = () => false; Install.isIOS = () => false; Install.deferred = null;
     check("install prompt: nothing shown when the browser has not offered an install", Install.mode() === "" && Install.cardHtml() === "");
@@ -1189,8 +1189,21 @@ showResults();
       Install.mode() === "ios" && Install.cardHtml().includes("Add to Home Screen") && !Install.cardHtml().includes("data-install-now") && !Install.bannerWanted());
     localStorage.setItem(Install.CARD_KEY, "never");
     check("install prompt: iPhone card goes away after Don't show again", Install.cardHtml() === "");
+    // Banner: every visit until installed; Not now lasts one visit only
+    localStorage.removeItem(Install.CARD_KEY); sessionStorage.removeItem(Install.BANNER_KEY);
+    Install.isStandalone = () => false; Install.deferred = {};
+    check("install banner: shown on a fresh visit", Install.bannerWanted());
+    localStorage.setItem(Install.CARD_KEY, "never");
+    check("install banner: still shown after the card's Don't show again", Install.bannerWanted());
+    Install.hideForThisVisit();
+    check("install banner: Not now hides it for this visit", !Install.bannerWanted());
+    sessionStorage.removeItem(Install.BANNER_KEY);
+    check("install banner: comes back on the next visit", Install.bannerWanted());
+    localStorage.setItem(Install.CARD_KEY, "installed");
+    check("install banner: gone once installed", !Install.bannerWanted());
+    sessionStorage.removeItem(Install.BANNER_KEY);
     Install.isStandalone = keepStandalone; Install.isIOS = keepIOS; Install.deferred = keepDeferred;
-    for (const [k, v] of [[Install.CARD_KEY, saveInstall[0]], [Install.BANNER_KEY, saveInstall[1]]]) {
+    for (const [k, v] of [[Install.CARD_KEY, saveInstall[0]]]) {
       if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
     }
   }
