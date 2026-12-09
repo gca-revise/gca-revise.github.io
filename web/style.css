@@ -2358,3 +2358,26 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-home .me-crest-img { width: 64px; height: auto; }
 .new-home .me-crest-name { font-family: var(--nl-display); font-weight: 700; font-size: 26px; color: var(--nl-ink); }
 .new-home .me-crest-sub { color: var(--nl-muted); font-weight: 700; font-size: 14px; }
+
+/* Finish the quote, as tiles: tap the words of the ending in order (tray on top, word bank below). */
+.tile-form { gap: 14px; }
+.tile-tray {
+  display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px;
+  min-height: 84px; padding: 12px; border-radius: 18px;
+  border: 2px dashed var(--nl-edge, var(--line)); background: var(--nl-quote-bg, #fff);
+}
+.tile-tray.is-empty { align-items: center; justify-content: center; }
+.tile-placeholder { color: var(--nl-muted, var(--muted)); font-size: 15px; font-weight: 700; }
+.tile-bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 4px 0; }
+.tile-word {
+  font: 800 18px/1.1 'Nunito', 'Figtree', sans-serif; color: var(--nl-ink, var(--ink));
+  background: var(--nl-tile, #fff); border: 2px solid var(--nl-edge, var(--line)); border-bottom-width: 4px;
+  border-radius: 14px; padding: 10px 14px; min-height: 46px; cursor: pointer; touch-action: manipulation;
+}
+.tile-word:active { transform: translateY(2px); border-bottom-width: 2px; }
+.tile-placed { border-color: var(--navy); }
+.new-look .tile-placed { border-color: var(--nl-cur, #6366F1); }
+.tile-slot { background: transparent; border-style: dashed; border-bottom-width: 2px; color: transparent; cursor: default; user-select: none; }
+.tile-form .check-btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .tile-word:active { transform: none; } }
+.reduce-motion .tile-word:active { transform: none; }

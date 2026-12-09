@@ -195,6 +195,39 @@ Object.assign(Screens, {
 });
 
 Object.assign(Screens, {
+  // Finish the quote, as tiles: the words of the ending (plus a few decoys from other quotes) are shuffled;
+  // the student taps them in order. The state lives on run.tiles and is made once per question.
+  quoteTiles(run, item) {
+    if (!run.tiles || run.tiles.itemId !== item.id) {
+      const rest = item.rest.split(/\s+/).filter(Boolean);
+      const have = new Set(rest.map((w) => Engine.normalise(w)));
+      const spare = [];
+      for (const other of run.session.items) {
+        if (other.id === item.id || !other.rest) continue;
+        for (const w of other.rest.split(/\s+/)) {
+          const n = Engine.normalise(w);
+          if (n && !have.has(n) && !spare.some((s) => Engine.normalise(s) === n)) spare.push(w);
+        }
+      }
+      const decoys = Engine.shuffle(spare).slice(0, rest.length >= 6 ? 3 : 2);
+      const bank = Engine.shuffle(rest.concat(decoys).map((w, i) => ({ id: i, w })));
+      run.tiles = { itemId: item.id, bank, chosen: [] };
+    }
+    const t = run.tiles;
+    const word = (id) => t.bank.find((b) => b.id === id).w;
+    const placed = t.chosen.map((id) => `<button type="button" class="tile-word tile-placed" data-tile-remove="${id}" aria-label="Remove ${esc(word(id))}">${esc(word(id))}</button>`).join("");
+    const bank = t.bank.map((b) => t.chosen.includes(b.id)
+      ? `<span class="tile-word tile-slot" aria-hidden="true">${esc(b.w)}</span>`
+      : `<button type="button" class="tile-word" data-tile="${b.id}">${esc(b.w)}</button>`).join("");
+    return `
+      <form id="answer-form" class="answer tile-form" autocomplete="off">
+        <div class="tile-tray${t.chosen.length ? "" : " is-empty"}" aria-label="Your answer" aria-live="polite">${placed || `<span class="tile-placeholder">Tap the words below, in order</span>`}</div>
+        <div class="tile-bank" role="group" aria-label="Words to choose from">${bank}</div>
+        <p class="hint">Some words are decoys. Tap a word you have placed to take it back.</p>
+        <button type="submit" class="check-btn"${t.chosen.length ? "" : " disabled"}>Check</button>
+      </form>`;
+  },
+
   // Master it, typed: "Type the missing word" and "Finish the quote".
   quoteTypedQuestion(run) {
     const s = run.session;
@@ -216,15 +249,15 @@ Object.assign(Screens, {
               <div class="q-quote">“${Screens.quoteHtml(item.quote, run, false)}”</div>
               ${Screens.quotePill(run, item.quote)}
             </section>
-            <form id="answer-form" class="answer" autocomplete="off">
-              <label for="answer">${finish ? "Type the rest of the quote" : "Type the missing word"}</label>
+            ${finish ? Screens.quoteTiles(run, item) : `<form id="answer-form" class="answer" autocomplete="off">
+              <label for="answer">Type the missing word</label>
               <div class="answer-row">
                 <input id="answer" name="answer" type="text" placeholder="Your answer"
                   autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
                 <button type="submit" class="check-btn">Check</button>
               </div>
-              ${finish ? "" : `<p class="hint">Capital letters don't matter. Spelling does.</p>`}
-            </form>
+              <p class="hint">Capital letters don't matter. Spelling does.</p>
+            </form>`}
           </div>
           <aside class="run-side">
             <div class="side-card"><div class="side-label">${run.review ? "Answered" : "Learned"}</div><div class="side-big">${s.learnedCount()} of ${total}</div></div>
@@ -266,7 +299,7 @@ Object.assign(Screens, {
       ? `<div class="chips"><span class="chip">+1 point</span><span class="chip">Streak ${s.streak}</span></div>`
       : "";
     if (typeof Look !== "undefined" && Look.isNew) {
-      const headline = right ? "Spot on! +1 pt" : near ? `Almost! It's ${item.answer}` : `Nearly! It's ${item.answer}`;
+      const headline = right ? "Spot on! +1 pt" : finish ? (near ? "Almost there!" : "Not quite") : near ? `Almost! It's ${item.answer}` : `Nearly! It's ${item.answer}`;
       const bodyParts = [`<p class="nl-tray-ctx">${speaker}${esc(Screens.quoteSource(q))}</p>`];
       if (run.sentence) bodyParts.push(`<p class="nl-tray-ctx">${esc(run.sentence)}</p>`);
       bodyParts.push(`<p class="nl-tray-note">${message}</p>`);
@@ -280,7 +313,7 @@ Object.assign(Screens, {
                 <p class="fb-source">${speaker}${esc(Screens.quoteSource(q))}</p>
               </div>
               <div class="nl-typed-pill ${right ? "is-right" : "is-wrong"}">
-                ${right ? esc(item.answer) : `You wrote: ${esc(r.typed || "—")}`}
+                ${right ? esc(finish ? item.rest : item.answer) : `You wrote: ${esc(r.typed || "—")}`}
               </div>
             </div>
             <aside class="run-side">

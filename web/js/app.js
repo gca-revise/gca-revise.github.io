@@ -409,12 +409,35 @@ function finishAnswer(result, choiceCount) {
 app.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!run || run.phase !== "question" || run.kind !== "type") return;
+  // Finish the quote is built from tiles; the other typed games use the answer box.
+  if (run.game === "mfinish" && run.tiles) {
+    const t = run.tiles;
+    if (!t.chosen.length) return;
+    finishAnswer(run.session.answer(t.chosen.map((id) => t.bank.find((b) => b.id === id).w).join(" ")));
+    return;
+  }
   const typed = app.querySelector("#answer").value;
   if (!typed.trim()) {
     app.querySelector("#answer").focus();
     return;
   }
   finishAnswer(run.session.answer(typed));
+});
+
+// Finish the quote tiles: tap a word to place it, tap a placed word to take it back.
+app.addEventListener("click", (event) => {
+  if (!run || run.phase !== "question" || !run.tiles) return;
+  const add = event.target.closest("[data-tile]");
+  const remove = event.target.closest("[data-tile-remove]");
+  if (!add && !remove) return;
+  const id = Number((add || remove).dataset.tile ?? (add || remove).dataset.tileRemove);
+  const t = run.tiles;
+  if (add && !t.chosen.includes(id)) t.chosen.push(id);
+  if (remove) t.chosen = t.chosen.filter((x) => x !== id);
+  if (typeof Sound !== "undefined" && add && Sound.tap) Sound.tap();
+  drawRun(true);
+  const again = app.querySelector(add ? `.tile-bank .tile-word:not(.tile-slot)` : ".tile-placed");
+  if (again) again.focus({ preventScroll: true });
 });
 
 // Picking a multiple-choice option (tap or click).
