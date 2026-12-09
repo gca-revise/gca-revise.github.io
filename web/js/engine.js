@@ -187,9 +187,19 @@ const Engine = {
   // count as right (nihilism for nihilistic) is never offered as a wrong option.
   makeChoices(word, pool, extra = [], count = 4, random = Math.random) {
     const seen = new Set([word.word.toLowerCase()]);
+    // Techniques that overlap (Antithesis / Oxymoron...) are never offered as wrong answers for each other.
+    const baseName = (w) => String(w).toLowerCase().replace(/\s*\(.*\)\s*$/, "").trim();
+    const closeNames = new Set();
+    if (typeof QuoteTools !== "undefined") {
+      for (const group of QuoteTools.closeTechniques) {
+        const names = group.map(baseName);
+        if (names.includes(baseName(word.word))) names.forEach((n) => closeNames.add(n));
+      }
+    }
     const usable = (list) => Engine.shuffle(list, random).filter((o) => {
       const name = o.word.toLowerCase();
       if (o.id === word.id || seen.has(name)) return false;
+      if (closeNames.has(baseName(o.word))) return false;
       if (Engine.isCorrect(o.word, word.word) || Engine.isCorrect(word.word, o.word)) return false;
       seen.add(name);
       return true;

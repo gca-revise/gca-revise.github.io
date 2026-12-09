@@ -1167,6 +1167,22 @@ showResults();
   check("backup: corrupted or non-GCA text returns null instead of crashing",
     (await Backup.readCode("not-a-code")) === null && (await Backup.readCode("GCA1:!!!notbase64!!!")) === null);
 
+  // Lookalike techniques are never offered as wrong answers for each other (Choose it, Techniques)
+  {
+    const pool = ["Oxymoron", "Antithesis", "Juxtaposition", "Paradox", "Simile", "Metaphor", "Irony", "Imagery"]
+      .map((w, i) => ({ id: "t" + i, word: w }));
+    let clash = 0, ok = true;
+    for (let n = 0; n < 200; n++) {
+      for (const [target, banned] of [["Oxymoron", ["Antithesis", "Juxtaposition", "Paradox"]], ["Antithesis", ["Oxymoron", "Juxtaposition", "Paradox"]]]) {
+        const w = pool.find((o) => o.word === target);
+        const opts = Engine.makeChoices(w, pool, [], 4);
+        if (opts.length !== 4) ok = false;
+        if (opts.some((o) => banned.includes(o.word))) clash++;
+      }
+    }
+    check("techniques Choose it: Antithesis and Oxymoron are never wrong options for each other", clash === 0 && ok);
+  }
+
   // Install prompt rules
   {
     const saveInstall = [localStorage.getItem(Install.CARD_KEY)];
