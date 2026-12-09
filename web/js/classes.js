@@ -202,7 +202,8 @@ const Classes = {
     if (!this.signedIn()) return;
     try { await Account.push(Store.load()); } catch (e) { /* the board still uses this device's points */ }
     await this.refresh(true);
-    const after = this.withLocalPoints(this.myBoard());
+    // Students in a weekly league race their league group (the Great Chain of Being); others race their class.
+    const after = (this.myLeague() && this.leagueBoard()) || this.withLocalPoints(this.myBoard());
     const slot = document.querySelector("[data-board-move]");
     if (!after || !slot) return;
     const newPoints = after.rows[after.me].points;
@@ -221,8 +222,12 @@ const Classes = {
 
   moveHtml(before, after) {
     const up = before.me - after.me;
+    // The people I passed: those now just below me who were above me before.
+    const passed = up > 0 ? after.rows.slice(after.me + 1, before.me + 1).filter((r) => !r.is_me).map((r) => esc(r.first_name || "?")) : [];
+    const names = passed.length > 3 ? `${passed.slice(0, 3).join(", ")} and ${passed.length - 3} more`
+      : passed.length > 1 ? `${passed.slice(0, -1).join(", ")} and ${passed[passed.length - 1]}` : passed[0] || "";
     const title = up > 0
-      ? `You moved up ${plural(up, "place")} to ${this.ordinal(after.me + 1)}!`
+      ? `You overtook ${names}! Up ${plural(up, "place")} to ${this.ordinal(after.me + 1)}.`
       : `You're ${this.ordinal(after.me + 1)} in ${esc(after.name)} this week`;
     const { start, end } = this.moveWindow(before, after);
     const rows = after.rows.slice(start, end).map((r, k) =>
@@ -290,7 +295,7 @@ const Classes = {
   },
 
   leagueName(n) {
-    return (Points.RANKS[n - 1] || Points.RANKS[0])[0];
+    return Points.CHAIN[n - 1] || Points.CHAIN[0];
   },
 
   // How many move up (and down) in a group of n: a third, at most 5.
@@ -301,15 +306,15 @@ const Classes = {
   // The zone for place i (0 = top): "up", "down", "safe" (bottom, but target reached in leagues 1 to 4) or "".
   zoneOf(i, n, league, points, target) {
     const z = this.zoneSize(n);
-    if (i < z) return league < 9 ? "up" : "";
-    if (i >= n - z && league > 1) return league <= 4 && points >= target ? "safe" : "down";
+    if (i < z) return league < Points.CHAIN.length ? "up" : "";
+    if (i >= n - z && league > 1) return league <= Points.SAFE_UP_TO && points >= target ? "safe" : "down";
     return "";
   },
 
   // This week's group, with my points from this device if they are ahead. Null if not in a group yet.
   leagueBoard(l = this.myLeague()) {
     if (!l || !Array.isArray(l.board) || !l.board.some((r) => r.is_me)) return null;
-    return this.withLocalPoints({ name: `${this.leagueName(l.league)} League`, where: "your group", rows: l.board.map((r) => ({ ...r, first_name: r.first_name || "?" })) });
+    return this.withLocalPoints({ name: `${this.leagueName(l.league)}`, where: "your group", rows: l.board.map((r) => ({ ...r, first_name: r.first_name || "?" })) });
   },
 
   zoneLine(zone, target) {
@@ -328,25 +333,85 @@ const Classes = {
     let place, line;
     if (!b) {
       place = "Not in a group yet";
-      line = `Earn a point to join this week's ${esc(name)} League group.`;
+      line = `Earn a point to join this week's ${esc(name)} group.`;
     } else {
       const n = b.rows.length;
       const zone = this.zoneOf(b.me, n, l.league, b.rows[b.me].points, l.target);
       place = `${this.ordinal(b.me + 1)} of ${n} in your group`;
       line = this.zoneLine(zone, l.target) || (this.zoneSize(n) ? this.chase(b) : "Your group is small, so nobody moves this week.");
     }
-    const safety = l.league <= 4 ? ` In this league, reach ${l.target} points in a week and you can't drop.` : "";
+    const safety = l.league <= Points.SAFE_UP_TO ? ` At this link, reach ${l.target} points in a week and you can't drop.` : "";
     return `
       <a class="league-card league-card-link" href="#/leaderboard" aria-label="Your league" data-league-card>
         ${Screens.leagueGem(l.league)}
         <div class="league-body">
-          <div class="league-kicker">League ${l.league} of ${Points.RANKS.length}</div>
-          <div class="league-name">${esc(name)} League</div>
+          <div class="league-kicker">The Great Chain of Being · link ${l.league} of ${Points.CHAIN.length}</div>
+          <div class="league-name">${esc(name)}</div>
           <div class="class-card-place league-place">${place}</div>
           <div class="points-label">${line}</div>
-          <p class="league-help">Each Monday the top of your group moves up a league and the bottom moves down. A week with no points drops you a league.${safety}</p>
+          <p class="league-help">Each Monday the top of your group climbs a link and the bottom drops a link. A week with no points drops you a link.${safety}</p>
         </div>
       </a>`;
+  },
+
+  // The chain on the League tab: all 12 badges hanging on metal links, centred on the student's link,
+  // swaying gently. Each link is 100 px tall; the window is CHAIN_WINDOW px tall.
+  CHAIN_WINDOW: 340,
+  chainY(n) {
+    return this.CHAIN_WINDOW / 2 - ((Points.CHAIN.length - n) * 100 + 68);
+  },
+
+  chainHtml(current) {
+    const top = Points.CHAIN.length;
+    const rows = [];
+    for (let n = top; n >= 1; n--) {
+      const [group, colour] = Points.chainGroup(n);
+      rows.push(`
+        <li class="gc-row${n === current ? " me" : ""}${n > current ? " above" : ""}" data-chain-link="${n}">
+          <span class="gc-joint">${n < top ? `<span class="gc-ring"></span><span class="gc-bar"></span>` : ""}</span>
+          <span class="gc-item">
+            <span class="gc-badge-box"><img class="gc-badge" src="${Points.badgeSrc(n)}" alt="" width="60" height="60"></span>
+            <span class="gc-words"><span class="gc-group" style="color:${colour}">${group} · ${n}</span><span class="gc-name">${esc(Points.CHAIN[n - 1])}</span></span>
+            <span class="gc-you">You</span>
+          </span>
+        </li>`);
+    }
+    setTimeout(() => this.chainClimb(current), 0);
+    return `
+      <div class="gc-window" style="height:${this.CHAIN_WINDOW}px" role="img" aria-label="The Great Chain of Being, from Rock at the bottom to God at the top. You are on link ${current} of ${top}, ${esc(Points.CHAIN[current - 1])}.">
+        <div class="gc-move" style="transform:translateY(${this.chainY(current)}px)" data-chain-move>
+          <ol class="gc-swing" aria-hidden="true">${rows.join("")}</ol>
+        </div>
+      </div>`;
+  },
+
+  // The first time the League tab opens after a promotion (once per week, on this device),
+  // the chain starts one link lower and slides up, with a little clink. Not with Reduce motion.
+  chainClimb(current) {
+    const move = document.querySelector("[data-chain-move]");
+    const l = this.myLeague();
+    if (!move || !l || !l.last || !(l.last.change > 0) || current < 2) return;
+    if (typeof Celebrate !== "undefined" && Celebrate.reducedMotion()) return;
+    const key = `gca-chain-climbed-${Account.user.id}`;
+    try {
+      if (localStorage.getItem(key) === l.last.week) return;
+      localStorage.setItem(key, l.last.week);
+    } catch (e) { return; }
+    const row = (n) => move.querySelector(`[data-chain-link="${n}"]`);
+    row(current).classList.remove("me");
+    row(current).classList.add("above");
+    row(current - 1).classList.add("me");
+    move.style.transition = "none";
+    move.style.transform = `translateY(${this.chainY(current - 1)}px)`;
+    setTimeout(() => {
+      if (!move.isConnected) return;
+      move.style.transition = "";
+      move.style.transform = `translateY(${this.chainY(current)}px)`;
+      row(current - 1).classList.remove("me");
+      row(current).classList.remove("above");
+      row(current).classList.add("me");
+      setTimeout(() => move.classList.add("clink"), 850);
+    }, 700);
   },
 
   // The League tab of the leaderboard screen, with the promotion and relegation zones marked.
@@ -356,8 +421,10 @@ const Classes = {
     const b = this.leagueBoard(l);
     if (!b) {
       box.innerHTML = `
-        <h2>${esc(name)} League</h2>
-        <p>Earn a point to join this week's ${esc(name)} League group. You'll race up to 30 students in the same league.</p>`;
+        <p class="league-kicker">The Great Chain of Being · link ${l.league} of ${Points.CHAIN.length}</p>
+      <h2>${esc(name)}</h2>
+        ${this.chainHtml(l.league)}
+        <p>Earn a point to join this week's ${esc(name)} group. You'll race up to 30 students on the same link of the Great Chain of Being.</p>`;
       return;
     }
     const n = b.rows.length, z = this.zoneSize(n);
@@ -366,14 +433,16 @@ const Classes = {
       if (z && i === n - z && l.league > 1) items.push(`<li class="lb-zone lb-zone-down">Relegation zone</li>`);
       const zone = this.zoneOf(i, n, l.league, r.points, l.target);
       items.push(this.rowHtml(r, i, r.points, zone ? ` zone-${zone}` : ""));
-      if (z && i === z - 1 && l.league < 9) items.push(`<li class="lb-zone lb-zone-up">Promotion zone</li>`);
+      if (z && i === z - 1 && l.league < Points.CHAIN.length) items.push(`<li class="lb-zone lb-zone-up">Promotion zone</li>`);
     });
     const zone = this.zoneOf(b.me, n, l.league, b.rows[b.me].points, l.target);
     const rules = z
-      ? `Top ${z} move up and bottom ${z} move down on Monday.${l.league <= 4 ? ` Reach ${l.target} points and you're safe from dropping.` : ""}`
+      ? `Top ${z} move up and bottom ${z} move down on Monday.${l.league <= Points.SAFE_UP_TO ? ` Reach ${l.target} points and you're safe from dropping.` : ""}`
       : "Your group is small, so nobody moves this week.";
     box.innerHTML = `
-      <h2>${esc(name)} League</h2>
+      <p class="league-kicker">The Great Chain of Being · link ${l.league} of ${Points.CHAIN.length}</p>
+      <h2>${esc(name)}</h2>
+      ${this.chainHtml(l.league)}
       <p class="points-label">You're <b>${this.ordinal(b.me + 1)}</b> of ${n}. ${this.zoneLine(zone, l.target) || this.chase(b)}</p>
       <ol class="lb-list">${items.join("")}</ol>
       <p class="lb-note">${rules} Groups can mix students from different classes. Only first names are shown.</p>`;
@@ -388,11 +457,69 @@ const Classes = {
       if (localStorage.getItem(key) === l.last.week) return;
       localStorage.setItem(key, l.last.week);
     } catch (e) { return; }
-    const name = `${esc(this.leagueName(l.league))} League`;
-    if (l.last.change > 0) Celebrate.display(`Promoted! Welcome to the <span class="celebrate-num">${name}</span>`, 100);
-    else if (l.last.change < 0 && l.last.place == null) Celebrate.display(`No points last week, so you've dropped to the ${name}. Earn points to climb back!`, 0, true);
-    else if (l.last.change < 0) Celebrate.display(`You've moved down to the ${name}. You can climb back this week!`, 0, true);
-    else Celebrate.display(`You stayed in the ${name}. ${l.last.place ? `You finished ${this.ordinal(l.last.place)} of ${l.last.size}.` : ""}`, 0, true);
+    const name = esc(this.leagueName(l.league));
+    if (l.last.change > 0) this.showPromoted(l);
+    else if (l.last.change < 0 && l.last.place == null) Celebrate.display(`No points last week, so you've dropped to ${name}. Earn points to climb back!`, 0, true);
+    else if (l.last.change < 0) Celebrate.display(`You've dropped to ${name}. You can climb back this week!`, 0, true);
+    else Celebrate.display(`You stayed at ${name}. ${l.last.place ? `You finished ${this.ordinal(l.last.place)} of ${l.last.size}.` : ""}`, 0, true);
+  },
+
+  // Monday "Promoted!" screen: the old badge below, the new one pops and glows in the middle,
+  // the next one waits above, and a little light climbs the chain. Stays until the button is pressed.
+  // l: the student's league (l.league is the new link; l.last has change, place and size).
+  promotedHtml(l) {
+    const top = Points.CHAIN.length;
+    const now = Math.min(Math.max(l.league, 1), top);
+    const from = Math.max(1, now - (l.last.change || 1));
+    const badge = (n, cls) => `<img class="promo-badge ${cls}" src="${Points.badgeSrc(n)}" alt="" width="96" height="96">`;
+    const link = `<span class="promo-link" aria-hidden="true"></span>`;
+    const place = l.last.place ? `You finished ${this.ordinal(l.last.place)} of ${l.last.size}. ` : "";
+    return `
+      <div class="promo-card">
+        <p class="promo-kicker">Monday · The Great Chain of Being</p>
+        <div class="promo-chain" aria-hidden="true">
+          ${now < top ? badge(now + 1, "promo-next") + link : `<span class="promo-crown">The top of the chain!</span>`}
+          <span class="promo-now-wrap">${badge(now, "promo-now")}</span>
+          ${link}${badge(from, "promo-old")}
+          <span class="promo-light"></span>
+        </div>
+        <div class="promo-words">
+          <h2 id="promo-title">Promoted!</h2>
+          <p class="promo-line">You've climbed from ${esc(this.leagueName(from))} to <b>${esc(this.leagueName(now))}</b>.</p>
+          <p class="promo-small">${place}Link ${now} of ${top}.</p>
+        </div>
+        <button type="button" class="promo-btn" data-promo-close>Brilliant!</button>
+      </div>`;
+  },
+
+  showPromoted(l) {
+    const old = document.getElementById("promoted");
+    if (old) old.remove();
+    const layer = document.createElement("div");
+    layer.id = "promoted";
+    layer.setAttribute("role", "dialog");
+    layer.setAttribute("aria-modal", "true");
+    layer.setAttribute("aria-labelledby", "promo-title");
+    layer.innerHTML = this.promotedHtml(l);
+    const before = document.activeElement;
+    const close = () => {
+      layer.remove();
+      document.removeEventListener("keydown", onKey);
+      if (typeof Celebrate !== "undefined") Celebrate.stopped = true;
+      if (before && before.focus) before.focus();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+      if (e.key === "Tab") { e.preventDefault(); layer.querySelector("[data-promo-close]").focus(); }
+    };
+    layer.querySelector("[data-promo-close]").addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(layer);
+    layer.querySelector("[data-promo-close]").focus({ preventScroll: true });
+    if (typeof Sound !== "undefined") Sound.cheer();
+    if (typeof Celebrate !== "undefined" && !Celebrate.reducedMotion()) {
+      setTimeout(() => { if (layer.isConnected) Celebrate.confetti(layer, 100); }, 900);
+    }
   },
 
   // ---------- Teacher: Class results ----------

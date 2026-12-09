@@ -775,6 +775,85 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
 }
 .account-form .pill { align-self: flex-start; }
 
+/* ---------- League tab: the Great Chain of Being ---------- */
+.gc-window { position: relative; overflow: hidden; border-radius: 18px; background: #1B1826; color: #F1F5F9; margin: 12px 0 16px; }
+.gc-window::before, .gc-window::after { content: ""; position: absolute; left: 0; right: 0; height: 50px; z-index: 2; pointer-events: none; }
+.gc-window::before { top: 0; background: linear-gradient(#1B1826, rgba(27, 24, 38, 0)); }
+.gc-window::after { bottom: 0; background: linear-gradient(rgba(27, 24, 38, 0), #1B1826); }
+.gc-move { position: absolute; left: 18px; right: 18px; top: 0; transition: transform .9s cubic-bezier(.3, 1.25, .5, 1); }
+.gc-move.clink { animation: gc-clink .5s ease-out; }
+.gc-swing { list-style: none; margin: 0; padding: 0; transform-origin: 50px -400px; animation: gc-swing 4.5s ease-in-out infinite; }
+.gc-row { height: 100px; display: flex; flex-direction: column; }
+.gc-joint { width: 100px; height: 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.gc-ring { width: 14px; height: 20px; border: 4px solid #A8AFBD; border-radius: 9px; box-sizing: border-box; margin-bottom: -4px; }
+.gc-bar { width: 5px; height: 16px; border-radius: 3px; background: #A8AFBD; }
+.gc-row.above .gc-ring { border-color: #4B4F5C; }
+.gc-row.above .gc-bar { background: #4B4F5C; }
+.gc-item { height: 64px; display: flex; align-items: center; gap: 14px; }
+.gc-badge-box { width: 100px; display: flex; justify-content: center; flex: none; }
+.gc-badge { display: block; width: 60px; height: 60px; border-radius: 50%; transition: width .5s cubic-bezier(.3, 1.4, .5, 1), height .5s cubic-bezier(.3, 1.4, .5, 1), opacity .5s; }
+.gc-row.above .gc-badge { opacity: .45; }
+.gc-row.me .gc-badge { width: 76px; height: 76px; animation: gc-glow 1.8s ease-in-out infinite; }
+.gc-words { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.gc-row.above .gc-words { opacity: .55; }
+.gc-group { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.gc-name { font: 600 18px/1.2 'Fredoka', 'Bricolage Grotesque', sans-serif; color: #F1F5F9; }
+.gc-row.me .gc-name { font-size: 24px; }
+.gc-you { display: none; margin-left: auto; padding: 4px 10px; border-radius: 999px; background: #FDE68A; color: #3B2A05; font-size: 12px; font-weight: 800; }
+.gc-row.me .gc-you { display: inline-block; }
+@keyframes gc-swing { 0%, 100% { transform: rotate(-.8deg); } 50% { transform: rotate(.8deg); } }
+@keyframes gc-clink { 0% { margin-top: 0; } 40% { margin-top: -6px; } 70% { margin-top: 2px; } 100% { margin-top: 0; } }
+@keyframes gc-glow {
+  0%, 100% { box-shadow: 0 0 0 4px #D4A83A, 0 0 16px 4px rgba(253, 230, 138, .35); }
+  50% { box-shadow: 0 0 0 4px #D4A83A, 0 0 30px 10px rgba(253, 230, 138, .7); }
+}
+.reduce-motion .gc-swing, .reduce-motion .gc-move.clink, .reduce-motion .gc-row.me .gc-badge { animation: none; }
+.reduce-motion .gc-move, .reduce-motion .gc-badge { transition: none; }
+.reduce-motion .gc-row.me .gc-badge { box-shadow: 0 0 0 4px #D4A83A, 0 0 22px 6px rgba(253, 230, 138, .5); }
+@media (prefers-reduced-motion: reduce) {
+  .gc-swing, .gc-move.clink, .gc-row.me .gc-badge { animation: none; }
+  .gc-move, .gc-badge { transition: none; }
+  .gc-row.me .gc-badge { box-shadow: 0 0 0 4px #D4A83A, 0 0 22px 6px rgba(253, 230, 138, .5); }
+}
+
+/* ---------- Monday "Promoted!" screen (Great Chain of Being) ---------- */
+#promoted { position: fixed; inset: 0; z-index: 60; background: rgba(10, 8, 18, .94); color: #F1F5F9;
+  display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; overflow-y: auto; }
+#promoted canvas { position: absolute; inset: 0; pointer-events: none; }
+.promo-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; max-width: 360px; }
+.promo-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #FBBF24; }
+.promo-chain { position: relative; display: flex; flex-direction: column; align-items: center; }
+.promo-badge { display: block; border-radius: 50%; }
+.promo-next, .promo-old { width: 56px; height: 56px; opacity: .45; }
+.promo-crown { font-weight: 800; color: #FDE68A; font-size: 14px; padding-bottom: 6px; }
+.promo-now-wrap { display: block; border-radius: 50%; animation: promo-pop .7s .6s both, promo-glow 1.6s 1.3s ease-in-out infinite; }
+.promo-now { width: 104px; height: 104px; }
+.promo-link { display: block; width: 10px; height: 22px; border: 3px solid #9CA3AF; border-radius: 6px; box-sizing: border-box; margin: -2px 0; }
+.promo-light { position: absolute; left: 50%; bottom: 17px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+  background: #FDE68A; box-shadow: 0 0 16px 6px rgba(253, 230, 138, .6); animation: promo-climb .9s ease-out both; }
+.promo-words { display: flex; flex-direction: column; gap: 8px; animation: promo-pop .6s 1s both; }
+.promo-words h2 { margin: 0; font: 700 36px/1.1 'Fredoka', 'Bricolage Grotesque', sans-serif; color: #fff; }
+.promo-line { margin: 0; font-size: 18px; font-weight: 700; color: #E2E8F0; }
+.promo-line b { color: #FDE68A; }
+.promo-small { margin: 0; font-size: 14px; font-weight: 700; color: #94A3B8; }
+.promo-btn { min-height: 50px; padding: 0 32px; border: 0; border-radius: 14px; background: #fff; border-bottom: 4px solid #CBD5E1;
+  color: #15131C; font: 600 19px 'Fredoka', 'Bricolage Grotesque', sans-serif; cursor: pointer; animation: promo-pop .5s 1.4s both; }
+.promo-btn:focus-visible { outline: 3px solid #FDE68A; outline-offset: 3px; }
+@keyframes promo-pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes promo-climb { 0% { transform: translateY(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-96px); opacity: 0; } }
+@keyframes promo-glow {
+  0%, 100% { box-shadow: 0 0 0 4px #D4A83A, 0 0 18px 4px rgba(253, 230, 138, .35); }
+  50% { box-shadow: 0 0 0 4px #D4A83A, 0 0 34px 12px rgba(253, 230, 138, .7); }
+}
+.reduce-motion #promoted *, .reduce-motion #promoted { animation: none !important; }
+.reduce-motion .promo-light { display: none; }
+.reduce-motion .promo-now-wrap { box-shadow: 0 0 0 4px #D4A83A, 0 0 24px 8px rgba(253, 230, 138, .5); }
+@media (prefers-reduced-motion: reduce) {
+  #promoted, #promoted * { animation: none !important; }
+  .promo-light { display: none; }
+  .promo-now-wrap { box-shadow: 0 0 0 4px #D4A83A, 0 0 24px 8px rgba(253, 230, 138, .5); }
+}
+
 /* ---------- Streak celebration ---------- */
 #celebrate { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
 #celebrate canvas { position: absolute; inset: 0; }
@@ -862,6 +941,7 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
 .points-line b { color: var(--navy); }
 .league-card { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 22px; }
 .league-gem { width: 72px; height: 72px; flex: none; }
+.credits-note { font-size: 12px; color: var(--muted, #64748B); text-align: center; margin: 18px 0 6px; }
 .league-body { flex: 1; min-width: 0; }
 .league-kicker { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .league-name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; color: var(--navy); line-height: 1.15; }
@@ -2208,6 +2288,8 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 /* The mockup has a treasure-chest slot here (not built yet); keeping its space keeps the stones on the drawn path. */
 .world-art .ws-chest-gap { height: 52px; }
 .world-art .ws-stone { display: flex; align-items: center; gap: 12px; color: #F1F5F9; text-decoration: none; }
+.world-art .ws-step.is-right .ws-stone { flex-direction: row-reverse; margin-left: -162px; }
+.world-art .ws-step.is-right .ws-text { width: 150px; text-align: right; align-items: flex-end; }
 .world-art .ws-stone:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 6px; border-radius: 16px; }
 .world-art .ws-disc {
   width: 60px; height: 60px; flex: none; border-radius: 50%;

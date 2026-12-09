@@ -1,5 +1,6 @@
 // Switches for the redesign.
-// The new question screens are now on by default (?new=off goes back to the old look).
+// The new look (question screens, home screen, worlds, tab bar) is on for everyone (9 Dec).
+// ?new=off goes back to the old look on that device (?new=on turns it back on).
 // Add ?theme=dark to try dark mode (?theme=light to go back).
 // The choice is remembered on this device, so it stays on while you move around the app.
 const Look = {
@@ -14,7 +15,7 @@ const Look = {
   },
   init() {
     this.isNew = this.remember("new", "gca-new-look") !== "off";
-    this.isHome = this.remember("new", "gca-new-look") === "on";
+    this.isHome = this.isNew;
     this.dark = this.isNew && this.remember("theme", "gca-theme") === "dark";
     const root = document.documentElement.classList;
     root.toggle("new-look", this.isNew);

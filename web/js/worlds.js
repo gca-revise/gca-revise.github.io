@@ -171,7 +171,88 @@ const Worlds = {
     }
     art.innerHTML = html;
     stage.style.setProperty("--wa-h", HEADER_H + groundH + "px");
+    this.alignToPath(host);
+    this.avoidObjects(host);
+    this.alignToPath(host);
+    this.avoidObjects(host);
+    // Text in the new fonts can change the stones' heights once the fonts arrive, so line up again then.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.avoidObjects(host); this.alignToPath(host); this.avoidObjects(host); });
     this.fit(host);
+  },
+
+  // Put each stone on the path drawn in the picture (worlds whose picture has one, e.g. Macbeth and
+  // Power & Conflict). The path is the thickest line in the ground picture. For each stone we find
+  // where the path is at that stone's height and move the stone sideways to sit on it. Worlds with
+  // no drawn path keep the mockup's side-to-side steps.
+  alignToPath(host) {
+    const tileSvg = host.querySelector(".ws-tile svg");
+    const trail = host.querySelector(".ws-trail");
+    if (!tileSvg || !trail) return;
+    let path = null, widest = 0;
+    tileSvg.querySelectorAll("path").forEach((p) => {
+      const w = Number(p.getAttribute("stroke-width")) || 0;
+      if (w > widest) { widest = w; path = p; }
+    });
+    if (!path || widest < 20 || !path.getTotalLength) return;
+    const TILE = 654, PAD = 24, WIDTH = 390;
+    const len = path.getTotalLength();
+    const pts = [];
+    for (let d = 0; d <= len; d += 2) {
+      const pt = path.getPointAtLength(d);
+      pts.push([pt.x, pt.y]);
+    }
+    const xAt = (y) => {
+      let best = pts[0], gap = Infinity;
+      for (const p of pts) {
+        const g = Math.abs(p[1] - y);
+        if (g < gap) { gap = g; best = p; }
+      }
+      return best[0];
+    };
+    trail.querySelectorAll(".ws-step").forEach((step) => {
+      const disc = step.querySelector(".ws-disc");
+      if (!disc) return;
+      const y = trail.offsetTop + step.offsetTop + disc.offsetTop + disc.offsetHeight / 2;
+      const t = Math.floor(y / TILE);
+      let local = y - t * TILE;
+      if (t % 2) local = TILE - local; // every other picture is flipped upside-down
+      const cx = xAt(local);
+      const left = Math.round(Math.min(Math.max(cx - PAD - disc.offsetWidth / 2, -10), WIDTH - 2 * PAD - disc.offsetWidth + 10));
+      step.style.marginLeft = left + "px";
+      // A stone on the right-hand side has its name on its left, so the name is not squashed.
+      step.classList.toggle("is-right", cx > WIDTH * 0.55);
+    });
+  },
+
+  // Keep scene objects (a throne, a portrait, a telephone...) from covering a stone's name. If an object
+  // sits to the right of a name, the name is made narrower so it wraps onto more lines before the object.
+  avoidObjects(host) {
+    const ground = host.querySelector(".ws-ground");
+    const objs = host.querySelectorAll(".ws-objects > svg, .ws-objects > img, .ws-objects > div");
+    if (!ground || !objs.length) return;
+    const stage = host.querySelector(".ws-stage");
+    const z = parseFloat(stage && stage.style.zoom) || 1;
+    const g = ground.getBoundingClientRect();
+    const rel = (el) => {
+      const r = el.getBoundingClientRect();
+      return { l: (r.left - g.left) / z, r: (r.right - g.left) / z, t: (r.top - g.top) / z, b: (r.bottom - g.top) / z };
+    };
+    host.querySelectorAll(".ws-step").forEach((step) => {
+      const text = step.querySelector(".ws-text");
+      if (!text) return;
+      text.style.maxWidth = "";
+      if (step.classList.contains("is-right")) return;
+      const t = rel(text);
+      let limit = 150;
+      objs.forEach((o) => {
+        const r = rel(o);
+        const overlapsHeight = r.b > t.t + 2 && r.t < t.b - 2;
+        if (overlapsHeight && r.l > t.l && r.l < t.l + 150 + 4 && r.r > t.l) {
+          limit = Math.min(limit, Math.floor(r.l - t.l - 6));
+        }
+      });
+      if (limit < 150) text.style.maxWidth = Math.max(limit, 64) + "px";
+    });
   },
 
   // Phone screens are not all 390 px wide: scale the whole scene to fit (up to a sensible size).

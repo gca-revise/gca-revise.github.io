@@ -67,31 +67,30 @@ const Screens = {
       </section>`;
   },
 
-  // A gem picture for a league, coloured by league (number 1 = Wood ... 9 = Diamond).
-  LEAGUE_COLOURS: ["#9A6B3F", "#8C9199", "#C7803A", "#B7BEC9", "#E3B72F", "#2FAF7A", "#2F6FD6", "#D6334F", "#6FD3F2"],
+  // The badge for a link of the Great Chain of Being (1 = Rock ... 12 = God), from web/badges/.
+  // The pictures are from game-icons.net (CC BY 3.0); the credit is on the Me screen and in web/badges/CREDITS.txt.
+  leagueBadgeSrc(number) {
+    return Points.badgeSrc(number);
+  },
   leagueGem(number) {
-    const c = Screens.LEAGUE_COLOURS[number - 1] || Screens.LEAGUE_COLOURS[0];
-    return `<svg class="league-gem" viewBox="0 0 64 64" aria-hidden="true">
-      <polygon points="32,6 54,24 32,58 10,24" fill="${c}" stroke="#222C69" stroke-width="3" stroke-linejoin="round"/>
-      <polygon points="32,6 44,24 32,58 20,24" fill="#fff" opacity=".28"/>
-      <polyline points="10,24 54,24" stroke="#222C69" stroke-width="2.5" fill="none" opacity=".5"/>
-    </svg>`;
+    return `<img class="league-gem" src="${Screens.leagueBadgeSrc(number)}" alt="" width="72" height="72">`;
   },
 
   // The student's league, shown at the bottom of the home screen.
   // Signed-in students in a class with leagues get the weekly league card instead (classes.js).
   leagueCard() {
     if (typeof Classes !== "undefined" && Classes.myLeague()) return Classes.leagueCard();
-    const r = Points.rank();
+    const signedOut = typeof Account !== "undefined" && Account.enabled && Account.client && !Account.user;
+    const line = signedOut
+      ? "Sign in to join this week's race. Each Monday the top of your group climbs a link and the bottom drops a link."
+      : "Your class isn't in the weekly race. Your teacher can switch it on.";
     return `
-      <section class="league-card" aria-label="Your league" data-league-card>
-        ${Screens.leagueGem(r.number)}
+      <section class="league-card" aria-label="The Great Chain of Being" data-league-card>
+        ${Screens.leagueGem(1)}
         <div class="league-body">
-          <div class="league-kicker">League ${r.number} of ${r.of}</div>
-          <div class="league-name">${esc(r.name)} League</div>
-          <div class="points-label">${r.next ? `${plural(r.toNext, "point")} to reach the ${esc(r.next)} League` : "You are in the top league!"}</div>
-          ${progressBar(r.pct, 100)}
-          <p class="league-help">Earn points to climb the leagues, from Wood up to Diamond.</p>
+          <div class="league-kicker">The Great Chain of Being</div>
+          <div class="league-name">From Rock up to God</div>
+          <div class="points-label">${line}</div>
         </div>
       </section>`;
   },
@@ -237,7 +236,7 @@ const Screens = {
     const flame = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="#F97316"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>`;
     const bolt = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="#F59E0B" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>`;
     const streak = typeof Streak === "undefined" ? 0 : Streak.current();
-    const r = Points.rank();
+    const mine = typeof Classes !== "undefined" && Classes.myLeague();
     const signin = typeof Account !== "undefined" && Account.enabled && Account.client && !Account.user
       ? `<div class="nh-signin-row"><a class="pill primary nh-signin" href="#/account">Sign in</a></div>` : "";
     const techSets = techItems.length;
@@ -245,7 +244,7 @@ const Screens = {
       <header class="nh-strip" aria-label="Your stats">
         <span class="nh-stat nh-streak${typeof Streak !== "undefined" && Streak.doneToday() ? " is-on" : ""}" title="Days in a row">${flame}<b>${streak}</b><span class="nh-unit">${streak === 1 ? "day" : "days"}</span></span>
         <span class="nh-stat nh-points" title="Points this week">${bolt}<b>${Points.weekly()}</b><span class="nh-unit">this week</span></span>
-        <a class="nh-league" href="#/leaderboard">${esc(r.name)} league</a>
+        <a class="nh-league" href="#/leaderboard">${mine ? esc(Classes.leagueName(mine.league)) : "League"}</a>
       </header>
       <main class="wrap nh-main">
         ${signin}
@@ -351,6 +350,7 @@ const Screens = {
           <p>What GCA Revise keeps about you, who can see it, and the rules for using the site.</p>
           <div class="pills"><a class="pill" href="#/privacy">Privacy statement</a></div>
         </section>
+        <p class="credits-note">League badge pictures by Lorc and Delapouite, from game-icons.net (CC BY 3.0), recoloured.</p>
       </main>`;
   },
 

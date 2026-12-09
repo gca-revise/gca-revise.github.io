@@ -626,9 +626,7 @@ check("celebration milestones are 5, 10, 20, 50, 100, then every 50 up to 5000",
   const packed = Backup.pack({ retired: [], stats: {}, pts: { life: 12, week: "2026-10-19", wk: 4 } });
   const un = Backup.unpack(JSON.parse(JSON.stringify(packed)));
   check("points survive the save code", un && un.pts.life === 12 && un.pts.wk === 4 && un.pts.week === "2026-10-19");
-  check("ranks: 0 points is Wood, 50 is Stone, 3000+ is Diamond", Points.rank(0).name === "Wood" && Points.rank(49).name === "Wood" && Points.rank(50).name === "Stone" && Points.rank(99999).name === "Diamond");
-  const r = Points.rank(100);
-  check("rank shows points to the next rank and progress", r.next === "Bronze" && r.toNext === 50 && r.pct === 50 && Points.rank(99999).next === null);
+  check("the Great Chain of Being has 12 links, Rock to God", Points.CHAIN.length === 12 && Points.CHAIN[0] === "Rock" && Points.CHAIN[11] === "God");
   Store.save(saved);
 }
 
@@ -815,7 +813,7 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   const w = Classes.moveWindow(before, after);
   check("moving up: the window starts just above the new place", w.start === after.me - 2);
   check("moving up: the window shows at most 7 rows", w.end - w.start <= 7);
-  check("moving up: title counts the places climbed", Classes.moveHtml(before, after).includes(`You moved up ${before.me - after.me} places`));
+  check("moving up: title names who was passed and counts the places climbed", Classes.moveHtml(before, after).includes(`You overtook P6, P7, P8 and ${before.me - after.me - 3} more! Up ${before.me - after.me} places`));
   check("moving up: no climb, no 'moved up' title", !Classes.moveHtml(after, after).includes("moved up"));
 }
 
@@ -825,15 +823,26 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
     [30, 29, 9, 6, 2, 1].map((n) => Classes.zoneSize(n)).join() === "5,5,3,2,0,0");
   check("league: 1st and 5th of 29 are in the promotion zone, 6th is not",
     Classes.zoneOf(0, 29, 5, 300, 100) === "up" && Classes.zoneOf(4, 29, 5, 200, 100) === "up" && Classes.zoneOf(5, 29, 5, 200, 100) === "");
-  check("league: 25th of 29 in Gold is in the relegation zone, 24th is not",
-    Classes.zoneOf(24, 29, 5, 20, 100) === "down" && Classes.zoneOf(23, 29, 5, 20, 100) === "");
-  check("league: no safety net from Gold up", Classes.zoneOf(28, 29, 5, 150, 100) === "down");
-  check("league: bottom of Silver with the target reached is safe", Classes.zoneOf(28, 29, 4, 100, 100) === "safe");
-  check("league: bottom of Silver below the target drops", Classes.zoneOf(28, 29, 4, 99, 100) === "down");
-  check("league: nobody drops out of Wood or rises above Diamond",
-    Classes.zoneOf(28, 29, 1, 0, 100) === "" && Classes.zoneOf(0, 29, 9, 900, 100) === "");
+  check("league: 25th of 29 in Knight is in the relegation zone, 24th is not",
+    Classes.zoneOf(24, 29, 7, 20, 100) === "down" && Classes.zoneOf(23, 29, 7, 20, 100) === "");
+  check("league: no safety net from Knight up", Classes.zoneOf(28, 29, 7, 150, 100) === "down");
+  check("league: bottom of Farmer with the target reached is safe", Classes.zoneOf(28, 29, 6, 100, 100) === "safe");
+  check("league: bottom of Farmer below the target drops", Classes.zoneOf(28, 29, 6, 99, 100) === "down");
+  check("league: nobody drops below Rock or rises above God",
+    Classes.zoneOf(28, 29, 1, 0, 100) === "" && Classes.zoneOf(0, 29, 12, 900, 100) === "" && Classes.zoneOf(0, 29, 11, 900, 100) === "up");
   check("league: a group of 2 has no zones", Classes.zoneOf(0, 2, 3, 50, 100) === "" && Classes.zoneOf(1, 2, 3, 0, 100) === "");
-  check("league: names follow the ladder", Classes.leagueName(1) === "Wood" && Classes.leagueName(5) === "Gold" && Classes.leagueName(9) === "Diamond");
+  {
+    const up = Classes.promotedHtml({ league: 7, last: { change: 1, place: 2, size: 9 } });
+    check("promoted screen: from Farmer to Knight, with place and link", up.includes("from Farmer to <b>Knight</b>") && up.includes("2nd of 9") && up.includes("Link 7 of 12") && up.includes("08-thane.svg") && up.includes("06-farmer.svg"));
+    const topUp = Classes.promotedHtml({ league: 12, last: { change: 1, place: 1, size: 5 } });
+    check("promoted screen: reaching God shows the top of the chain", topUp.includes("to <b>God</b>") && topUp.includes("top of the chain") && !topUp.includes("13-"));
+  }
+  {
+    const chain = Classes.chainHtml(7);
+    check("chain: all 12 links, Knight marked as yours", (chain.match(/data-chain-link=/g) || []).length === 12 && /class="gc-row me"[^>]*data-chain-link="7"/.test(chain) && chain.includes("link 7 of 12, Knight"));
+    check("chain: groups split Earth, Beasts, Mankind, Heaven", [1, 4, 6, 11].map((n) => Points.chainGroup(n)[0]).join() === "Earth,Beasts,Mankind,Heaven");
+  }
+  check("league: names follow the ladder", Classes.leagueName(1) === "Rock" && Classes.leagueName(6) === "Farmer" && Classes.leagueName(12) === "God");
   check("league: not in a group yet gives no board", Classes.leagueBoard({ eligible: true, league: 3, target: 100, board: null }) === null);
   const lb = Classes.leagueBoard({ eligible: true, league: 3, target: 100,
     board: [{ first_name: "Ann", points: 50, is_me: false }, { first_name: "Me", points: 0, is_me: true }] });

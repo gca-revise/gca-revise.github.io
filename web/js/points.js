@@ -13,25 +13,26 @@ const Points = {
   SET_BONUS: 20,
   MODEL_BONUS: 15,
 
-  // Ranks by lifetime points: [name, points needed]. Edit the numbers to make ranks easier or harder.
-  RANKS: [
-    ["Wood", 0], ["Stone", 50], ["Bronze", 150], ["Silver", 300], ["Gold", 500],
-    ["Emerald", 800], ["Sapphire", 1200], ["Ruby", 2000], ["Diamond", 3000],
-  ],
+  // The Great Chain of Being: the 12 links of the weekly leagues, lowest first (league 1 = Rock ... 12 = God).
+  // Students move up or down one link each Monday on how they did that week (see classes.js and the
+  // database's league_move). Lifetime points never move anyone up or down.
+  // The database must agree on how many links there are (league between 1 and 12).
+  CHAIN: ["Rock", "Ant", "Beetle", "Serpent", "Eagle", "Farmer", "Knight", "Thane", "Prince", "King", "Angel", "God"],
+  // Links 1 to SAFE_UP_TO have a safety net: reach the weekly target and you can't drop.
+  SAFE_UP_TO: 6,
 
-  // The rank for a lifetime score, and how far through it the student is.
-  // {name, number, of, next (name or null), toNext (points), pct (0 to 100)}
-  rank(life = this.lifetime()) {
-    let i = 0;
-    while (i + 1 < this.RANKS.length && life >= this.RANKS[i + 1][1]) i += 1;
-    const next = this.RANKS[i + 1];
-    const from = this.RANKS[i][1];
-    return {
-      name: this.RANKS[i][0], number: i + 1, of: this.RANKS.length,
-      next: next ? next[0] : null,
-      toNext: next ? next[1] - life : 0,
-      pct: next ? Math.round(((life - from) / (next[1] - from)) * 100) : 100,
-    };
+  // Which part of the chain a link is in, and its label colour (for the dark chain window).
+  chainGroup(n) {
+    if (n <= 3) return ["Earth", "#C9A27E"];
+    if (n <= 5) return ["Beasts", "#6EE7A0"];
+    if (n <= 10) return ["Mankind", "#93C5FD"];
+    return ["Heaven", "#FDE68A"];
+  },
+
+  // The badge picture for a link (1 = Rock ... 12 = God), from web/badges/.
+  badgeSrc(number) {
+    const n = Math.min(Math.max(Number(number) || 1, 1), this.CHAIN.length);
+    return `badges/${String(n).padStart(2, "0")}-${this.CHAIN[n - 1].toLowerCase()}.svg`;
   },
 
   // The Monday of the current week as "YYYY-MM-DD", using the device's own clock.
@@ -83,11 +84,6 @@ const Points = {
     };
     Store.save(state);
     if (n > 0 && typeof Streak !== "undefined") Streak.mark();
-    // Reaching a new rank gets its own banner (it replaces a streak banner if both happen at once).
-    const before = this.rank(p.life).name, after = this.rank(p.life + n);
-    // (Students in weekly leagues move league on Mondays instead, so they don't get this banner.)
-    const weekly = typeof Classes !== "undefined" && Classes.myLeague();
-    if (after.name !== before && !weekly) Celebrate.display(`New league: <span class="celebrate-num">${after.name} League</span>!`, 100);
     return n;
   },
 

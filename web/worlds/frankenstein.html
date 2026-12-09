@@ -62,7 +62,7 @@
       <path d="M22 0 L14 80 L26 150 L12 230 L20 320 L10 400 L24 480 L14 560 L22 654 L328 654 L336 600 L322 520 L330 430 L318 340 L332 260 L320 170 L334 90 L326 0Z" fill="url(#floe)" stroke="#7FB3D0" stroke-width="1.5" stroke-opacity=".5"/>
       <ellipse cx="80" cy="60" rx="40" ry="8" fill="#2E5B78" opacity=".45"/><ellipse cx="250" cy="200" rx="50" ry="9" fill="#2E5B78" opacity=".45"/><ellipse cx="120" cy="420" rx="46" ry="8" fill="#2E5B78" opacity=".45"/><ellipse cx="260" cy="560" rx="40" ry="7" fill="#2E5B78" opacity=".45"/><ellipse cx="60" cy="620" rx="30" ry="6" fill="#2E5B78" opacity=".45"/>
       <path d="M60 30L96 52L88 80L130 96M200 140L236 120L270 150L300 138M40 300L70 318L66 350M250 380L282 404L276 440L310 460M90 520L120 540L150 530" stroke="#6C9BB8" stroke-width="1.1" fill="none" opacity=".55"/>
-      <path class="crackA" d="M22 598L58 612L90 602L128 624L166 612L204 632L244 620" stroke="#BDE3F5" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+      <g fill="none" stroke-linejoin="round" stroke-linecap="round"><path class="crackA" d="M176 0L160 46L186 92L158 140L190 190L162 244L196 296L168 350L200 404L166 460L194 516L170 572L188 654" stroke="#BDE3F5" stroke-width="3.2" opacity=".35"/><path class="crackA" d="M176 0L160 46L186 92L158 140L190 190L162 244L196 296L168 350L200 404L166 460L194 516L170 572L188 654" stroke="#E8F7FF" stroke-width="2"/><path class="crackA" d="M186 92L228 112L246 150L288 168 M162 244L120 270L104 318L64 340 M200 404L246 424L262 468L304 486 M166 460L124 486L108 530" stroke="#BDE3F5" stroke-width="1.5"/></g>
     </svg></div>
 <div class="wa-lamps-src"></div>
 <div class="wa-objects-src"><svg data-y="0" style="position: absolute; left: 4px; top: 0px" width="74" height="74" viewBox="0 0 60 60"><ellipse cx="30" cy="55" rx="20" ry="2.5" fill="#000" opacity=".4"/>
@@ -126,10 +126,10 @@
 @keyframes frankenstein-glowIn2{0%{opacity:0}100%{opacity:1}}
 .world.w-frankenstein .auroraA{animation:frankenstein-glowIn 3s ease-out both}
 .world.w-frankenstein .auroraB{animation:frankenstein-glowIn2 3s ease-out both}
-@keyframes frankenstein-crack{0%,30%{stroke-dashoffset:520}70%,100%{stroke-dashoffset:0}}
-@keyframes frankenstein-crack2{0%,30%{stroke-dashoffset:520}70%,100%{stroke-dashoffset:0}}
-.world.w-frankenstein .crackA{stroke-dasharray:520;animation:frankenstein-crack 2.6s ease-out both}
-.world.w-frankenstein .crackB{stroke-dasharray:520;animation:frankenstein-crack2 2.6s ease-out both}
+@keyframes frankenstein-crack{0%,30%{stroke-dashoffset:1500}70%,100%{stroke-dashoffset:0}}
+@keyframes frankenstein-crack2{0%,30%{stroke-dashoffset:1500}70%,100%{stroke-dashoffset:0}}
+.world.w-frankenstein .crackA{stroke-dasharray:1500;animation:frankenstein-crack 2.6s ease-out both}
+.world.w-frankenstein .crackB{stroke-dasharray:1500;animation:frankenstein-crack2 2.6s ease-out both}
 @keyframes frankenstein-snow{from{transform:translate(0,-20px)}to{transform:translate(18px,var(--wa-h, 870px))}}
 .world.w-frankenstein .flake{position:absolute;top:0;border-radius:50%;background:#F0F9FF;opacity:.75;animation-name:frankenstein-snow;animation-timing-function:linear;animation-iteration-count:infinite}
 @keyframes frankenstein-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
