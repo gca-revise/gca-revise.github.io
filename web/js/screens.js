@@ -84,13 +84,13 @@ const Screens = {
     const signedOut = typeof Account !== "undefined" && Account.enabled && Account.client && !Account.user;
     const line = signedOut
       ? "Sign in to join this week's race. Each Monday the top of your group climbs a link and the bottom drops a link."
-      : "Your class isn't in the weekly race. Your teacher can switch it on.";
+      : "Leagues is not activated for your class yet";
     return `
       <section class="league-card" aria-label="The Great Chain of Being" data-league-card>
         ${Screens.leagueGem(1)}
         <div class="league-body">
           <div class="league-kicker">The Great Chain of Being</div>
-          <div class="league-name">From Rock up to God</div>
+          <div class="league-name">Climb leagues as you progress</div>
           <div class="points-label">${line}</div>
         </div>
       </section>`;
