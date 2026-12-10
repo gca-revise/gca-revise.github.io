@@ -293,7 +293,6 @@ function route() {
   }
   app.innerHTML = html;
   window.scrollTo(0, 0);
-  if (typeof Install !== "undefined") Install.syncBanner(["", "#", "#/"].includes(location.hash));
 }
 
 // Time spent: while a quiz is open, each tap or key press adds the time since the last one,

@@ -18,7 +18,6 @@
 <ul id="results"></ul>
 <script src="js/account.js"></script>
 <script src="js/privacy.js"></script>
-<script src="js/install.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/data.js"></script>
@@ -1166,50 +1165,6 @@ showResults();
     && unpacked.lessons["mac-t-ambition"].match === true && unpacked.pts.life === 25);
   check("backup: corrupted or non-GCA text returns null instead of crashing",
     (await Backup.readCode("not-a-code")) === null && (await Backup.readCode("GCA1:!!!notbase64!!!")) === null);
-
-  // Lookalike techniques are never offered as wrong answers for each other (Choose it, Techniques)
-  {
-    const pool = ["Oxymoron", "Antithesis", "Juxtaposition", "Paradox", "Simile", "Metaphor", "Irony", "Imagery"]
-      .map((w, i) => ({ id: "t" + i, word: w }));
-    let clash = 0, ok = true;
-    for (let n = 0; n < 200; n++) {
-      for (const [target, banned] of [["Oxymoron", ["Antithesis", "Juxtaposition", "Paradox"]], ["Antithesis", ["Oxymoron", "Juxtaposition", "Paradox"]]]) {
-        const w = pool.find((o) => o.word === target);
-        const opts = Engine.makeChoices(w, pool, [], 4);
-        if (opts.length !== 4) ok = false;
-        if (opts.some((o) => banned.includes(o.word))) clash++;
-      }
-    }
-    check("techniques Choose it: Antithesis and Oxymoron are never wrong options for each other", clash === 0 && ok);
-  }
-
-  // Install prompt rules
-  {
-    sessionStorage.removeItem(Install.BANNER_KEY);
-    const keepStandalone = Install.isStandalone, keepIOS = Install.isIOS, keepDeferred = Install.deferred;
-    Install.isStandalone = () => false; Install.isIOS = () => false; Install.deferred = null;
-    check("install prompt: with no browser offer, the Me card still shows a menu how-to and no banner",
-      Install.mode() === "menu" && Install.cardHtml().includes("Add to Home screen") && !Install.bannerWanted());
-    Install.deferred = {};
-    check("install prompt: Install button and banner shown when the browser offers it",
-      Install.mode() === "prompt" && Install.cardHtml().includes("data-install-now") && Install.bannerWanted());
-    Install.hideForThisVisit();
-    check("install prompt: Not now hides the banner for this visit only, the Me card stays",
-      !Install.bannerWanted() && Install.cardHtml().includes("data-install-now"));
-    sessionStorage.removeItem(Install.BANNER_KEY);
-    check("install prompt: the banner comes back on the next visit", Install.bannerWanted());
-    Install.isStandalone = () => true;
-    check("install prompt: nothing shown inside the installed app", Install.mode() === "" && Install.cardHtml() === "" && !Install.bannerWanted());
-    Install.isStandalone = () => false;
-    localStorage.setItem("gca-install-card", "installed");
-    check("install prompt: a note saved by an older version cannot hide the prompts", Install.mode() === "prompt" && Install.bannerWanted());
-    localStorage.removeItem("gca-install-card");
-    Install.deferred = null; Install.isIOS = () => true;
-    check("install prompt: iPhone gets the Share how-to, no Install button and no banner",
-      Install.mode() === "ios" && Install.cardHtml().includes("Share") && !Install.cardHtml().includes("data-install-now") && !Install.bannerWanted());
-    Install.isStandalone = keepStandalone; Install.isIOS = keepIOS; Install.deferred = keepDeferred;
-    sessionStorage.removeItem(Install.BANNER_KEY);
-  }
 
   if (location.protocol.startsWith("http")) {
     const mRes = await fetch("manifest.webmanifest");

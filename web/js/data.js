@@ -7,27 +7,15 @@ const Data = {
   sets: [],
   models: [],
 
-  // Fetches all the data files at once. data.js is the first script on the page, so this starts
-  // while the other scripts are still downloading (instead of waiting for them all to finish).
-  // Keep the text `data/${name}.json` exactly as it is: the publish step tags it with ?v=<commit>.
-  fetchAll() {
+  async load() {
     const get = (name) =>
       fetch(`data/${name}.json`).then((r) => {
         if (!r.ok) throw new Error(`Could not load ${name}.json`);
         return r.json();
       });
-    return Promise.all(["texts", "vocab", "quotes", "techniques", "characters", "sets", "models"].map(get));
-  },
-
-  start() {
-    this.pending = this.fetchAll();
-    this.pending.catch(() => { /* load() reports the problem */ });
-  },
-
-  async load() {
-    const pending = this.pending || this.fetchAll();
-    this.pending = null; // a second load() fetches fresh copies
-    [this.texts, this.vocab, this.quotes, this.techniques, this.characters, this.sets, this.models] = await pending;
+    [this.texts, this.vocab, this.quotes, this.techniques, this.characters, this.sets, this.models] = await Promise.all([
+      get("texts"), get("vocab"), get("quotes"), get("techniques"), get("characters"), get("sets"), get("models"),
+    ]);
   },
 
   // The model paragraph that ends a set (none for most sets).
@@ -277,5 +265,3 @@ const Data = {
     return { steps: sections, done: doneCount, total: sections.length, complete: sections.length > 0 && doneCount === sections.length };
   },
 };
-
-Data.start();
