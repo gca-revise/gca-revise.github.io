@@ -69,12 +69,10 @@ Object.assign(Screens, {
   runBar(run, withBack) {
     const t = Data.text(run.textId);
     const s = run.session;
-    // A mixed lesson counts the questions answered so far, out of this lesson's questions.
-    const total = run.mix ? run.mix.queue.length : s.items.length;
-    const learned = run.mix ? run.mix.index : s.learnedCount();
+    const total = s.items.length;
+    const learned = s.learnedCount();
     const pct = total ? Math.round((learned / total) * 100) : 0;
-    const lessonTitle = run.mix ? `${Data.setById(run.lesson.setId).name} · Lesson ${run.mix.n}${run.mix.n <= run.mix.L ? " of " + run.mix.L : ""}`
-      : run.lesson
+    const lessonTitle = run.lesson
       ? `${Data.setById(run.lesson.setId).name} · Step ${run.lesson.section + 1} of ${run.lesson.sections}: ${run.lesson.name}${run.lesson.revise ? " (revising)" : ""}`
       : null;
     const reviewTitle = run.review ? `Due today · Question ${Math.min(s.asked.size, total)} of ${total}` : null;
@@ -342,7 +340,7 @@ Object.assign(Screens, {
   // The "This word needs 2 right answers" card on laptops.
   choiceSide(run, have) {
     const s = run.session;
-    const needed = (run.session.needed || Session.CHOICES_TO_LEARN);
+    const needed = Session.CHOICES_TO_LEARN;
     const learn = s.mode === "learn";
     return `
       <aside class="run-side">
@@ -378,8 +376,8 @@ Object.assign(Screens, {
         <main class="run-main">
           <div class="run-left">
             <div class="mc-row">
-              <span class="mc-chip">Choose the answer${learn ? Screens.dots(have, (run.session.needed || Session.CHOICES_TO_LEARN), "var(--run-fill)", "var(--run-line)") : ""}</span>
-              <span class="mc-hint">${learn ? (run.session.needed === 1 ? "Get it right to learn it" : "Get it right twice to learn it") : run.review ? "Due today review" : "Revising everything"}</span>
+              <span class="mc-chip">Choose the answer${learn ? Screens.dots(have, Session.CHOICES_TO_LEARN, "var(--run-fill)", "var(--run-line)") : ""}</span>
+              <span class="mc-hint">${learn ? "Get it right twice to learn it" : run.review ? "Due today review" : "Revising everything"}</span>
             </div>
             <section class="q-card">
               <div class="q-label">Which ${Screens.noun(run)} means</div>
@@ -402,7 +400,7 @@ Object.assign(Screens, {
     const learn = s.mode === "learn";
     const finished = s.isComplete();
     const have = s.choiceCounts[w.id] || 0;
-    const needed = (run.session.needed || Session.CHOICES_TO_LEARN);
+    const needed = Session.CHOICES_TO_LEARN;
     const rows = s.options.map((o, i) => {
       const letter = `<span class="letter">${i + 1}</span>`;
       if (o.id === w.id) {

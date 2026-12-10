@@ -59,8 +59,8 @@ Object.assign(Screens, {
         <main class="run-main">
           <div class="run-left">
             <div class="mc-row">
-              <span class="mc-chip">Choose the answer${learn ? Screens.dots(have, (run.session.needed || Session.CHOICES_TO_LEARN), "var(--run-fill)", "var(--run-line)") : ""}</span>
-              <span class="mc-hint">${learn ? (run.session.needed === 1 ? "Get it right to learn it" : "Get it right twice to learn it") : run.review ? "Due today review" : "Revising everything"}</span>
+              <span class="mc-chip">Choose the answer${learn ? Screens.dots(have, Session.CHOICES_TO_LEARN, "var(--run-fill)", "var(--run-line)") : ""}</span>
+              <span class="mc-hint">${learn ? "Get it right twice to learn it" : run.review ? "Due today review" : "Revising everything"}</span>
             </div>
             <section class="q-card">
               <div class="q-label">${Screens.quoteLabel(run)}</div>
@@ -104,7 +104,7 @@ Object.assign(Screens, {
     const learn = s.mode === "learn";
     const finished = s.isComplete();
     const have = s.choiceCounts[item.id] || 0;
-    const needed = (run.session.needed || Session.CHOICES_TO_LEARN);
+    const needed = Session.CHOICES_TO_LEARN;
     const rows = s.options.map((o, i) => {
       const letter = `<span class="letter">${i + 1}</span>`;
       if (o.id === item.answerId) {

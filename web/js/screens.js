@@ -326,7 +326,6 @@ const Screens = {
         <section class="card backup-card">
           <h2>Sound</h2>
           ${Sound.buttonHtml()}
-          ${typeof Haptic !== "undefined" ? Haptic.buttonHtml() : ""}
         </section>
         ${typeof Look !== "undefined" && Look.isHome ? `
         <section class="card backup-card">
