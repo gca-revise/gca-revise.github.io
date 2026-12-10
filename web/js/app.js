@@ -240,6 +240,10 @@ function route() {
     return;
   } else if (parts[0] === "text" && parts[2] === "set" && parts.length === 4 && Data.setById(parts[3])) {
     html = Screens.setOverview(parts[3]);
+  } else if (parts[0] === "text" && parts[2] === "set" && parts[4] === "lesson" && parts.length === 6 && Data.text(parts[1]) && typeof Mix !== "undefined" && Mix.enabled()) {
+    // Mixed short lessons (hidden for now: ?mix=on).
+    Mix.start(parts[1], parts[3], Number(parts[5]));
+    return;
   } else if (parts[0] === "text" && parts[2] === "set" && [5, 6].includes(parts.length) && Data.text(parts[1])) {
     // Gentle nudge: starting a later step while an earlier one is not done (".../go" means "carry on anyway").
     const nudge = parts[5] ? null : Screens.stepNudge(parts[1], parts[3], parts[4]);
@@ -293,7 +297,6 @@ function route() {
   }
   app.innerHTML = html;
   window.scrollTo(0, 0);
-  if (typeof Install !== "undefined") Install.syncBanner(["", "#", "#/"].includes(location.hash));
 }
 
 // Time spent: while a quiz is open, each tap or key press adds the time since the last one,
@@ -358,6 +361,18 @@ app.addEventListener("click", (event) => {
   }
   const action = event.target.closest("[data-action]");
   if (!action || !run) return;
+  if (run.mix && ["round", "next"].includes(action.dataset.action)) {
+    // Mixed lesson: on to the next question.
+    Mix.next();
+    return;
+  }
+  if (action.dataset.action === "idk") {
+    // "I don't know": counts as a wrong answer, then shows the right one.
+    if (run.phase !== "question") return;
+    if (run.kind === "choose") chooseOption("__idk__");
+    else if (run.kind === "type") finishAnswer(run.session.answer(""));
+    return;
+  }
   if (action.dataset.action === "round") {
     // The last round of a lesson's Match it step: every word has been matched, so the step is done.
     if (run.lesson && run.covered.size >= run.session.items.length) {
@@ -393,12 +408,15 @@ function finishAnswer(result, choiceCount) {
   const session = run.session;
   const gained = Points.counts(session.mode) ? Points.forAnswer(word.id, result.correct, !session.missed[word.id], session.streak) : 0;
   run.earned = (run.earned || 0) + gained;
+  run.lastGain = gained;
   session.points = run.earned;
   if (result.correct) {
     Sound.ding();
     Celebrate.check(run.session.streak);
+    if (typeof Haptic !== "undefined") Haptic[Celebrate.MILESTONES.includes(run.session.streak) ? "milestone" : "right"]();
   } else {
     Sound.miss();
+    if (typeof Haptic !== "undefined") Haptic.wrong();
   }
   run.last = result;
   run.sentence = pickSentence(word, run.textId);
@@ -464,6 +482,7 @@ app.addEventListener("click", (event) => {
     }
     if (outcome === "match") Sound.ding();
     else if (outcome === "slip") Sound.miss();
+    if (typeof Haptic !== "undefined") { if (outcome === "match") Haptic.right(); else if (outcome === "slip") Haptic.wrong(); }
     // A perfect round adds one to the streak; celebrate a milestone.
     if (outcome === "match" && run.session.roundDone && run.session.slips === 0) {
       if (run.session.mode === "learn") run.earned = (run.earned || 0) + Points.forMatchRound(run.session.words.map((w) => w.id), run.session.streak);

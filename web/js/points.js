@@ -115,6 +115,7 @@ const Points = {
       ids.push(wordId);
     }
     if (Celebrate.MILESTONES.includes(streak)) n += 1;
+    if (typeof Chest !== "undefined") n = Chest.boosted(n);   // a chest's points boost, if one is running
     return n ? this.add(n, ids) : 0;
   },
 
@@ -124,6 +125,7 @@ const Points = {
     const fresh = wordIds.filter((id) => !earned.includes(id));
     let n = fresh.length ? 1 : 0;
     if (Celebrate.MILESTONES.includes(streak)) n += 1;
+    if (typeof Chest !== "undefined") n = Chest.boosted(n);
     return n ? this.add(n, fresh) : 0;
   },
 
