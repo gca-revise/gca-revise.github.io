@@ -18,6 +18,7 @@
 <ul id="results"></ul>
 <script src="js/account.js"></script>
 <script src="js/privacy.js"></script>
+<script src="js/install.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/data.js"></script>
@@ -26,10 +27,7 @@
 <script src="js/points.js"></script>
 <script src="js/streak.js"></script>
 <script src="js/review.js"></script>
-<script src="js/mixer.js"></script>
-<script src="js/sound.js"></script>
 <script src="js/classes.js"></script>
-<script src="js/chests.js"></script>
 <script src="js/games.js"></script>
 <script>
 const results = [];
@@ -1140,62 +1138,6 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
 }
 
 // ---- Show results ----
-// ---- Mixed lessons (Mixer) and chests ----
-{
-  // A fake set: 8 words and 9 quotes, with every kind of question.
-  const w = Array.from({ length: 8 }, (_, i) => ({ id: `w${i}`, word: `Word${i}`, definition: `d${i}` }));
-  const q = Array.from({ length: 9 }, (_, i) => ({ id: `q${i}`, word: `gap${i}`, quote: { id: `q${i}` }, label: `quote ${i}` }));
-  const parts = [
-    { key: "choose", items: [...q, ...w] },
-    { key: "match", items: w },
-    { key: "qmatch", items: q.map((x) => ({ id: `qm:${x.id}`, word: `Speaker${x.id}`, definition: x.label, quote: x.quote })) },
-    { key: "type", items: q.map((x) => ({ ...x, id: `mg:${x.id}` })) },
-    { key: "finish", items: q.map((x) => ({ ...x, id: `mf:${x.id}` })) },
-    { key: "typeword", items: w.map((x) => ({ ...x, id: `tv:${x.id}` })) },
-  ];
-  const plan = Mixer.plan(parts);
-  const L = plan.lessons.length;
-  const asked = [];
-  for (const l of plan.lessons) for (const x of l.questions) {
-    if (x.kind === "single") asked.push(x.item.id);
-    else x.items.forEach((i) => { if (!x.pad.includes(i.id)) asked.push(`${x.step}:${i.id}`); });
-  }
-  const expected = parts.reduce((n, p) => n + p.items.length, 0);
-  check("mixer: a mid-size set gets 3 to 8 lessons", L >= 3 && L <= 8);
-  check("mixer: every word, quote and pair is asked exactly once", asked.length === expected && new Set(asked).size === expected);
-  check("mixer: lessons are 5 to 12 questions", plan.lessons.every((l) => l.questions.length >= 5 && l.questions.length <= 12));
-  const typedShare = (l) => l.questions.filter((x) => ["type", "typeword", "finish"].includes(x.step)).length / l.questions.length;
-  check("mixer: the last lesson has more typing than the first", typedShare(plan.lessons[L - 1]) > typedShare(plan.lessons[0]));
-  check("mixer: the first lesson has no typing", typedShare(plan.lessons[0]) === 0);
-  const lessonOf = (id) => plan.lessons.findIndex((l) => l.questions.some((x) => x.kind === "single" && x.item.id === id));
-  check("mixer: a quote goes choose, then type the gap, then finish, never backwards", q.every((x) => lessonOf(x.id) <= lessonOf(`mg:${x.id}`) && lessonOf(`mg:${x.id}`) <= lessonOf(`mf:${x.id}`)));
-  check("mixer: the same plan every time", JSON.stringify(Mixer.plan(parts).lessons.map((l) => l.questions.map((x) => x.id))) === JSON.stringify(plan.lessons.map((l) => l.questions.map((x) => x.id))));
-  check("mixer: matching rounds have 2 to 4 pairs", plan.lessons.every((l) => l.questions.filter((x) => x.kind === "round").every((x) => x.items.length >= 2 && x.items.length <= 4)));
-  const small = Mixer.plan([{ key: "choose", items: w.slice(0, 5) }, { key: "typeword", items: w.slice(0, 5).map((x) => ({ ...x, id: `tv:${x.id}` })) }]);
-  check("mixer: a tiny set gets 1 or 2 short lessons", small.lessons.length >= 1 && small.lessons.length <= 2);
-  check("mixer: an empty set gets no lessons", Mixer.plan([]).lessons.length === 0);
-  const left = Mixer.catchUp(parts, (id) => id !== "w1" && id !== "mg:q2", { match: true, qmatch: true });
-  check("mixer: catch-up lesson holds only what is not learned", left.length === 2 && left.every((x) => ["w1", "mg:q2"].includes(x.item.id)));
-
-  // Chests: the prizes, and the boost.
-  const rolls = Array.from({ length: 400 }, (_, i) => Chest.roll(() => ((i * 7919) % 1000) / 1000 + Math.random() * 0.0005));
-  check("chest: points prizes are 1 to 10", rolls.filter((r) => r.type === "points").every((r) => r.n >= 1 && r.n <= 10));
-  check("chest: boosts are 5 or 10 minutes at x1.5 or x2", rolls.filter((r) => r.type === "boost").every((r) => [5, 10].includes(r.minutes) && [1.5, 2].includes(r.mult)));
-  check("chest: both kinds of prize turn up", rolls.some((r) => r.type === "points") && rolls.some((r) => r.type === "boost"));
-  const saveBoost = localStorage.getItem("gca-boost");
-  localStorage.removeItem("gca-boost");
-  check("chest: no boost means points are unchanged", Chest.boosted(3) === 3);
-  Chest.startBoost(5, 2, 1000);
-  check("chest: a x2 boost doubles points while it runs", Chest.boosted(3, 1000 + 60000) === 6);
-  check("chest: a x1.5 boost rounds up, so one point is never lost", (Chest.startBoost(5, 1.5, 1000), Chest.boosted(1, 1000 + 1000) === 2));
-  localStorage.removeItem("gca-boost");
-  Chest.startBoost(5, 2, 1000);
-  check("chest: the boost ends on time", Chest.boosted(3, 1000 + 5 * 60000 + 1) === 3 && Chest.boost(1000 + 5 * 60000 + 1) === null);
-  Chest.startBoost(5, 1.5, 1000 + 60000);
-  check("chest: a second boost adds time and keeps the stronger multiplier", Chest.boost(1000 + 60000).mult === 2 && Chest.boost(1000 + 60000).until === 1000 + 10 * 60000);
-  if (saveBoost === null) localStorage.removeItem("gca-boost"); else localStorage.setItem("gca-boost", saveBoost);
-}
-
 function showResults() {
   const failed = results.filter((r) => !r.ok).length;
   document.getElementById("summary").textContent =
@@ -1224,6 +1166,50 @@ showResults();
     && unpacked.lessons["mac-t-ambition"].match === true && unpacked.pts.life === 25);
   check("backup: corrupted or non-GCA text returns null instead of crashing",
     (await Backup.readCode("not-a-code")) === null && (await Backup.readCode("GCA1:!!!notbase64!!!")) === null);
+
+  // Lookalike techniques are never offered as wrong answers for each other (Choose it, Techniques)
+  {
+    const pool = ["Oxymoron", "Antithesis", "Juxtaposition", "Paradox", "Simile", "Metaphor", "Irony", "Imagery"]
+      .map((w, i) => ({ id: "t" + i, word: w }));
+    let clash = 0, ok = true;
+    for (let n = 0; n < 200; n++) {
+      for (const [target, banned] of [["Oxymoron", ["Antithesis", "Juxtaposition", "Paradox"]], ["Antithesis", ["Oxymoron", "Juxtaposition", "Paradox"]]]) {
+        const w = pool.find((o) => o.word === target);
+        const opts = Engine.makeChoices(w, pool, [], 4);
+        if (opts.length !== 4) ok = false;
+        if (opts.some((o) => banned.includes(o.word))) clash++;
+      }
+    }
+    check("techniques Choose it: Antithesis and Oxymoron are never wrong options for each other", clash === 0 && ok);
+  }
+
+  // Install prompt rules
+  {
+    sessionStorage.removeItem(Install.BANNER_KEY);
+    const keepStandalone = Install.isStandalone, keepIOS = Install.isIOS, keepDeferred = Install.deferred;
+    Install.isStandalone = () => false; Install.isIOS = () => false; Install.deferred = null;
+    check("install prompt: with no browser offer, the Me card still shows a menu how-to and no banner",
+      Install.mode() === "menu" && Install.cardHtml().includes("Add to Home screen") && !Install.bannerWanted());
+    Install.deferred = {};
+    check("install prompt: Install button and banner shown when the browser offers it",
+      Install.mode() === "prompt" && Install.cardHtml().includes("data-install-now") && Install.bannerWanted());
+    Install.hideForThisVisit();
+    check("install prompt: Not now hides the banner for this visit only, the Me card stays",
+      !Install.bannerWanted() && Install.cardHtml().includes("data-install-now"));
+    sessionStorage.removeItem(Install.BANNER_KEY);
+    check("install prompt: the banner comes back on the next visit", Install.bannerWanted());
+    Install.isStandalone = () => true;
+    check("install prompt: nothing shown inside the installed app", Install.mode() === "" && Install.cardHtml() === "" && !Install.bannerWanted());
+    Install.isStandalone = () => false;
+    localStorage.setItem("gca-install-card", "installed");
+    check("install prompt: a note saved by an older version cannot hide the prompts", Install.mode() === "prompt" && Install.bannerWanted());
+    localStorage.removeItem("gca-install-card");
+    Install.deferred = null; Install.isIOS = () => true;
+    check("install prompt: iPhone gets the Share how-to, no Install button and no banner",
+      Install.mode() === "ios" && Install.cardHtml().includes("Share") && !Install.cardHtml().includes("data-install-now") && !Install.bannerWanted());
+    Install.isStandalone = keepStandalone; Install.isIOS = keepIOS; Install.deferred = keepDeferred;
+    sessionStorage.removeItem(Install.BANNER_KEY);
+  }
 
   if (location.protocol.startsWith("http")) {
     const mRes = await fetch("manifest.webmanifest");
