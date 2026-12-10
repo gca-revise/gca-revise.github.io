@@ -1616,6 +1616,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   color: var(--nl-ink);
 }
 .new-look .done-main { color: var(--nl-ink); }
+.new-look .run.done .points-line b { color: var(--nl-ink); }
 .new-look .done-head h1 { color: var(--nl-ink); }
 .new-look .done-head p,
 .new-look .points-line,
