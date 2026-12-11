@@ -978,6 +978,10 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   const t = Store.load().time || {};
   check("time: seconds add up per set", t["set-a"] === 35);
   check("time: nothing saved for zero seconds or no set", !("set-b" in t) && !("" in t));
+  const wt = Store.load().wtime || {};
+  check("time: this week's total adds up across sets", wt[Points.weekKey()] === 35);
+  const m = Account.merge({ wtime: { "2026-12-07": 100 } }, { wtime: { "2026-12-07": 250, "2026-12-14": 30 } });
+  check("time: weekly totals merge to the larger figure per week", m.wtime["2026-12-07"] === 250 && m.wtime["2026-12-14"] === 30);
   Store.save(saved);
 }
 

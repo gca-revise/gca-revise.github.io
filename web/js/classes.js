@@ -756,21 +756,33 @@ const Classes = {
       const target = list[0].weekly_target;
       const met = list.filter((r) => r.week_points >= target).length;
       const none = list.filter((r) => !r.ever_signed_in).length;
-      const body = list.map((r) => `
+      // Points per minute over all time (points and time are both all-time totals, so they compare fairly).
+      // "Fast" = more than 1.5 times the class median, with at least 100 points: worth a look, not proof.
+      const rate = (r) => (r.life_secs >= 300 ? r.life_points / (r.life_secs / 60) : null);
+      const rates = list.map(rate).filter((x) => x !== null).sort((a, b) => a - b);
+      const median = rates.length ? (rates[Math.floor((rates.length - 1) / 2)] + rates[Math.floor(rates.length / 2)]) / 2 : 0;
+      const body = list.map((r) => {
+        const pm = rate(r);
+        const fast = pm !== null && r.life_points >= 100 && pm > 1.5 * median;
+        return `
         <tr class="${r.week_points >= target ? "met" : ""}">
           <td><b>${esc(r.first_name || "?")}</b><span class="results-email">${esc(r.email || "")}</span></td>
           <td class="num">${r.week_points}</td>
           <td class="num">${r.week_points >= target ? "Yes" : "No"}</td>
+          <td class="num">${this.minutes(r.week_secs)}</td>
           <td class="num">${r.life_points}</td>
+          <td class="num${fast ? " rate-fast" : ""}">${pm === null ? "" : pm.toFixed(1)}${fast ? " ⚑" : ""}</td>
           <td class="num">${r.sets_done}</td>
           <td>${r.ever_signed_in ? this.lastActive(r.last_active) : "Not signed in yet"}</td>
-        </tr>`).join("");
+        </tr>`;
+      }).join("");
       return `
         <h2>${esc(name)}</h2>
         <p class="results-summary"><b>${met} of ${list.length}</b> reached ${target} points in the ${weekName}.${none ? ` ${none} ${none === 1 ? "has" : "have"} not signed in yet.` : ""}</p>
+        <p class="results-note">Time is active time this week (it starts counting from 11 December). Pts/min is all-time points divided by all-time active time; ⚑ means more than 1.5 times the class median, so worth a look. Both are counted on the student's device, so they are hints, not proof.</p>
         <div class="results-scroll">
           <table class="results">
-            <thead><tr><th>Student</th><th class="num">Points</th><th class="num">${target}+?</th><th class="num">Total</th><th class="num">Sets done</th><th>Last active</th></tr></thead>
+            <thead><tr><th>Student</th><th class="num">Points</th><th class="num">${target}+?</th><th class="num">Time</th><th class="num">Total</th><th class="num" title="Total points per minute of active time">Pts/min</th><th class="num">Sets done</th><th>Last active</th></tr></thead>
             <tbody>${body}</tbody>
           </table>
         </div>`;

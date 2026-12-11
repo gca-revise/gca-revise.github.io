@@ -51,6 +51,14 @@ const Account = {
         out.time[k] = Math.max((a.time || {})[k] || 0, (b.time || {})[k] || 0);
       }
     }
+    // Time per week: keep the larger figure from either side, for the last three weeks.
+    if (a.wtime || b.wtime) {
+      const w = {};
+      for (const k of new Set([...Object.keys(a.wtime || {}), ...Object.keys(b.wtime || {})])) {
+        w[k] = Math.max(Number((a.wtime || {})[k]) || 0, Number((b.wtime || {})[k]) || 0);
+      }
+      out.wtime = Object.fromEntries(Object.keys(w).sort().slice(-3).map((k) => [k, w[k]]));
+    }
     for (const id of new Set([...Object.keys(a.stats || {}), ...Object.keys(b.stats || {})])) {
       const x = (a.stats || {})[id] || {};
       const y = (b.stats || {})[id] || {};

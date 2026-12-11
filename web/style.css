@@ -2628,3 +2628,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-look.theme-dark .md-note,
 .new-look.theme-dark .md-back { color: var(--nl-muted); }
 .new-look.theme-dark .match-done.right .chip { color: #D1FAE5; }
+
+/* Class results: time and points-per-minute columns */
+.results .rate-fast { color: #B45309; font-weight: 700; }
+.results-note { font-size: 13px; color: var(--muted); margin: 0 0 8px; }

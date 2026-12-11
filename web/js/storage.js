@@ -98,6 +98,14 @@ const Store = {
     const state = this.load();
     state.time = state.time || {};
     state.time[key] = Math.round((state.time[key] || 0) + seconds);
+    // Also keep a per-week total ({Monday: seconds}, this week and the two before) for Class results.
+    const wk = typeof Points !== "undefined" ? Points.weekKey() : "";
+    if (wk) {
+      const w = Object.assign({}, state.wtime);
+      w[wk] = Math.round((Number(w[wk]) || 0) + seconds);
+      const keep = Object.keys(w).sort().slice(-3);
+      state.wtime = Object.fromEntries(keep.map((k) => [k, w[k]]));
+    }
     this.save(state);
   },
 
