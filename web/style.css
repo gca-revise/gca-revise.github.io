@@ -2615,3 +2615,16 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .build-tile.bad { border-color: #B42A47; background: #FDECEF; }
 .build-tile:disabled { cursor: default; opacity: 1; }
 @media (min-width: 760px) { .build-tile { font-size: 18px; } }
+
+/* "All matched!" / "Round complete" screen in dark mode (11 Dec): the heading and sentence were dark
+   brown/green on a dark page, and the answer rows were white cards with near-white words. */
+.new-look.theme-dark .match-done.right h1 { color: #6EE7B7; }
+.new-look.theme-dark .match-done.near h1 { color: #FBBF24; }
+.new-look.theme-dark .match-done.right .md-sub { color: #D1FAE5; }
+.new-look.theme-dark .match-done.near .md-sub { color: #FEF3C7; }
+.new-look.theme-dark .md-row { background: #1E293B; border: 1.5px solid #334155; }
+.new-look.theme-dark .md-word { color: var(--nl-ink); }
+.new-look.theme-dark .md-def,
+.new-look.theme-dark .md-note,
+.new-look.theme-dark .md-back { color: var(--nl-muted); }
+.new-look.theme-dark .match-done.right .chip { color: #D1FAE5; }
