@@ -349,18 +349,19 @@ const Mix = {
       () => `<div class="nl-track" role="img" aria-label="${answered} of ${total} questions"><div class="nl-fill" style="width:${percent}%">`);
     if (pill) html = html.replace("<main", () => pill + "<main");
     if (pill && r.lastGain > 1 && r.phase !== "question") html = html.replace(/\+1 pt\b/g, `+${r.lastGain} pts`);
-    // The question screens say "See results" whenever their one-question session is over, which is
-    // every time here. Only the real last question of the lesson should say it (a miss comes round
-    // again, so a missed last question is not the last).
-    if (r.phase !== "question" && r.kind !== "match") {
+    // Button wording: "Continue" after every question (right or wrong), and "Finish lesson" on the real
+    // last one. (The question screens say "See results" whenever their one-question session is over,
+    // which is every time here, so it is rewritten.) A missed question comes round again, so a missed
+    // last question is not the last.
+    if (r.phase !== "question") {
       const q = r.mix.queue[r.mix.index];
-      const missed = r.last && r.last.correct === false;
-      const comesAgain = !!(q && missed && !q.retry && !r.mix.retried.has(q.item.id));
+      const missed = r.kind !== "match" && r.last && r.last.correct === false;
+      const comesAgain = !!(q && q.item && missed && !q.retry && !r.mix.retried.has(q.item.id));
       const lastOne = r.mix.index >= r.mix.queue.length - 1 && !comesAgain;
-      if (!lastOne) {
-        const word = missed ? "GOT IT" : "CONTINUE";
-        html = html.replace(/SEE RESULTS/g, word).replace(/See your results/g, "Next question");
-      }
+      html = html
+        .replace(/SEE RESULTS|GOT IT/g, lastOne ? "FINISH LESSON" : "CONTINUE")
+        .replace(/See your results|Next word|Next quote/g, lastOne ? "Finish lesson" : "Continue");
+      if (lastOne && r.kind === "match") html = html.replace(/(<button[^>]*data-action="round"[^>]*>)Continue</, "$1Finish lesson<");
     }
     // "I don't know" (counts as wrong, then shows the answer) under any single question.
     if (r.phase === "question" && (r.kind === "choose" || r.kind === "type")) {
