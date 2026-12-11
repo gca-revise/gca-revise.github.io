@@ -5,6 +5,7 @@
 // Progress is still the same "learned" ids and match flags, so old progress counts. Each lesson also
 // saves a flag lm1, lm2, ... (like the Match it flags) so the set page can tick it off.
 const Mix = {
+  MIN_LESSON: 8,   // a planned lesson asks at least this many questions (topped up with revision)
   // On for everyone since 11 Dec 2026. ?mix=off in the address turns it off on one device (remembered); ?mix=on turns it back on.
   enabled() {
     return typeof Look !== "undefined" && Look.remember("mix", "gca-mix") !== "off";
@@ -57,9 +58,22 @@ const Mix = {
       const done = { match: !!flags.match || !plan.pools.match, qmatch: !!flags.qmatch || !plan.pools.qmatch };
       questions = Mixer.catchUp(parts, (id) => retired.has(id), done);
     }
-    const playable = questions.filter((q) => (q.kind === "single" ? !retired.has(q.item.id) : !flags[q.step]));
+    const isNew = (q) => (q.kind === "single" ? !retired.has(q.item.id) : !flags[q.step]);
+    let playable = questions.filter(isNew);
+    // A planned lesson never shrinks to a couple of questions: if earlier practice already covered most of
+    // it, the questions it would have asked are put back as revision (in their planned order) up to MIN_LESSON.
+    let toppedUp = false;
+    if (n <= L && playable.length < Mix.MIN_LESSON) {
+      const keep = new Set(playable);
+      for (const q of questions) {
+        if (keep.size >= Math.min(Mix.MIN_LESSON, questions.length)) break;
+        keep.add(q);
+      }
+      playable = questions.filter((q) => keep.has(q));
+      toppedUp = true;
+    }
     // After the first lesson, start with one or two things already learned in this set: a quick win.
-    if (n > 1 && n <= L && playable.length >= 5) {
+    if (n > 1 && n <= L && !toppedUp && playable.length >= 5) {
       const known = Mixer.units(parts).filter((u) => u.step === "choose" && retired.has(u.item.id));
       for (const u of Engine.shuffle(known).slice(0, 2)) {
         playable.unshift({ id: "warm:" + u.item.id, kind: "single", step: "choose", item: u.item, entities: [u.entity], warm: true });
@@ -231,15 +245,16 @@ const Mix = {
     const rows = plan.lessons.map((l) => {
       const done = !!flags["lm" + l.n];
       const isNext = target.type === "lesson" && target.n === l.n;
+      const shown = this.questionsFor(set, l.n);   // what will really be asked (not the planned count)
       return `
       <li class="step-row${done ? " is-done" : ""}${isNext ? " is-next" : ""}">
         <a class="step-link" href="#/text/${set.text}/set/${set.id}/lesson/${l.n}">
           <span class="step-num">${done ? checkIconSmall : l.n}</span>
           <span class="step-body">
             <span class="step-name">Lesson ${l.n}</span>
-            <span class="step-help">${esc(Mixer.describe(l.questions))}</span>
+            <span class="step-help">${esc(Mixer.describe(shown))}</span>
           </span>
-          <span class="step-count">${l.questions.length} questions</span>
+          <span class="step-count">${shown.length} questions</span>
         </a>
       </li>`;
     });
