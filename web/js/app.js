@@ -241,7 +241,7 @@ function route() {
   } else if (parts[0] === "text" && parts[2] === "set" && parts.length === 4 && Data.setById(parts[3])) {
     html = Screens.setOverview(parts[3]);
   } else if (parts[0] === "text" && parts[2] === "set" && parts[4] === "lesson" && parts.length === 6 && Data.text(parts[1]) && typeof Mix !== "undefined" && Mix.enabled()) {
-    // Mixed short lessons (hidden for now: ?mix=on).
+    // Mixed short lessons (on for everyone; ?mix=off is the escape).
     Mix.start(parts[1], parts[3], Number(parts[5]));
     return;
   } else if (parts[0] === "text" && parts[2] === "set" && [5, 6].includes(parts.length) && Data.text(parts[1])) {

@@ -1,6 +1,6 @@
 // The "mixer": turns a set into several short lessons that mix question types and get harder
 // as the set goes on (more typing later). Pure logic, no screens, so tests.html can check it.
-// Plan: plan-mixed-lessons.md. Only used behind the hidden ?mix=on switch for now.
+// Plan: plan-mixed-lessons.md. On for everyone (?mix=off is the escape).
 //
 // A "part" is one of the old lesson steps (Data.lessonSteps): choose, match, qmatch, type, finish,
 // typeword. Each part has items. The mixer gives every item one question, and shares them out over

@@ -1,13 +1,13 @@
-// Mixed short lessons (hidden behind ?mix=on; see plan-mixed-lessons.md).
+// Mixed short lessons (on for everyone; ?mix=off is the escape; see plan-mixed-lessons.md).
 // A set becomes several short lessons that mix question types and get harder (Mixer plans them).
 // Each question is played with the existing screens: this file swaps in the right kind of session
 // for each question, carries the streak and points along, and draws the lesson list and end screens.
 // Progress is still the same "learned" ids and match flags, so old progress counts. Each lesson also
 // saves a flag lm1, lm2, ... (like the Match it flags) so the set page can tick it off.
 const Mix = {
-  // On for a device with ?mix=on in the address (remembered); ?mix=off turns it off again.
+  // On for everyone since 11 Dec 2026. ?mix=off in the address turns it off on one device (remembered); ?mix=on turns it back on.
   enabled() {
-    return typeof Look !== "undefined" && Look.remember("mix", "gca-mix") === "on";
+    return typeof Look !== "undefined" && Look.remember("mix", "gca-mix") !== "off";
   },
 
   // The parts and plan of a set, worked out once.

@@ -1,4 +1,4 @@
-// Chests and buzzes (hidden behind ?mix=on, see plan-mixed-lessons.md).
+// Chests and buzzes (on for everyone; ?mix=off is the escape, see plan-mixed-lessons.md).
 //  - A chest is won for finishing a lesson for the first time (and one more for finishing a set).
 //    Tap it to open: 1 to 10 bonus points, or a points boost (x1.5 or x2) for 5 or 10 minutes.
 //    Nothing is bought; chests are only earned. Later, avatars could be another prize.
