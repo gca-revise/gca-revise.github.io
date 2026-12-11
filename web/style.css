@@ -2546,3 +2546,37 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .theme-dark .lb-row.zone-up { background: #0F3D2B; }
 .theme-dark .lb-row.zone-down { background: #4A1D24; }
 .theme-dark .lb-row.zone-safe { background: #4A3C10; }
+
+/* Dark mode legibility fixes (11 Dec 2026). The old light-only colours (white cards, navy links,
+   grey helper text) were left behind in dark mode: give them dark surfaces and light text. */
+.new-look.theme-dark {
+  --muted: #A8B4C8;
+  --line: #334155;
+  --tint: #26324A;
+}
+.new-look.theme-dark .step-row,
+.new-look.theme-dark .set-word-item { background: #1E293B; border-color: #334155; color: var(--nl-ink); }
+.new-look.theme-dark .step-row.is-next,
+.new-look.theme-dark .set-word-item[open] { background: #26324A; border-color: #A5B4FC; }
+.new-look.theme-dark .step-row.is-done { background: #0F3D2B; border-color: #1F7A57; }
+.new-look.theme-dark .step-name,
+.new-look.theme-dark .set-word-item summary { color: var(--nl-ink); }
+.new-look.theme-dark .step-help,
+.new-look.theme-dark .step-count,
+.new-look.theme-dark .set-note,
+.new-look.theme-dark .set-tip,
+.new-look.theme-dark .revisit-title,
+.new-look.theme-dark .set-quote-src,
+.new-look.theme-dark .credits-note,
+.new-look.theme-dark .mode-help,
+.new-look.theme-dark .mode-btn,
+.new-look.theme-dark .idk-btn,
+.new-look.theme-dark .g-menu-card .sub { color: var(--nl-muted); }
+.new-look.theme-dark .link-btn { color: #A5B4FC; }
+.new-look.theme-dark .account-form label { color: var(--nl-ink); }
+.new-look.theme-dark .pill.primary { background: #4F46E5; color: #fff; }
+.new-look.theme-dark .idk-btn:hover { color: var(--nl-ink); }
+.new-look.theme-dark .mode-switch { background: #1E293B; }
+.new-look.theme-dark .mode-btn.on { background: #4F46E5; color: #fff; }
+/* The Check button takes the text's bright dark-mode colour (cyan, amber...): white words on it are unreadable. */
+.new-look.theme-dark .check-btn { color: #0F172A; }
