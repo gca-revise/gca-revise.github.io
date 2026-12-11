@@ -277,5 +277,655 @@
    "transgress",
    "warn"
   ]
+ },
+ {
+  "id": "mac-core-1",
+  "text": "macbeth",
+  "title": "Explore how Shakespeare presents good and evil in Macbeth.",
+  "quotes": [
+   "mac-1-01"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 1 Scene 1, the witches chant, \"Fair is foul and foul is fair.\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 1 Scene 1, the witches chant, \"Fair is foul and foul is fair.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Shakespeare uses chiasmus, where \"fair\" and \"foul\" mirror each other, so good and evil are inverted. This presents the witches as desiring to disrupt the natural moral order and the Great Chain of Being.",
+    "pieces": [
+     {
+      "text": "Shakespeare uses "
+     },
+     {
+      "gap": "chiasmus"
+     },
+     {
+      "text": ", where \"fair\" and \"foul\" "
+     },
+     {
+      "gap": "mirror"
+     },
+     {
+      "text": " each other, so good and evil are "
+     },
+     {
+      "gap": "inverted"
+     },
+     {
+      "text": ". This presents the witches as desiring to disrupt the natural moral order and the Great Chain of Being."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "chiasmus",
+   "mirror",
+   "inverted"
+  ],
+  "core": true,
+  "tiles": [
+   "Shakespeare uses chiasmus,",
+   "where \"fair\" and \"foul\" mirror each other,",
+   "so good and evil are inverted.",
+   "This presents the witches as desiring to disrupt",
+   "the natural moral order",
+   "and the Great Chain of Being."
+  ],
+  "decoys": [
+   "so good and evil are equally powerful.",
+   "This presents the witches as desiring to mock"
+  ]
+ },
+ {
+  "id": "mac-core-2",
+  "text": "macbeth",
+  "title": "Explore how Shakespeare presents ambition in Macbeth.",
+  "quotes": [
+   "mac-1-06"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 1 Scene 4, after Duncan names Malcolm as his heir, Macbeth says, \"Stars hide your fires, let not light see my black and deep desires.\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 1 Scene 4, after Duncan names Malcolm as his heir, Macbeth says, \"Stars hide your fires, let not light see my black and deep desires.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Shakespeare uses the symbolism of the \"stars\" to represent God, whom Macbeth commands to \"hide\" their fires, so that he cannot be seen. This forms part of the play’s light and dark imagery, showing that Macbeth knows his ambition is wrong.",
+    "pieces": [
+     {
+      "text": "Shakespeare uses the "
+     },
+     {
+      "gap": "symbolism"
+     },
+     {
+      "text": " of the \"stars\" to represent "
+     },
+     {
+      "gap": "God"
+     },
+     {
+      "text": ", whom Macbeth commands to \"hide\" their fires, so that he cannot be seen. This forms part of the play’s light and dark "
+     },
+     {
+      "gap": "imagery"
+     },
+     {
+      "text": ", showing that Macbeth knows his ambition is wrong."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "symbolism",
+   "God",
+   "imagery"
+  ],
+  "core": true,
+  "tiles": [
+   "Shakespeare uses the symbolism of the \"stars\"",
+   "to represent God,",
+   "whom Macbeth commands to \"hide\" their fires,",
+   "so that he cannot be seen.",
+   "This forms part of the play’s light and dark imagery,",
+   "showing that Macbeth knows his ambition is wrong."
+  ],
+  "decoys": [
+   "to represent fate,",
+   "showing that Macbeth fears his ambition will be discovered."
+  ]
+ },
+ {
+  "id": "mac-core-3",
+  "text": "macbeth",
+  "title": "Explore how Shakespeare presents Macbeth.",
+  "quotes": [
+   "mac-1-11"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 1 Scene 7, Macbeth admits that ambition is his only motive for killing Duncan: \"Vaulting ambition which overleaps itself and falls.\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 1 Scene 7, Macbeth admits that ambition is his only motive for killing Duncan: \"Vaulting ambition which overleaps itself and falls.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Shakespeare uses personification, giving ambition the actions of a rider who vaults too far and falls. This foreshadows Macbeth’s downfall and presents ambition as his hamartia, or fatal flaw.",
+    "pieces": [
+     {
+      "text": "Shakespeare uses "
+     },
+     {
+      "gap": "personification"
+     },
+     {
+      "text": ", giving ambition the actions of a rider who vaults too far and falls. This "
+     },
+     {
+      "gap": "foreshadows"
+     },
+     {
+      "text": " Macbeth’s downfall and presents ambition as his "
+     },
+     {
+      "gap": "hamartia"
+     },
+     {
+      "text": ", or fatal flaw."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "personification",
+   "foreshadows",
+   "hamartia"
+  ],
+  "core": true,
+  "tiles": [
+   "Shakespeare uses personification,",
+   "giving ambition the actions of a rider",
+   "who vaults too far and falls.",
+   "This foreshadows Macbeth’s downfall",
+   "and presents ambition as his hamartia,",
+   "or fatal flaw."
+  ],
+  "decoys": [
+   "who rides too slowly and is overtaken.",
+   "This foreshadows Duncan’s murder"
+  ]
+ },
+ {
+  "id": "mac-core-4",
+  "text": "macbeth",
+  "title": "Explore how Shakespeare presents power in Macbeth.",
+  "quotes": [
+   "mac-3-05"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 3 Scene 2, Macbeth is king but paranoid about Banquo, and he tells Lady Macbeth, \"O full of scorpions is my mind dear wife.\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 3 Scene 2, Macbeth is king but "
+     },
+     {
+      "gap": "paranoid"
+     },
+     {
+      "text": " about Banquo, and he tells Lady Macbeth, \"O full of scorpions is my mind dear wife.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Shakespeare uses the metaphor \"scorpions\" to compare his mind to a nest of poisonous creatures, so his thoughts sting and torment him. This shows that guilt and fear are poisoning his power and leaving him overwhelmed.",
+    "pieces": [
+     {
+      "text": "Shakespeare uses the "
+     },
+     {
+      "gap": "metaphor"
+     },
+     {
+      "text": " \"scorpions\" to compare his mind to a nest of poisonous creatures, so his thoughts sting and torment him. This shows that guilt and fear are poisoning his power and leaving him "
+     },
+     {
+      "gap": "overwhelmed"
+     },
+     {
+      "text": "."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "paranoid",
+   "metaphor",
+   "overwhelmed"
+  ],
+  "core": true,
+  "tiles": [
+   "Shakespeare uses the metaphor \"scorpions\"",
+   "to compare his mind to a nest of poisonous creatures,",
+   "so his thoughts sting and torment him.",
+   "This shows that guilt and fear",
+   "are poisoning his power",
+   "and leaving him overwhelmed."
+  ],
+  "decoys": [
+   "so his thoughts multiply and spread.",
+   "are isolating him from his wife"
+  ]
+ },
+ {
+  "id": "mac-core-5",
+  "text": "macbeth",
+  "title": "Explore how Shakespeare presents guilt in Macbeth.",
+  "quotes": [
+   "mac-5-01"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 5 Scene 1, Lady Macbeth sleepwalks and hallucinates blood on her hands, crying, \"Out, damned spot! out, I say!\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 5 Scene 1, Lady Macbeth sleepwalks and "
+     },
+     {
+      "gap": "hallucinates"
+     },
+     {
+      "text": " blood on her hands, crying, \"Out, damned spot! out, I say!\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Shakespeare uses the imperatives \"Out\", which contrast with her earlier commands to Macbeth and evil spirits, as now she cannot even control her own mind. This presents her guilt as inescapable, a stain that cannot be washed clean.",
+    "pieces": [
+     {
+      "text": "Shakespeare uses the "
+     },
+     {
+      "gap": "imperatives"
+     },
+     {
+      "text": " \"Out\", which contrast with her earlier commands to Macbeth and evil spirits, as now she cannot even control her own mind. This presents her guilt as "
+     },
+     {
+      "gap": "inescapable"
+     },
+     {
+      "text": ", a stain that cannot be washed clean."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "hallucinates",
+   "imperatives",
+   "inescapable"
+  ],
+  "core": true,
+  "tiles": [
+   "Shakespeare uses the imperatives \"Out\",",
+   "which contrast with her earlier commands",
+   "to Macbeth and evil spirits,",
+   "as now she cannot even control her own mind.",
+   "This presents her guilt as inescapable,",
+   "a stain that cannot be washed clean."
+  ],
+  "decoys": [
+   "as now she cannot even command her own servants.",
+   "a stain that only Macbeth can wash clean."
+  ]
+ },
+ {
+  "id": "jh-core-1",
+  "text": "jekyll-hyde",
+  "title": "Explore how Stevenson presents Hyde.",
+  "quotes": [
+   "jh-1-06"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Chapter 1, Mr Enfield describes Hyde walking over a young girl: \"The man trampled calmly over the child’s body.\"",
+    "pieces": [
+     {
+      "text": "For example, in Chapter 1, Mr Enfield describes Hyde walking over a young girl: \"The man trampled calmly over the child’s body.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Stevenson uses the adverb \"calmly\" to modify the violent verb \"trampled\", so the brutal act is done without anger or hurry. This presents Hyde as cold and inhuman, an emotionless monster who shocks the reader.",
+    "pieces": [
+     {
+      "text": "Stevenson uses the "
+     },
+     {
+      "gap": "adverb"
+     },
+     {
+      "text": " \"calmly\" to modify the violent "
+     },
+     {
+      "gap": "verb"
+     },
+     {
+      "text": " \"trampled\", so the brutal act is done without anger or hurry. This presents Hyde as cold and "
+     },
+     {
+      "gap": "inhuman"
+     },
+     {
+      "text": ", an emotionless monster who shocks the reader."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "adverb",
+   "verb",
+   "inhuman"
+  ],
+  "core": true,
+  "tiles": [
+   "Stevenson uses the adverb \"calmly\"",
+   "to modify the violent verb \"trampled\",",
+   "so the brutal act is done without anger or hurry.",
+   "This presents Hyde as cold and inhuman,",
+   "an emotionless monster",
+   "who shocks the reader."
+  ],
+  "decoys": [
+   "so the brutal act is done in a sudden rage.",
+   "This presents Hyde as calculating and respectable,"
+  ]
+ },
+ {
+  "id": "jh-core-2",
+  "text": "jekyll-hyde",
+  "title": "Explore how Stevenson presents evil in the novel.",
+  "quotes": [
+   "jh-2-03"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Chapter 2, Mr Utterson describes Hyde’s face after meeting him: \"If ever I read Satan’s signature upon a face.\"",
+    "pieces": [
+     {
+      "text": "For example, in Chapter 2, Mr Utterson describes Hyde’s face after meeting him: \"If ever I read Satan’s signature upon a face.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Stevenson uses the metaphor \"Satan’s signature\" to compare Hyde’s face to a document signed by the Devil, so his evil seems stamped on his body. This presents evil as an outward sign of damnation, confirming Victorian fears that sin corrupts the soul.",
+    "pieces": [
+     {
+      "text": "Stevenson uses the "
+     },
+     {
+      "gap": "metaphor"
+     },
+     {
+      "text": " \"Satan’s signature\" to compare Hyde’s face to a document signed by the "
+     },
+     {
+      "gap": "Devil"
+     },
+     {
+      "text": ", so his evil seems "
+     },
+     {
+      "gap": "stamped"
+     },
+     {
+      "text": " on his body. This presents evil as an outward sign of damnation, confirming Victorian fears that sin corrupts the soul."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "metaphor",
+   "Devil",
+   "stamped"
+  ],
+  "core": true,
+  "tiles": [
+   "Stevenson uses the metaphor \"Satan’s signature\"",
+   "to compare Hyde’s face to a document",
+   "signed by the Devil,",
+   "so his evil seems stamped on his body.",
+   "This presents evil as an outward sign of damnation,",
+   "confirming Victorian fears that sin corrupts the soul."
+  ],
+  "decoys": [
+   "signed by Hyde himself,",
+   "This presents evil as an inner struggle of the soul,"
+  ]
+ },
+ {
+  "id": "jh-core-3",
+  "text": "jekyll-hyde",
+  "title": "Explore how Stevenson presents violence in the novel.",
+  "quotes": [
+   "jh-2-09"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Chapter 4, a maid witnesses Hyde murdering Sir Danvers Carew \"With ape-like fury, he was… hailing down a storm of blows.\"",
+    "pieces": [
+     {
+      "text": "For example, in Chapter 4, a maid witnesses Hyde murdering Sir Danvers Carew \"With ape-like fury, he was… hailing down a storm of blows.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Stevenson uses the simile \"ape-like\" to compare Hyde to an animal, suggesting he has lost all human restraint, so his violence seems instinctive. This presents the attack as atavistic, playing on Victorian fears of a regression to a primitive state.",
+    "pieces": [
+     {
+      "text": "Stevenson uses the "
+     },
+     {
+      "gap": "simile"
+     },
+     {
+      "text": " \"ape-like\" to compare Hyde to an animal, suggesting he has lost all human "
+     },
+     {
+      "gap": "restraint"
+     },
+     {
+      "text": ", so his violence seems instinctive. This presents the attack as atavistic, playing on Victorian fears of a "
+     },
+     {
+      "gap": "regression"
+     },
+     {
+      "text": " to a primitive state."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "simile",
+   "restraint",
+   "regression"
+  ],
+  "core": true,
+  "tiles": [
+   "Stevenson uses the simile \"ape-like\"",
+   "to compare Hyde to an animal,",
+   "suggesting he has lost all human restraint,",
+   "so his violence seems instinctive.",
+   "This presents the attack as atavistic,",
+   "playing on Victorian fears of a regression to a primitive state."
+  ],
+  "decoys": [
+   "suggesting he is physically stronger than other men,",
+   "This presents the attack as premeditated,"
+  ]
+ },
+ {
+  "id": "jh-core-4",
+  "text": "jekyll-hyde",
+  "title": "Explore how Stevenson presents duality in the novel.",
+  "quotes": [
+   "jh-4-07"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Chapter 10, Jekyll explains his theory about human nature: \"Man is not truly one, but truly two.\"",
+    "pieces": [
+     {
+      "text": "For example, in Chapter 10, Jekyll explains his theory about human nature: \"Man is not truly one, but truly two.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Stevenson uses the repetition of \"truly\" to emphasise the word, so Jekyll sounds certain and scientific. This presents duality as a fact of human nature, and the confident claim represents Jekyll’s hubris.",
+    "pieces": [
+     {
+      "text": "Stevenson uses the "
+     },
+     {
+      "gap": "repetition"
+     },
+     {
+      "text": " of \"truly\" to "
+     },
+     {
+      "gap": "emphasise"
+     },
+     {
+      "text": " the word, so Jekyll sounds certain and scientific. This presents duality as a fact of human nature, and the confident claim represents Jekyll’s "
+     },
+     {
+      "gap": "hubris"
+     },
+     {
+      "text": "."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "repetition",
+   "emphasise",
+   "hubris"
+  ],
+  "core": true,
+  "tiles": [
+   "Stevenson uses the repetition of \"truly\"",
+   "to emphasise the word,",
+   "so Jekyll sounds certain and scientific.",
+   "This presents duality as a fact of human nature,",
+   "and the confident claim",
+   "represents Jekyll’s hubris."
+  ],
+  "decoys": [
+   "so Jekyll sounds desperate and defensive.",
+   "This presents duality as a sign of moral weakness,"
+  ]
+ },
+ {
+  "id": "jh-core-5",
+  "text": "jekyll-hyde",
+  "title": "Explore how Stevenson presents repression in the novel.",
+  "quotes": [
+   "jh-5-01"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Chapter 10, Jekyll describes how Hyde burst out after two months of being held back: \"My devil had been long caged, he came out roaring.\"",
+    "pieces": [
+     {
+      "text": "For example, in Chapter 10, Jekyll describes how Hyde burst out after two months of being held back: \"My devil had been long caged, he came out roaring.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Stevenson uses the metaphor \"caged\" to compare Hyde to a wild animal locked up for too long, so he bursts out \"roaring\" when released. This presents repression as dangerous, because hidden desires grow stronger.",
+    "pieces": [
+     {
+      "text": "Stevenson uses the "
+     },
+     {
+      "gap": "metaphor"
+     },
+     {
+      "text": " \"caged\" to compare Hyde to a wild animal locked up for too long, so he bursts out \"roaring\" when released. This presents "
+     },
+     {
+      "gap": "repression"
+     },
+     {
+      "text": " as dangerous, because hidden "
+     },
+     {
+      "gap": "desires"
+     },
+     {
+      "text": " grow stronger."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "metaphor",
+   "repression",
+   "desires"
+  ],
+  "core": true,
+  "tiles": [
+   "Stevenson uses the metaphor \"caged\"",
+   "to compare Hyde to a wild animal",
+   "locked up for too long,",
+   "so he bursts out \"roaring\" when released.",
+   "This presents repression as dangerous,",
+   "because hidden desires grow stronger."
+  ],
+  "decoys": [
+   "kept hungry for too long,",
+   "so he escapes unseen when released."
+  ]
  }
 ]
