@@ -15,7 +15,7 @@ const Mix = {
   info(set) {
     if (!this.cache[set.id]) {
       const parts = Data.lessonSteps(set);
-      this.cache[set.id] = { parts, plan: Mixer.plan(parts, set.kind === "core" ? { target: 7.5, ramp: 0.85 } : {}) };
+      this.cache[set.id] = { parts, plan: Mixer.plan(parts, set.kind === "core" ? { target: 7.5, ramp: 0.85, cap: { type: 4, finish: 3, default: 3 }, perQuote: 2 } : {}) };
     }
     return this.cache[set.id];
   },
@@ -31,8 +31,8 @@ const Mix = {
     const flags = this.flags(set);
     for (const l of plan.lessons) if (!flags["lm" + l.n]) return { type: "lesson", n: l.n };
     const pending = Screens.setStatus(set).steps.filter((x) => !x.done);
-    if (pending.some((x) => x.id !== "model")) return { type: "lesson", n: plan.lessons.length + 1 };
-    if (pending.length) return { type: "model" };
+    if (pending.some((x) => x.id !== "model" && x.id !== "build")) return { type: "lesson", n: plan.lessons.length + 1 };
+    if (pending.length) return { type: pending[0].id === "build" ? "build" : "model" };
     return { type: "complete" };
   },
 
@@ -40,6 +40,7 @@ const Mix = {
     const base = `#/text/${set.text}/set/${set.id}`;
     if (target.type === "lesson") return `${base}/lesson/${target.n}`;
     if (target.type === "model") return `${base}/model/go`;
+    if (target.type === "build") return `${base}/build/go`;
     return base;
   },
 
@@ -242,14 +243,19 @@ const Mix = {
         </a>
       </li>`;
     });
+    const build = parts.find((p) => p.key === "build");
     const model = parts.find((p) => p.key === "model");
-    if (model) {
-      const done = !!flags.model;
+    const core = set.kind === "core";
+    let num = plan.lessons.length;
+    for (const [part, key, name] of [[build, "build", "Build it"], [model, "model", core ? "Complete it" : "Complete the paragraph"]]) {
+      if (!part) continue;
+      num += 1;
+      const done = !!flags[key];
       rows.push(`
-      <li class="step-row${done ? " is-done" : ""}${target.type === "model" ? " is-next" : ""}">
-        <a class="step-link" href="#/text/${set.text}/set/${set.id}/model/go">
-          <span class="step-num">${done ? checkIconSmall : plan.lessons.length + 1}</span>
-          <span class="step-body"><span class="step-name">Complete the paragraph</span><span class="step-help">${esc(STEP_HELP.model)}</span></span>
+      <li class="step-row${done ? " is-done" : ""}${target.type === key ? " is-next" : ""}">
+        <a class="step-link" href="#/text/${set.text}/set/${set.id}/${key}/go">
+          <span class="step-num">${done ? checkIconSmall : num}</span>
+          <span class="step-body"><span class="step-name">${name}</span><span class="step-help">${esc(STEP_HELP[key])}</span></span>
           <span class="step-count">${done ? "Done" : "To do"}</span>
         </a>
       </li>`);
@@ -258,14 +264,14 @@ const Mix = {
     const catchUp = target.type === "lesson" && target.n > plan.lessons.length;
     const label = target.type === "lesson"
       ? (catchUp ? "Practise what is left" : `${lessonsDone === 0 ? "Start" : "Continue"}: lesson ${target.n}`)
-      : target.type === "model" ? "Next: complete the paragraph" : "";
+      : target.type === "build" ? "Next: build the analysis" : target.type === "model" ? (core ? "Next: complete it" : "Next: complete the paragraph") : "";
     const first = status.steps[0] ? status.steps[0].parts[0] : "choose";
     const action = target.type === "complete"
       ? `<a class="pill primary big" href="#/text/${set.text}/set/${set.id}/${first}/revise">Revise this set again</a>
          <p class="set-note">One quick pass through each step. Your progress is not changed.</p>`
       : `<a class="pill primary big" href="${this.href(set, target)}">${esc(label)}</a>`;
-    const total = plan.lessons.length + (model ? 1 : 0);
-    const doneCount = lessonsDone + (model && flags.model ? 1 : 0);
+    const total = plan.lessons.length + (model ? 1 : 0) + (build ? 1 : 0);
+    const doneCount = lessonsDone + (model && flags.model ? 1 : 0) + (build && flags.build ? 1 : 0);
     return `<section class="card">
           <div class="card-top"><h2>Your lessons</h2><span class="count">${doneCount} of ${total} done</span></div>
           <ol class="steps">${rows.join("")}</ol>
@@ -307,10 +313,12 @@ const Mix = {
     const heading = complete ? "Set complete!" : played ? `Lesson ${m.n} done!` : "Nothing left to ask";
     let message;
     if (complete) message = `You've finished every lesson of ${esc(set.name)}. Well done.${m.bonus ? ` Bonus: +${m.bonus} points for completing the set!` : ""}`;
+    else if (m.target.type === "build") message = `Lessons finished. Next up: build the analysis of each core quote.`;
     else if (m.target.type === "model") message = `Lessons finished. Next up: complete the model paragraph.`;
     else if (m.target.type === "lesson" && m.target.n > m.L) message = `Some answers still need another go. One more practice lesson will sort them.`;
     else message = `Next up: lesson ${m.target.n} of ${m.L}.`;
-    const nextLabel = m.target.type === "model" ? "Next: complete the paragraph"
+    const nextLabel = m.target.type === "build" ? "Next: build the analysis"
+      : m.target.type === "model" ? "Next: complete the paragraph"
       : m.target.type === "lesson" ? (m.target.n > m.L ? "Practise what is left" : `Next: lesson ${m.target.n}`) : "";
     const base = `#/text/${run.textId}/set/${m.setId}`;
     const buttons = complete

@@ -32,7 +32,16 @@ const Data = {
 
   // The model paragraph that ends a set (none for most sets).
   modelForSet(setId) {
-    return this.models.find((m) => m.set === setId) || null;
+    return this.models.find((m) => m.set === setId) || (this.coreModels(setId)[0] || null);
+  },
+
+  // The short models of a Core knowledge set (see core.js), one per core quote, in the set's quote order.
+  coreModels(setId) {
+    const m = /^(.+)-core$/.exec(String(setId));
+    if (!m) return [];
+    const set = this.setById(setId);
+    const order = (x) => { const i = set ? set.quotes.indexOf(x.quotes[0]) : 0; return i < 0 ? 99 : i; };
+    return this.models.filter((x) => x.core && x.text === m[1]).sort((a, b) => order(a) - order(b));
   },
 
   // The teacher's model paragraphs that use a quote (usually none).
@@ -154,8 +163,8 @@ const Data = {
   },
 
   // The sections a lesson is shown as (each holds one or more parts, played one after the other).
-  SECTION_NAMES: { choose: "Choose it", qmatch: "Match the quote", type: "Type the gap", typeit: "Type it", model: "Complete the paragraph", tech: "Spot the technique", meaning: "What it shows" },
-  PART_SECTION: { choose: "choose", match: "choose", qmatch: "qmatch", type: "type", finish: "typeit", typeword: "typeit", model: "model", tech: "tech", meaning: "meaning" },
+  SECTION_NAMES: { choose: "Choose it", qmatch: "Match the quote", type: "Type the gap", typeit: "Type it", model: "Complete the paragraph", tech: "Spot the technique", meaning: "What it shows", build: "Build it" },
+  PART_SECTION: { choose: "choose", match: "choose", qmatch: "qmatch", type: "type", finish: "typeit", typeword: "typeit", model: "model", tech: "tech", meaning: "meaning", build: "build" },
 
   // The labels a quote can be matched to: who said it, and where it is from.
   quoteWho(q) {
@@ -203,6 +212,7 @@ const Data = {
     const typed = QuoteTools.masterItems(this.quotes, set.text, "mgap", this.techniques, quoteIds);
     const finish = QuoteTools.masterItems(this.quotes, set.text, "mfinish", this.techniques, quoteIds);
     const model = this.modelForSet(set.id);
+    const models = set.kind === "core" ? this.coreModels(set.id) : (model ? [model] : []);
     // A core set (Core knowledge unit, see core.js) also asks about technique and meaning.
     const core = set.kind === "core";
     const tech = core ? QuoteTools.masterItems(this.quotes, set.text, "mtech", this.techniques, quoteIds) : [];
@@ -218,21 +228,25 @@ const Data = {
       // Key vocab typed from the meaning. Own ids (tv:), so choosing a word never skips typing it.
       { key: "typeword", items: words.map((w) => ({ ...w, id: "tv:" + w.id })) },
       // The teacher's model paragraph for the set (typed gaps). Done when every gap is typed right; saved by a flag.
-      { key: "model", items: model ? [{ id: "model:" + model.id, model }] : [], flag: "model" },
+      // Core sets only: tap the phrases of each short model's analysis into order (see model-screens.js).
+      { key: "build", items: core ? models.filter((m) => (m.tiles || []).length).map((m) => ({ id: "build:" + m.id, model: m })) : [], flag: "build" },
+      { key: "model", items: models.map((m) => ({ id: "model:" + m.id, model: m })), flag: "model" },
     ].filter((x) => x.items.length);
     const order = [];
     for (const x of parts) {
       x.sectionId = this.PART_SECTION[x.key];
       if (!order.includes(x.sectionId)) order.push(x.sectionId);
     }
+    // In a core set the model step is called "Complete it" (the step before it is "Build it").
+    const nameOf = (sectionId) => (core && sectionId === "model" ? "Complete it" : this.SECTION_NAMES[sectionId]);
     return parts.map((x, i) => {
       const section = order.indexOf(x.sectionId);
       const next = parts[i + 1];
       return {
-        ...x, section, sections: order.length, sectionName: this.SECTION_NAMES[x.sectionId],
+        ...x, section, sections: order.length, sectionName: nameOf(x.sectionId),
         next: next ? next.key : null,
         nextSame: !!next && this.PART_SECTION[next.key] === x.sectionId,
-        nextName: next ? this.SECTION_NAMES[this.PART_SECTION[next.key]] : "",
+        nextName: next ? nameOf(this.PART_SECTION[next.key]) : "",
       };
     });
   },

@@ -1184,17 +1184,23 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
     { key: "type", items: q5.map((x) => ({ ...x, id: `mg:${x.id}` })) },
     { key: "finish", items: q5.map((x) => ({ ...x, id: `mf:${x.id}` })) },
   ];
-  const corePl = Mixer.plan(coreP, { target: 7.5, ramp: 0.85 });
+  const corePl = Mixer.plan(coreP, { target: 7.5, ramp: 0.85, cap: { type: 4, finish: 3, default: 3 }, perQuote: 2 });
   const coreAsked = corePl.lessons.flatMap((l) => l.questions.map((x) => x.item.id));
   check("core mixer: every quote is asked all five ways exactly once", coreAsked.length === 25 && new Set(coreAsked).size === 25);
   check("core mixer: about 4 short lessons, none over 9 questions", corePl.lessons.length >= 3 && corePl.lessons.length <= 5 && corePl.lessons.every((l) => l.questions.length <= 9));
   const cl = (id) => corePl.lessons.findIndex((l) => l.questions.some((x) => x.item.id === id));
   check("core mixer: technique and meaning come after choosing and before finishing", q5.every((x) => cl(x.id) <= cl(`mt:${x.id}`) && cl(`mt:${x.id}`) <= cl(`mn:${x.id}`) + 1 && cl(`mn:${x.id}`) <= cl(`mf:${x.id}`)));
+  const countOf = (l, f) => l.questions.filter((x) => x.kind === "single" && f(x)).length;
+  check("core mixer: no lesson has more than 3 choose, technique or meaning questions", corePl.lessons.every((l) => ["choose", "tech", "meaning"].every((s) => countOf(l, (x) => x.step === s) <= 3)));
+  check("core mixer: no quote is asked more than twice in one lesson", corePl.lessons.every((l) => q5.every((z) => countOf(l, (x) => x.entities[0] === z.id) <= 2)));
+  check("core mixer: type the gap and finish the quote about one quote never share a lesson", corePl.lessons.every((l) => q5.every((z) => countOf(l, (x) => x.entities[0] === z.id && ["type", "finish"].includes(x.step)) <= 1)));
   check("core mixer: the first lesson has no finish-the-quote", !corePl.lessons[0].questions.some((x) => x.step === "finish"));
   check("core mixer: entity of mt: and mn: ids is the quote", Mixer.entityOf("mt:mac-1-01") === "mac-1-01" && Mixer.entityOf("mn:mac-1-01") === "mac-1-01");
   const meanPool = q5.map((x) => ({ id: `mn:${x.id}`, word: `note ${x.id} sentence ${x.id}` }));
   const meanOpts = QuoteTools.meaningOptionsFor(meanPool)(meanPool[0]);
   check("meaning options: four choices, the right note once, others from the group", meanOpts.length === 4 && meanOpts.filter((o) => o.id === meanPool[0].id).length === 1);
+  const withBuild = Mixer.units([...coreP, { key: "build", items: [{ id: "build:m1", model: {} }] }, { key: "model", items: [{ id: "model:m1", model: {} }] }]);
+  check("core mixer: the Build it and model steps are never planned as lesson questions", withBuild.length === 25 && withBuild.every((u) => !["build", "model"].includes(u.step)));
   const small = Mixer.plan([{ key: "choose", items: w.slice(0, 5) }, { key: "typeword", items: w.slice(0, 5).map((x) => ({ ...x, id: `tv:${x.id}` })) }]);
   check("mixer: a tiny set gets 1 or 2 short lessons", small.lessons.length >= 1 && small.lessons.length <= 2);
   check("mixer: an empty set gets no lessons", Mixer.plan([]).lessons.length === 0);

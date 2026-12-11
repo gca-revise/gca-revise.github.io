@@ -10,6 +10,7 @@ const STEP_HELP = {
   typeit: "Finish each quote from memory, then type each key vocab word from its meaning.",
   tech: "Pick the technique each core quote uses.",
   meaning: "Pick what each core quote shows.",
+  build: "Tap the phrases into order to build the analysis of each core quote.",
   model: "Read a model paragraph and type the missing words. Get every gap right to finish.",
 };
 
@@ -211,6 +212,7 @@ Object.assign(Screens, {
     const lesson = run.lesson;
     const set = Data.setById(lesson.setId);
     const isModel = run.kind === "model";
+    const isBuild = run.kind === "build";
     const isMatch = run.kind === "match";
     // Steps can be played in any order, so what comes next is the first step still to do. The set is
     // complete when none is left. (Revision just walks on through the steps.)
@@ -245,9 +247,10 @@ Object.assign(Screens, {
     const base = `#/text/${run.textId}/set/${lesson.setId}`;
     const tail = lesson.revise ? "/revise" : "";
     // Celebrate once per run (the screen can be drawn more than once).
-    if (!lesson.revise && !run.celebrated && (last || isModel)) {
+    if (!lesson.revise && !run.celebrated && (last || isModel || isBuild)) {
       run.celebrated = true;
-      if (last) Celebrate.display(run.bonus ? `Set complete! <span class="celebrate-num">+${run.bonus} points</span>` : "Set complete!", 50);
+      if (isBuild && !last) Celebrate.display("Analysis built!", 30);
+      else if (last) Celebrate.display(run.bonus ? `Set complete! <span class="celebrate-num">+${run.bonus} points</span>` : "Set complete!", 50);
       else Celebrate.modelComplete();
     }
     // Signed-in students in a class: the class leaderboard, with their row moving up.
@@ -265,7 +268,9 @@ Object.assign(Screens, {
       ? (lesson.revise
         ? `That was one more pass through ${esc(set.name)}.`
         : `You've finished every step of ${esc(set.name)}. Well done.${bonus ? ` Bonus: +${bonus} points for completing the set!` : ""}`)
-      : (isModel
+      : (isBuild
+        ? `You built the analysis. Next up: ${esc(nextName)}.`
+        : isModel
         ? `You completed the paragraph. Next up: ${esc(nextName)}.`
         : played
         ? `${esc(lesson.name)} is finished. Next up: ${esc(nextName)}.`
@@ -307,6 +312,7 @@ Object.assign(Screens, {
     if (!run.lesson) return otherScreens(run);
     if (run.phase === "complete") return Screens.lessonStepDone(run);
     if (run.kind === "model") return Screens.modelGaps(run.textId, run.model.id, run.lesson);
+    if (run.kind === "build") return Screens.buildScreen(run);
     // Choose it mixes quotes and key vocab: draw each question with the right kind of screen.
     if (run.lesson.key === "choose" && run.session.current) {
       const isQuote = !!run.session.current.quote;

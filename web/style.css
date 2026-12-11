@@ -2602,3 +2602,16 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 @media (min-width: 760px) {
   .choice.long, .new-look .choice.long { font-size: 18px; }
 }
+
+/* "Build it": tap the phrases of the analysis into order (model-screens.js). */
+.build-tray { min-height: 64px; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; margin: 8px 0 12px; border: 2px dashed var(--line, #c9ccd8); border-radius: 14px; background: #fff; }
+.build-tray.is-right { border-style: solid; border-color: #17724B; background: #EAF7F0; }
+.build-empty { color: #6b7080; font-size: 15px; align-self: center; }
+.build-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.build-tile { font: 600 16px 'Figtree', sans-serif; text-align: left; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--line, #c9ccd8); border-bottom-width: 4px; background: var(--tint, #fff); color: inherit; cursor: pointer; }
+.build-tile:hover:not(:disabled) { border-color: var(--accent, #2b3a8c); }
+.build-tile.placed { background: #fff; }
+.build-tile.ok { border-color: #17724B; background: #EAF7F0; }
+.build-tile.bad { border-color: #B42A47; background: #FDECEF; }
+.build-tile:disabled { cursor: default; opacity: 1; }
+@media (min-width: 760px) { .build-tile { font-size: 18px; } }

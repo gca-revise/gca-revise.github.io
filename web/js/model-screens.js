@@ -3,7 +3,7 @@
 Object.assign(Screens, {
   // The card on a text's page listing the model paragraphs to complete (nothing if there are none).
   modelCard(textId) {
-    const models = Data.models.filter((m) => m.text === textId);
+    const models = Data.models.filter((m) => m.text === textId && !m.core);
     if (!models.length) return "";
     const links = models.map((m) =>
       `<a class="pill" href="#/text/${textId}/model/${m.id}">${esc(m.title)}</a>`).join("");
@@ -33,13 +33,14 @@ Object.assign(Screens, {
     }).join("");
     const bank = m.gaps.slice().sort((a, b) => a.localeCompare(b)).map((w) => `<button type="button" class="bank-word" data-word="${esc(w)}" aria-pressed="false">${esc(w)}</button>`).join("");
     return `
-      ${Screens.pageHead("Complete the paragraph", m.title, look.colour, look.tint)}
+      ${Screens.pageHead("Complete the paragraph", (lesson && lesson.modelNote ? lesson.modelNote + ": " : "") + m.title, look.colour, look.tint)}
       <main class="wrap" data-text="${esc(textId)}" style="--accent:${look.colour};--tint:${look.tint}">
         <form id="model-form" class="model-box model-gaps" autocomplete="off"${lesson ? " data-lesson" : ""}>
           <p class="model-title">Word bank (alphabetical, each used once)</p>
           <p class="bank-help">Type into the gaps, or drag a word into a gap, or tap a word and then tap a gap. Double-tap a gap to empty it.</p>
           <p class="word-bank">${bank}</p>
           ${parts}
+          ${m.core ? `<p class="bank-help">${esc(Screens.CORE_NOTE)}</p>` : ""}
           <p id="model-result" class="model-result" role="status"></p>
           <div class="model-actions">
             <button type="submit" class="check-btn">Check</button>
@@ -50,6 +51,57 @@ Object.assign(Screens, {
               : `<a class="pill" href="#/text/${textId}">Back to ${esc(t.name)}</a>`}
           </div>
         </form>
+      </main>`;
+  },
+
+  CORE_NOTE: "Your own paragraph also needs a Point at the start and a Link at the end.",
+
+  // "Build it": the evidence is given; the student taps the phrases of the analysis into order.
+  // Two decoy phrases do not belong. Nothing is scored; the step is done when the order is right.
+  newBuild(model) {
+    const right = model.tiles.map((text, i) => ({ id: "t" + i, text, decoy: false }));
+    const wrong = model.decoys.map((text, i) => ({ id: "d" + i, text, decoy: true }));
+    return { bank: Engine.shuffle(right.concat(wrong)), order: right.map((x) => x.id), chosen: [], status: "", msg: "" };
+  },
+
+  buildScreen(run) {
+    const m = run.model;
+    const b = run.build;
+    const lesson = run.lesson;
+    const look = TEXT_LOOK[run.textId];
+    const byId = Object.fromEntries(b.bank.map((x) => [x.id, x]));
+    const evidence = m.parts[0];
+    const analysis = m.parts[m.parts.length - 1];
+    const locked = b.status === "right" || b.status === "shown";
+    const marks = b.status === "wrong" || b.status === "decoy";
+    const placed = b.chosen.map((id, i) => {
+      const x = byId[id];
+      const cls = locked ? " ok" : marks ? (x.decoy || b.order[i] !== id ? " bad" : " ok") : "";
+      return `<button type="button" class="build-tile placed${cls}" data-build-tile="${id}"${locked ? " disabled" : ""}>${esc(x.text)}</button>`;
+    }).join("");
+    const bank = b.bank.filter((x) => !b.chosen.includes(x.id))
+      .map((x) => `<button type="button" class="build-tile" data-build-tile="${x.id}"${locked ? " disabled" : ""}>${esc(x.text)}</button>`).join("");
+    const title = (lesson.modelNote ? lesson.modelNote + ": " : "") + m.title;
+    return `
+      ${Screens.pageHead("Build it", title, look.colour, look.tint)}
+      <main class="wrap" data-text="${esc(run.textId)}" style="--accent:${look.colour};--tint:${look.tint}">
+        <section class="model-box build-box">
+          <p class="model-title">${esc(evidence.label || "Evidence")}</p>
+          <p class="model-part">${esc(evidence.text)}</p>
+          <p class="model-title">${esc(analysis.label || "Analysis")}: tap the phrases in order</p>
+          <p class="bank-help">Work through the quote from left to right. Two of the phrases do not belong.</p>
+          <div class="build-tray${locked && b.status === "right" ? " is-right" : ""}" aria-label="Your analysis so far">${placed || `<span class="build-empty">Tap a phrase below to start</span>`}</div>
+          <div class="build-bank" aria-label="Phrases to choose from">${bank}</div>
+          <p class="bank-help">${esc(Screens.CORE_NOTE)}</p>
+          <p id="build-result" class="model-result" role="status">${esc(b.msg)}</p>
+          <div class="model-actions">
+            ${locked ? "" : `<button type="button" class="check-btn" data-build-check>Check</button>
+            <button type="button" class="pill" data-build-show>Give up and reveal the answer</button>`}
+            ${b.status === "right" ? `<button type="button" class="check-btn" data-build-continue>Finish this step</button>` : ""}
+            ${b.status === "shown" ? `<button type="button" class="check-btn" data-build-reset>Try again</button>` : ""}
+            <a class="pill" href="#/text/${run.textId}/set/${lesson.setId}">Back to the set</a>
+          </div>
+        </section>
       </main>`;
   },
 });
@@ -242,3 +294,43 @@ app.addEventListener("click", (event) => {
     if (input && input._chip) { free(input._chip); input._chip = null; }
   });
 })();
+
+// "Build it" buttons: tap a phrase to place it or take it back, Check, reveal, try again, finish.
+app.addEventListener("click", (event) => {
+  if (!run || run.kind !== "build") return;
+  const b = run.build;
+  const tile = event.target.closest("[data-build-tile]");
+  if (tile) {
+    if (b.status === "right" || b.status === "shown") return;
+    const id = tile.dataset.buildTile;
+    b.chosen = b.chosen.includes(id) ? b.chosen.filter((x) => x !== id) : b.chosen.concat(id);
+    b.status = "";
+    b.msg = "";
+    drawRun(true);
+    return;
+  }
+  if (event.target.closest("[data-build-check]")) {
+    const byId = Object.fromEntries(b.bank.map((x) => [x.id, x]));
+    const chosen = b.chosen.map((id) => byId[id]);
+    if (!chosen.length) { b.msg = "Tap the phrases to build the analysis."; b.status = ""; }
+    else if (chosen.some((x) => x.decoy)) { b.status = "decoy"; b.msg = "One of your phrases says something the quote does not support. Take it out and try again."; }
+    else if (chosen.length < b.order.length) { b.status = ""; b.msg = `Keep going: ${b.order.length - chosen.length} more phrase${b.order.length - chosen.length === 1 ? "" : "s"} to add.`; }
+    else if (b.chosen.every((id, i) => id === b.order[i])) { b.status = "right"; b.msg = "That is the analysis, in the right order. Well done! Read it through once more, out loud if you can."; }
+    else { b.status = "wrong"; b.msg = "All the right phrases, but not in the right order. Green phrases are in the right place. Work through the quote from left to right."; }
+    drawRun(true);
+    return;
+  }
+  if (event.target.closest("[data-build-show]")) {
+    b.chosen = b.order.slice();
+    b.status = "shown";
+    b.msg = "Here is the analysis. This step is still to do, so read it through, then try again.";
+    drawRun(true);
+    return;
+  }
+  if (event.target.closest("[data-build-reset]")) {
+    Object.assign(b, { chosen: [], status: "", msg: "", bank: Engine.shuffle(b.bank) });
+    drawRun(true);
+    return;
+  }
+  if (event.target.closest("[data-build-continue]")) finishModelStep();
+});

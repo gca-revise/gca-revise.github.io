@@ -34,7 +34,7 @@ const Mixer = {
   units(parts) {
     const units = [];
     for (const part of parts) {
-      if (part.key === "model") continue;
+      if (part.key === "model" || part.key === "build") continue;
       for (const item of part.items) {
         units.push({ step: part.key, item, entity: Mixer.entityOf(item.id), pair: part.key === "match" || part.key === "qmatch" });
       }
@@ -156,6 +156,77 @@ const Mixer = {
   },
 
   // The whole plan for a set: {lessons: [{n, questions}], pools}. Same answer every time.
+  // Tidy a plan so no lesson leans on one kind of question: at most `opts.cap` questions of one kind,
+  // at most `opts.perQuote` questions about one quote, and never "type the gap" and "finish the quote" about
+  // the same quote in one lesson. Moves a question to a nearby lesson, never breaking a quote's easy-to-hard
+  // order (choose, technique, meaning, type, finish). Matching rounds are not counted. `chunks` is changed in place.
+  balance(chunks, opts) {
+    const capOf = (step) => (typeof opts.cap === "object" ? (opts.cap[step] || opts.cap.default || 99) : opts.cap);
+    const perQuote = opts.perQuote || 99;
+    const maxWeight = (opts.target || Mixer.TARGET) * 1.2;
+    const where = new Map();
+    chunks.forEach((c, i) => c.forEach((u) => where.set(u, i)));
+    const singles = () => chunks.flat().filter((u) => !u.pair);
+    // Every group of questions in a lesson that breaks a rule (so one stuck group does not hide another).
+    const clashes = (list) => {
+      const mine = list.filter((u) => !u.pair);
+      const out = [];
+      for (const step of new Set(mine.map((u) => u.step))) {
+        const group = mine.filter((u) => u.step === step);
+        if (group.length > capOf(step)) out.push(group);
+      }
+      for (const e of new Set(mine.map((u) => u.entity))) {
+        const about = mine.filter((u) => u.entity === e);
+        if (about.length > perQuote) out.push(about);
+        const typed = about.filter((u) => u.step === "type" || u.step === "finish");
+        if (typed.length > 1) out.push(typed);
+      }
+      return out;
+    };
+    const weight = (list) => list.reduce((n, u) => n + Mixer.WEIGHT[u.step], 0);
+    // Can u move to lesson j without breaking the easy-to-hard order or making a new clash there?
+    const canMove = (u, j, slack = 0) => {
+      for (const y of singles()) {
+        if (y === u || y.entity !== u.entity) continue;
+        const t = Mixer.TIER[y.step] - Mixer.TIER[u.step];
+        if (t < 0 && where.get(y) > j) return false;
+        if (t > 0 && where.get(y) < j) return false;
+      }
+      // Only what u itself would add to lesson j counts (j may already lean one way; a later move can mend that).
+      const target = chunks[j].concat(u).filter((x) => !x.pair);
+      const sameKind = target.filter((x) => x.step === u.step).length;
+      const sameQuote = target.filter((x) => x.entity === u.entity);
+      const typed = sameQuote.filter((x) => x.step === "type" || x.step === "finish").length;
+      if (sameKind > capOf(u.step) + slack || sameQuote.length > perQuote || typed > 1) return false;
+      return weight(chunks[j].concat(u)) <= maxWeight * (slack ? 1.17 : 1);
+    };
+    const stuck = new Set();
+    for (let guard = 0; guard < 300; guard++) {
+      let bad = null, at = -1;
+      for (let i = 0; i < chunks.length && !bad; i++) {
+        const found = clashes(chunks[i]).find((g) => !g.every((u) => stuck.has(u)));
+        if (found) { bad = found; at = i; }
+      }
+      if (!bad) return;
+      let moved = false;
+      for (const u of bad.filter((x) => !stuck.has(x))) {
+        const order = chunks.map((_, j) => j).filter((j) => j !== at).sort((a, b) => Math.abs(a - at) - Math.abs(b - at) || a - b);
+        // Prefer a move that keeps every kind within the cap; failing that, allow one extra of a kind
+        // (a quote asked twice in one lesson is the bigger problem).
+        let j = order.find((k) => canMove(u, k));
+        if (j === undefined) j = order.find((k) => canMove(u, k, 1));
+        if (j !== undefined) {
+          chunks[at].splice(chunks[at].indexOf(u), 1);
+          chunks[j].push(u);
+          where.set(u, j);
+          moved = true;
+          break;
+        }
+        stuck.add(u);
+      }
+    }
+  },
+
   // `opts.target` makes lessons shorter or longer than the usual (the Core knowledge unit uses shorter ones).
   plan(parts, opts = {}) {
     const units = Mixer.units(parts);
@@ -178,6 +249,7 @@ const Mixer = {
       chunks[Math.min(count - 1, Math.floor((mid / total) * count))].push(u);
       run += Mixer.WEIGHT[u.step];
     }
+    if (opts.cap) Mixer.balance(chunks, opts);
     const lessons = [];
     chunks.forEach((chunk) => {
       if (!chunk.length) return;

@@ -78,10 +78,17 @@ function startLessonStep(textId, setId, stepKey, revise, carry) {
     setId, key: stepKey, flag: part.flag, section: part.section, sections: part.sections, revise: !!revise,
     name: part.sectionName, next: part.next, nextName: part.nextName, nextSame: part.nextSame,
   };
-  if (stepKey === "model") {
+  if (stepKey === "model" || stepKey === "build") {
     // A different kind of step: the model paragraph's typed gaps (no questions to ask, so no Session).
     const stub = { right: 0, wrong: 0, points: 0, bestStreak: 0, rounds: 0, items: [], missed: {} };
-    run = { textId, kind: "model", model: part.items[0].model, session: stub, phase: "question", last: null, sentence: "", lesson, carry: null };
+    // A core set has several short models: go through the ones not yet done (all of them when revising).
+    const prefix = stepKey === "build" ? "b:" : "m:";
+    const done = Store.lessonFlags()[setId] || {};
+    const todo = part.items.filter((x) => revise || !done[prefix + x.model.id]);
+    const item = todo[0] || part.items[0];
+    if (part.items.length > 1) lesson.modelNote = `Model ${part.items.indexOf(item) + 1} of ${part.items.length}`;
+    run = { textId, kind: stepKey, model: item.model, session: stub, phase: "question", last: null, sentence: "", lesson, carry: null };
+    if (stepKey === "build") run.build = Screens.newBuild(item.model);
     drawRun();
     return;
   }
@@ -139,8 +146,21 @@ function useReviewItem() {
 
 // The model paragraph step is finished (every gap typed right): save it, then show the "Step done" screen.
 function finishModelStep() {
-  if (!run || run.kind !== "model") return;
-  if (!run.lesson.revise) Store.setLessonFlag(run.lesson.setId, "model");
+  if (!run || (run.kind !== "model" && run.kind !== "build")) return;
+  const { setId, revise } = run.lesson;
+  const kind = run.kind, prefix = kind === "build" ? "b:" : "m:";
+  if (!revise) {
+    Store.setLessonFlag(setId, prefix + run.model.id);
+    // Several short models in one set: carry on with the next one until all are done.
+    const part = Data.lessonSteps(Data.setById(setId)).find((x) => x.key === kind);
+    const done = Store.lessonFlags()[setId] || {};
+    const next = part.items.find((x) => !done[prefix + x.model.id]);
+    if (part.items.length > 1 && next) {
+      startLessonStep(run.textId, setId, kind, false, null);
+      return;
+    }
+    Store.setLessonFlag(setId, kind);
+  }
   run.phase = "complete";
   drawRun();
 }
