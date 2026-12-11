@@ -8,6 +8,8 @@ const STEP_HELP = {
   qmatch: "Match each quote to who said it, where it is from, or what it shows.",
   type: "Type the missing word in each quote.",
   typeit: "Finish each quote from memory, then type each key vocab word from its meaning.",
+  tech: "Pick the technique each core quote uses.",
+  meaning: "Pick what each core quote shows.",
   model: "Read a model paragraph and type the missing words. Get every gap right to finish.",
 };
 

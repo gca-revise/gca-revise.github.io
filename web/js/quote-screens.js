@@ -33,6 +33,7 @@ Object.assign(Screens, {
     if (run.game === "mgap") return "Type the missing word";
     if (run.game === "mfinish") return "Finish the quote";
     if (run.game === "mtech") return "Which technique does this quote use?";
+    if (run.game === "mmean") return "What does this quote show?";
     return run.textId === "power-conflict" ? "Which poem is this from?" : "Who said it?";
   },
 
@@ -50,7 +51,7 @@ Object.assign(Screens, {
     const have = s.choiceCounts[item.id] || 0;
     const learn = s.mode === "learn";
     const buttons = s.options.map((o, i) => `
-      <button type="button" class="choice" data-choice="${esc(o.id)}">
+      <button type="button" class="choice${o.word.length > 50 ? " long" : ""}" data-choice="${esc(o.id)}">
         <span class="letter">${i + 1}</span><span class="choice-text">${esc(o.word)}</span>
       </button>`).join("");
     return `
@@ -108,12 +109,12 @@ Object.assign(Screens, {
     const rows = s.options.map((o, i) => {
       const letter = `<span class="letter">${i + 1}</span>`;
       if (o.id === item.answerId) {
-        return `<div class="choice is-right"><span class="letter ok">${checkIconSmall}</span><span class="choice-text">${esc(o.word)}</span>${right ? "" : `<span class="choice-tag">Right answer</span>`}</div>`;
+        return `<div class="choice is-right${o.word.length > 50 ? " long" : ""}"><span class="letter ok">${checkIconSmall}</span><span class="choice-text">${esc(o.word)}</span>${right ? "" : `<span class="choice-tag">Right answer</span>`}</div>`;
       }
       if (o.id === r.chosenId) {
-        return `<div class="choice is-wrong"><span class="letter bad">${crossIconSmall}</span><span class="choice-text">${esc(o.word)}</span><span class="choice-tag">Your answer</span></div>`;
+        return `<div class="choice is-wrong${o.word.length > 50 ? " long" : ""}"><span class="letter bad">${crossIconSmall}</span><span class="choice-text">${esc(o.word)}</span><span class="choice-tag">Your answer</span></div>`;
       }
-      return `<div class="choice is-dim">${letter}<span class="choice-text">${esc(o.word)}</span></div>`;
+      return `<div class="choice is-dim${o.word.length > 50 ? " long" : ""}">${letter}<span class="choice-text">${esc(o.word)}</span></div>`;
     }).join("");
     const speaker = run.textId === "power-conflict" ? "" : (q.speaker ? `${esc(q.speaker)}, ` : "");
     const source = `${speaker}${esc(Screens.quoteSource(q))}`
@@ -137,7 +138,8 @@ Object.assign(Screens, {
       ? `<div class="chips"><span class="chip">+1 point</span><span class="chip">Streak ${s.streak}</span></div>`
       : "";
     if (typeof Look !== "undefined" && Look.isNew) {
-      const headline = right ? "Spot on! +1 pt" : `Nearly! It's ${item.answer}`;
+      const answerText = (s.options.find((o) => o.id === item.answerId) || {}).word || "";
+      const headline = right ? "Spot on! +1 pt" : (answerText && answerText.length <= 40 ? `Nearly! It's ${answerText}` : "Not quite");
       const bodyParts = [`<p class="nl-tray-ctx">${source}</p>`];
       if (run.sentence) bodyParts.push(`<p class="nl-tray-ctx">${esc(run.sentence)}</p>`);
       bodyParts.push(`<p class="nl-tray-note">${message}</p>`);

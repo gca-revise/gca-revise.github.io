@@ -715,6 +715,11 @@ const QuoteTools = {
             near: (typed) => QuoteTools.checkEnding(typed, rest) === "near",
           });
         }
+      } else if (game === "mmean") {
+        // "What does this quote show?": the answer is the quote's student note (needs a note of real length).
+        if ((q.note || "").trim().length > 20) {
+          items.push({ ...base, id: "mn:" + q.id, answerId: "mn:" + q.id, word: q.note.trim() });
+        }
       } else if (game === "mtech") {
         if (QuoteTools.techniqueChoices(q, techniques).length) {
           const analysis = (q.technique_notes || []).find(Boolean);
@@ -753,6 +758,13 @@ const QuoteTools = {
       Object.assign(item, item.variants[pick], { variant: pick });
       return (pick === "who" ? whoOptions : gapOptions)(item);
     };
+  },
+
+  // Wrong options for "What does this quote show?": the notes of the other quotes in the same group.
+  meaningOptionsFor(pool, random = Math.random) {
+    return (item) => Engine.makeChoices(
+      { id: item.id, word: item.word },
+      pool.filter((p) => p.id !== item.id).map((p) => ({ id: p.id, word: p.word })), [], 4, random);
   },
 
   // Groups of techniques that overlap so much that one should not be offered as a wrong answer for another.

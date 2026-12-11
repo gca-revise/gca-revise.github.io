@@ -7,9 +7,9 @@
 // the lessons: easy kinds (choose, match) early, typed kinds later, so each lesson is a little harder.
 const Mixer = {
   // How hard each kind of question is, 0 (easiest) to 4 (hardest).
-  TIER: { choose: 0, match: 0.8, qmatch: 0.8, type: 2.2, typeword: 3, finish: 4 },
+  TIER: { choose: 0, match: 0.8, qmatch: 0.8, tech: 1.3, meaning: 1.8, type: 2.2, typeword: 3, finish: 4 },
   // How long each takes, roughly (a match pair is quick; typing takes longer).
-  WEIGHT: { choose: 1, match: 0.4, qmatch: 0.4, type: 1.2, typeword: 1.2, finish: 1.2 },
+  WEIGHT: { choose: 1, match: 0.4, qmatch: 0.4, tech: 1, meaning: 1.2, type: 1.2, typeword: 1.2, finish: 1.2 },
   TARGET: 9,        // about this much "weight" in a lesson (roughly 8 to 10 questions)
   MAX_LESSONS: 8,
   RAMP: 0.4,        // how much the kind of question (rather than the word) decides which lesson it goes in
@@ -17,7 +17,7 @@ const Mixer = {
 
   // The word or quote an item is about ("mg:mac-1-01" and "mac-1-01" are the same quote).
   entityOf(id) {
-    return String(id).replace(/^(mg|mf|qm|tv):/, "");
+    return String(id).replace(/^(mg|mf|mt|mn|qm|tv):/, "");
   },
 
   // A steady pseudo-random number from text (0 to 1), so a lesson is the same every visit.
@@ -58,9 +58,9 @@ const Mixer = {
   },
 
   // How many lessons a set gets.
-  lessonCount(units) {
+  lessonCount(units, target = Mixer.TARGET) {
     const total = units.reduce((n, u) => n + Mixer.WEIGHT[u.step], 0);
-    return Math.max(1, Math.min(Mixer.MAX_LESSONS, Math.round(total / Mixer.TARGET)));
+    return Math.max(1, Math.min(Mixer.MAX_LESSONS, Math.round(total / target)));
   },
 
   // Matching rounds from some pairs: groups of 2 to 4, never two pairs with the same label if `distinct`.
@@ -156,16 +156,18 @@ const Mixer = {
   },
 
   // The whole plan for a set: {lessons: [{n, questions}], pools}. Same answer every time.
-  plan(parts) {
+  // `opts.target` makes lessons shorter or longer than the usual (the Core knowledge unit uses shorter ones).
+  plan(parts, opts = {}) {
     const units = Mixer.units(parts);
     if (!units.length) return { lessons: [], pools: {} };
     const pos = Mixer.entityPositions(units);
-    const count = Mixer.lessonCount(units);
+    const count = Mixer.lessonCount(units, opts.target);
     const pools = {};
     for (const part of parts) if (part.key === "match" || part.key === "qmatch") pools[part.key] = part.items;
     // How far through the lessons each question belongs: harder kinds later, and later words later.
     const maxTier = Mixer.TIER.finish;
-    const where = (u) => Mixer.RAMP * (Mixer.TIER[u.step] / maxTier) + (1 - Mixer.RAMP) * (pos[u.entity] || 0);
+    const ramp = opts.ramp === undefined ? Mixer.RAMP : opts.ramp;
+    const where = (u) => ramp * (Mixer.TIER[u.step] / maxTier) + (1 - ramp) * (pos[u.entity] || 0);
     const sorted = units.slice().sort((a, b) =>
       where(a) - where(b) || Mixer.TIER[a.step] - Mixer.TIER[b.step] || String(a.item.id).localeCompare(String(b.item.id)));
     const total = sorted.reduce((n, u) => n + Mixer.WEIGHT[u.step], 0);
@@ -198,7 +200,7 @@ const Mixer = {
 
   // The kinds of question in a lesson, in plain words ("Choose, match, type"), for the set page.
   describe(questions) {
-    const word = { choose: "Choose", match: "Match", qmatch: "Match", type: "Type", typeword: "Type", finish: "Finish the quote" };
+    const word = { tech: "Technique", meaning: "Meaning", choose: "Choose", match: "Match", qmatch: "Match", type: "Type", typeword: "Type", finish: "Finish the quote" };
     const names = [];
     for (const q of questions.slice().sort((a, b) => Mixer.TIER[a.step] - Mixer.TIER[b.step])) {
       if (!names.includes(word[q.step])) names.push(word[q.step]);

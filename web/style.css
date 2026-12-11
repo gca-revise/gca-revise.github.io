@@ -2597,3 +2597,8 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-look.theme-dark .bank-word.picked { outline-color: #A5B4FC; }
 .new-look.theme-dark .model-result { color: var(--nl-ink); }
 .new-look.theme-dark .model-actions .pill { background: #334155; color: #F1F5F9; }
+/* Long answers (a whole sentence, e.g. "What does this quote show?"): smaller, lighter text so they fit. */
+.choice.long, .new-look .choice.long { font-size: 16px; font-weight: 600; line-height: 1.35; padding-top: 12px; padding-bottom: 12px; }
+@media (min-width: 760px) {
+  .choice.long, .new-look .choice.long { font-size: 18px; }
+}

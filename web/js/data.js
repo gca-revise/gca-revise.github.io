@@ -154,8 +154,8 @@ const Data = {
   },
 
   // The sections a lesson is shown as (each holds one or more parts, played one after the other).
-  SECTION_NAMES: { choose: "Choose it", qmatch: "Match the quote", type: "Type the gap", typeit: "Type it", model: "Complete the paragraph" },
-  PART_SECTION: { choose: "choose", match: "choose", qmatch: "qmatch", type: "type", finish: "typeit", typeword: "typeit", model: "model" },
+  SECTION_NAMES: { choose: "Choose it", qmatch: "Match the quote", type: "Type the gap", typeit: "Type it", model: "Complete the paragraph", tech: "Spot the technique", meaning: "What it shows" },
+  PART_SECTION: { choose: "choose", match: "choose", qmatch: "qmatch", type: "type", finish: "typeit", typeword: "typeit", model: "model", tech: "tech", meaning: "meaning" },
 
   // The labels a quote can be matched to: who said it, and where it is from.
   quoteWho(q) {
@@ -203,10 +203,16 @@ const Data = {
     const typed = QuoteTools.masterItems(this.quotes, set.text, "mgap", this.techniques, quoteIds);
     const finish = QuoteTools.masterItems(this.quotes, set.text, "mfinish", this.techniques, quoteIds);
     const model = this.modelForSet(set.id);
+    // A core set (Core knowledge unit, see core.js) also asks about technique and meaning.
+    const core = set.kind === "core";
+    const tech = core ? QuoteTools.masterItems(this.quotes, set.text, "mtech", this.techniques, quoteIds) : [];
+    const meaning = core ? QuoteTools.masterItems(this.quotes, set.text, "mmean", this.techniques, quoteIds) : [];
     const parts = [
       { key: "choose", items: [...gapItems, ...words] },
       { key: "match", items: words.length >= 2 ? words : [], flag: "match" },
       { key: "qmatch", items: this.quoteMatchItems(setQuotes), flag: "qmatch" },
+      { key: "tech", items: tech },
+      { key: "meaning", items: meaning },
       { key: "type", items: typed },
       { key: "finish", items: finish },
       // Key vocab typed from the meaning. Own ids (tv:), so choosing a word never skips typing it.
@@ -245,7 +251,7 @@ const Data = {
   // A quote or key word from an item id used in the games (mg:, mf:, qm:, tv: are prefixes of the quote and
   // typed-word ids); null if it is neither (e.g. a technique).
   entryFor(id) {
-    const bare = String(id).replace(/^(mg|mf|qm|tv):/, "");
+    const bare = String(id).replace(/^(mg|mf|mt|mn|qm|tv):/, "");
     const quote = this.quotes.find((q) => q.id === bare);
     if (quote) return { quote };
     const word = this.vocab.find((w) => w.id === bare);

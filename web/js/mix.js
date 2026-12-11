@@ -15,7 +15,7 @@ const Mix = {
   info(set) {
     if (!this.cache[set.id]) {
       const parts = Data.lessonSteps(set);
-      this.cache[set.id] = { parts, plan: Mixer.plan(parts) };
+      this.cache[set.id] = { parts, plan: Mixer.plan(parts, set.kind === "core" ? { target: 7.5, ramp: 0.85 } : {}) };
     }
     return this.cache[set.id];
   },
@@ -65,6 +65,17 @@ const Mix = {
       }
     }
     return playable;
+  },
+
+  // Options for the technique and meaning questions of a core set (null for the other kinds).
+  extraOptions(q) {
+    if (q.step === "tech") return QuoteTools.techOptionsFor(Data.techniques);
+    if (q.step === "meaning") {
+      const set = Data.setById(run.mix.setId);
+      const pool = this.info(set).parts.find((x) => x.key === "meaning").items;
+      return QuoteTools.meaningOptionsFor(pool);
+    }
+    return null;
   },
 
   // Start lesson n of a set.
@@ -118,11 +129,12 @@ const Mix = {
       game.newRound();
       Object.assign(run, { kind: "match", session: game, subject: undefined, game: undefined, level: "know", covered: new Set(), wrongIds: new Set() });
     } else {
-      const typed = q.step !== "choose";
+      const typed = !["choose", "tech", "meaning"].includes(q.step);
       const session = new Session({
         items: [q.item], mode: "learn", kind: typed ? "type" : "choose",
         retiredIds: Store.retiredIds(), missedIds: Store.missedIds(), choiceCounts: Store.choiceCounts(),
-        optionsFor: q.step === "choose" ? Data.lessonChooseOptions(run.textId) : null, onePass: true, toLearn: 1,
+        optionsFor: q.step === "choose" ? Data.lessonChooseOptions(run.textId) : this.extraOptions(q),
+        onePass: true, toLearn: 1,
       });
       session.streak = m.streak;
       session.bestStreak = m.bestStreak;
@@ -132,7 +144,7 @@ const Mix = {
       Object.assign(run, {
         kind: typed ? "type" : "choose", session, level: "know",
         subject: q.step === "choose" ? (isQuote ? "quote" : undefined) : (q.step === "typeword" ? undefined : "quote"),
-        game: q.step === "choose" ? (isQuote ? (q.item.variant === "who" ? "who" : "gap") : undefined) : q.step === "type" ? "mgap" : q.step === "finish" ? "mfinish" : undefined,
+        game: q.step === "tech" ? "mtech" : q.step === "meaning" ? "mmean" : q.step === "choose" ? (isQuote ? (q.item.variant === "who" ? "who" : "gap") : undefined) : q.step === "type" ? "mgap" : q.step === "finish" ? "mfinish" : undefined,
       });
     }
     drawRun();
@@ -372,8 +384,8 @@ const Mix = {
   const otherOverview = Screens.setOverview;
   Screens.setOverview = (setId) => {
     const html = otherOverview(setId);
-    if (!Mix.enabled()) return html;
     const set = Data.setById(setId);
+    if (!Mix.enabled() && !(set && set.kind === "core")) return html;
     return html.replace(/<section class="card">\s*<div class="card-top"><h2>Your lesson<\/h2>[\s\S]*?<\/section>/, () => Mix.lessonCard(set));
   };
 })();
