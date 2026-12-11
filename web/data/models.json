@@ -90,7 +90,10 @@
    "hubris",
    "tragic hero",
    "teach"
-  ]
+  ],
+  "core": false,
+  "tiles": [],
+  "decoys": []
  },
  {
   "id": "mac-model-fate",
@@ -176,7 +179,10 @@
    "self-fulfilling prophecy",
    "inevitable",
    "teach"
-  ]
+  ],
+  "core": false,
+  "tiles": [],
+  "decoys": []
  },
  {
   "id": "mac-model-lady",
@@ -276,7 +282,10 @@
    "consumed",
    "transgress",
    "warn"
-  ]
+  ],
+  "core": false,
+  "tiles": [],
+  "decoys": []
  },
  {
   "id": "mac-core-1",
