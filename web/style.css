@@ -2580,3 +2580,20 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-look.theme-dark .mode-btn.on { background: #4F46E5; color: #fff; }
 /* The Check button takes the text's bright dark-mode colour (cyan, amber...): white words on it are unreadable. */
 .new-look.theme-dark .check-btn { color: #0F172A; }
+
+/* Model paragraph screen in dark mode (11 Dec): it was a white card with near-white text and dark gap boxes. */
+.new-look.theme-dark .model-box,
+.new-look.theme-dark .model-gaps { background: #1E293B; color: var(--nl-ink); border: 1.5px solid #334155; }
+.new-look.theme-dark .model-title,
+.new-look.theme-dark .model-label,
+.new-look.theme-dark .bank-help { color: var(--nl-muted); }
+.new-look.theme-dark .model-box mark { background: #FDE68A; color: #1F2937; }
+.new-look.theme-dark .gap-input { color: #F1F5F9; background: #0F172A; border-bottom-color: #A5B4FC; }
+.new-look.theme-dark .gap-ok { background: #064E3B; border-bottom-color: #34D399; color: #D1FAE5; }
+.new-look.theme-dark .gap-near { background: #4A3410; border-bottom-color: #FBBF24; color: #FEF3C7; }
+.new-look.theme-dark .gap-bad { background: #4C0519; border-bottom-color: #FB7185; color: #FFE4E6; }
+.new-look.theme-dark .gap-over { background: #26324A; outline-color: #A5B4FC; }
+.new-look.theme-dark .bank-word { background: #334155; color: #F1F5F9; }
+.new-look.theme-dark .bank-word.picked { outline-color: #A5B4FC; }
+.new-look.theme-dark .model-result { color: var(--nl-ink); }
+.new-look.theme-dark .model-actions .pill { background: #334155; color: #F1F5F9; }
