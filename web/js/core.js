@@ -1,10 +1,10 @@
-// "Core knowledge" unit (hidden behind ?core=on; see plan-core-unit.md).
+// "Core knowledge" unit (on for everyone since 11 Dec 2026; ?core=off turns it off on one device; see plan-core-unit.md).
 // A text's core quotes (the ones marked master, the same ones as Master it) become one extra set,
 // played with the mixed lessons. The set is built here in code and is NOT in sets.csv, so the
-// worlds (one stone per real set) are untouched. Turn on with ?core=on (remembered), off with ?core=off.
+// worlds (one stone per real set) are untouched. On unless a device has ?core=off (remembered).
 const Core = {
   enabled() {
-    return typeof Look !== "undefined" && Look.remember("core", "gca-core") === "on";
+    return typeof Look !== "undefined" && Look.remember("core", "gca-core") !== "off";
   },
 
   idFor(textId) {
