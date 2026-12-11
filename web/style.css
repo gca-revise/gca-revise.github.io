@@ -2519,3 +2519,30 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .cs-chest { margin-top: 56px; }
 .cs-title { z-index: 2; }
 .chest-stage.is-open .chest-lid { transform: rotate(-42deg); }
+
+/* Dark mode: leaderboard cards and rows (the home class card, League tab, "you overtook" board).
+   Before, the cards stayed white while their text turned light, so names disappeared. */
+.theme-dark .class-card,
+.theme-dark .lb-move,
+.theme-dark .lb-card {
+  background: var(--nl-tile, #1E293B);
+  color: var(--nl-ink, #F1F5F9);
+  border-color: var(--nl-edge, #334155);
+}
+.theme-dark .class-card-place,
+.theme-dark .class-card-go,
+.theme-dark .lb-move h2,
+.theme-dark .lb-move .points-label a { color: var(--nl-ink, #F1F5F9); }
+.theme-dark .class-card .points-label,
+.theme-dark .class-card .league-kicker,
+.theme-dark .lb-note { color: var(--nl-muted, #94A3B8); }
+.theme-dark .lb-mini li,
+.theme-dark .lb-row { background: rgba(255, 255, 255, .07); color: var(--nl-ink, #F1F5F9); }
+.theme-dark .lb-mini li.me,
+.theme-dark .lb-row.me,
+.theme-dark .lb-row.me.zone-up,
+.theme-dark .lb-row.me.zone-down,
+.theme-dark .lb-row.me.zone-safe { background: #3D4CA8; color: #fff; }
+.theme-dark .lb-row.zone-up { background: #0F3D2B; }
+.theme-dark .lb-row.zone-down { background: #4A1D24; }
+.theme-dark .lb-row.zone-safe { background: #4A3C10; }
