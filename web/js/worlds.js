@@ -24,33 +24,6 @@ const Worlds = {
     if (def.sound && typeof Sound !== "undefined") Sound.playFile(def.sound);
   },
 
-  trail(textId, def) {
-    const sets = Data.setsFor(textId);
-    const activeIdx = sets.findIndex((s) => !Screens.setStatus(s).complete);
-    const stones = sets.map((s, i) => {
-      const st = Screens.setStatus(s);
-      const isDone = st.complete;
-      const isCurrent = i === activeIdx || (activeIdx === -1 && i === sets.length - 1);
-      const x = this.OFFSETS[i % this.OFFSETS.length];
-      const stateClass = isDone ? "is-done" : isCurrent ? "is-current" : "is-future";
-      const icon = isDone
-        ? `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>`
-        : `<span class="w-num">${i + 1}</span>`;
-      const startBadge = isCurrent ? `<span class="w-start">START</span>` : "";
-      const prop = def.props && def.props[i] ? `<div class="w-prop ${x >= 0 ? "is-left" : "is-right"}" aria-hidden="true">${def.props[i]}</div>` : "";
-      return `
-        <div class="w-step" style="--wx:${x}px">
-          ${prop}
-          <a class="w-stone ${stateClass}" href="#/text/${esc(textId)}/set/${esc(s.id)}" aria-label="${esc(s.name)} (${isDone ? "complete" : isCurrent ? "next" : "upcoming"})">
-            ${startBadge}
-            <span class="w-disc">${icon}</span>
-            <span class="w-label">${esc(s.name)}</span>
-          </a>
-        </div>`;
-    }).join("");
-    return `<div class="w-trail">${stones}</div>`;
-  },
-
   practiseMore(id) {
     const retired = Store.retiredIds();
     const words = Data.wordsFor(id);
@@ -406,101 +379,15 @@ const Worlds = {
     const t = Data.text(id);
     const def = this.DEFS[id];
     if (!t || !def) return "";
-    if (this.isArt(id)) return this.isWide() ? this.renderWide(id) : this.renderArt(id);
-    const reduce = this.reduced();
-    setTimeout(() => this.playIntro(id), 120);
-    return `
-      <div class="world w-${esc(id)}${reduce ? " is-still" : ""}" data-text="${esc(id)}">
-        <header class="w-head">
-          <div class="w-sky" aria-hidden="true">${def.sky}</div>
-          <div class="w-head-inner">
-            <a class="w-back" href="#/" aria-label="Back to all texts">
-              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-            </a>
-            <div class="w-title-wrap">
-              <h1>${esc(t.name)}</h1>
-              <p class="w-quote">“${esc(def.quote)}”</p>
-            </div>
-          </div>
-          ${def.weather || ""}
-        </header>
-        <div class="w-body">
-          ${this.trail(id, def)}
-        </div>
-        ${this.practiseMore(id)}
-      </div>`;
+    return this.isWide() ? this.renderWide(id) : this.renderArt(id);
   },
 
   DEFS: {
-    macbeth: {
-      quote: "Fair is foul, and foul is fair.",
-      sound: "thunder",
-      sky: `
-        <svg class="w-bolt" width="44" height="80" viewBox="0 0 22 40"><path d="M13 0 4 20h7l-5 20 14-26h-8l5-14z" fill="#FDE68A"/></svg>
-        <svg class="w-silhouette" viewBox="0 0 390 100" preserveAspectRatio="none"><path d="M0 100V80c40-10 70-14 110-6c30 5 60 4 90-2c50-10 120-6 190 8V100z" fill="#14121F"/><path d="M210 100Q240 80 262 80L322 78Q342 82 356 100Z" fill="#07060B"/><rect x="232" y="64" width="96" height="18" fill="#07060B"/><rect x="224" y="48" width="16" height="34" fill="#07060B"/><rect x="318" y="52" width="16" height="30" fill="#07060B"/><rect x="260" y="38" width="36" height="44" fill="#07060B"/><path d="M288 26L293 12L298 26Z" fill="#07060B"/><rect x="268" y="47" width="2.2" height="5.5" fill="#FBBF24" opacity=".65"/><rect x="282" y="47" width="2.2" height="5.5" fill="#FBBF24" opacity=".65"/><rect x="275" y="58" width="2.2" height="5.5" fill="#FBBF24" opacity=".65"/></svg>`,
-      weather: `<div class="w-rain" aria-hidden="true"></div><div class="w-flash" aria-hidden="true"></div>`,
-      props: {
-        0: `<svg width="62" height="62" viewBox="0 0 60 60"><ellipse cx="30" cy="48" rx="18" ry="12" fill="#1F2937" stroke="#475569" stroke-width="1.5"/><ellipse cx="30" cy="36" rx="14" ry="4" fill="#065F46"/><circle class="cbub" cx="25" cy="36" r="2.2" fill="#34D399"/><circle class="cbub b2" cx="33" cy="35" r="2.5" fill="#6EE7B7"/><path class="csteam s1" d="M24 30Q22 20 26 12" stroke="#94A3B8" stroke-width="2" fill="none" stroke-linecap="round"/><path class="csteam s2" d="M32 30Q34 20 30 12" stroke="#94A3B8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
-        2: `<svg width="56" height="56" viewBox="0 0 60 60"><path d="M12 42L16 20l10 10 4-14 4 14 10-10 4 22z" fill="#F59E0B" stroke="#92400E" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="42" width="32" height="6" rx="2" fill="#D97706"/><circle cx="30" cy="34" r="3" fill="#C81E45"/></svg>`,
-        4: `<svg width="58" height="58" viewBox="0 0 60 60"><g transform="rotate(-25 30 30)"><path d="M30 8L33 18V38H27V18Z" fill="#E2E8F0" stroke="#475569" stroke-width="1"/><path d="M30 10L32 22Q30 24 28 21Z" fill="#B91C1C"/><rect x="22" y="38" width="16" height="3.5" rx="1.5" fill="#78716C"/><rect x="28" y="41.5" width="4" height="10" fill="#451A03"/></g></svg>`,
-        7: `<svg width="58" height="58" viewBox="0 0 60 60"><ellipse cx="30" cy="50" rx="15" ry="4" fill="#F59E0B" stroke="#92400E" stroke-width="1"/><rect x="25" y="22" width="10" height="26" rx="2" fill="#F5F5F4"/><path d="M30 10Q34 15 32 19Q30 21 28 19Q26 15 30 10Z" fill="#FBBF24"/></svg>`,
-      },
-    },
-
-    "jekyll-hyde": {
-      quote: "Man is not truly one, but truly two.",
-      sound: "hooves",
-      sky: `
-        <div class="w-moon"></div>
-        <svg class="w-silhouette" viewBox="0 0 390 120" preserveAspectRatio="none"><rect x="0" y="96" width="390" height="24" fill="#0C1A1F"/><path d="M0 96V78h28v-10h12v10h24v-14h14v14h30v-28h16v-12h12v12h16v28h36v-18h14v18h34v-20h20v20h38v-38h16v-16l6-14 6 14v16h14v38h36v-14h18v14V96z" fill="#0B1311"/><circle cx="310" cy="48" r="6" fill="#E9DFB8" opacity=".85"/><rect x="190" y="80" width="3" height="5" fill="#F2C46D" opacity=".7"/><rect x="220" y="82" width="3" height="5" fill="#F2C46D" opacity=".7"/><rect x="330" y="80" width="3" height="5" fill="#F2C46D" opacity=".7"/></svg>`,
-      weather: `<div class="w-fog" aria-hidden="true"></div>`,
-      props: {
-        0: `<svg width="56" height="56" viewBox="0 0 60 60"><path d="M24 10h12M26 10v10l-10 18a4 4 0 0 0 3.5 6h21a4 4 0 0 0 3.5-6l-10-18V10" fill="#064E3B" stroke="#A7F3D0" stroke-width="2" stroke-linejoin="round"/><path d="M18 35h24" stroke="#34D399" stroke-width="2"/><circle cx="28" cy="40" r="2.5" fill="#6EE7B7"/><circle cx="34" cy="38" r="1.8" fill="#A7F3D0"/></svg>`,
-        2: `<svg width="56" height="56" viewBox="0 0 60 60"><ellipse cx="30" cy="46" rx="18" ry="4" fill="#1E293B" stroke="#475569" stroke-width="1"/><path d="M18 44l2-24h20l2 24z" fill="#0F172A" stroke="#475569" stroke-width="1.2"/><rect x="19" y="38" width="22" height="4" fill="#059669"/></svg>`,
-        5: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="14" y="10" width="32" height="40" rx="3" fill="#451A03" stroke="#92400E" stroke-width="1.5"/><circle cx="38" cy="32" r="2.5" fill="#FBBF24"/><rect x="22" y="20" width="16" height="6" rx="1" fill="#78350F"/></svg>`,
-      },
-    },
-
-    inspector: {
-      quote: "We are members of one body.",
-      sound: "phone",
-      sky: `
-        <svg class="w-window" viewBox="0 0 146 130" width="132" height="118"><rect width="146" height="130" fill="#191321"/><rect x="20" y="16" width="9" height="56" fill="#2E2426"/><rect x="62" y="10" width="10" height="62" fill="#2E2426"/><rect x="106" y="20" width="9" height="52" fill="#2E2426"/><path d="M4 62L18 48v14l14-14v14l14-14v14l14-14v14l14-14v14l14-14v14l14-14v14l14-14v14l14-14v14H4z" fill="#2A1E1C"/><rect x="4" y="62" width="138" height="36" fill="#2A1E1C"/><rect x="14" y="72" width="8" height="9" fill="#FBBF24" opacity=".85"/><rect x="34" y="72" width="8" height="9" fill="#FBBF24" opacity=".85"/><rect x="74" y="72" width="8" height="9" fill="#FBBF24" opacity=".85"/><rect x="114" y="72" width="8" height="9" fill="#FBBF24" opacity=".85"/><rect x="2" y="2" width="142" height="126" fill="none" stroke="#4A3426" stroke-width="4"/></svg>`,
-      weather: `<div class="w-pinklight" aria-hidden="true"></div>`,
-      props: {
-        0: `<svg width="56" height="56" viewBox="0 0 60 60"><path d="M26 14v10c0 3-10 5-10 12v14q0 5 5 5h18q5 0 5-5V36c0-7-10-9-10-12V14z" fill="#9F1239" stroke="#FDE68A" stroke-width="1.5"/><rect x="24" y="10" width="12" height="4" rx="1.5" fill="#FBBF24"/></svg>`,
-        2: `<svg width="56" height="56" viewBox="0 0 60 60"><circle cx="30" cy="34" r="14" fill="none" stroke="#FBBF24" stroke-width="5"/><path d="M25 18l5-6 5 6-5 5z" fill="#E0F2FE" stroke="#93C5FD" stroke-width="1"/></svg>`,
-        5: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="14" y="16" width="32" height="28" rx="2" fill="#F5F5F4" stroke="#78716C" stroke-width="2"/><rect x="18" y="20" width="24" height="18" fill="#A8A29E"/><circle cx="30" cy="27" r="4" fill="#57534E"/></svg>`,
-        8: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="14" y="28" width="32" height="20" rx="5" fill="#1F2937" stroke="#475569" stroke-width="1.5"/><path d="M12 22q18-10 36 0" stroke="#0F172A" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="30" cy="38" r="6" fill="#334155" stroke="#94A3B8" stroke-width="1"/></svg>`,
-      },
-    },
-
-    frankenstein: {
-      quote: "Beware; for I am fearless, and therefore powerful.",
-      sound: "ice",
-      sky: `
-        <div class="w-aurora"></div>
-        <svg class="w-silhouette" viewBox="0 0 390 100" preserveAspectRatio="none"><circle cx="93" cy="24" r="1" fill="#E0F2FE" opacity=".8"/><circle cx="185" cy="18" r="1.2" fill="#E0F2FE" opacity=".6"/><circle cx="280" cy="28" r="1.1" fill="#E0F2FE" opacity=".75"/><circle cx="340" cy="16" r="1" fill="#E0F2FE" opacity=".8"/><path d="M0 100V72l42-22 36 16 44-30 34 26 52-18 46 28 54-38 42 32 40-14v48z" fill="#0E2A40"/><path d="M122 36l34 26v38H88l34-64z" fill="#7FA9C2" opacity=".45"/><path d="M308 34l42 32v34h-76l34-66z" fill="#CFE8F5" opacity=".35"/></svg>`,
-      weather: `<div class="w-snow" aria-hidden="true"></div>`,
-      props: {
-        0: `<svg width="56" height="56" viewBox="0 0 60 60"><path d="M32 8L16 32h12l-2 20 16-24H30z" fill="#22D3EE" stroke="#CFFAFE" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
-        3: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="14" y="14" width="32" height="34" rx="3" fill="#7C2D12" stroke="#FDBA74" stroke-width="1.5"/><path d="M22 14v34M28 24h12M28 32h10" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/></svg>`,
-        6: `<svg width="56" height="56" viewBox="0 0 60 60"><circle cx="30" cy="30" r="16" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/><path d="M30 18l4 12-4 12-4-12z" fill="#22D3EE"/></svg>`,
-      },
-    },
-
-    "power-conflict": {
-      quote: "Look on my Works, ye Mighty, and despair!",
-      sound: "drums",
-      sky: `
-        <svg class="w-silhouette" viewBox="0 0 390 100" preserveAspectRatio="none"><path d="M0 100V80c50-8 110-4 170-10c70-6 140-2 220 10V100z" fill="#140E0A"/><rect x="278" y="34" width="11" height="44" fill="#2A1D12"/><rect x="302" y="36" width="11" height="42" fill="#2A1D12"/><rect x="272" y="72" width="46" height="10" rx="2" fill="#3A2818"/><path d="M40 80l14-18 14 18M70 82l10-14 10 14" stroke="#291E16" stroke-width="2.5" fill="none"/></svg>`,
-      weather: `<div class="w-flare" aria-hidden="true"></div>`,
-      props: {
-        0: `<svg width="56" height="56" viewBox="0 0 60 60"><rect x="16" y="42" width="28" height="8" rx="2" fill="#A57C45"/><rect x="21" y="18" width="7" height="24" fill="#C9A266"/><rect x="32" y="20" width="7" height="22" fill="#C9A266"/></svg>`,
-        3: `<svg width="56" height="56" viewBox="0 0 60 60"><path d="M14 36c0-11 7-18 16-18s16 7 16 18z" fill="#4D5D3B" stroke="#849B68" stroke-width="1.5"/><path d="M10 36h40" stroke="#849B68" stroke-width="3" stroke-linecap="round"/></svg>`,
-        6: `<svg width="56" height="56" viewBox="0 0 60 60"><circle cx="30" cy="30" r="14" fill="#9F1239"/><circle cx="30" cy="30" r="5" fill="#1F2937"/><path d="M30 44v10" stroke="#3F6212" stroke-width="3" stroke-linecap="round"/></svg>`,
-      },
-    },
+    macbeth: { quote: "Fair is foul, and foul is fair.", sound: "thunder" },
+    "jekyll-hyde": { quote: "Man is not truly one, but truly two.", sound: "hooves" },
+    inspector: { quote: "We are members of one body.", sound: "phone" },
+    frankenstein: { quote: "Beware; for I am fearless, and therefore powerful.", sound: "ice" },
+    "power-conflict": { quote: "Look on my Works, ye Mighty, and despair!", sound: "drums" },
   },
 };
 
