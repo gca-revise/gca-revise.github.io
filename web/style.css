@@ -2442,3 +2442,35 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 /* Browsing the whole Chain (no league yet): scroll it, starting at Rock */
 .gc-window.gc-browse { overflow-y: auto; }
 .gc-window.gc-browse::before, .gc-window.gc-browse::after { display: none; }
+
+/* Mixed lessons (hidden: ?mix=on): "I don't know", chests, boost pill */
+.idk-row { text-align: center; padding: 4px 16px 28px; }
+.idk-btn { background: none; border: 0; color: var(--muted, #5B6475); font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; padding: 10px 14px; cursor: pointer; }
+.idk-btn:hover { color: var(--navy, #0F2A4D); }
+.boost-pill { width: fit-content; margin: 8px auto 0; background: #FFF3C4; color: #6B4E00; border: 2px solid #F5C242; border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 800; }
+.theme-dark .boost-pill { background: #3A2F0B; color: #FFE08A; border-color: #8A6A12; }
+.chest-card { display: flex; align-items: center; gap: 16px; background: #FFF8E1; border: 2px solid #F5C242; border-radius: 16px; padding: 12px 18px; margin: 4px 0 12px; }
+.theme-dark .chest-card { background: #2B2410; border-color: #8A6A12; color: #fff; }
+.chest-text { display: flex; flex-direction: column; gap: 2px; font-size: 17px; }
+.chest-text span { font-size: 14px; opacity: .8; }
+.chest-btn { background: none; border: 0; padding: 0; width: 96px; flex: none; cursor: pointer; animation: chest-bob 2s ease-in-out infinite; }
+.chest-svg { width: 100%; height: auto; overflow: visible; }
+.chest-lid { transform-origin: 14px 44px; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.chest-btn.opening { animation: chest-shake .7s linear; }
+.chest-btn.opened { animation: none; }
+.chest-btn.opened .chest-lid { transform: rotate(-52deg); }
+.chest-btn.opened .chest-svg { filter: drop-shadow(0 0 12px #FFD34E); }
+@keyframes chest-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes chest-shake { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-9deg); } 30% { transform: rotate(8deg); } 45% { transform: rotate(-7deg); } 60% { transform: rotate(6deg); } 80% { transform: rotate(-3deg); } }
+.reduce-motion .chest-btn, .reduce-motion .chest-btn.opening { animation: none; }
+.reduce-motion .chest-lid { transition: none; }
+@media (prefers-reduced-motion: reduce) { .chest-btn { animation: none; } }
+.new-look .run.mix-done .done-head h1 { color: var(--nl-ink); }
+.chest-text { color: #3B2A05; }
+.theme-dark .chest-text { color: #fff; }
+.new-look .run.mix-done .points-line { color: var(--nl-muted); }
+.new-look .run.mix-done .points-line b { color: var(--nl-ink); }
+/* Install banner: one-off bar at the bottom of the home screen */
+#install-banner { position: fixed; left: 12px; right: 12px; bottom: 76px; z-index: 40; display: flex; align-items: center; gap: 8px; flex-direction: row; flex-wrap: wrap; padding: 10px 14px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.18); font-size: 15px; }
+#install-banner span { flex: 1 1 160px; }
+@media (min-width: 1024px) { #install-banner { left: auto; right: 24px; bottom: 24px; max-width: 420px; } }

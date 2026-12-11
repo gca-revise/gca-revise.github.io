@@ -187,9 +187,19 @@ const Engine = {
   // count as right (nihilism for nihilistic) is never offered as a wrong option.
   makeChoices(word, pool, extra = [], count = 4, random = Math.random) {
     const seen = new Set([word.word.toLowerCase()]);
+    // Techniques that overlap (Antithesis / Oxymoron...) are never offered as wrong answers for each other.
+    const baseName = (w) => String(w).toLowerCase().replace(/\s*\(.*\)\s*$/, "").trim();
+    const closeNames = new Set();
+    if (typeof QuoteTools !== "undefined") {
+      for (const group of QuoteTools.closeTechniques) {
+        const names = group.map(baseName);
+        if (names.includes(baseName(word.word))) names.forEach((n) => closeNames.add(n));
+      }
+    }
     const usable = (list) => Engine.shuffle(list, random).filter((o) => {
       const name = o.word.toLowerCase();
       if (o.id === word.id || seen.has(name)) return false;
+      if (closeNames.has(baseName(o.word))) return false;
       if (Engine.isCorrect(o.word, word.word) || Engine.isCorrect(word.word, o.word)) return false;
       seen.add(name);
       return true;
@@ -235,8 +245,9 @@ const Engine = {
 class Session {
   static CHOICES_TO_LEARN = 2;   // right multiple-choice answers that retire a word
 
-  constructor({ items, mode, kind = "type", retiredIds = new Set(), missedIds = new Set(), choiceCounts = {}, extraPool = [], optionsFor = null, onePass = false, random = Math.random }) {
+  constructor({ items, mode, kind = "type", retiredIds = new Set(), missedIds = new Set(), choiceCounts = {}, extraPool = [], optionsFor = null, onePass = false, toLearn = 0, random = Math.random }) {
     this.items = items;
+    this.toLearn = toLearn;   // right multiple-choice answers that retire a word here (0 = the usual number); mixed lessons use 1
     this.onePass = onePass;   // revising a lesson step: ask each item once, then finish
     this.asked = new Set();
     this.missedIds = new Set(missedIds);   // got wrong last time: asked first in each pass
@@ -261,7 +272,8 @@ class Session {
 
   // Words that can still be asked.
   active() {
-    return this.mode === "learn" ? this.items.filter((w) => !this.retired.has(w.id)) : this.items;
+    // A one-pass run (revising, or one question of a mixed lesson) asks every item, learned or not.
+    return this.mode === "learn" && !this.onePass ? this.items.filter((w) => !this.retired.has(w.id)) : this.items;
   }
 
   // How many words in this set are learned (for the progress bar).
@@ -269,9 +281,15 @@ class Session {
     return this.items.filter((w) => this.retired.has(w.id)).length;
   }
 
+  // Right multiple-choice answers needed to learn a word.
+  get needed() {
+    return this.toLearn || Session.CHOICES_TO_LEARN;
+  }
+
   isComplete() {
+    if (this.onePass && this.asked.size >= this.items.length) return true;
     if (this.mode === "learn") return this.active().length === 0;
-    return this.onePass && this.asked.size >= this.items.length;
+    return false;
   }
 
   // Every word is asked once before any word comes round again.
@@ -293,7 +311,7 @@ class Session {
       this.options = null;
       return null;
     }
-    while (this.bag.length && this.mode === "learn" && this.retired.has(this.bag[0].id)) {
+    while (this.bag.length && this.mode === "learn" && !this.onePass && this.retired.has(this.bag[0].id)) {
       this.bag.shift();
     }
     if (this.bag.length === 0) this.refill();
@@ -355,14 +373,14 @@ class Session {
     // does not take away an earlier right one.
     if (this.mode === "learn") {
       if (correct) this.choiceCounts[word.id] = (this.choiceCounts[word.id] || 0) + 1;
-      if ((this.choiceCounts[word.id] || 0) >= Session.CHOICES_TO_LEARN) {
+      if ((this.choiceCounts[word.id] || 0) >= this.needed) {
         this.retired.add(word.id);
         retiredNow = correct;
       }
     }
     return {
       correct, retiredNow, expected: word.word, chosenId,
-      rightSoFar: this.choiceCounts[word.id] || 0, needed: Session.CHOICES_TO_LEARN,
+      rightSoFar: this.choiceCounts[word.id] || 0, needed: this.needed,
     };
   }
 

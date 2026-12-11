@@ -326,6 +326,7 @@ const Screens = {
         <section class="card backup-card">
           <h2>Sound</h2>
           ${Sound.buttonHtml()}
+          ${typeof Haptic !== "undefined" ? Haptic.buttonHtml() : ""}
         </section>
         ${typeof Look !== "undefined" && Look.isHome ? `
         <section class="card backup-card">
@@ -347,6 +348,7 @@ const Screens = {
             <button type="button" class="pill danger" data-reset>Reset my progress</button>
           </div>
         </section>
+        ${typeof Install !== "undefined" ? Install.cardHtml() : ""}
         <section class="card backup-card">
           <h2>Privacy</h2>
           <p>What GCA Revise keeps about you, who can see it, and the rules for using the site.</p>
