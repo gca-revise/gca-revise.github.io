@@ -481,8 +481,11 @@ app.addEventListener("click", (event) => {
       run.wrongIds.add(run.session.slip.wordId);
       run.wrongIds.add(run.session.slip.meaningId);
     }
-    if (outcome === "match") Sound.ding();
-    else if (outcome === "slip") Sound.miss();
+    if (outcome === "match") {
+      // Rising notes as pairs are matched, and a flourish for the last pair of the round.
+      if (run.session.roundDone) Sound.roundWin();
+      else Sound.pair(run.session.matched.size);
+    } else if (outcome === "slip") Sound.miss();
     if (typeof Haptic !== "undefined") { if (outcome === "match") Haptic.right(); else if (outcome === "slip") Haptic.wrong(); }
     // A perfect round adds one to the streak; celebrate a milestone.
     if (outcome === "match" && run.session.roundDone && run.session.slips === 0) {

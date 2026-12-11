@@ -34,13 +34,14 @@ const Haptic = {
     if (!this.enabled()) return;
     try { navigator.vibrate(pattern); } catch (e) { /* a nice extra only */ }
   },
-  right() { this.buzz(18); },
-  wrong() { this.buzz([45, 60, 45]); },
-  milestone() { this.buzz([20, 40, 20, 40, 60]); },
-  chest() { this.buzz([25, 40, 25, 40, 90]); },
+  right() { this.buzz(8); },
+  wrong() { this.buzz([12, 50, 12]); },
+  milestone() { this.buzz([8, 40, 8, 40, 16]); },
+  chest() { this.buzz([10, 40, 10, 40, 22]); },
 };
 
 const Chest = {
+  LESSON_CHANCE: 0.25,   // chance of a surprise chest for a lesson finished for the first time
   COUNT_KEY: "gca-chests",
   BOOST_KEY: "gca-boost",
 
@@ -123,7 +124,7 @@ const Chest = {
     if (!n) return "";
     return `<section class="chest-card" data-chest-card>
       <button type="button" class="chest-btn" data-chest-open aria-label="Open your chest">${this.chestSvg()}</button>
-      <div class="chest-text"><b>${n === 1 ? "You won a chest!" : `You have ${n} chests!`}</b><span>Tap it to open.</span></div>
+      <div class="chest-text"><b>${n === 1 ? "You won a chest!" : `You have ${n} chests!`}</b><span>Tap it to open!</span></div>
     </section>`;
   },
 };
@@ -159,33 +160,120 @@ Object.assign(Sound, {
   },
 });
 
-// Tap the chest to open it.
-document.addEventListener("click", (event) => {
-  const btn = event.target.closest("[data-chest-open]");
-  if (!btn || btn.dataset.busy) return;
-  const card = btn.closest("[data-chest-card]");
-  btn.dataset.busy = "1";
-  btn.classList.add("opening");
-  Sound.chestRattle();
-  Haptic.chest();
-  setTimeout(() => {
-    const prize = Chest.open();
-    if (!prize) { btn.dataset.busy = ""; return; }
-    Sound.chestOpen();
+// The full-screen "open your chest" scene: dark backdrop with turning rays, a big chest that
+// wobbles when tapped, a flash, confetti and the prize. Opening happens at the burst moment,
+// so closing the scene before that leaves the chest unopened.
+Chest.stage = {
+  el: null,
+  opened: false,
+  busy: false,
+  back: null,
+
+  show(fromButton) {
+    if (this.el || Chest.count() < 1) return;
+    this.back = fromButton || document.activeElement;
+    this.opened = false;
+    this.busy = false;
+    const n = Chest.count();
+    const el = document.createElement("div");
+    el.className = "chest-stage";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", "Open your chest");
+    el.innerHTML = `
+      <div class="cs-rays" aria-hidden="true"></div>
+      <div class="cs-flash" aria-hidden="true"></div>
+      <button type="button" class="cs-close" data-cs-close aria-label="Close">&times;</button>
+      <div class="cs-title" data-cs-title>${n === 1 ? "You won a chest!" : `You have ${n} chests!`}</div>
+      <button type="button" class="cs-chest" data-cs-chest aria-label="Open the chest">${Chest.chestSvg()}</button>
+      <div class="cs-hint" data-cs-hint>Tap the chest to open it</div>
+      <div class="cs-prize" data-cs-prize aria-live="polite"></div>
+      <button type="button" class="cs-collect" data-cs-collect hidden>Collect</button>`;
+    document.body.appendChild(el);
+    this.el = el;
+    Sound.chestAppear();
+    Haptic.buzz(10);
+    const chest = el.querySelector("[data-cs-chest]");
+    chest.focus();
+    chest.addEventListener("click", () => this.open());
+    el.querySelector("[data-cs-close]").addEventListener("click", () => this.close());
+    el.querySelector("[data-cs-collect]").addEventListener("click", () => this.collect());
+    this.onKey = (event) => { if (event.key === "Escape") (this.opened ? this.collect() : this.close()); };
+    document.addEventListener("keydown", this.onKey);
+  },
+
+  // Rattle, flash, then the lid flies open and the prize appears.
+  open() {
+    if (this.busy || this.opened || !this.el) return;
+    this.busy = true;
+    const el = this.el;
+    const quick = Celebrate.reducedMotion();
+    el.classList.add("is-shaking");
+    el.querySelector("[data-cs-hint]").textContent = "";
+    el.querySelector("[data-cs-close]").hidden = true;
+    Sound.chestRattle();
     Haptic.chest();
-    btn.classList.add("opened");
-    Celebrate.display(Chest.prizeText(prize), 40);
+    setTimeout(() => {
+      if (!this.el) return;
+      const prize = Chest.open();
+      if (!prize) { this.close(); return; }
+      this.opened = true;
+      el.classList.remove("is-shaking");
+      el.classList.add("is-open");
+      Sound.chestOpen();
+      Haptic.chest();
+      if (!quick) Celebrate.confetti(el, 50);
+      const big = prize.type === "points" ? `+${prize.n}` : `×${prize.mult}`;
+      const label = prize.type === "points"
+        ? (prize.n === 1 ? "bonus point" : "bonus points")
+        : `points for ${prize.minutes} minutes`;
+      const prizeBox = el.querySelector("[data-cs-prize]");
+      prizeBox.innerHTML = `<div class="cs-big">${prize.type === "boost" ? "⚡ " : ""}${big}</div><div class="cs-label">${label}</div>`;
+      el.querySelector("[data-cs-title]").textContent = prize.type === "points" && prize.n >= 8 ? "Jackpot!" : "Nice one!";
+      const more = Chest.count();
+      const collect = el.querySelector("[data-cs-collect]");
+      collect.textContent = more ? `Open next chest (${more} left)` : "Collect";
+      collect.hidden = false;
+      collect.focus();
+    }, quick ? 250 : 1300);
+  },
+
+  // Take the prize: close, or move straight on to the next chest.
+  collect() {
+    const more = Chest.count();
+    this.close();
+    if (more) setTimeout(() => this.show(this.back), 150);
+  },
+
+  close() {
+    if (!this.el) return;
+    document.removeEventListener("keydown", this.onKey);
+    this.el.remove();
+    this.el = null;
+    this.busy = false;
+    // Bring the end-of-lesson screen up to date: points line, and the chest card.
     const line = document.querySelector(".points-line");
     if (line) line.innerHTML = `Points this week: <b>${Points.weekly()}</b> · Lifetime: <b>${Points.lifetime()}</b>`;
+    const card = document.querySelector("[data-chest-card]");
     if (card) {
-      const text = card.querySelector(".chest-text");
-      if (text) text.innerHTML = `<b>${prize.type === "points" ? `+${prize.n} bonus ${prize.n === 1 ? "point" : "points"}` : `×${prize.mult} points for ${prize.minutes} minutes`}</b><span>${Chest.count() ? `${Chest.count()} more to open.` : "Nice one!"}</span>`;
-      // Another chest waiting? Close the lid again after a moment so it can be tapped.
-      if (Chest.count()) {
-        setTimeout(() => { btn.classList.remove("opening", "opened"); btn.dataset.busy = ""; }, 1800);
-      }
+      if (Chest.count()) card.outerHTML = Chest.cardHtml();
+      else card.remove();
     }
-  }, 700);
+    if (this.back && this.back.isConnected) this.back.focus();
+  },
+};
+
+// Tap the chest card to open the scene.
+document.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-chest-open]");
+  if (btn) Chest.stage.show(btn);
+});
+
+// A little "chest appears" chime.
+Object.assign(Sound, {
+  chestAppear() {
+    this.notes([[392, 0, 0.18], [523.25, 0.1, 0.25]], "triangle", 0.1);
+  },
 });
 
 // The Vibration switch on the Settings screen.
@@ -193,5 +281,5 @@ document.addEventListener("click", (event) => {
   if (!event.target.closest("[data-haptic-toggle]")) return;
   Haptic.setWanted(!Haptic.wanted());
   if (typeof route === "function") route();
-  Haptic.buzz(40);   // a short buzz so they can feel it when it is switched on
+  Haptic.buzz(12);   // a short buzz so they can feel it when it is switched on
 });

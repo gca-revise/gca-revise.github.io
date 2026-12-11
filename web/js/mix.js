@@ -190,8 +190,9 @@ const Mix = {
     const set = Data.setById(m.setId);
     m.done = true;
     run.phase = "mixDone";
-    // The first time a lesson is finished it earns a chest.
-    if (m.n <= m.L && !this.flags(set)["lm" + m.n] && m.queue.length) Chest.add(1);
+    // 
+    // A surprise: about 1 in 4 first-time lessons earns a chest (a finished set always does, below).
+    if (m.n <= m.L && !this.flags(set)["lm" + m.n] && m.queue.length && Math.random() < Chest.LESSON_CHANCE) Chest.add(1);
     if (m.n <= m.L) Store.setLessonFlag(set.id, "lm" + m.n);
     // A catch-up lesson plays every matching round that was still open, so those steps are now done.
     if (m.n > m.L) for (const q of m.queue) if (q.kind === "round") Store.setLessonFlag(set.id, q.step);
@@ -340,6 +341,12 @@ const Mix = {
     html = html.replace(/<div class="side-label">Learned<\/div><div class="side-big">[^<]*<\/div>/g, () => `<div class="side-label">Question</div><div class="side-big">${at} of ${r.mix.queue.length}</div>`);
     // A running chest boost: show it, and show the points really won (the screens say "+1 pt").
     const pill = Chest.boostPill();
+    // The bar at the top shows how far through the lesson you are (it fills as each question is answered).
+    const total = r.mix.queue.length;
+    const answered = Math.min(total, r.mix.index + (r.phase === "question" ? 0 : 1));
+    const percent = total ? Math.round((answered / total) * 100) : 0;
+    html = html.replace(/<div class="nl-track" role="img" aria-label="[^"]*"><div class="nl-fill" style="width:[^"]*">/,
+      () => `<div class="nl-track" role="img" aria-label="${answered} of ${total} questions"><div class="nl-fill" style="width:${percent}%">`);
     if (pill) html = html.replace("<main", () => pill + "<main");
     if (pill && r.lastGain > 1 && r.phase !== "question") html = html.replace(/\+1 pt\b/g, `+${r.lastGain} pts`);
     // "I don't know" (counts as wrong, then shows the answer) under any single question.

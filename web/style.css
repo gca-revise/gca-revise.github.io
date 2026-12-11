@@ -2474,3 +2474,48 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 #install-banner { position: fixed; left: 12px; right: 12px; bottom: 76px; z-index: 40; display: flex; align-items: center; gap: 8px; flex-direction: row; flex-wrap: wrap; padding: 10px 14px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.18); font-size: 15px; }
 #install-banner span { flex: 1 1 160px; }
 @media (min-width: 1024px) { #install-banner { left: auto; right: 24px; bottom: 24px; max-width: 420px; } }
+
+
+/* Chest open scene */
+.chest-stage { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; color: #fff;
+  background: radial-gradient(circle at 50% 45%, #3B2A6B 0%, #1B1438 70%); animation: cs-in .35s ease both; }
+.chest-stage canvas { position: absolute; inset: 0; pointer-events: none; }
+.cs-rays { position: absolute; left: 50%; top: 45%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; pointer-events: none; opacity: .5;
+  background: repeating-conic-gradient(from 0deg, rgba(255,211,78,.35) 0 8deg, transparent 8deg 24deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0, transparent 45%); mask-image: radial-gradient(circle, #000 0, transparent 45%);
+  animation: cs-spin 24s linear infinite; }
+.cs-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.cs-close { position: absolute; top: 14px; right: 16px; background: none; border: 0; color: #fff; font-size: 38px; line-height: 1; cursor: pointer; opacity: .7; }
+.cs-title { position: relative; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(28px, 7vw, 44px); }
+.cs-chest { position: relative; background: none; border: 0; padding: 0; width: min(62vw, 270px); cursor: pointer; animation: cs-bob 1.8s ease-in-out infinite; filter: drop-shadow(0 0 24px rgba(255,211,78,.55)); }
+.cs-chest .chest-svg { width: 100%; }
+.cs-hint { position: relative; min-height: 24px; font-weight: 700; opacity: .85; animation: cs-pulse 1.6s ease-in-out infinite; }
+.cs-prize { position: relative; min-height: 110px; }
+.cs-big { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(56px, 16vw, 92px); line-height: 1; color: #FFD34E; text-shadow: 0 4px 0 rgba(0,0,0,.25); }
+.cs-label { font-weight: 800; font-size: 20px; margin-top: 4px; }
+.cs-collect { position: relative; background: #8BD93A; color: #123; border: 0; border-bottom: 5px solid #5FA11F; border-radius: 16px; padding: 14px 34px; font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; min-width: 220px; }
+.cs-collect[hidden], .cs-close[hidden] { display: none; }
+.chest-stage.is-shaking .cs-chest { animation: cs-shake 1.3s ease-in both; }
+.chest-stage.is-shaking .cs-rays { animation-duration: 2s; opacity: .9; }
+.chest-stage.is-open .cs-chest { animation: cs-pop .5s cubic-bezier(.3,1.6,.5,1) both; }
+.chest-stage.is-open .chest-lid { transform: rotate(-62deg); }
+.chest-stage.is-open .cs-flash { animation: cs-flash .6s ease-out both; }
+.chest-stage.is-open .cs-hint { display: none; }
+.chest-stage.is-open .cs-prize .cs-big { animation: cs-pop .6s cubic-bezier(.3,1.6,.5,1) .15s both; }
+.chest-stage.is-open .cs-prize .cs-label { animation: cs-rise .5s ease .35s both; }
+.chest-stage.is-open .cs-collect { animation: cs-rise .5s ease .6s both; }
+@keyframes cs-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cs-spin { to { transform: rotate(360deg); } }
+@keyframes cs-bob { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.03); } }
+@keyframes cs-pulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes cs-shake { 0% { transform: rotate(0) scale(1); } 15% { transform: rotate(-6deg) scale(1.03); } 30% { transform: rotate(6deg) scale(1.06); } 45% { transform: rotate(-9deg) scale(1.09); } 60% { transform: rotate(9deg) scale(1.12); } 80% { transform: rotate(-12deg) scale(1.16); } 100% { transform: rotate(0) scale(1.22); } }
+@keyframes cs-pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes cs-rise { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cs-flash { 0% { opacity: .95; } 100% { opacity: 0; } }
+.reduce-motion .chest-stage *, .reduce-motion .chest-stage { animation: none !important; }
+.reduce-motion .chest-stage .cs-prize *, .reduce-motion .chest-stage .cs-collect { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .chest-stage *, .chest-stage { animation: none !important; } }
+.cs-chest:focus:not(:focus-visible) { outline: none; }
+.cs-chest { margin-top: 56px; }
+.cs-title { z-index: 2; }
+.chest-stage.is-open .chest-lid { transform: rotate(-42deg); }

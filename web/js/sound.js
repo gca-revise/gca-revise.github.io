@@ -91,6 +91,43 @@ const Sound = {
     }
   },
 
+  // Matching pairs: each pair you get right is a higher note (a major scale), so the round
+  // "fills up" as you go. `count` = how many pairs are matched so far (1, 2, 3 ...).
+  pair(count) {
+    const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5];
+    this.tones([[scale[Math.min(scale.length - 1, Math.max(0, count - 1))], 0, 0.32]], "triangle", 0.13);
+  },
+
+  // The last pair of a round: a bright rising flourish that lands on a held chord.
+  roundWin() {
+    this.tones([[659.25, 0, 0.3], [783.99, 0.08, 0.3], [1046.5, 0.16, 0.3],
+      [1318.5, 0.26, 0.9], [1046.5, 0.26, 0.9], [783.99, 0.26, 0.9]], "triangle", 0.1);
+  },
+
+  // Plays a list of [pitch, delay, length] notes.
+  tones(list, type, gain) {
+    if (!this.enabled()) return;
+    try {
+      const ctx = this.audio();
+      if (!ctx) return;
+      const start = ctx.currentTime;
+      list.forEach(([pitch, delay, length]) => {
+        const tone = ctx.createOscillator();
+        const volume = ctx.createGain();
+        tone.type = type;
+        tone.frequency.value = pitch;
+        volume.gain.setValueAtTime(0.0001, start + delay);
+        volume.gain.exponentialRampToValueAtTime(gain, start + delay + 0.015);
+        volume.gain.exponentialRampToValueAtTime(0.0001, start + delay + length);
+        tone.connect(volume).connect(ctx.destination);
+        tone.start(start + delay);
+        tone.stop(start + delay + length + 0.05);
+      });
+    } catch (e) {
+      // Sound is a nice extra; carry on without it.
+    }
+  },
+
   // Play a world sound file (webm with m4a fallback), only if sound is on.
   playFile(name) {
     if (!this.enabled()) return;

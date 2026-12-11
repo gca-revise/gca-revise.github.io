@@ -1185,6 +1185,7 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   const rolls = Array.from({ length: 400 }, (_, i) => Chest.roll(() => ((i * 7919) % 1000) / 1000 + Math.random() * 0.0005));
   check("chest: points prizes are 1 to 10", rolls.filter((r) => r.type === "points").every((r) => r.n >= 1 && r.n <= 10));
   check("chest: boosts are 5 or 10 minutes at x1.5 or x2", rolls.filter((r) => r.type === "boost").every((r) => [5, 10].includes(r.minutes) && [1.5, 2].includes(r.mult)));
+  check("chest: a lesson earns a surprise chest about 1 time in 4", Chest.LESSON_CHANCE === 0.25);
   check("chest: both kinds of prize turn up", rolls.some((r) => r.type === "points") && rolls.some((r) => r.type === "boost"));
   const saveBoost = localStorage.getItem("gca-boost");
   localStorage.removeItem("gca-boost");
