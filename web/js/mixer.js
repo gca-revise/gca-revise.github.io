@@ -64,7 +64,7 @@ const Mixer = {
   },
 
   // Matching rounds from some pairs: groups of 2 to 4, never two pairs with the same label if `distinct`.
-  // A single pair left over is topped up from `pool` (a pair from elsewhere in the set).
+  // Short rounds are topped up from `pool` (pairs from elsewhere in the set).
   rounds(items, pool, distinct) {
     if (!items.length) return [];
     const size = Mixer.ROUND_SIZE;
@@ -85,17 +85,26 @@ const Mixer = {
       groups.push([item]);
       labelUsed.push(new Set([label]));
     });
+    // Every round is topped up to ROUND_SIZE pairs with pairs from elsewhere in the set (as many
+    // as the set has), so a lesson never gets a tiny 2-pair round. Topped-up pairs are only
+    // practice: they do not count as covered (`pad`).
     const out = [];
     for (const g of groups) {
       if (!g.length) continue;
-      if (g.length === 1) {
-        const labels = new Set(g.map((x) => String(x.word).toLowerCase()));
-        const extra = pool.find((p) => p.id !== g[0].id && !(distinct && labels.has(String(p.word).toLowerCase())));
-        if (!extra) continue;
-        out.push({ items: [g[0], extra], pad: [extra.id] });
-      } else {
-        out.push({ items: g, pad: [] });
+      const items = g.slice();
+      const pad = [];
+      const key = g.map((x) => x.id).join("+");
+      const spare = pool
+        .filter((p) => !items.some((x) => x.id === p.id))
+        .sort((a, b) => Mixer.hash(key + a.id) - Mixer.hash(key + b.id));
+      for (const extra of spare) {
+        if (items.length >= size) break;
+        if (distinct && items.some((x) => String(x.word).toLowerCase() === String(extra.word).toLowerCase())) continue;
+        items.push(extra);
+        pad.push(extra.id);
       }
+      if (items.length < 2) continue;
+      out.push({ items, pad });
     }
     return out;
   },
