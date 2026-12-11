@@ -767,7 +767,7 @@ const Classes = {
         return `
         <tr class="${r.week_points >= target ? "met" : ""}">
           <td><b>${esc(r.first_name || "?")}</b><span class="results-email">${esc(r.email || "")}</span></td>
-          <td class="num">${r.week_points}</td>
+          <td class="num">${r.week_points}${r.claimed_points > r.week_points ? `<span class="results-email" title="The student's device said ${r.claimed_points}. Only ${r.week_points} counts, because the saved record cannot explain more.">device said ${r.claimed_points}</span>` : ""}</td>
           <td class="num">${r.week_points >= target ? "Yes" : "No"}</td>
           <td class="num">${this.minutes(r.week_secs)}</td>
           <td class="num">${r.life_points}</td>
@@ -779,7 +779,7 @@ const Classes = {
       return `
         <h2>${esc(name)}</h2>
         <p class="results-summary"><b>${met} of ${list.length}</b> reached ${target} points in the ${weekName}.${none ? ` ${none} ${none === 1 ? "has" : "have"} not signed in yet.` : ""}</p>
-        <p class="results-note">Time is active time this week (it starts counting from 11 December). Pts/min is all-time points divided by all-time active time; ⚑ means more than 1.5 times the class median, so worth a look. Both are counted on the student's device, so they are hints, not proof.</p>
+        <p class="results-note">Time is active time this week (it starts counting from 11 December). Pts/min is all-time points divided by all-time active time; ⚑ means more than 1.5 times the class median, so worth a look. Both are counted on the student's device, so they are hints, not proof. If a device claims more points than its saved record could possibly explain, the league uses the lower number and this table says \"device said …\".</p>
         <div class="results-scroll">
           <table class="results">
             <thead><tr><th>Student</th><th class="num">Points</th><th class="num">${target}+?</th><th class="num">Time</th><th class="num">Total</th><th class="num" title="Total points per minute of active time">Pts/min</th><th class="num">Sets done</th><th>Last active</th></tr></thead>
