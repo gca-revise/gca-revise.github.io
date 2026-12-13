@@ -2486,7 +2486,7 @@
   "speaker": "Stage direction",
   "quote": "Lighting should be pink and intimate… brighter and harder",
   "master": true,
-  "gap_word": "harder",
+  "gap_word": "brighter",
   "gap_type": "adjective",
   "finish_prompt": "Lighting should",
   "techniques": [
