@@ -936,5 +936,330 @@
    "kept hungry for too long,",
    "so he escapes unseen when released."
   ]
+ },
+ {
+  "id": "aic-core-1",
+  "text": "inspector",
+  "title": "Explore how Priestley presents Mr Birling.",
+  "quotes": [
+   "aic-2-03"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 1, Mr Birling boasts about the Titanic: \"Unsinkable, absolutely unsinkable.\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 1, Mr Birling boasts about the Titanic: \"Unsinkable, absolutely unsinkable.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Priestley uses the repetition of \"unsinkable\" to show Birling’s arrogant certainty, but the 1945 audience knows the Titanic sank. This is dramatic irony, presenting Birling as foolish and his capitalist confidence as misplaced.",
+    "pieces": [
+     {
+      "text": "Priestley uses the "
+     },
+     {
+      "gap": "repetition"
+     },
+     {
+      "text": " of \"unsinkable\" to show Birling’s "
+     },
+     {
+      "gap": "arrogant"
+     },
+     {
+      "text": " certainty, but the 1945 audience knows the Titanic sank. This is dramatic "
+     },
+     {
+      "gap": "irony"
+     },
+     {
+      "text": ", presenting Birling as foolish and his capitalist confidence as misplaced."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "repetition",
+   "arrogant",
+   "irony"
+  ],
+  "core": true,
+  "tiles": [
+   "Priestley uses the repetition of \"unsinkable\"",
+   "to show Birling’s arrogant certainty,",
+   "but the 1945 audience knows the Titanic sank.",
+   "This is dramatic irony,",
+   "presenting Birling as foolish",
+   "and his capitalist confidence as misplaced."
+  ],
+  "decoys": [
+   "but the 1912 audience knows the Titanic sank.",
+   "This is verbal irony,"
+  ]
+ },
+ {
+  "id": "aic-core-2",
+  "text": "inspector",
+  "title": "Explore how Priestley presents Sheila.",
+  "quotes": [
+   "aic-3-04"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 1, Sheila challenges her father’s treatment of his workers: \"But these girls aren’t cheap labour – they’re people.\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 1, Sheila challenges her father’s treatment of his workers: \"But these girls aren’t cheap labour – they’re people.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Priestley uses the contrast between \"cheap labour\" and \"people\", setting an economic term against a human one, so the workers are humanised. This shows Sheila standing up to her father and rejecting his capitalist logic.",
+    "pieces": [
+     {
+      "text": "Priestley uses the "
+     },
+     {
+      "gap": "contrast"
+     },
+     {
+      "text": " between \"cheap labour\" and \"people\", setting an economic term against a human one, so the workers are "
+     },
+     {
+      "gap": "humanised"
+     },
+     {
+      "text": ". This shows Sheila standing up to her father and rejecting his "
+     },
+     {
+      "gap": "capitalist"
+     },
+     {
+      "text": " logic."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "contrast",
+   "humanised",
+   "capitalist"
+  ],
+  "core": true,
+  "tiles": [
+   "Priestley uses the contrast",
+   "between \"cheap labour\" and \"people\",",
+   "setting an economic term against a human one,",
+   "so the workers are humanised.",
+   "This shows Sheila standing up to her father",
+   "and rejecting his capitalist logic."
+  ],
+  "decoys": [
+   "setting a human term against an economic one,",
+   "and rejecting his socialist logic."
+  ]
+ },
+ {
+  "id": "aic-core-3",
+  "text": "inspector",
+  "title": "Explore how Priestley presents Mrs Birling.",
+  "quotes": [
+   "aic-6-03"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 2, Mrs Birling dismisses Eva’s refusal of money: \"As if a girl of that sort would ever refuse money!\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 2, Mrs Birling dismisses Eva’s refusal of money: \"As if a girl of that sort would ever refuse money!\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Priestley uses the exclamation mark and the phrase \"that sort\" to show her contempt for the working class, assuming poor people are greedy. This presents Mrs Birling as snobbish and prejudiced, criticising the upper class’s lack of compassion.",
+    "pieces": [
+     {
+      "text": "Priestley uses the "
+     },
+     {
+      "gap": "exclamation"
+     },
+     {
+      "text": " mark and the phrase \"that sort\" to show her "
+     },
+     {
+      "gap": "contempt"
+     },
+     {
+      "text": " for the working class, assuming poor people are greedy. This presents Mrs Birling as snobbish and "
+     },
+     {
+      "gap": "prejudiced"
+     },
+     {
+      "text": ", criticising the upper class’s lack of compassion."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "exclamation",
+   "contempt",
+   "prejudiced"
+  ],
+  "core": true,
+  "tiles": [
+   "Priestley uses the exclamation mark",
+   "and the phrase \"that sort\"",
+   "to show her contempt for the working class,",
+   "assuming poor people are greedy.",
+   "This presents Mrs Birling as snobbish and prejudiced,",
+   "criticising the upper class’s lack of compassion."
+  ],
+  "decoys": [
+   "assuming poor people are lazy.",
+   "criticising the working class’s lack of gratitude."
+  ]
+ },
+ {
+  "id": "aic-core-4",
+  "text": "inspector",
+  "title": "Explore how Priestley presents the treatment of women.",
+  "quotes": [
+   "aic-6-04"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 3, the Inspector confronts Eric about how he treated Eva: \"Just used her for the end of a stupid drunken evening, as if she was an animal, a thing, not a person.\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 3, the Inspector confronts Eric about how he treated Eva: \"Just used her for the end of a stupid drunken evening, as if she was an animal, a thing, not a person.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Priestley uses the list of three, which moves from an animal to a mere thing, to show how Eva was dehumanised, as each noun strips away more of her humanity. This presents wealthy men as exploiting working-class women, and the Inspector as condemning this abuse of power.",
+    "pieces": [
+     {
+      "text": "Priestley uses the list of three, which moves from an animal to a mere thing, to show how Eva was "
+     },
+     {
+      "gap": "dehumanised"
+     },
+     {
+      "text": ", as each noun "
+     },
+     {
+      "gap": "strips"
+     },
+     {
+      "text": " away more of her humanity. This presents wealthy men as "
+     },
+     {
+      "gap": "exploiting"
+     },
+     {
+      "text": " working-class women, and the Inspector as condemning this abuse of power."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "dehumanised",
+   "strips",
+   "exploiting"
+  ],
+  "core": true,
+  "tiles": [
+   "Priestley uses the list of three,",
+   "which moves from an animal to a mere thing,",
+   "to show how Eva was dehumanised,",
+   "as each noun strips away more of her humanity.",
+   "This presents wealthy men as exploiting working-class women,",
+   "and the Inspector as condemning this abuse of power."
+  ],
+  "decoys": [
+   "This presents all men as exploiting women,",
+   "and Eric as condemning this abuse of power."
+  ]
+ },
+ {
+  "id": "aic-core-5",
+  "text": "inspector",
+  "title": "Explore how Priestley presents responsibility.",
+  "quotes": [
+   "aic-5-02"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 3, the Inspector delivers his final message: \"We are members of one body.\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 3, the Inspector delivers his final message: \"We are members of one body.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Priestley uses the inclusive pronoun \"We\" and the biblical metaphor of a \"body\" to suggest that everyone in society is connected, so all are responsible for one another. This presents Priestley’s socialist message, that the upper class cannot ignore the poor.",
+    "pieces": [
+     {
+      "text": "Priestley uses the "
+     },
+     {
+      "gap": "inclusive"
+     },
+     {
+      "text": " pronoun \"We\" and the "
+     },
+     {
+      "gap": "biblical"
+     },
+     {
+      "text": " metaphor of a \"body\" to suggest that everyone in society is connected, so all are responsible for one another. This presents Priestley’s "
+     },
+     {
+      "gap": "socialist"
+     },
+     {
+      "text": " message, that the upper class cannot ignore the poor."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "inclusive",
+   "biblical",
+   "socialist"
+  ],
+  "core": true,
+  "tiles": [
+   "Priestley uses the inclusive pronoun \"We\"",
+   "and the biblical metaphor of a \"body\"",
+   "to suggest that everyone in society is connected,",
+   "so all are responsible for one another.",
+   "This presents Priestley’s socialist message,",
+   "that the upper class cannot ignore the poor."
+  ],
+  "decoys": [
+   "so only the rich are responsible for others.",
+   "that the working class must look after themselves."
+  ]
  }
 ]
