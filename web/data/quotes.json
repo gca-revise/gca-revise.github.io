@@ -2484,9 +2484,9 @@
   "poem": "",
   "poet": "",
   "speaker": "Stage direction",
-  "quote": "Lighting should be pink and intimate",
+  "quote": "Lighting should be pink and intimate… brighter and harder",
   "master": true,
-  "gap_word": "intimate",
+  "gap_word": "harder",
   "gap_type": "adjective",
   "finish_prompt": "Lighting should",
   "techniques": [
@@ -2496,37 +2496,7 @@
    "The warm “pink” lighting establishes the Birling family’s sheltered, rose-tinted complacency and the fragile domestic façade of bourgeois respectability. The sharp shift to “brighter and harder” mimics the cold glare of an interrogation lamp, visually peeling back their domestic privacy to expose their moral failings."
   ],
   "context": "Opening stage directions signalling the shift when Inspector Goole rings the bell.",
-  "note": "The warm pink lighting shows the comfortable life the Birlings lead and the respectable image they put on.",
-  "technique_matches": [
-   "Metaphor"
-  ],
-  "technique_primary": [
-   "Metaphor"
-  ]
- },
- {
-  "id": "aic-1-02",
-  "text": "inspector",
-  "act": "1",
-  "scene": "",
-  "chapter": "",
-  "chapter_title": "",
-  "poem": "",
-  "poet": "",
-  "speaker": "Stage direction",
-  "quote": "Brighter and harder",
-  "master": true,
-  "gap_word": "",
-  "gap_type": "",
-  "finish_prompt": "",
-  "techniques": [
-   "Symbolic lighting contrast / visual metaphor."
-  ],
-  "technique_notes": [
-   "The warm “pink” lighting establishes the Birling family’s sheltered, rose-tinted complacency and the fragile domestic façade of bourgeois respectability. The sharp shift to “brighter and harder” mimics the cold glare of an interrogation lamp, visually peeling back their domestic privacy to expose their moral failings."
-  ],
-  "context": "Opening stage directions signalling the shift when Inspector Goole rings the bell.",
-  "note": "When the Inspector arrives the lighting becomes harsh. This shows the uncomfortable truth he is about to reveal.",
+  "note": "The warm pink lighting shows the comfortable life the Birlings lead and the respectable image they put on. When the Inspector arrives it becomes brighter and harder, which shows the uncomfortable truth he is about to reveal.",
   "technique_matches": [
    "Metaphor"
   ],
@@ -2623,7 +2593,7 @@
   "poet": "",
   "speaker": "Stage direction",
   "quote": "A rather cold woman",
-  "master": true,
+  "master": false,
   "gap_word": "cold",
   "gap_type": "adjective",
   "finish_prompt": "",
@@ -2709,7 +2679,7 @@
   "poet": "",
   "speaker": "Stage direction",
   "quote": "very much the well-bred young man-about-town",
-  "master": true,
+  "master": false,
   "gap_word": "",
   "gap_type": "",
   "finish_prompt": "very much",
@@ -2735,7 +2705,7 @@
   "poet": "",
   "speaker": "Stage direction",
   "quote": "Not quite at ease, half shy, half assertive",
-  "master": true,
+  "master": false,
   "gap_word": "assertive",
   "gap_type": "adjective",
   "finish_prompt": "Not quite",
@@ -2810,8 +2780,8 @@
   "speaker": "Mr Birling",
   "quote": "Unsinkable, absolutely unsinkable",
   "master": true,
-  "gap_word": "",
-  "gap_type": "",
+  "gap_word": "unsinkable",
+  "gap_type": "adjective",
   "finish_prompt": "",
   "techniques": [
    "Dramatic irony / emphatic repetition."
@@ -2844,7 +2814,7 @@
   "poet": "",
   "speaker": "Mr Birling",
   "quote": "Like bees in a hive – community and all that nonsense",
-  "master": false,
+  "master": true,
   "gap_word": "hive",
   "gap_type": "noun",
   "finish_prompt": "Like bees",
@@ -2878,12 +2848,26 @@
   "gap_word": "business",
   "gap_type": "noun",
   "finish_prompt": "A man",
-  "techniques": [],
-  "technique_notes": [],
+  "techniques": [
+   "Imperative modal verb “has to” / repetition of possessive pronouns."
+  ],
+  "technique_notes": [
+   "The modal phrase “has to” turns Birling’s view into a command: looking after yourself is not an option but a duty. The repeated “himself and his own” stresses the pronouns “him” and “his”, showing his patriarchal role as the breadwinner and his capitalist belief that our only responsibility is to ourselves."
+  ],
   "context": "",
   "note": "Mr Birling lectures Gerald and Eric. He thinks people should look after themselves and not worry about others.",
-  "technique_matches": [],
-  "technique_primary": []
+  "technique_matches": [
+   "Repetition",
+   "Imperative (command)",
+   "Verb",
+   "Pronoun"
+  ],
+  "technique_primary": [
+   "Repetition",
+   "Imperative (command)",
+   "Verb",
+   "Pronoun"
+  ]
  },
  {
   "id": "aic-2-06",
@@ -2956,7 +2940,7 @@
   "poet": "",
   "speaker": "Inspector Goole",
   "quote": "It’s better to ask for the earth than to take it",
-  "master": false,
+  "master": true,
   "gap_word": "earth",
   "gap_type": "noun",
   "finish_prompt": "It’s better",
@@ -3142,7 +3126,7 @@
   "poet": "",
   "speaker": "Stage direction",
   "quote": "Inspector Goole",
-  "master": true,
+  "master": false,
   "gap_word": "",
   "gap_type": "",
   "finish_prompt": "",
@@ -3290,7 +3274,7 @@
   "poet": "",
   "speaker": "Inspector Goole",
   "quote": "She’d swallowed a lot of strong disinfectant. Burnt her inside out",
-  "master": true,
+  "master": false,
   "gap_word": "disinfectant",
   "gap_type": "noun",
   "finish_prompt": "She’d swallowed",
@@ -3380,7 +3364,7 @@
   "poet": "",
   "speaker": "Inspector Goole",
   "quote": "Public men, Mr Birling, have responsibilities as well as privileges",
-  "master": true,
+  "master": false,
   "gap_word": "privileges",
   "gap_type": "noun",
   "finish_prompt": "Public men,",
@@ -3444,7 +3428,7 @@
   "poet": "",
   "speaker": "Mrs Birling",
   "quote": "You seem to have made a great impression on this child, Inspector.",
-  "master": true,
+  "master": false,
   "gap_word": "impression",
   "gap_type": "noun",
   "finish_prompt": "You seem",
@@ -3569,8 +3553,12 @@
   "gap_word": "fairy",
   "gap_type": "noun",
   "finish_prompt": "(with sharp",
-  "techniques": [],
-  "technique_notes": [],
+  "techniques": [
+   "Metaphor / sarcastic stage direction."
+  ],
+  "technique_notes": [
+   "The stage direction “with sharp sarcasm” and the adjective “sharp” show Sheila is no longer naive and now sees through Gerald. The metaphor “fairy prince” suggests Gerald saw himself as a rescuer, while also hinting that his affair with Daisy was a fairy-tale fantasy that ended badly for her."
+  ],
   "context": "",
   "note": "Sheila speaks sharply to Gerald about his affair with Daisy Renton. She has become bold and no longer lets men control her.",
   "technique_matches": [
@@ -3578,8 +3566,7 @@
    "Adjective"
   ],
   "technique_primary": [
-   "Metaphor",
-   "Adjective"
+   "Metaphor"
   ]
  },
  {
@@ -3597,8 +3584,12 @@
   "gap_word": "refuse",
   "gap_type": "verb",
   "finish_prompt": "As if",
-  "techniques": [],
-  "technique_notes": [],
+  "techniques": [
+   "Derogatory language / exclamative statement / imagery “girl”."
+  ],
+  "technique_notes": [
+   "The derogatory phrase “that sort” shows Mrs Birling’s snobbish contempt for the working class, treating Eva as a type rather than a person. The exclamative statement makes her scorn sound sharp and certain. The word “girl” diminishes Eva, making her seem young and unimportant."
+  ],
   "context": "",
   "note": "Mrs Birling says a girl like Eva would never refuse money. She looks down on the poor and gets it wrong.",
   "technique_matches": [
@@ -3623,8 +3614,12 @@
   "gap_word": "animal",
   "gap_type": "noun",
   "finish_prompt": "Just used",
-  "techniques": [],
-  "technique_notes": [],
+  "techniques": [
+   "Dehumanising animal imagery / verb “used” / tricolon."
+  ],
+  "technique_notes": [
+   "The verb “used” shows Eric treated Eva as a means to his own ends, a sexual exploitation that echoes Birling’s financial one: every Birling used her. The animal imagery and “a thing” dehumanise her, suggesting a total lack of care and empathy and making her as powerless as an animal in an unjust society. The tricolon “an animal, a thing, not a person” builds up to the Inspector’s most damning indictment of Eric."
+  ],
   "context": "",
   "note": "The Inspector tells Eric he treated Eva like an animal, a thing, not a person.",
   "technique_matches": [
@@ -3647,7 +3642,7 @@
   "poet": "",
   "speaker": "Eric",
   "quote": "You killed her – and the child she’d have had too – my child",
-  "master": true,
+  "master": false,
   "gap_word": "killed",
   "gap_type": "verb",
   "finish_prompt": "You killed",
@@ -3669,7 +3664,7 @@
   "poet": "",
   "speaker": "Inspector Goole",
   "quote": "One Eva Smith has gone but there are millions and millions and millions of Eva Smiths and John Smiths still left with us",
-  "master": true,
+  "master": false,
   "gap_word": "millions",
   "gap_type": "noun",
   "finish_prompt": "One Eva",
@@ -3701,12 +3696,11 @@
   "gap_word": "anguish",
   "gap_type": "noun",
   "finish_prompt": "If men",
-  "techniques": [],
+  "techniques": [
+   "Dramatic irony / metaphor “lesson” / hellish imagery."
+  ],
   "technique_notes": [
-   "Imagery – “fire and blood and anguish”: Violent, painful images of war warn of the suffering that will follow if people ignore the lesson.",
-   "Metaphor – “taught it in fire and blood”: Learning is presented as punishment, with war as the teacher.",
-   "Dramatic irony – The 1945 audience has lived through two world wars, so they know the warning came true.",
-   "Audience – Written for people who had just experienced war, so the Inspector’s warning feels urgent and aimed at them."
+   "The 1945 audience knew the Inspector’s warning had come true: two world wars. The metaphor “lesson” presents history as a teacher that society must learn from. The hellish imagery of “fire and blood and anguish” makes the cost of ignoring responsibility seem apocalyptic."
   ],
   "context": "",
   "note": "The Inspector warns that if people do not learn to look after each other, they will be taught in war. 'Fire and blood and anguish' suggests pain and suffering.",
@@ -3720,8 +3714,7 @@
   "technique_primary": [
    "Imagery",
    "Metaphor",
-   "Dramatic irony",
-   "Audience"
+   "Dramatic irony"
   ]
  },
  {
@@ -3735,7 +3728,7 @@
   "poet": "",
   "speaker": "Inspector Goole",
   "quote": "You’ll be able to divide the responsibility between you when I’ve gone",
-  "master": true,
+  "master": false,
   "gap_word": "responsibility",
   "gap_type": "noun",
   "finish_prompt": "You’ll be",
@@ -3757,7 +3750,7 @@
   "poet": "",
   "speaker": "Sheila",
   "quote": "I know I’m to blame – and I’m desperately sorry",
-  "master": true,
+  "master": false,
   "gap_word": "blame",
   "gap_type": "noun",
   "finish_prompt": "I know",
