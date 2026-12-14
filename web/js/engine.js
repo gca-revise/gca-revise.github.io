@@ -46,12 +46,56 @@ const Engine = {
     return word;
   },
 
+  // American spellings are accepted: before comparing, each word is turned into its British form
+  // ("armor" = "armour", "realize" = "realise", "center" = "centre", "traveled" = "travelled").
+  // British words pass through unchanged. Mostly word lists rather than loose rules, so short words like
+  // "four", "your" or "doctor" are never changed.
+  US_OR: ["arbor", "ardor", "armor", "behavior", "candor", "clamor", "color", "demeanor", "endeavor", "favor",
+          "fervor", "flavor", "glamor", "harbor", "honor", "humor", "labor", "neighbor", "odor", "parlor",
+          "rancor", "rigor", "rumor", "savior", "savor", "splendor", "tumor", "valor", "vapor", "vigor"],
+  US_ER: { center: "centre", theater: "theatre", fiber: "fibre", somber: "sombre", specter: "spectre",
+           luster: "lustre", saber: "sabre", scepter: "sceptre", meager: "meagre", caliber: "calibre",
+           sepulcher: "sepulchre", maneuver: "manoeuvre", meter: "metre", miter: "mitre" },
+  US_L: ["travel", "cancel", "label", "model", "fuel", "quarrel", "marvel", "level", "revel", "counsel",
+         "jewel", "duel", "signal", "total", "rival", "dial", "grovel", "shovel", "tunnel", "channel",
+         "equal", "libel", "pedal", "panel", "parcel", "pencil", "spiral", "trammel", "unravel"],
+  US_WORDS: { gray: "grey", grayer: "greyer", plow: "plough", plows: "ploughs", mold: "mould", moldy: "mouldy",
+              skeptic: "sceptic", skeptical: "sceptical", skepticism: "scepticism", defense: "defence",
+              offense: "offence", pretense: "pretence", jewelry: "jewellery", fulfill: "fulfil",
+              fulfills: "fulfils", willful: "wilful", enroll: "enrol", ax: "axe", esthetic: "aesthetic",
+              fetus: "foetus", anemia: "anaemia", mustache: "moustache", pajamas: "pyjamas",
+              program: "programme", tire: "tyre", curb: "kerb", cozy: "cosy", catalog: "catalogue",
+              dialog: "dialogue", monolog: "monologue", analog: "analogue", sulfur: "sulphur" },
+  IZE_KEEP: ["size", "seize", "prize", "maize", "capsize", "baize", "assize", "downsize", "outsize", "oversize"],
+
+  british(token) {
+    const w = String(token);
+    if (Engine.US_WORDS[w]) return Engine.US_WORDS[w];
+    // -or / -ors / -ored / -oring / -orite / -orable / -orful / -orless ... -> -our...
+    const or = w.match(/^([a-z]+?or)(s|ed|ing|ite|ites|able|ably|ful|less|ist|ists|er|ers)?$/);
+    if (or && Engine.US_OR.includes(or[1])) return or[1].slice(0, -2) + "our" + (or[2] || "");
+    // -er -> -re (center, centers, centered)
+    const er = w.match(/^([a-z]+?er)(s|ed|ing)?$/);
+    if (er && Engine.US_ER[er[1]]) {
+      const re = Engine.US_ER[er[1]];
+      return er[2] === "ing" ? re.slice(0, -1) + "ing" : er[2] === "ed" ? re + "d" : re + (er[2] || "");
+    }
+    // single l before -ed / -ing / -er (traveled -> travelled)
+    const l = w.match(/^([a-z]+l)(ed|ing|er|ers)$/);
+    if (l && Engine.US_L.includes(l[1])) return l[1] + "l" + l[2];
+    // -ize / -yze (realize, realized, realization; analyze, paralyzed) -> -ise / -yse
+    if (/(iz|yz)(e|es|ed|ing|er|ers|ation|ations)$/.test(w) && !Engine.IZE_KEEP.some((k) => w === k || w.startsWith(k))) {
+      return w.replace(/(i|y)z(e|es|ed|ing|er|ers|ation|ations)$/, "$1s$2");
+    }
+    return w;
+  },
+
   // Everyday words that mean the same thing as the word in the answer ("rose-tinted glasses" = "rose-tinted spectacles").
   SAME_WORDS: { glasses: "spectacles" },
 
   // The words of an answer, with lead-in words dropped (not stemmed).
   plainTokens(text) {
-    const tokens = Engine.normalise(text).split(" ").filter(Boolean).map((t) => Engine.SAME_WORDS[t] || t);
+    const tokens = Engine.normalise(text).split(" ").filter(Boolean).map(Engine.british).map((t) => Engine.SAME_WORDS[t] || t);
     while (tokens.length > 1 && Engine.ARTICLES.includes(tokens[0])) tokens.shift();
     return tokens;
   },
@@ -125,7 +169,7 @@ const Engine = {
     const re = /[\p{L}\p{N}]+/gu;
     let m;
     while ((m = re.exec(text))) {
-      found.push({ start: m.index, end: m.index + m[0].length, stem: Engine.stem(Engine.normalise(m[0])) });
+      found.push({ start: m.index, end: m.index + m[0].length, stem: Engine.stem(Engine.british(Engine.normalise(m[0]))) });
     }
     const spans = [];
     for (let i = 0; i + keys.length <= found.length; i++) {
@@ -165,7 +209,7 @@ const Engine = {
     const re = /[\p{L}\p{N}]+/gu;
     let m;
     while ((m = re.exec(source))) {
-      const stem = Engine.stem(Engine.normalise(m[0]));
+      const stem = Engine.stem(Engine.british(Engine.normalise(m[0])));
       if (!stem || !keys.some((k) => Engine.sameStem(stem, k))) continue;
       const last = spans[spans.length - 1];
       // Neighbouring matches ("third person") share one blank.
@@ -661,6 +705,7 @@ const QuoteTools = {
 
   // Do two single words count as the same? (same stem, or one small spelling slip in a longer word)
   sameWord(a, b) {
+    a = Engine.british(a); b = Engine.british(b);
     return a === b || Engine.stem(a) === Engine.stem(b) || (a.length >= 5 && Engine.distance(a, b) <= 1);
   },
 

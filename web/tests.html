@@ -45,6 +45,16 @@ function words(n) {
 check("capitals ignored", Engine.isCorrect("AMBITION", "Ambition"));
 check("extra spaces ignored", Engine.isCorrect("  free   will ", "Free will"));
 check("accents ignored (facade)", Engine.isCorrect("facade", "Façade"));
+check("American spelling accepted (armor)", Engine.isCorrect("armor", "armour"));
+check("American spelling is not 'Almost'", !Engine.isNear("armor", "armour"));
+check("American spelling accepted (realize, colored, center, traveled, gray)",
+  Engine.isCorrect("realize", "realise") && Engine.isCorrect("colored", "coloured") && Engine.isCorrect("center", "centre")
+  && Engine.isCorrect("traveled", "travelled") && Engine.isCorrect("gray", "grey") && Engine.isCorrect("defense", "defence"));
+check("British spelling still right", Engine.isCorrect("armour", "armour") && Engine.isCorrect("honour", "honour"));
+check("American conversion leaves other words alone", Engine.british("four") === "four" && Engine.british("doctor") === "doctor"
+  && Engine.british("size") === "size" && Engine.british("prized") === "prized" && Engine.british("centering") === "centring");
+check("real misspellings still 'Almost' (armur, fer)", !Engine.isCorrect("armur", "armour") && Engine.isNear("armur", "armour") && !Engine.isCorrect("fer", "fears"));
+check("Finish the quote accepts American spelling", QuoteTools.checkEnding("give me my armor", "Give me my armour") === "right");
 check("hyphen or space both fine", Engine.isCorrect("self fulfilling prophecy", "Self-fulfilling prophecy"));
 check("dashes count as spaces, accents dropped", Engine.normalise("Self\u2013fulfilling\u2014proph\u00e9cy") === "self fulfilling prophecy");
 check("hyphen typed, space in word", Engine.isCorrect("cliff-hanger", "Cliff-hanger"));
