@@ -646,6 +646,16 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
   padding: 6px 12px; font-size: 13px; font-weight: 700; color: var(--navy);
 }
 .m-status-slip { color: #8E1F37; border-color: #F2C9D1; background: #FCEBEE; }
+.m-status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.m-explain-btn {
+  background: #fff; border: 2px solid var(--navy); border-radius: 999px; color: var(--navy);
+  padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.m-explain {
+  background: #FFF8E6; border: 2px solid #F0D58C; border-radius: 14px; padding: 10px 14px;
+  font-size: 14px; color: var(--navy); display: flex; flex-direction: column; gap: 6px;
+}
+.m-explain p { margin: 0; }
 
 .match-done .md-main {
   max-width: 760px; width: 100%; margin: 0 auto; padding: 40px 20px 28px;
@@ -1721,7 +1731,9 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-look.theme-dark .side-num,
 .new-look.theme-dark .m-head h1 { color: #FFFFFF; }
 .new-look.theme-dark .m-head p { color: var(--nl-muted); }
-.new-look.theme-dark .m-status {
+.new-look.theme-dark .m-status,
+.new-look.theme-dark .m-explain-btn,
+.new-look.theme-dark .m-explain {
   background: var(--nl-tile);
   color: var(--nl-ink);
   border-color: var(--nl-edge);

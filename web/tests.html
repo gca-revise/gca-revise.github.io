@@ -274,23 +274,28 @@ const pool = [
   g.select("w", ids[3]);
   const last = g.select("m", ids[3]);
   check("finishing the round ends it", last === "match" && g.roundDone && g.rounds === 1);
-  check("a round with a slip scores nothing and ends the streak", g.points === 0 && g.streak === 0 && g.perfectRounds === 0);
+  check("a round with one slip still scores", g.points === 1 && g.streak === 1 && g.perfectRounds === 1);
   check("nothing is retired by matching", g.retired.size === 0);
+  check("a round with a slip is not clean (no bonus)", !g.clean());
+  g.newRound();
+  check("a fresh round is clean until a clue is used", g.clean() && ((g.explainUsed = true), !g.clean()));
 }
 {
   const g = new MatchGame({ items: words(10), mode: "learn" });
   const play = (slip) => {
     g.newRound();
     const ids = g.words.map((w) => w.id);
-    if (slip) { g.select("w", ids[0]); g.select("m", ids[1]); }
+    for (let i = 0; i < slip; i++) { g.select("w", ids[0]); g.select("m", ids[1]); }
     for (const id of ids) { g.select("w", id); g.select("m", id); }
   };
-  play(false); play(false);
+  play(0); play(0);
   check("a perfect round scores one point and builds the streak", g.points === 2 && g.streak === 2 && g.perfectRounds === 2);
-  play(true);
-  check("a slip round scores nothing and resets the streak", g.points === 2 && g.streak === 0 && g.bestStreak === 2);
-  play(false);
-  check("a perfect round after a slip starts the streak again", g.points === 3 && g.streak === 1);
+  play(1);
+  check("one slip is forgiven: the round still scores", g.points === 3 && g.streak === 3);
+  play(2);
+  check("two slips score nothing and reset the streak", g.points === 3 && g.streak === 0 && g.bestStreak === 3);
+  play(0);
+  check("a scoring round after a lost one starts the streak again", g.points === 4 && g.streak === 1);
 }
 {
   const g = new MatchGame({ items: words(8), mode: "learn" });
@@ -620,6 +625,7 @@ check("celebration milestones are 5, 10, 20, 50, 100, then every 50 up to 5000",
   check("the same set never pays twice", Points.setBonus("some-set") === 0 && Points.lifetime() === beforeBonus + Points.SET_BONUS);
   check("another set pays its own bonus", Points.setBonus("other-set") === Points.SET_BONUS);
   check("the bonus record survives a merge", Points.merge({ sets: ["a"], life: 1, week: "x" }, { sets: ["b"], life: 2, week: "x" }).sets.length === 2);
+  check("a clean match round scores 2, then a repeat 0", Points.forMatchRound(["c1", "c2"], 1, true) === 2 && Points.forMatchRound(["c1", "c2"], 1, true) === 0);
   check("a perfect match round scores 1, a repeat 0", Points.forMatchRound(["a", "b"], 1) === 1 && Points.forMatchRound(["a", "b"], 1) === 0);
   const old = Store.load();
   old.pts = { life: 10, week: "2000-01-03", wk: 7, earned: ["w1"] };

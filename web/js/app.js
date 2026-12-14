@@ -382,6 +382,15 @@ app.addEventListener("click", (event) => {
   }
   const action = event.target.closest("[data-action]");
   if (!action || !run) return;
+  if (action.dataset.action === "explain") {
+    // Matching: show a clue about the selected card (no point cost).
+    if (run.kind === "match" && run.phase === "question" && run.session.pending) {
+      run.session.explain = true;
+      run.session.explainUsed = true;   // no clean-round bonus once a clue is used
+      drawRun(true);
+    }
+    return;
+  }
   if (run.mix && ["round", "next"].includes(action.dataset.action)) {
     // Mixed lesson: on to the next question.
     Mix.next();
@@ -496,6 +505,7 @@ app.addEventListener("click", (event) => {
   const cell = event.target.closest("[data-m]");
   if (cell && run && run.kind === "match" && run.phase === "question") {
     const { side, id } = Engine.parseCell(cell.dataset.m);
+    run.session.explain = false;   // a new tap closes any "Explain more" clue
     const outcome = run.session.select(side, id);
     if (outcome === "slip" && run.lesson) {
       run.wrongIds.add(run.session.slip.wordId);
@@ -507,9 +517,11 @@ app.addEventListener("click", (event) => {
       else Sound.pair(run.session.matched.size);
     } else if (outcome === "slip") Sound.miss();
     if (typeof Haptic !== "undefined") { if (outcome === "match") Haptic.right(); else if (outcome === "slip") Haptic.wrong(); }
-    // A perfect round adds one to the streak; celebrate a milestone.
-    if (outcome === "match" && run.session.roundDone && run.session.slips === 0) {
-      if (run.session.mode === "learn") run.earned = (run.earned || 0) + Points.forMatchRound(run.session.words.map((w) => w.id), run.session.streak);
+    // A scoring round (one slip at most) adds one to the streak; celebrate a milestone.
+    if (outcome === "match" && run.session.roundDone && run.session.scoring()) {
+      run.session.lastEarned = run.session.mode === "learn"
+        ? Points.forMatchRound(run.session.words.map((w) => w.id), run.session.streak, run.session.clean()) : 0;
+      run.earned = (run.earned || 0) + run.session.lastEarned;
       run.session.points = run.earned || 0;
       Celebrate.check(run.session.streak);
     }

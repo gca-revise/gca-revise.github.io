@@ -176,7 +176,7 @@ const Mix = {
       if (q.kind === "round") {
         m.rounds += 1;
         m.right += s.perfectRounds;
-        m.wrong += s.slips > 0 ? 1 : 0;
+        m.wrong += s.scoring() ? 0 : 1;
         if (run.wrongIds) for (const id of run.wrongIds) m.missed.push(id);
       } else {
         m.right += s.right;

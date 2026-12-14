@@ -395,9 +395,21 @@ class Session {
 }
 
 // A matching game: rounds of word/meaning pairs. Tap a word then its meaning (or the other way round).
-// A round with no slips earns one point; any slip means the round scores nothing.
-// Matching is practice only: it never retires a word.
+// A round with at most one slip earns one point (student feedback, 14 Dec: one mistake is forgiven);
+// a second slip means the round scores nothing. Matching is practice only: it never retires a word.
 class MatchGame {
+  static ALLOWED_SLIPS = 1;
+
+  // Can this round still earn its point?
+  scoring() {
+    return this.slips <= MatchGame.ALLOWED_SLIPS;
+  }
+
+  // No slips and no "Explain more" clue: earns a bonus point (teacher, 14 Dec).
+  clean() {
+    return this.slips === 0 && !this.explainUsed;
+  }
+
   constructor({ items, mode, retiredIds = new Set(), size = 4, distinct = false, random = Math.random }) {
     this.items = items;
     this.distinct = distinct;   // labels must differ within a round (quote matching: two quotes can share a speaker)
@@ -473,6 +485,8 @@ class MatchGame {
     this.slips = 0;
     this.pending = null;
     this.slip = null;
+    this.explain = false;
+    this.explainUsed = false;
     this.roundDone = false;
     return this.words;
   }
@@ -507,11 +521,11 @@ class MatchGame {
     return "slip";
   }
 
-  // End of a round: one point only if there were no slips.
+  // End of a round: one point only if there was no more than one slip.
   finish() {
     this.roundDone = true;
     this.rounds += 1;
-    if (this.slips === 0) {
+    if (this.scoring()) {
       this.perfectRounds += 1;
       this.points += 1;
       this.streak += 1;

@@ -120,10 +120,11 @@ const Points = {
   },
 
   // A perfect Match them round: 1 point if any of its words has not scored this week.
-  forMatchRound(wordIds, streak) {
+  // `clean` (no slips, no clue) adds a bonus point, but only when the round pays at all.
+  forMatchRound(wordIds, streak, clean = false) {
     const earned = this.read().earned;
     const fresh = wordIds.filter((id) => !earned.includes(id));
-    let n = fresh.length ? 1 : 0;
+    let n = fresh.length ? (clean ? 2 : 1) : 0;
     if (Celebrate.MILESTONES.includes(streak)) n += 1;
     if (typeof Chest !== "undefined") n = Chest.boosted(n);
     return n ? this.add(n, fresh) : 0;
