@@ -301,7 +301,7 @@ Object.assign(Screens, {
       ? `<div class="chips"><span class="chip">+1 point</span><span class="chip">Streak ${s.streak}</span></div>`
       : "";
     if (typeof Look !== "undefined" && Look.isNew) {
-      const headline = right ? "Spot on! +1 pt" : finish ? (near ? "Almost there!" : "Not quite") : near ? `Almost! It's ${item.answer}` : `Nearly! It's ${item.answer}`;
+      const headline = right ? "Spot on! +1 pt" : finish ? (near ? "Almost there!" : "Not quite") : near ? `Almost! It's ${item.word}` : `Nearly! It's ${item.word}`;
       const bodyParts = [`<p class="nl-tray-ctx">${speaker}${esc(Screens.quoteSource(q))}</p>`];
       if (run.sentence) bodyParts.push(`<p class="nl-tray-ctx">${esc(run.sentence)}</p>`);
       bodyParts.push(`<p class="nl-tray-note">${message}</p>`);
@@ -315,7 +315,7 @@ Object.assign(Screens, {
                 <p class="fb-source">${speaker}${esc(Screens.quoteSource(q))}</p>
               </div>
               <div class="nl-typed-pill ${right ? "is-right" : "is-wrong"}">
-                ${right ? esc(finish ? item.rest : item.answer) : `You wrote: ${esc(r.typed || "—")}`}
+                ${right ? esc(finish ? item.rest : item.word) : `You wrote: ${esc(r.typed || "—")}`}
               </div>
             </div>
             <aside class="run-side">
