@@ -2399,3 +2399,27 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 /* Class results: time and points-per-minute columns */
 .results .rate-fast { color: #B45309; font-weight: 700; }
 .results-note { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+
+/* Markbook: dark mode (the frozen name column was white with white text) */
+.theme-dark .book-name { background: #1E293B; }
+.theme-dark .book-done { background: #064E3B; color: #D1FAE5; }
+.theme-dark .book-part { background: #78350F; color: #FEF3C7; }
+.theme-dark .book-none { background: #0F172A; color: #94A3B8; }
+.theme-dark .book-steps { color: inherit; opacity: .8; }
+.theme-dark .book-set-btn { color: #A5B4FC; }
+.theme-dark .book-set-btn.on { color: #0F172A; background: #A5B4FC; }
+.theme-dark .results tr.met td:nth-child(3) { color: #34D399; }
+
+/* Markbook on a phone: a narrow frozen name column so the marks fit beside it */
+@media (max-width: 640px) {
+  table.book { font-size: 13px; }
+  table.book th, table.book td { padding: 6px 6px; }
+  .book-name { min-width: 96px; max-width: 110px; box-shadow: 2px 0 0 var(--line); }
+  .book-name b { display: block; overflow: hidden; text-overflow: ellipsis; }
+  .book-name .results-email { overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+  table.book td.book-done, table.book td.book-part, table.book td.book-none { min-width: 56px; }
+  .book-pct { display: block; margin-right: 0; }
+  .book-set-btn { max-width: 80px; font-size: 12px; }
+  table.book th, table.book td.num { white-space: normal; }
+  table.book th { font-size: 11px; letter-spacing: .02em; }
+}
