@@ -2423,3 +2423,39 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   table.book th, table.book td.num { white-space: normal; }
   table.book th { font-size: 11px; letter-spacing: .02em; }
 }
+
+/* Essay planner (planner.js). */
+.plan-box { max-width: 760px; margin: 16px 0; background: #fff; }
+.plan-h { font-size: 22px; line-height: 1.25; margin: 4px 0 12px; }
+.plan-list, .plan-rows { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.plan-card {
+  display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 12px 14px; text-align: left; text-decoration: none;
+  font: inherit; font-weight: 600; color: inherit; background: #fff; cursor: pointer;
+  border: 2px solid #C9CCD8; border-bottom-width: 4px; border-radius: 14px;
+}
+@media (hover: hover) { .plan-card:hover:not(:disabled) { border-color: var(--accent); } }
+.plan-card.on { border-color: var(--accent); background: var(--tint); }
+.plan-card.ok { border-color: #17724B; background: #EAF7F0; }
+.plan-card.bad { border-color: #B42A47; background: #FDECEF; }
+.plan-card:disabled { cursor: default; color: inherit; }
+.plan-src { font-size: 14px; font-weight: 400; color: var(--muted); }
+.plan-why { font-size: 15px; font-weight: 600; }
+.plan-big { font-size: 22px; font-weight: 700; line-height: 1.7; margin: 0; }
+.plan-word { font: inherit; color: inherit; padding: 0 6px; min-height: 40px; border: 0; border-bottom: 3px solid var(--accent); border-radius: 8px 8px 0 0; background: var(--tint); cursor: pointer; }
+.plan-word.bad { border-color: #B42A47; background: #FDECEF; cursor: default; text-decoration: line-through; }
+.plan-box .build-bank { margin-top: 14px; }
+.plan-shows { margin: 8px 0 12px; line-height: 1.45; }
+.plan-row { display: flex; flex-direction: column; gap: 4px; padding: 4px 0 4px 14px; border-left: 4px solid var(--accent); }
+.plan-row .plan-quote { font-weight: 700; }
+.new-look.theme-dark .plan-card { background: #0F172A; border-color: #475569; }
+.new-look.theme-dark .plan-card.on { background: #312E81; border-color: #A5B4FC; }
+.new-look.theme-dark .plan-box .check-btn { color: #fff; }
+.new-look.theme-dark .plan-src { color: var(--nl-muted); }
+.new-look.theme-dark .plan-word { background: #334155; border-color: #A5B4FC; }
+.new-look.theme-dark .plan-box .build-tile { background: #334155; border-color: #475569; color: #F1F5F9; }
+.new-look.theme-dark .plan-card.ok, .new-look.theme-dark .plan-box .build-tile.ok { background: #064E3B; border-color: #34D399; color: #D1FAE5; }
+.new-look.theme-dark .plan-card.bad, .new-look.theme-dark .plan-word.bad, .new-look.theme-dark .plan-box .build-tile.bad { background: #4C0519; border-color: #FB7185; color: #FFE4E6; }
+.new-look.theme-dark .plan-card.ok .plan-src { color: #D1FAE5; }
+.new-look.theme-dark .plan-card.bad .plan-src { color: #FFE4E6; }
+/* Card headings under a text's trail were dark on dark in light mode ("Model paragraphs", "Key vocab"). */
+.new-home .w-more .card h2 { color: #F1F5F9; }

@@ -276,6 +276,8 @@ function route() {
     }
   } else if (parts[0] === "text" && parts[2] === "model" && parts.length === 4) {
     html = Screens.modelGaps(parts[1], parts[3]);
+  } else if (parts[0] === "text" && parts[2] === "plan" && [3, 4].includes(parts.length) && Data.text(parts[1])) {
+    html = parts.length === 3 ? Planner.listScreen(parts[1]) : Planner.screen(parts[1], parts[3]);
   } else if (parts[0] === "text" && parts.length === 3) {
     html = Screens.comingSoon(`#/text/${parts[1]}`, "Back to the text");
   } else if (parts[0] === "backup" && parts.length === 1) {

@@ -472,6 +472,7 @@ const Screens = {
         ${Screens.setsSection(id)}
         ${Data.setsFor(id).length ? `<h2 class="label">Practise everything</h2>` : ""}
         ${Screens.modeSwitch(Store.getMode())}
+        ${Planner.card(id)}
         ${Screens.modelCard(id)}
         <div class="card-grid">
           ${Screens.revisitCard(id)}

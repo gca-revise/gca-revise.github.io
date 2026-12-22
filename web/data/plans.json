@@ -1,0 +1,577 @@
+[
+ {
+  "id": "plan-mac-guilt",
+  "text": "macbeth",
+  "set": "mac-t-guilt",
+  "question": "Explore how Shakespeare presents guilt in Macbeth.",
+  "topic": "guilt",
+  "argument": "Shakespeare presents guilt as something that cannot be washed away: it starts to torment Macbeth straight after the murder, and in the end it destroys Lady Macbeth.",
+  "approved": false,
+  "fits": [
+   {
+    "quote": "mac-2-03",
+    "technique": "Personification",
+    "wrong": [
+     "Simile",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "murder",
+     "sleep"
+    ],
+    "shows": "Macbeth treats sleep as a living thing he has killed, so his guilt means he will never feel peace again."
+   },
+   {
+    "quote": "mac-2-04",
+    "technique": "Hyperbole",
+    "wrong": [
+     "Simile",
+     "Onomatopoeia"
+    ],
+    "keys": [
+     "Neptune's",
+     "ocean",
+     "blood",
+     "clean"
+    ],
+    "shows": "Not even a whole ocean could wash the blood away, so Macbeth's guilt feels too great to remove."
+   },
+   {
+    "quote": "mac-3-10",
+    "technique": "Metaphor",
+    "wrong": [
+     "Oxymoron",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "blood",
+     "stepp'd",
+     "wade"
+    ],
+    "shows": "Macbeth imagines wading through a river of blood, so he feels too deep in guilt to turn back."
+   },
+   {
+    "quote": "mac-5-01",
+    "technique": "Imperative (command)",
+    "wrong": [
+     "Simile",
+     "Personification"
+    ],
+    "keys": [
+     "Out",
+     "damned",
+     "spot"
+    ],
+    "shows": "Lady Macbeth orders the imagined blood to go, but it will not, so her guilt has taken control of her mind."
+   },
+   {
+    "quote": "mac-5-02",
+    "technique": "Hyperbole",
+    "wrong": [
+     "Personification",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "perfumes",
+     "Arabia",
+     "sweeten",
+     "little"
+    ],
+    "shows": "All the perfumes in Arabia could not cover the smell of blood, so Lady Macbeth knows her guilt is permanent."
+   }
+  ],
+  "others": [
+   {
+    "quote": "mac-1-07",
+    "why_not": "This is Macbeth's loving letter to his wife, before any crime. It suits a question about their relationship or about gender and power."
+   },
+   {
+    "quote": "mac-1-03",
+    "why_not": "There is blood here, but it is praised as bravery in battle, not regretted. It suits a question about Macbeth as a soldier."
+   },
+   {
+    "quote": "mac-4-03",
+    "why_not": "This is about Scotland suffering, not a guilty conscience. It suits a question about kingship."
+   }
+  ]
+ },
+ {
+  "id": "plan-mac-ambition",
+  "text": "macbeth",
+  "set": "mac-t-ambition",
+  "question": "Explore how Shakespeare presents ambition in Macbeth.",
+  "topic": "ambition",
+  "argument": "Shakespeare presents ambition as Macbeth's hamartia: it wins him the crown, but it brings him no happiness and leads to his downfall.",
+  "approved": false,
+  "fits": [
+   {
+    "quote": "mac-1-04",
+    "technique": "Imperative (command)",
+    "wrong": [
+     "Simile",
+     "Hyperbole"
+    ],
+    "keys": [
+     "Stay",
+     "imperfect",
+     "more"
+    ],
+    "shows": "Macbeth orders the witches to tell him more, so his hunger for power is there from the start."
+   },
+   {
+    "quote": "mac-1-06",
+    "technique": "Imperative (command)",
+    "wrong": [
+     "Simile",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "Stars",
+     "hide",
+     "black",
+     "deep",
+     "desires"
+    ],
+    "shows": "Macbeth commands the stars to hide their light, so he already knows his ambition is wrong."
+   },
+   {
+    "quote": "mac-1-11",
+    "technique": "Personification",
+    "wrong": [
+     "Onomatopoeia",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "Vaulting",
+     "ambition",
+     "overleaps",
+     "falls"
+    ],
+    "shows": "Ambition is like a rider who jumps too far and falls, which hints at Macbeth's downfall."
+   },
+   {
+    "quote": "mac-3-02",
+    "technique": "Metaphor",
+    "wrong": [
+     "Simile",
+     "Onomatopoeia"
+    ],
+    "keys": [
+     "fruitless",
+     "crown"
+    ],
+    "shows": "Macbeth has the crown but no children to inherit it, so his ambition has won him something empty."
+   },
+   {
+    "quote": "mac-3-03",
+    "technique": "Juxtaposition",
+    "wrong": [
+     "Simile",
+     "Personification"
+    ],
+    "keys": [
+     "Nought's",
+     "spent",
+     "desire",
+     "content"
+    ],
+    "shows": "Lady Macbeth sets having nothing against having spent everything, so ambition has brought them no happiness."
+   }
+  ],
+  "others": [
+   {
+    "quote": "mac-5-02",
+    "why_not": "This is about Lady Macbeth's guilt after the murder. It suits a question about guilt."
+   },
+   {
+    "quote": "mac-2-11",
+    "why_not": "This is about nature reacting to the king's murder. It suits a question about the natural order."
+   },
+   {
+    "quote": "mac-2-09",
+    "why_not": "This is about murderers hiding behind friendly faces. It suits a question about appearance and reality."
+   }
+  ]
+ },
+ {
+  "id": "plan-mac-appearance",
+  "text": "macbeth",
+  "set": "mac-t-appearance",
+  "question": "Explore how Shakespeare presents appearance and reality in Macbeth.",
+  "topic": "appearance and reality",
+  "argument": "Shakespeare presents a world where appearances cannot be trusted: evil hides behind friendly faces and half-truths, until even Macbeth cannot tell what is real.",
+  "approved": false,
+  "fits": [
+   {
+    "quote": "mac-1-01",
+    "technique": "Paradox",
+    "wrong": [
+     "Simile",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "Fair",
+     "foul"
+    ],
+    "shows": "Good and evil are swapped round, so from the very first scene nothing is what it seems."
+   },
+   {
+    "quote": "mac-1-05",
+    "technique": "Metaphor",
+    "wrong": [
+     "Simile",
+     "Hyperbole"
+    ],
+    "keys": [
+     "Instruments",
+     "darkness",
+     "truths",
+     "betray"
+    ],
+    "shows": "Banquo warns that evil uses small truths as tools, so something that looks helpful can be a trap."
+   },
+   {
+    "quote": "mac-1-10",
+    "technique": "Imperative (command)",
+    "wrong": [
+     "Rhetorical question",
+     "Onomatopoeia"
+    ],
+    "keys": [
+     "innocent",
+     "flower",
+     "serpent",
+     "under"
+    ],
+    "shows": "Lady Macbeth orders her husband to hide his evil behind a gentle face."
+   },
+   {
+    "quote": "mac-2-01",
+    "technique": "Metaphor",
+    "wrong": [
+     "Simile",
+     "Onomatopoeia"
+    ],
+    "keys": [
+     "dagger",
+     "mind",
+     "false"
+    ],
+    "shows": "Macbeth admits the dagger may only be in his mind, so he can no longer trust his own eyes."
+   },
+   {
+    "quote": "mac-2-09",
+    "technique": "Metaphor",
+    "wrong": [
+     "Personification",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "daggers",
+     "smiles"
+    ],
+    "shows": "Donalbain realises that a friendly smile can hide a murderer."
+   }
+  ],
+  "others": [
+   {
+    "quote": "mac-3-02",
+    "why_not": "This is about what Macbeth's ambition has won him. It suits a question about ambition."
+   },
+   {
+    "quote": "mac-5-03",
+    "why_not": "Macbeth is openly ready to fight here, so nothing is hidden. It suits a question about Macbeth's downfall."
+   },
+   {
+    "quote": "mac-4-05",
+    "why_not": "This is about Duncan as a holy king. It suits a question about kingship."
+   }
+  ]
+ },
+ {
+  "id": "plan-mac-gender",
+  "text": "macbeth",
+  "set": "mac-t-gender",
+  "question": "Explore how Shakespeare presents gender and power in Macbeth.",
+  "topic": "gender and power",
+  "argument": "Shakespeare presents Lady Macbeth as a woman who rejects what Jacobean society expected of her, and links her power to cruelty.",
+  "approved": false,
+  "fits": [
+   {
+    "quote": "mac-1-07",
+    "technique": "Adjective",
+    "wrong": [
+     "Simile",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "dearest",
+     "partner",
+     "greatness"
+    ],
+    "shows": "Macbeth calls his wife his partner, which gives her a power that Jacobean wives were not expected to have."
+   },
+   {
+    "quote": "mac-1-08",
+    "technique": "Symbol",
+    "wrong": [
+     "Rhetorical question",
+     "Onomatopoeia"
+    ],
+    "keys": [
+     "milk",
+     "kindness",
+     "full"
+    ],
+    "shows": "Lady Macbeth links kindness to milk, so she sees her husband's gentleness as a female weakness."
+   },
+   {
+    "quote": "mac-1-09",
+    "technique": "Imperative (command)",
+    "wrong": [
+     "Simile",
+     "Oxymoron"
+    ],
+    "keys": [
+     "milk",
+     "gall"
+    ],
+    "shows": "Lady Macbeth orders the spirits to swap her milk for poison, so she thinks she must lose her womanhood to be powerful."
+   },
+   {
+    "quote": "mac-1-12",
+    "technique": "Verb",
+    "wrong": [
+     "Simile",
+     "Personification"
+    ],
+    "keys": [
+     "plucked",
+     "boneless",
+     "dashed",
+     "brains"
+    ],
+    "shows": "The violent verbs show Lady Macbeth rejecting motherhood to prove how strong her will is."
+   },
+   {
+    "quote": "mac-2-06",
+    "technique": "Imperative (command)",
+    "wrong": [
+     "Metaphor",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "Give",
+     "daggers"
+    ],
+    "shows": "Lady Macbeth gives the orders and takes the weapons, so she takes on the role expected of a man."
+   }
+  ],
+  "others": [
+   {
+    "quote": "mac-2-12",
+    "why_not": "This is about nature reacting to the king's murder. It suits a question about the natural order."
+   },
+   {
+    "quote": "mac-3-01",
+    "why_not": "This is about Macbeth's fear of losing his power to Banquo. It suits a question about ambition."
+   },
+   {
+    "quote": "mac-1-05",
+    "why_not": "This is Banquo's warning about the witches. It suits a question about the supernatural."
+   }
+  ]
+ },
+ {
+  "id": "plan-mac-kingship",
+  "text": "macbeth",
+  "set": "mac-t-kingship",
+  "question": "Explore how Shakespeare presents kingship and the natural order in Macbeth.",
+  "topic": "kingship and the natural order",
+  "argument": "Shakespeare presents the murder of a king as a crime against nature itself: the natural world and Scotland both suffer until the rightful king returns.",
+  "approved": false,
+  "fits": [
+   {
+    "quote": "mac-2-07",
+    "technique": "Metaphor",
+    "wrong": [
+     "Simile",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "silver",
+     "golden",
+     "laced"
+    ],
+    "shows": "Duncan's body is described like precious metal, so a king's life is shown as sacred and valuable."
+   },
+   {
+    "quote": "mac-2-08",
+    "technique": "Simile",
+    "wrong": [
+     "Rhetorical question",
+     "Imperative (command)"
+    ],
+    "keys": [
+     "gashed",
+     "breach",
+     "nature"
+    ],
+    "shows": "Duncan's wounds look like a hole torn in nature, so killing a king breaks the natural order."
+   },
+   {
+    "quote": "mac-2-11",
+    "technique": "Personification",
+    "wrong": [
+     "Simile",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "earth",
+     "feverous",
+     "shake"
+    ],
+    "shows": "The earth shakes as if it has a fever, so nature itself is sick after the king's murder."
+   },
+   {
+    "quote": "mac-2-12",
+    "technique": "Personification",
+    "wrong": [
+     "Simile",
+     "Imperative (command)"
+    ],
+    "keys": [
+     "Dark",
+     "night",
+     "strangles",
+     "lamp"
+    ],
+    "shows": "Night strangles the light of the sun, so the murder has turned the natural world upside down."
+   },
+   {
+    "quote": "mac-4-03",
+    "technique": "Repetition",
+    "wrong": [
+     "Simile",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "Bleed",
+     "poor",
+     "country"
+    ],
+    "shows": "Scotland bleeds like a wounded person, so the whole country suffers under a false king."
+   }
+  ],
+  "others": [
+   {
+    "quote": "mac-1-10",
+    "why_not": "This is about hiding a violent plan. It suits a question about appearance and reality."
+   },
+   {
+    "quote": "mac-5-02",
+    "why_not": "This is about Lady Macbeth's guilt. It suits a question about guilt."
+   },
+   {
+    "quote": "mac-1-07",
+    "why_not": "This is about Macbeth's relationship with his wife. It suits a question about gender and power."
+   }
+  ]
+ },
+ {
+  "id": "plan-mac-supernatural",
+  "text": "macbeth",
+  "set": "mac-t-fate",
+  "question": "Explore how Shakespeare presents the supernatural in Macbeth.",
+  "topic": "the supernatural",
+  "argument": "Shakespeare presents the supernatural as a dangerous influence: it tempts Macbeth with half-truths, but he is the one who chooses to act on them.",
+  "approved": false,
+  "fits": [
+   {
+    "quote": "mac-1-01",
+    "technique": "Paradox",
+    "wrong": [
+     "Simile",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "Fair",
+     "foul"
+    ],
+    "shows": "The witches mix up good and evil, so the supernatural brings confusion and disorder."
+   },
+   {
+    "quote": "mac-1-04",
+    "technique": "Imperative (command)",
+    "wrong": [
+     "Simile",
+     "Hyperbole"
+    ],
+    "keys": [
+     "Stay",
+     "imperfect",
+     "more"
+    ],
+    "shows": "Macbeth demands to hear more, so the supernatural has already tempted him."
+   },
+   {
+    "quote": "mac-1-05",
+    "technique": "Metaphor",
+    "wrong": [
+     "Simile",
+     "Hyperbole"
+    ],
+    "keys": [
+     "Instruments",
+     "darkness",
+     "truths",
+     "betray"
+    ],
+    "shows": "Banquo sees the witches as tools of evil who use small truths to destroy people."
+   },
+   {
+    "quote": "mac-2-02",
+    "technique": "Personification",
+    "wrong": [
+     "Simile",
+     "Hyperbole"
+    ],
+    "keys": [
+     "marshall'st",
+     "way",
+     "going"
+    ],
+    "shows": "The dagger seems to guide Macbeth, but only the way he was already going, so the choice is still his."
+   },
+   {
+    "quote": "mac-5-07",
+    "technique": "Metaphor",
+    "wrong": [
+     "Simile",
+     "Rhetorical question"
+    ],
+    "keys": [
+     "charmed",
+     "yield",
+     "woman",
+     "born"
+    ],
+    "shows": "Macbeth trusts the witches' promise that he is protected, so the supernatural makes him overconfident."
+   }
+  ],
+  "others": [
+   {
+    "quote": "mac-3-03",
+    "why_not": "This is about ambition bringing no happiness. It suits a question about ambition."
+   },
+   {
+    "quote": "mac-2-05",
+    "why_not": "This is about Lady Macbeth pushing her guilt away. It suits a question about guilt."
+   },
+   {
+    "quote": "mac-4-05",
+    "why_not": "This is about Duncan as a holy king. It suits a question about kingship."
+   }
+  ]
+ }
+]

@@ -32,6 +32,7 @@
 <script src="js/classes.js"></script>
 <script src="js/chests.js"></script>
 <script src="js/games.js"></script>
+<script src="js/planner.js"></script>
 <script>
 const results = [];
 function check(name, condition) { results.push({ name, ok: !!condition }); }
@@ -1351,6 +1352,42 @@ showResults();
     check("installable app: sw.js keeps only same-origin GET files and skips tests.html",
       swRes.ok && swText.includes('req.method !== "GET"') && swText.includes("url.origin !== self.location.origin")
       && swText.includes('url.pathname.endsWith("/tests.html")') && swText.includes("event.waitUntil"));
+  }
+  // ---- Essay planner ----
+  {
+    const quotes = ["a", "b", "c", "d", "x", "y"].map((id) => ({ id, text: "macbeth", quote: `Word, ${id}key here`, speaker: "S", act: "1" }));
+    const plan = { id: "p", text: "macbeth", set: "s", question: "Q", argument: "A", approved: false,
+      fits: ["a", "b", "c", "d"].map((id) => ({ quote: id, technique: "Metaphor", wrong: ["Simile", "List"], keys: [id + "key"], shows: "shows " + id })),
+      others: ["x", "y"].map((id) => ({ quote: id, why_not: "no" })) };
+    const keep = { quotes: Data.quotes, plans: Data.plans };
+    Data.quotes = quotes; Data.plans = [plan];
+    check("planner: a question the teacher has not approved is hidden, and shown once approved",
+      Planner.plansFor("macbeth").length === 0 && (plan.approved = true) && Planner.plansFor("macbeth").length === 1 && Planner.plansFor("inspector").length === 0);
+    const s = Planner.start(plan);
+    Planner.checkPicks();
+    check("planner: asks for three quotes before checking", s.good.length === 0 && s.msg.includes("3 more"));
+    ["c", "x", "a", "d"].forEach((id) => Planner.toggle(id));
+    check("planner: no more than three can be chosen", s.picked.join() === "c,x,a");
+    Planner.checkPicks();
+    check("planner: a poor fit is taken out, the good ones stay", s.good.join() === "c,a" && s.rejected.join() === "x" && s.step === "pick");
+    Planner.toggle("x");
+    check("planner: a rejected quote cannot be chosen again", s.picked.length === 0);
+    Planner.toggle("b"); Planner.checkPicks(); Planner.beginWork();
+    check("planner: chosen quotes are put in text order", s.good.join() === "a,b,c" && s.step === "work");
+    Planner.chooseKey(1);
+    Planner.chooseTechnique("Simile");
+    check("planner: a wrong technique does not move on", !s.tech && !s.key && s.wrongTech.join() === "Simile");
+    Planner.chooseTechnique("Metaphor"); Planner.chooseKey(0); Planner.next();
+    check("planner: a weak key word does not move on", !s.key && s.at === 0 && s.wrongKeys.join() === "0");
+    for (let i = 0; i < 3; i++) { Planner.chooseTechnique("Metaphor"); Planner.chooseKey(1); Planner.next(); }
+    check("planner: three quotes make a finished plan", s.step === "done" && s.answers.map((x) => x.quote + x.key).join() === "aakey,bbkey,cckey");
+    Data.quotes = keep.quotes; Data.plans = keep.plans;
+    const real = await fetch("data/plans.json").then((r) => r.json());
+    const allQuotes = await fetch("data/quotes.json").then((r) => r.json());
+    check("planner: every key word in the real data can be tapped in its quote", real.length > 0 && real.every((p) => p.fits.every((f) => {
+      const words = allQuotes.find((q) => q.id === f.quote).quote.split(/\s+/).map((w) => Planner.bare(w));
+      return f.keys.every((k) => words.includes(Planner.bare(k)));
+    })));
   }
   // ---- Saving to the account, with a pretend database ----
   {

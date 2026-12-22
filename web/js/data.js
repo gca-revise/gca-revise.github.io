@@ -6,6 +6,7 @@ const Data = {
   techniques: [],
   sets: [],
   models: [],
+  plans: [],
 
   // Fetches all the data files at once. data.js is the first script on the page, so this starts
   // while the other scripts are still downloading (instead of waiting for them all to finish).
@@ -16,7 +17,7 @@ const Data = {
         if (!r.ok) throw new Error(`Could not load ${name}.json`);
         return r.json();
       });
-    return Promise.all(["texts", "vocab", "quotes", "techniques", "characters", "sets", "models"].map(get));
+    return Promise.all(["texts", "vocab", "quotes", "techniques", "characters", "sets", "models", "plans"].map(get));
   },
 
   start() {
@@ -27,7 +28,7 @@ const Data = {
   async load() {
     const pending = this.pending || this.fetchAll();
     this.pending = null; // a second load() fetches fresh copies
-    [this.texts, this.vocab, this.quotes, this.techniques, this.characters, this.sets, this.models] = await pending;
+    [this.texts, this.vocab, this.quotes, this.techniques, this.characters, this.sets, this.models, this.plans] = await pending;
   },
 
   // The model paragraph that ends a set (none for most sets).
