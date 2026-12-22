@@ -289,8 +289,10 @@ const Classes = {
   },
 
   // ---------- Weekly leagues (Duolingo-style) ----------
-  // The database (supabase/migrations/20261129120000_weekly_leagues.sql) makes the groups and does the
-  // Monday moves; the zone rule below matches league_zone and league_move there.
+  // The database (supabase/migrations/20261222123000_everyone_in_the_league.sql) puts everyone in a group each week
+  // and does the Monday moves; the zone rule below matches league_zone and league_move there. A group can hold
+  // neighbouring links, so zones are shown for the viewer's own link. "waiting" is how many others in the group
+  // have no points yet: they count, but are never named.
   myLeague() {
     const l = this.signedIn() && this.league;
     return l && l.eligible ? l : null;
@@ -305,8 +307,10 @@ const Classes = {
     return Math.min(5, Math.floor(n / 3));
   },
 
-  // The zone for place i (0 = top): "up", "down", "safe" (bottom, but target reached in leagues 1 to 4) or "".
+  // The zone for place i (0 = top): "up", "down", "safe" (bottom, but target reached on the lower links) or "".
+  // No points means down a link, whatever the place.
   zoneOf(i, n, league, points, target) {
+    if (!points) return league > 1 ? "down" : "";
     const z = this.zoneSize(n);
     if (i < z) return league < Points.CHAIN.length ? "up" : "";
     if (i >= n - z && league > 1) return league <= Points.SAFE_UP_TO && points >= target ? "safe" : "down";
@@ -317,6 +321,25 @@ const Classes = {
   leagueBoard(l = this.myLeague()) {
     if (!l || !Array.isArray(l.board) || !l.board.some((r) => r.is_me)) return null;
     return this.withLocalPoints({ name: `${this.leagueName(l.league)}`, where: "your group", rows: l.board.map((r) => ({ ...r, first_name: r.first_name || "?" })) });
+  },
+
+  // How many are in the group, counting those with no points yet.
+  leagueSize(l, b) {
+    return b.rows.length + (l.waiting || 0);
+  },
+
+  // Where I am in the group, and what to do next.
+  leaguePlace(l, b) {
+    const n = this.leagueSize(l, b);
+    return b.rows[b.me].points ? `${this.ordinal(b.me + 1)} of ${n}` : `Not placed yet in a group of ${n}`;
+  },
+  leagueLine(l, b) {
+    const n = this.leagueSize(l, b);
+    const points = b.rows[b.me].points;
+    const line = this.zoneLine(this.zoneOf(b.me, n, l.league, points, l.target), l.target);
+    if (line) return line;
+    if (!points) return "Earn a point to get on the board.";
+    return this.zoneSize(n) ? this.chase(b) : "Your group is small, so nobody moves up this week.";
   },
 
   zoneLine(zone, target) {
@@ -335,12 +358,10 @@ const Classes = {
     let place, line;
     if (!b) {
       place = "Not in a group yet";
-      line = `Earn a point to join this week's ${esc(name)} group.`;
+      line = `Your ${esc(name)} group will show here when you're online.`;
     } else {
-      const n = b.rows.length;
-      const zone = this.zoneOf(b.me, n, l.league, b.rows[b.me].points, l.target);
-      place = `${this.ordinal(b.me + 1)} of ${n} in your group`;
-      line = this.zoneLine(zone, l.target) || (this.zoneSize(n) ? this.chase(b) : "Your group is small, so nobody moves this week.");
+      place = this.leaguePlace(l, b);
+      line = this.leagueLine(l, b);
     }
     const safety = l.league <= Points.SAFE_UP_TO ? ` At this link, reach ${l.target} points in a week and you can't drop.` : "";
     return `
@@ -428,28 +449,39 @@ const Classes = {
         <p class="league-kicker">The Great Chain of Being · link ${l.league} of ${Points.CHAIN.length}</p>
       <h2>${esc(name)}</h2>
         ${this.chainHtml(l.league)}
-        <p>Earn a point to join this week's ${esc(name)} group. You'll race up to 30 students on the same link of the Great Chain of Being.</p>`;
+        <p>Your group for this week will show here when you're online. You'll race up to 30 students on the same link of the Great Chain of Being, or the links next to it.</p>`;
       return;
     }
-    const n = b.rows.length, z = this.zoneSize(n);
+    const n = this.leagueSize(l, b), z = this.zoneSize(n);
+    const waiting = l.waiting || 0;
     const items = [];
+    const scorers = b.rows.filter((r) => r.points > 0).length;
+    const lastUp = Math.min(z, scorers) - 1;
+    let downShown = l.league === 1;
+    const showDown = () => {
+      if (!downShown) items.push(`<li class="lb-zone lb-zone-down">Relegation zone</li>`);
+      downShown = true;
+    };
     b.rows.forEach((r, i) => {
-      if (z && i === n - z && l.league > 1) items.push(`<li class="lb-zone lb-zone-down">Relegation zone</li>`);
+      if (!r.points || (z && i >= n - z)) showDown();
       const zone = this.zoneOf(i, n, l.league, r.points, l.target);
       items.push(this.rowHtml(r, i, r.points, zone ? ` zone-${zone}` : ""));
-      if (z && i === z - 1 && l.league < Points.CHAIN.length) items.push(`<li class="lb-zone lb-zone-up">Promotion zone</li>`);
+      if (i === lastUp && l.league < Points.CHAIN.length) items.push(`<li class="lb-zone lb-zone-up">Promotion zone</li>`);
     });
-    const zone = this.zoneOf(b.me, n, l.league, b.rows[b.me].points, l.target);
+    if (waiting) {
+      showDown();
+      items.push(`<li class="lb-waiting">${waiting === 1 ? "1 other student has" : `${waiting} other students have`} no points yet this week</li>`);
+    }
     const rules = z
-      ? `Top ${z} move up and bottom ${z} move down on Monday.${l.league <= Points.SAFE_UP_TO ? ` Reach ${l.target} points and you're safe from dropping.` : ""}`
-      : "Your group is small, so nobody moves this week.";
+      ? `Top ${z} move up and bottom ${z} move down on Monday, each from their own link. No points in a week means down a link.${l.league <= Points.SAFE_UP_TO ? ` Reach ${l.target} points and you're safe from dropping.` : ""}`
+      : "Your group is small, so nobody moves up this week.";
     box.innerHTML = `
       <p class="league-kicker">The Great Chain of Being · link ${l.league} of ${Points.CHAIN.length}</p>
       <h2>${esc(name)}</h2>
       ${this.chainHtml(l.league)}
-      <p class="points-label">You're <b>${this.ordinal(b.me + 1)}</b> of ${n}. ${this.zoneLine(zone, l.target) || this.chase(b)}</p>
+      <p class="points-label"><b>${this.leaguePlace(l, b)}.</b> ${this.leagueLine(l, b)}</p>
       <ol class="lb-list">${items.join("")}</ol>
-      <p class="lb-note">${rules} Groups can mix students from different classes. Only first names are shown.</p>`;
+      <p class="lb-note">${rules} Groups can mix students from different classes and nearby links. Only first names are shown, and only for students with points.</p>`;
   },
 
   // Monday: how last week went, shown once per week on this device.

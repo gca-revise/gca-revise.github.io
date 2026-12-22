@@ -851,7 +851,8 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   check("league: bottom of Farmer below the target drops", Classes.zoneOf(28, 29, 6, 99, 100) === "down");
   check("league: nobody drops below Rock or rises above God",
     Classes.zoneOf(28, 29, 1, 0, 100) === "" && Classes.zoneOf(0, 29, 12, 900, 100) === "" && Classes.zoneOf(0, 29, 11, 900, 100) === "up");
-  check("league: a group of 2 has no zones", Classes.zoneOf(0, 2, 3, 50, 100) === "" && Classes.zoneOf(1, 2, 3, 0, 100) === "");
+  check("league: a group of 2 has no zones", Classes.zoneOf(0, 2, 3, 50, 100) === "" && Classes.zoneOf(1, 2, 3, 5, 100) === "");
+  check("league: no points means down a link, even in a top place", Classes.zoneOf(0, 31, 3, 0, 100) === "down" && Classes.zoneOf(0, 31, 1, 0, 100) === "");
   {
     const up = Classes.promotedHtml({ league: 7, last: { change: 1, place: 2, size: 9 } });
     check("promoted screen: from Farmer to Knight, with place and link", up.includes("from Farmer to <b>Knight</b>") && up.includes("2nd of 9") && up.includes("Link 7 of 12") && up.includes("08-thane.svg") && up.includes("06-farmer.svg"));
@@ -865,6 +866,10 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   }
   check("league: names follow the ladder", Classes.leagueName(1) === "Rock" && Classes.leagueName(6) === "Farmer" && Classes.leagueName(12) === "God");
   check("league: not in a group yet gives no board", Classes.leagueBoard({ eligible: true, league: 3, target: 100, board: null }) === null);
+  const big = { eligible: true, league: 3, target: 100, waiting: 26, board: [90, 80, 30].map((points, i) => ({ first_name: "S" + i, points, is_me: i === 2 })) };
+  const bigBoard = Classes.leagueBoard(big);
+  check("league: students with no points yet count towards the size of the group", Classes.leagueSize(big, bigBoard) === 29);
+  check("league: 30 points is not relegated when enough of the group has none", Classes.zoneOf(2, 29, 3, 30, 100) === "up" && Classes.zoneOf(6, 29, 3, 30, 100) === "");
   const lb = Classes.leagueBoard({ eligible: true, league: 3, target: 100,
     board: [{ first_name: "Ann", points: 50, is_me: false }, { first_name: "Me", points: 0, is_me: true }] });
   check("league: the group board finds my place", lb && lb.rows.length === 2 && lb.rows[lb.me].is_me);

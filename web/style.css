@@ -1048,6 +1048,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .lb-zone { list-style: none; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 4px; border-top: 2px dashed; }
 .lb-zone-up { color: #1E8A5A; border-color: #1E8A5A; }
 .lb-zone-down { color: #C0392B; border-color: #C0392B; }
+.lb-waiting { list-style: none; font-size: 14px; padding: 10px 4px; opacity: .8; }
 .lb-row.zone-up { background: #E3F5EC; }
 .lb-row.zone-down { background: #FBE5E2; }
 .lb-row.zone-safe { background: #FFF6DB; }
