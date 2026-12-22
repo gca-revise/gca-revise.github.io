@@ -112,23 +112,12 @@ const Chest = {
     return `<div class="boost-pill" role="status">⚡ ×${b.mult} points · ${left} min left</div>`;
   },
 
-  chestSvg() {
-    return `<svg class="chest-svg" viewBox="0 0 120 100" aria-hidden="true">
-      <ellipse cx="60" cy="94" rx="44" ry="5" fill="rgba(0,0,0,.18)"/>
-      <rect x="14" y="44" width="92" height="46" rx="6" fill="#8A5A2B" stroke="#4E2F12" stroke-width="3"/>
-      <rect x="54" y="44" width="12" height="46" fill="#F5C242" stroke="#4E2F12" stroke-width="2"/>
-      <g class="chest-lid"><path d="M14 44 Q14 14 60 14 Q106 14 106 44 Z" fill="#A66B33" stroke="#4E2F12" stroke-width="3"/>
-      <rect x="54" y="14" width="12" height="30" fill="#F5C242" stroke="#4E2F12" stroke-width="2"/>
-      <circle cx="60" cy="48" r="7" fill="#F5C242" stroke="#4E2F12" stroke-width="2.5"/></g>
-    </svg>`;
-  },
-
   // The card on the end-of-lesson screen: tap the chest to open it.
   cardHtml() {
     const n = this.count();
     if (!n) return "";
     return `<section class="chest-card" data-chest-card>
-      <button type="button" class="chest-btn" data-chest-open aria-label="Open your chest">${this.chestSvg()}</button>
+      <button type="button" class="chest-btn" data-chest-open aria-label="Open your chest">${ChestArt.still()}</button>
       <div class="chest-text"><b>${n === 1 ? "You won a chest!" : `You have ${n} chests!`}</b><span>Tap it to open!</span></div>
     </section>`;
   },
@@ -186,16 +175,15 @@ Chest.stage = {
     el.setAttribute("aria-modal", "true");
     el.setAttribute("aria-label", "Open your chest");
     el.innerHTML = `
-      <div class="cs-rays" aria-hidden="true"></div>
-      <div class="cs-flash" aria-hidden="true"></div>
       <button type="button" class="cs-close" data-cs-close aria-label="Close">&times;</button>
       <div class="cs-title" data-cs-title>${n === 1 ? "You won a chest!" : `You have ${n} chests!`}</div>
-      <button type="button" class="cs-chest" data-cs-chest aria-label="Open the chest">${Chest.chestSvg()}</button>
+      <button type="button" class="cs-chest" data-cs-chest aria-label="Open the chest">${ChestArt.scene()}</button>
       <div class="cs-hint" data-cs-hint>Tap the chest to open it</div>
       <div class="cs-prize" data-cs-prize aria-live="polite"></div>
       <button type="button" class="cs-collect" data-cs-collect hidden>Collect</button>`;
     document.body.appendChild(el);
     this.el = el;
+    this.art = ChestArt.play(el.querySelector(".chest-scene"), Celebrate.reducedMotion());
     Sound.chestAppear();
     Haptic.buzz(10);
     const chest = el.querySelector("[data-cs-chest]");
@@ -213,7 +201,7 @@ Chest.stage = {
     this.busy = true;
     const el = this.el;
     const quick = Celebrate.reducedMotion();
-    el.classList.add("is-shaking");
+    this.art.shake();
     el.querySelector("[data-cs-hint]").textContent = "";
     el.querySelector("[data-cs-close]").hidden = true;
     Sound.chestRattle();
@@ -223,11 +211,10 @@ Chest.stage = {
       const prize = Chest.open();
       if (!prize) { this.close(); return; }
       this.opened = true;
-      el.classList.remove("is-shaking");
       el.classList.add("is-open");
+      this.art.burst();
       Sound.chestOpen();
       Haptic.chest();
-      if (!quick) Celebrate.confetti(el, 50);
       const big = prize.type === "points" ? `+${prize.n}` : `×${prize.mult}`;
       const label = prize.type === "points"
         ? (prize.n === 1 ? "bonus point" : "bonus points")
