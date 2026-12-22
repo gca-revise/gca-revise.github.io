@@ -1,8 +1,9 @@
 // Essay planner: an exam-style question, then the student (1) picks three quotes that fit it, (2) for each one
 // writes a point, names the technique and taps a key word, and (3) sees the finished plan.
 // The questions come from essay-questions.csv and essay-quotes.csv (built into data/plans.json).
+// Each question is the last step of its theme set ("Plan an essay"); #/text/<text>/plan lists them all.
 // Students see only questions the teacher has approved. ?planner=on shows the unapproved ones on that
-// device as well, for checking (?planner=off stops that). No points are earned, and what the student types
+// device as well, for checking (?planner=off stops that). The step itself earns no points (finishing the set still pays its bonus), and what the student types
 // is never saved or sent anywhere: it is gone when they leave the page (they can copy the plan first).
 const Planner = {
   NEEDED: 3,      // quotes in a finished plan
@@ -132,18 +133,19 @@ const Planner = {
 
   // ---- The screens ----
 
-  // The card on a text's page (nothing if the text has no questions to show).
-  card(textId) {
-    const plans = this.plansFor(textId);
-    if (!plans.length) return "";
+  // The planner as the last step of a theme set (see startLessonStep in app.js).
+  stepScreen(run) {
+    const look = TEXT_LOOK[run.textId];
     return `
-      <section class="card">
-        <div class="card-top"><h2>Essay planner</h2><span class="count">${plans.length} question${plans.length === 1 ? "" : "s"}</span></div>
-        <p class="level-hint">Choose three quotes for an exam question and build a plan.</p>
-        <div class="pills"><a class="pill primary" href="#/text/${textId}/plan">Plan an answer</a></div>
-      </section>`;
+      ${Screens.pageHead("Essay planner", Data.setById(run.lesson.setId).name, look.colour, look.tint)}
+      <main class="wrap planner" style="--accent:${look.colour};--tint:${look.tint}">${this.body()}</main>`;
+  },
+  // Is the planner being played inside a set (rather than from the list of questions)?
+  inSet() {
+    return typeof run !== "undefined" && !!run && run.kind === "plan" ? `#/text/${run.textId}/set/${run.lesson.setId}` : "";
   },
 
+  // A list of every question, for checking them (not linked from the students' screens).
   listScreen(textId) {
     const plans = this.plansFor(textId);
     if (!plans.length) return Screens.notFound();
@@ -215,7 +217,7 @@ const Planner = {
       <div class="model-actions">
         ${ready ? `<button type="button" class="check-btn" data-plan-work>Next step</button>`
           : `<button type="button" class="check-btn" data-plan-check>Check my quotes</button>`}
-        <a class="pill" href="#/text/${s.plan.text}/plan">All questions</a>
+        <a class="pill" href="${this.inSet() || `#/text/${s.plan.text}/plan`}">${this.inSet() ? "Back to the set" : "All questions"}</a>
       </div>`;
   },
 
@@ -288,10 +290,11 @@ const Planner = {
       <p class="plan-shows"><b>Now try it:</b> choose one paragraph from your plan and write it on paper. Your plan isn’t saved here, so copy it first if you want to keep it.</p>
       <p class="model-result" role="status">${esc(s.msg)}</p>
       <div class="model-actions">
-        <a class="pill primary" href="#/text/${s.plan.text}/plan">Plan another question</a>
+        ${this.inSet() ? `<button type="button" class="check-btn" data-plan-finish>Finish this step</button>`
+          : `<a class="pill primary" href="#/text/${s.plan.text}/plan">Plan another question</a>`}
         <button type="button" class="pill" data-plan-copy>Copy my plan</button>
         <button type="button" class="pill" data-plan-again>Try this one again</button>
-        ${model ? `<a class="pill" href="#/text/${s.plan.text}/model/${model.id}">Complete a model paragraph</a>` : ""}
+        ${model && !this.inSet() ? `<a class="pill" href="#/text/${s.plan.text}/model/${model.id}">Complete a model paragraph</a>` : ""}
       </div>`;
   },
 
@@ -338,6 +341,7 @@ if (typeof app !== "undefined") {
       Promise.resolve().then(() => navigator.clipboard.writeText(Planner.asText()))
         .then(() => say("Copied. Paste it into a document to keep it."), () => say("This browser would not copy it. Select the plan and copy it yourself."));
     }
+    else if (hit("finish")) finishModelStep();
     else if (hit("next")) { Planner.next(); Planner.draw(true); }
     else if (hit("again")) { Planner.start(Planner.state.plan); Planner.draw(true); }
   });

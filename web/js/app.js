@@ -78,9 +78,15 @@ function startLessonStep(textId, setId, stepKey, revise, carry) {
     setId, key: stepKey, flag: part.flag, section: part.section, sections: part.sections, revise: !!revise,
     name: part.sectionName, next: part.next, nextName: part.nextName, nextSame: part.nextSame,
   };
-  if (stepKey === "model" || stepKey === "build") {
+  if (stepKey === "model" || stepKey === "build" || stepKey === "plan") {
     // A different kind of step: the model paragraph's typed gaps (no questions to ask, so no Session).
     const stub = { right: 0, wrong: 0, points: 0, bestStreak: 0, rounds: 0, items: [], missed: {} };
+    if (stepKey === "plan") {
+      run = { textId, kind: "plan", session: stub, phase: "question", last: null, sentence: "", lesson, carry: null };
+      Planner.start(part.items[0].plan);
+      drawRun();
+      return;
+    }
     // A core set has several short models: go through the ones not yet done (all of them when revising).
     const prefix = stepKey === "build" ? "b:" : "m:";
     const done = Store.lessonFlags()[setId] || {};
@@ -146,7 +152,13 @@ function useReviewItem() {
 
 // The model paragraph step is finished (every gap typed right): save it, then show the "Step done" screen.
 function finishModelStep() {
-  if (!run || (run.kind !== "model" && run.kind !== "build")) return;
+  if (!run || !["model", "build", "plan"].includes(run.kind)) return;
+  if (run.kind === "plan") {
+    if (!run.lesson.revise) Store.setLessonFlag(run.lesson.setId, "plan");
+    run.phase = "complete";
+    drawRun();
+    return;
+  }
   const { setId, revise } = run.lesson;
   const kind = run.kind, prefix = kind === "build" ? "b:" : "m:";
   if (!revise) {

@@ -643,7 +643,7 @@ const Classes = {
     const seen = new Set(), out = [];
     for (const part of Data.lessonSteps(set)) {
       for (const it of part.items) {
-        if (seen.has(it.id) || it.model) continue;
+        if (seen.has(it.id) || it.model || it.plan) continue;
         seen.add(it.id);
         out.push({ id: it.id, label: (it.quote && it.quote.quote) || it.word || it.label || it.id });
       }
@@ -661,7 +661,10 @@ const Classes = {
   // One student's results for one set.
   cell(progress, set, items) {
     const p = progress || {};
-    const status = Data.lessonProgress(set, new Set(Array.isArray(p.retired) ? p.retired : []), p.lessons || {});
+    const status = Data.lessonProgress(set, new Set(Array.isArray(p.retired) ? p.retired : []), p.lessons || {}, []);
+    // The essay plan was added later, and the markbook cannot see who finished the set before that,
+    // so here a set counts as complete once everything except the plan is done.
+    const needed = status.steps.filter((x) => x.id !== "plan");
     let right = 0, wrong = 0;
     for (const it of items) {
       const st = (p.stats || {})[it.id];
@@ -669,7 +672,7 @@ const Classes = {
     }
     const tried = right + wrong;
     return {
-      done: status.done, total: status.total, complete: status.complete,
+      done: status.done, total: status.total, complete: needed.length > 0 && needed.every((x) => x.done),
       pct: tried ? Math.round((right / tried) * 100) : null,
       secs: this.count((p.time || {})[set.id]),
     };

@@ -2474,3 +2474,5 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .plan-question + .plan-box { margin-top: 8px; }
 main.planner { padding-top: 8px; }
 #plan-point { scroll-margin-top: 150px; }
+/* "Points this week" on the Step done / Set complete screens was near-white on white in light mode. */
+.new-look .run.done .points-line { color: var(--nl-muted); }

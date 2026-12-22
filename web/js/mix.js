@@ -25,15 +25,15 @@ const Mix = {
     return Store.lessonFlags()[set.id] || {};
   },
 
-  // What comes next in a set: {type: "lesson", n} | {type: "model"} | {type: "complete"}.
+  // What comes next in a set: {type: "lesson", n} | {type: "model"} | {type: "plan"} | {type: "complete"}.
   // Lessons after the planned ones (n above the count) are catch-up lessons on what is not yet learned.
   nextTarget(set) {
     const { plan } = this.info(set);
     const flags = this.flags(set);
     for (const l of plan.lessons) if (!flags["lm" + l.n]) return { type: "lesson", n: l.n };
     const pending = Screens.setStatus(set).steps.filter((x) => !x.done);
-    if (pending.some((x) => x.id !== "model" && x.id !== "build")) return { type: "lesson", n: plan.lessons.length + 1 };
-    if (pending.length) return { type: pending[0].id === "build" ? "build" : "model" };
+    if (pending.some((x) => !["model", "build", "plan"].includes(x.id))) return { type: "lesson", n: plan.lessons.length + 1 };
+    if (pending.length) return { type: pending[0].id };
     return { type: "complete" };
   },
 
@@ -42,6 +42,7 @@ const Mix = {
     if (target.type === "lesson") return `${base}/lesson/${target.n}`;
     if (target.type === "model") return `${base}/model/go`;
     if (target.type === "build") return `${base}/build/go`;
+    if (target.type === "plan") return `${base}/plan/go`;
     return base;
   },
 
@@ -260,9 +261,10 @@ const Mix = {
     });
     const build = parts.find((p) => p.key === "build");
     const model = parts.find((p) => p.key === "model");
+    const essay = parts.find((p) => p.key === "plan");
     const core = set.kind === "core";
     let num = plan.lessons.length;
-    for (const [part, key, name] of [[build, "build", "Build it"], [model, "model", core ? "Complete it" : "Complete the paragraph"]]) {
+    for (const [part, key, name] of [[build, "build", "Build it"], [model, "model", core ? "Complete it" : "Complete the paragraph"], [essay, "plan", "Plan an essay"]]) {
       if (!part) continue;
       num += 1;
       const done = !!flags[key];
@@ -279,14 +281,14 @@ const Mix = {
     const catchUp = target.type === "lesson" && target.n > plan.lessons.length;
     const label = target.type === "lesson"
       ? (catchUp ? "Practise what is left" : `${lessonsDone === 0 ? "Start" : "Continue"}: lesson ${target.n}`)
-      : target.type === "build" ? "Next: build the analysis" : target.type === "model" ? (core ? "Next: complete it" : "Next: complete the paragraph") : "";
+      : target.type === "build" ? "Next: build the analysis" : target.type === "model" ? (core ? "Next: complete it" : "Next: complete the paragraph") : target.type === "plan" ? "Next: plan an essay" : "";
     const first = status.steps[0] ? status.steps[0].parts[0] : "choose";
     const action = target.type === "complete"
       ? `<a class="pill primary big" href="#/text/${set.text}/set/${set.id}/${first}/revise">Revise this set again</a>
          <p class="set-note">One quick pass through each step. Your progress is not changed.</p>`
       : `<a class="pill primary big" href="${this.href(set, target)}">${esc(label)}</a>`;
-    const total = plan.lessons.length + (model ? 1 : 0) + (build ? 1 : 0);
-    const doneCount = lessonsDone + (model && flags.model ? 1 : 0) + (build && flags.build ? 1 : 0);
+    const total = plan.lessons.length + (model ? 1 : 0) + (build ? 1 : 0) + (essay ? 1 : 0);
+    const doneCount = lessonsDone + (model && flags.model ? 1 : 0) + (build && flags.build ? 1 : 0) + (essay && flags.plan ? 1 : 0);
     return `<section class="card">
           <div class="card-top"><h2>Your lessons</h2><span class="count">${doneCount} of ${total} done</span></div>
           <ol class="steps">${rows.join("")}</ol>
@@ -329,11 +331,13 @@ const Mix = {
     let message;
     if (complete) message = `You've finished every lesson of ${esc(set.name)}. Well done.${m.bonus ? ` Bonus: +${m.bonus} points for completing the set!` : ""}`;
     else if (m.target.type === "build") message = `Lessons finished. Next up: build the analysis of each core quote.`;
+    else if (m.target.type === "plan") message = `Lessons finished. Next up: plan an essay with these quotes.`;
     else if (m.target.type === "model") message = `Lessons finished. Next up: complete the model paragraph.`;
     else if (m.target.type === "lesson" && m.target.n > m.L) message = `Some answers still need another go. One more practice lesson will sort them.`;
     else message = `Next up: lesson ${m.target.n} of ${m.L}.`;
     const nextLabel = m.target.type === "build" ? "Next: build the analysis"
       : m.target.type === "model" ? "Next: complete the paragraph"
+      : m.target.type === "plan" ? "Next: plan an essay"
       : m.target.type === "lesson" ? (m.target.n > m.L ? "Practise what is left" : `Next: lesson ${m.target.n}`) : "";
     const base = `#/text/${run.textId}/set/${m.setId}`;
     const buttons = complete

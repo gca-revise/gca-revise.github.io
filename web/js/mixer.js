@@ -34,7 +34,7 @@ const Mixer = {
   units(parts) {
     const units = [];
     for (const part of parts) {
-      if (part.key === "model" || part.key === "build") continue;
+      if (part.key === "model" || part.key === "build" || part.key === "plan") continue;
       for (const item of part.items) {
         units.push({ step: part.key, item, entity: Mixer.entityOf(item.id), pair: part.key === "match" || part.key === "qmatch" });
       }

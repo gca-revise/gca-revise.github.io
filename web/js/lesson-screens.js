@@ -12,6 +12,7 @@ const STEP_HELP = {
   meaning: "Pick what each core quote shows.",
   build: "Tap the phrases into order to build the analysis of each core quote.",
   model: "Read a model paragraph and type the missing words. Get every gap right to finish.",
+  plan: "Pick three quotes for an exam question, write a point for each and build a plan.",
 };
 
 Object.assign(Screens, {
@@ -110,7 +111,7 @@ Object.assign(Screens, {
             <span class="step-name">${esc(st.name)}</span>
             <span class="step-help">${esc(STEP_HELP[st.id])}</span>
           </span>
-          <span class="step-count">${st.id === "model" ? (st.done ? "Done" : "To do") : `${st.learned} of ${st.total}`}</span>
+          <span class="step-count">${st.id === "model" || st.id === "plan" ? (st.done ? "Done" : "To do") : `${st.learned} of ${st.total}`}</span>
         </a>
       </li>`).join("");
     const first = status.steps[0] ? status.steps[0].parts[0] : "choose";
@@ -213,6 +214,7 @@ Object.assign(Screens, {
     const set = Data.setById(lesson.setId);
     const isModel = run.kind === "model";
     const isBuild = run.kind === "build";
+    const isPlan = run.kind === "plan";
     const isMatch = run.kind === "match";
     // Steps can be played in any order, so what comes next is the first step still to do. The set is
     // complete when none is left. (Revision just walks on through the steps.)
@@ -268,7 +270,9 @@ Object.assign(Screens, {
       ? (lesson.revise
         ? `That was one more pass through ${esc(set.name)}.`
         : `You've finished every step of ${esc(set.name)}. Well done.${bonus ? ` Bonus: +${bonus} points for completing the set!` : ""}`)
-      : (isBuild
+      : (isPlan
+        ? `Your essay plan is finished. Next up: ${esc(nextName)}.`
+        : isBuild
         ? `You built the analysis. Next up: ${esc(nextName)}.`
         : isModel
         ? `You completed the paragraph. Next up: ${esc(nextName)}.`
@@ -294,7 +298,7 @@ Object.assign(Screens, {
           </div>
           ${isModel && !last && !lesson.revise && !Points.modelBonusPaid(set.id)
             ? `<p class="bonus-sign">+${Points.MODEL_BONUS} points waiting! Finish the other steps to win them.</p>` : ""}
-          ${isModel && last && run.bonus ? `<p class="bonus-sign">+${run.bonus} points for finishing the set!</p>` : ""}
+          ${(isModel || isPlan) && last && run.bonus ? `<p class="bonus-sign">+${run.bonus} points for finishing the set!</p>` : ""}
           ${tiles ? `<div class="done-grid"><div class="tiles">${tiles}</div></div>` : ""}
           ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what you got wrong (${missed.count})</button>${missed.html}` : ""}
           ${lesson.revise ? "" : `<p class="points-line">Points this week: <b>${Points.weekly()}</b> · Lifetime: <b>${Points.lifetime()}</b></p>`}
@@ -313,6 +317,7 @@ Object.assign(Screens, {
     if (run.phase === "complete") return Screens.lessonStepDone(run);
     if (run.kind === "model") return Screens.modelGaps(run.textId, run.model.id, run.lesson);
     if (run.kind === "build") return Screens.buildScreen(run);
+    if (run.kind === "plan") return Planner.stepScreen(run);
     // Choose it mixes quotes and key vocab: draw each question with the right kind of screen.
     if (run.lesson.key === "choose" && run.session.current) {
       const isQuote = !!run.session.current.quote;

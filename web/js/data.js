@@ -164,8 +164,8 @@ const Data = {
   },
 
   // The sections a lesson is shown as (each holds one or more parts, played one after the other).
-  SECTION_NAMES: { choose: "Choose it", qmatch: "Match the quote", type: "Type the gap", typeit: "Type it", model: "Complete the paragraph", tech: "Spot the technique", meaning: "What it shows", build: "Build it" },
-  PART_SECTION: { choose: "choose", match: "choose", qmatch: "qmatch", type: "type", finish: "typeit", typeword: "typeit", model: "model", tech: "tech", meaning: "meaning", build: "build" },
+  SECTION_NAMES: { choose: "Choose it", qmatch: "Match the quote", type: "Type the gap", typeit: "Type it", model: "Complete the paragraph", tech: "Spot the technique", meaning: "What it shows", build: "Build it", plan: "Plan an essay" },
+  PART_SECTION: { choose: "choose", match: "choose", qmatch: "qmatch", type: "type", finish: "typeit", typeword: "typeit", model: "model", tech: "tech", meaning: "meaning", build: "build", plan: "plan" },
 
   // The labels a quote can be matched to: who said it, and where it is from.
   quoteWho(q) {
@@ -200,6 +200,11 @@ const Data = {
     return new Set(items.map((i) => i.word)).size >= 2 ? items : [];
   },
 
+  planItems(set) {
+    if (typeof Planner === "undefined") return [];
+    return Planner.plansFor(set.text).filter((p) => p.set === set.id).map((p) => ({ id: "plan:" + p.id, plan: p }));
+  },
+
   // The parts of a set's lesson, in order, each with the items it asks about. A part with nothing to ask
   // is left out (e.g. the vocab match needs two or more key words). Parts are grouped into sections:
   //   1 Choose it (multiple choice, then match the key vocab)   2 Match the quote
@@ -232,6 +237,8 @@ const Data = {
       // Core sets only: tap the phrases of each short model's analysis into order (see model-screens.js).
       { key: "build", items: core ? models.filter((m) => (m.tiles || []).length).map((m) => ({ id: "build:" + m.id, model: m })) : [], flag: "build" },
       { key: "model", items: models.map((m) => ({ id: "model:" + m.id, model: m })), flag: "model" },
+      // A theme set ends with its exam-style question, if it has one the student can see (planner.js).
+      { key: "plan", items: this.planItems(set), flag: "plan" },
     ].filter((x) => x.items.length);
     const order = [];
     for (const x of parts) {
@@ -275,15 +282,17 @@ const Data = {
 
   // How far a student is through a set, section by section. A part is done when everything in it is
   // learned (matching parts are done once their flag is saved); a section is done when all its parts are.
-  // `key` is the part to start or continue from.
-  lessonProgress(set, retired, flags) {
+  // `key` is the part to start or continue from. `paidSets`: sets whose bonus was paid (this student's, if not given).
+  lessonProgress(set, retired, flags, paidSets) {
     const parts = this.lessonSteps(set);
     const saved = flags[set.id] || {};
     const sections = [];
     for (const part of parts) {
       let sec = sections[part.section];
       if (!sec) sec = sections[part.section] = { id: part.sectionId, name: part.sectionName, total: 0, learned: 0, done: true, key: null, parts: [] };
-      const learned = part.flag ? (saved[part.flag] ? part.items.length : 0) : part.items.filter((i) => retired.has(i.id)).length;
+      // The essay plan was added later: a set whose completion bonus was already paid stays complete.
+      const paid = part.key === "plan" && (paidSets || (typeof Points !== "undefined" ? Points.read().sets : [])).includes(set.id);
+      const learned = part.flag ? (saved[part.flag] || paid ? part.items.length : 0) : part.items.filter((i) => retired.has(i.id)).length;
       const done = learned === part.items.length;
       sec.total += part.items.length;
       sec.learned += learned;

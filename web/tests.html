@@ -1396,6 +1396,33 @@ showResults();
     check("planner: what the student typed is in the copied plan and never in saved progress",
       Planner.asText().includes("Paragraph 3") && !JSON.stringify(Store.load()).includes("My point"));
     Data.quotes = keep.quotes; Data.plans = keep.plans;
+    // As the last step of its set.
+    {
+      const saved = Store.load(), keepP = Data.plans;
+      const set = { id: "s", text: "macbeth", kind: "theme", quotes: [], vocab: [] };
+      Data.plans = [{ ...plan, approved: false }];
+      check("planner: a hidden question adds no step to its set", !Data.lessonSteps(set).some((x) => x.key === "plan"));
+      Data.plans = [{ ...plan, approved: true }];
+      check("planner: an approved question is its own set's last step, and no other set's",
+        Data.lessonSteps(set).slice(-1)[0].key === "plan" && !Data.lessonSteps({ ...set, id: "other" }).some((x) => x.key === "plan"));
+      Store.save({}, true);
+      const before = Data.lessonProgress(set, new Set(), {}).complete;
+      const after = Data.lessonProgress(set, new Set(), { s: { plan: true } }).complete;
+      Store.save({ pts: { life: 20, sets: ["s"] } }, true);
+      check("planner: the set needs the plan to be complete, but a set finished before the planner existed stays complete",
+        !before && after && Data.lessonProgress(set, new Set(), {}).complete);
+      {
+        const vset = { ...set, vocab: ["pv1"] }, keepV = Data.vocab;
+        Data.vocab = [{ id: "pv1", word: "W", definition: "d", texts: ["macbeth"], examples: [], examples_high: [] }];
+        const before2 = Classes.cell({}, vset, []);
+        const cell = Classes.cell({ retired: ["pv1", "tv:pv1"], lessons: {} }, vset, []);
+        check("markbook: a set counts as complete without the essay plan, using the student's record and not the teacher's",
+          !before2.complete && before2.done === 0 && cell.complete && cell.done === cell.total - 1);
+        Data.vocab = keepV;
+      }
+      check("planner: the plan is never one of a mixed lesson's questions", Mixer.units(Data.lessonSteps(set)).length === 0);
+      Data.plans = keepP; Store.save(saved, true);
+    }
     const real = await fetch("data/plans.json").then((r) => r.json());
     const allQuotes = await fetch("data/quotes.json").then((r) => r.json());
     check("planner: every key word in the real data can be tapped in its quote", real.length > 0 && real.every((p) => p.fits.every((f) => {
