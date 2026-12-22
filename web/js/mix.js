@@ -272,7 +272,7 @@ const Mix = {
       <li class="step-row${done ? " is-done" : ""}${target.type === key ? " is-next" : ""}">
         <a class="step-link" href="#/text/${set.text}/set/${set.id}/${key}/go">
           <span class="step-num">${done ? checkIconSmall : num}</span>
-          <span class="step-body"><span class="step-name">${name}</span><span class="step-help">${esc(STEP_HELP[key])}</span></span>
+          <span class="step-body"><span class="step-name">${name}${key === "plan" ? Planner.BETA : ""}</span><span class="step-help">${esc(STEP_HELP[key])}</span></span>
           <span class="step-count">${done ? "Done" : "To do"}</span>
         </a>
       </li>`);

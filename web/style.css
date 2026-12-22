@@ -2476,3 +2476,4 @@ main.planner { padding-top: 8px; }
 #plan-point { scroll-margin-top: 150px; }
 /* "Points this week" on the Step done / Set complete screens was near-white on white in light mode. */
 .new-look .run.done .points-line { color: var(--nl-muted); }
+.beta-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #FDE68A; color: #1F2937; font-size: 12px; font-weight: 700; line-height: 1.5; vertical-align: middle; }

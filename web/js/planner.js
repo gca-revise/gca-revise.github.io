@@ -11,6 +11,9 @@ const Planner = {
   MIN_WORDS: 5,   // the shortest point that counts as a sentence
   state: null,
 
+  // The small "Beta" tag beside the step's name (the user is still judging the planner, 22 Dec). "" removes it.
+  BETA: `<span class="beta-tag">Beta</span>`,
+
   preview() {
     return typeof Look !== "undefined" && Look.remember("planner", "gca-planner") === "on";
   },
@@ -189,7 +192,7 @@ const Planner = {
     const [before, after] = p.question.split(p.topic);
     return `
       <div class="plan-question">
-        <span class="plan-question-label">The question</span>
+        <span class="plan-question-label">The question</span>${this.BETA}
         <p>${esc(before)}<u>${esc(p.topic)}</u>${esc(after)}</p>
       </div>`;
   },

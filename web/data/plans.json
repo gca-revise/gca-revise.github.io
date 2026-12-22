@@ -6,7 +6,7 @@
   "question": "Explore how Shakespeare presents guilt in Macbeth.",
   "topic": "guilt",
   "argument": "Shakespeare presents guilt as something that cannot be washed away: it starts to torment Macbeth straight after the murder, and in the end it destroys Lady Macbeth.",
-  "approved": false,
+  "approved": true,
   "fits": [
    {
     "quote": "mac-2-03",
@@ -107,7 +107,7 @@
   "question": "Explore how Shakespeare presents ambition in Macbeth.",
   "topic": "ambition",
   "argument": "Shakespeare presents ambition as Macbeth's hamartia: it wins him the crown, but it brings him no happiness and leads to his downfall.",
-  "approved": false,
+  "approved": true,
   "fits": [
    {
     "quote": "mac-1-04",
@@ -210,7 +210,7 @@
   "question": "Explore how Shakespeare presents appearance and reality in Macbeth.",
   "topic": "appearance and reality",
   "argument": "Shakespeare presents a world where appearances cannot be trusted: evil hides behind friendly faces and half-truths, until even Macbeth cannot tell what is real.",
-  "approved": false,
+  "approved": true,
   "fits": [
    {
     "quote": "mac-1-01",
@@ -310,7 +310,7 @@
   "question": "Explore how Shakespeare presents gender and power in Macbeth.",
   "topic": "gender and power",
   "argument": "Shakespeare presents Lady Macbeth as a woman who rejects what Jacobean society expected of her, and links her power to cruelty.",
-  "approved": false,
+  "approved": true,
   "fits": [
    {
     "quote": "mac-1-07",
@@ -409,7 +409,7 @@
   "question": "Explore how Shakespeare presents kingship and the natural order in Macbeth.",
   "topic": "kingship and the natural order",
   "argument": "Shakespeare presents the murder of a king as a crime against nature itself: the natural world and Scotland both suffer until the rightful king returns.",
-  "approved": false,
+  "approved": true,
   "fits": [
    {
     "quote": "mac-2-07",
@@ -510,7 +510,7 @@
   "question": "Explore how Shakespeare presents the supernatural in Macbeth.",
   "topic": "the supernatural",
   "argument": "Shakespeare presents the supernatural as a dangerous influence: it tempts Macbeth with half-truths, but he is the one who chooses to act on them.",
-  "approved": false,
+  "approved": true,
   "fits": [
    {
     "quote": "mac-1-01",

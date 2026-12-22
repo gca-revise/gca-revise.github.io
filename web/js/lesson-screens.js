@@ -108,7 +108,7 @@ Object.assign(Screens, {
         <a class="step-link" href="${base}/${st.key}${st.done ? "/revise" : ""}">
           <span class="step-num">${st.done ? checkIconSmall : i + 1}</span>
           <span class="step-body">
-            <span class="step-name">${esc(st.name)}</span>
+            <span class="step-name">${esc(st.name)}${st.id === "plan" ? Planner.BETA : ""}</span>
             <span class="step-help">${esc(STEP_HELP[st.id])}</span>
           </span>
           <span class="step-count">${st.id === "model" || st.id === "plan" ? (st.done ? "Done" : "To do") : `${st.learned} of ${st.total}`}</span>
