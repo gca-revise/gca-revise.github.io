@@ -260,8 +260,8 @@ const Planner = {
       <p class="plan-big">“${esc(q.quote)}”</p>
       <p class="plan-src">${esc(this.source(q))}</p>
       <label class="plan-shows" for="plan-point">${s.compared ? "<b>Your point</b> (you can still change it)"
-        : `What does this quote tell you about <b>${esc(s.plan.topic)}</b>? Answer the question in one sentence. Leave the quote and technique for later.`}</label>
-      <textarea id="plan-point" rows="3" maxlength="300" placeholder="${esc(AUTHOR_START(s.plan.text))}">${esc(s.point)}</textarea>
+        : `What does this quote tell you about <b>${esc(s.plan.topic)}</b>? Answer the question in one sentence, and explain your idea with <b>because</b>, <b>but</b> or <b>so</b>. Leave the quote and technique for later.`}</label>
+      <textarea id="plan-point" rows="3" maxlength="500" placeholder="${esc(AUTHOR_START(s.plan.text))}">${esc(s.point)}</textarea>
       ${s.compared ? `
         <p class="plan-shows plan-example"><b>Example:</b> ${esc(fit.point)}</p>
         <p class="plan-shows">Yours can be different. Check that it answers the question and that the quote proves it.</p>` : ""}
