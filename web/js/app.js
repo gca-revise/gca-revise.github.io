@@ -238,6 +238,12 @@ function route() {
   if (typeof Games !== "undefined") Games.stop();
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   let html;
+  // Signed in with a starter password (emailed by the teacher): choose a new one before anything else.
+  if (typeof Account !== "undefined" && Account.mustChange() && parts[0] !== "privacy") {
+    app.innerHTML = Account.newPasswordScreen();
+    window.scrollTo(0, 0);
+    return;
+  }
   // Signed in but not yet agreed to the privacy statement: ask first (only the statement itself can be read).
   if (typeof Privacy !== "undefined" && Privacy.mustAgree() && parts[0] !== "privacy") {
     app.innerHTML = Privacy.agreeScreen();

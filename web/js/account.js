@@ -38,8 +38,24 @@ const Account = {
   redraw() {
     if (typeof route !== "function") return;
     const busy = typeof run !== "undefined" && run && run.phase;
-    if (busy && !(typeof Privacy !== "undefined" && Privacy.mustAgree())) return;
+    if (busy && !this.mustChange() && !(typeof Privacy !== "undefined" && Privacy.mustAgree())) return;
+    // Don't wipe a new password that is being typed.
+    if (this.mustChange() && document.querySelector('[data-account-form="starter"]')) return;
     route();
+  },
+
+  // Accounts made by launch_accounts.py start with a password sent by email, and are marked so that it
+  // must be changed at the first sign-in. The mark is on the account, so it follows the person.
+  mustChange(user = this.user) {
+    return !!(user && user.user_metadata && user.user_metadata.new_password_needed === true);
+  },
+
+  // The password may already have been changed on another device: ask the server for the latest account.
+  async refreshUser() {
+    try {
+      const { data, error } = await this.client.auth.getUser();
+      if (!error && data && data.user && this.user && data.user.id === this.user.id) this.user = data.user;
+    } catch (e) { /* no internet: ask again next time */ }
   },
 
   init() {
@@ -111,6 +127,11 @@ const Account = {
 
   async pullNow() {
     const id = this.user.id;
+    if (this.mustChange()) {
+      await this.refreshUser();
+      if (!this.user || this.user.id !== id) return;
+      if (!this.mustChange() && document.querySelector('[data-account-form="starter"]') && typeof route === "function") route();
+    }
     const { data, error } = await this.client.from("user_progress").select("state").eq("user_id", id).maybeSingle();
     if (!this.user || this.user.id !== id) return;   // signed out (or changed) while loading
     if (error) {
@@ -198,7 +219,18 @@ const Account = {
       return;
     }
     this.say("Saving your new password...");
-    const { error } = await this.client.auth.updateUser({ password });
+    const starter = this.mustChange();
+    const { data, error } = await this.client.auth.updateUser(starter ? { password, data: { new_password_needed: false } } : { password });
+    if (starter) {
+      if (error) await this.refreshUser();       // already changed on another device?
+      else if (data && data.user) this.user = data.user;
+      if (!this.mustChange()) {
+        this.message = "";
+        location.hash = "#/";
+        if (typeof route === "function") route();
+        return;
+      }
+    }
     this.say(error ? this.explain(error) : "Done. Use your new password next time you sign in.");
     if (!error) document.querySelectorAll("[data-account-form] input[type=password]").forEach((box) => { box.value = ""; });
   },
@@ -240,6 +272,35 @@ const Account = {
   // Redraw the home or Settings screen if showing (sign-in state changed).
   draw() {
     if (["", "#", "#/", "#/settings"].includes(location.hash) && typeof route === "function") route();
+  },
+
+  // Shown after the first sign-in with a starter password, until a new one is saved.
+  newPasswordScreen() {
+    return `
+      <header class="page-head" style="--accent:#222C69;--tint:#E3E7F6">
+        <div class="wrap head-inner">
+          <div class="head-top">
+            <span class="brand-link">
+              <img class="crest-small" src="img/crest.png" alt="School crest">
+              <span class="head-brand">GCA Revise</span>
+            </span>
+          </div>
+          <h1>Choose your own password</h1>
+          <p class="sub">The one you were sent only works for getting started.</p>
+        </div>
+      </header>
+      <main class="wrap">
+        <section class="card backup-card">
+          <form class="account-form" data-account-form="starter">
+            <label>New password<input class="account-input" type="password" name="password" autocomplete="new-password" required></label>
+            <label>Type it again<input class="account-input" type="password" name="again" autocomplete="new-password" required></label>
+            <button type="submit" class="pill primary">Save my password</button>
+          </form>
+          <p class="backup-msg" data-account-msg role="status">${esc(this.message)}</p>
+          <p class="backup-note">At least ${this.MIN_PASSWORD} characters, with capital letters, small letters and a number. Don't share it with anyone.</p>
+          <div class="pills"><button type="button" class="pill" data-signout>Sign out instead</button></div>
+        </section>
+      </main>`;
   },
 
   // The "#/account" screen: sign in, or (once signed in) change password and sign out.

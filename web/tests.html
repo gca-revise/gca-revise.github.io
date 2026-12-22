@@ -1166,6 +1166,17 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
     && Account.explain({ message: "internal stack trace xyz" }) === "That did not work. Please try again, or ask your teacher.");
 }
 
+// ---- Starter passwords (changed at the first sign-in) ----
+{
+  check("starter password: only a marked account must change it",
+    Account.mustChange({ user_metadata: { new_password_needed: true } }) === true
+    && Account.mustChange({ user_metadata: { new_password_needed: false } }) === false
+    && Account.mustChange({ user_metadata: {} }) === false && Account.mustChange({}) === false && Account.mustChange(null) === false);
+  const starterHtml = Account.newPasswordScreen();
+  check("starter password: the screen asks twice and offers sign out",
+    (starterHtml.match(/type="password"/g) || []).length === 2 && starterHtml.includes("data-signout"));
+}
+
 // ---- Privacy statement and "I agree" screen ----
 {
   check("privacy: not signed in, nothing to agree", Privacy.needsAgreement(null) === false);
