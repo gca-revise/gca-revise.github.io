@@ -1,11 +1,13 @@
-// Essay planner: an exam-style question, then the student (1) picks three quotes that fit it, (2) names the
-// technique and taps a key word in each, and (3) sees the finished plan.
+// Essay planner: an exam-style question, then the student (1) picks three quotes that fit it, (2) for each one
+// writes a point, names the technique and taps a key word, and (3) sees the finished plan.
 // The questions come from essay-questions.csv and essay-quotes.csv (built into data/plans.json).
 // Students see only questions the teacher has approved. ?planner=on shows the unapproved ones on that
-// device as well, for checking (?planner=off stops that). Nothing is saved and no points are earned.
+// device as well, for checking (?planner=off stops that). No points are earned, and what the student types
+// is never saved or sent anywhere: it is gone when they leave the page (they can copy the plan first).
 const Planner = {
   NEEDED: 3,      // quotes in a finished plan
   FITS_SHOWN: 4,  // quotes that fit, out of those in the data (a different mix each time)
+  MIN_WORDS: 5,   // the shortest point that counts as a sentence
   state: null,
 
   preview() {
@@ -25,7 +27,7 @@ const Planner = {
     this.state = {
       plan, step: "pick", cards: Engine.shuffle(fits.concat(plan.others)),
       picked: [], good: [], rejected: [], msg: "",
-      at: 0, options: [], wrongTech: [], tech: false, wrongKeys: [], key: "",
+      at: 0, point: "", compared: false, pointDone: false, options: [], wrongTech: [], tech: false, wrongKeys: [], key: "",
       answers: [],
     };
     return this.state;
@@ -71,12 +73,26 @@ const Planner = {
   },
   openQuote() {
     const fit = this.current();
-    Object.assign(this.state, { options: Engine.shuffle([fit.technique, ...fit.wrong]), wrongTech: [], tech: false, wrongKeys: [], key: "", msg: "" });
+    Object.assign(this.state, { point: "", compared: false, pointDone: false, options: Engine.shuffle([fit.technique, ...fit.wrong]), wrongTech: [], tech: false, wrongKeys: [], key: "", msg: "" });
+  },
+
+  // The student writes a point, then sees an example to compare it with, and can change theirs before moving on.
+  // There is no marking: the site cannot judge a sentence, so it asks the student to.
+  savePoint(text) {
+    const s = this.state;
+    s.point = String(text).replace(/\s+/g, " ").trim();
+    if (s.point.split(" ").filter(Boolean).length < this.MIN_WORDS) {
+      s.msg = "Write your point as a full sentence first.";
+      return;
+    }
+    s.msg = "";
+    if (s.compared) s.pointDone = true;
+    else s.compared = true;
   },
 
   chooseTechnique(name) {
     const s = this.state;
-    if (s.tech) return;
+    if (s.tech || !s.pointDone) return;
     if (name === this.current().technique) { s.tech = true; s.msg = ""; }
     else if (!s.wrongTech.includes(name)) { s.wrongTech.push(name); s.msg = `Not ${name.toLowerCase()} here. Try again.`; }
   },
@@ -90,7 +106,7 @@ const Planner = {
     const word = this.quote(this.current().quote).quote.split(/\s+/)[index];
     if (this.current().keys.some((k) => this.bare(k) === this.bare(word))) {
       s.key = word.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
-      s.answers[s.at] = { quote: this.current().quote, technique: this.current().technique, key: s.key, shows: this.current().shows };
+      s.answers[s.at] = { point: s.point, quote: this.current().quote, technique: this.current().technique, key: s.key, shows: this.current().shows };
       s.msg = "";
     } else {
       if (!s.wrongKeys.includes(index)) s.wrongKeys.push(index);
@@ -102,6 +118,16 @@ const Planner = {
     if (!s.key) return;
     if (s.at + 1 < s.good.length) { s.at += 1; this.openQuote(); }
     else { s.step = "done"; s.msg = ""; }
+  },
+
+  // The finished plan as plain text, for the Copy button.
+  asText() {
+    const s = this.state;
+    return [s.plan.question, `Argument: ${s.plan.argument}`, ...s.answers.map((a, i) => {
+      const q = this.quote(a.quote);
+      return [`Paragraph ${i + 1}`, `Point: ${a.point}`, `Quote: “${q.quote}” (${this.source(q)})`,
+        `Technique: ${a.technique}`, `Key word: ${a.key}`, `What it shows: ${a.shows}`].join("\n");
+    })].join("\n\n");
   },
 
   // ---- The screens ----
@@ -141,7 +167,7 @@ const Planner = {
     const look = TEXT_LOOK[textId];
     this.start(plan);
     return `
-      ${Screens.pageHead("Essay planner", plan.question, look.colour, look.tint)}
+      ${Screens.pageHead("Essay planner", Data.text(textId).name, look.colour, look.tint)}
       <main class="wrap planner" style="--accent:${look.colour};--tint:${look.tint}">${this.body()}</main>`;
   },
 
@@ -152,7 +178,18 @@ const Planner = {
   body() {
     const s = this.state;
     const inner = s.step === "pick" ? this.pickBody() : s.step === "work" ? this.workBody() : this.doneBody();
-    return `<section class="model-box plan-box">${inner}</section>`;
+    return `${this.questionBar()}<section class="model-box plan-box">${inner}</section>`;
+  },
+
+  // The question, large, with its topic underlined. It stays at the top of the screen while the student scrolls.
+  questionBar() {
+    const p = this.state.plan;
+    const [before, after] = p.question.split(p.topic);
+    return `
+      <div class="plan-question">
+        <span class="plan-question-label">The question</span>
+        <p>${esc(before)}<u>${esc(p.topic)}</u>${esc(after)}</p>
+      </div>`;
   },
 
   pickBody() {
@@ -186,6 +223,7 @@ const Planner = {
     const s = this.state;
     const fit = this.current();
     const q = this.quote(fit.quote);
+    if (!s.pointDone) return this.pointBody(fit, q);
     const words = q.quote.split(/\s+/).map((w, i) => {
       if (!s.tech) return esc(w);
       if (s.key) return this.bare(w) === this.bare(s.key) ? `<mark>${esc(w)}</mark>` : esc(w);
@@ -200,12 +238,30 @@ const Planner = {
       <h2 class="plan-h">${s.key ? "What you could say" : s.tech ? "Tap a key word you could write about" : `Which technique is ${esc(AUTHOR[s.plan.text] || "the writer")} using?`}</h2>
       <p class="plan-big">“${words}”</p>
       <p class="plan-src">${esc(this.source(q))}</p>
+      <p class="plan-shows"><b>Your point:</b> ${esc(s.point)}</p>
       <div class="build-bank">${options}</div>
       ${s.key ? `<p class="plan-shows">${esc(fit.shows)}</p>` : ""}
       <p class="model-result" role="status">${esc(s.msg)}</p>
       <div class="model-actions">
         ${s.key ? `<button type="button" class="check-btn" data-plan-next>${s.at + 1 < s.good.length ? "Next quote" : "See my plan"}</button>` : ""}
       </div>`;
+  },
+
+  pointBody(fit, q) {
+    const s = this.state;
+    return `
+      <p class="model-title">Step 2 of 2: quote ${s.at + 1} of ${s.good.length}</p>
+      <h2 class="plan-h">${s.compared ? "Compare your point with an example" : "Write a point for this paragraph"}</h2>
+      <p class="plan-big">“${esc(q.quote)}”</p>
+      <p class="plan-src">${esc(this.source(q))}</p>
+      <label class="plan-shows" for="plan-point">${s.compared ? "<b>Your point</b> (you can still change it)"
+        : `What does this quote tell you about <b>${esc(s.plan.topic)}</b>? Answer the question in one sentence. Leave the quote and technique for later.`}</label>
+      <textarea id="plan-point" rows="3" maxlength="300" placeholder="${esc(AUTHOR_START(s.plan.text))}">${esc(s.point)}</textarea>
+      ${s.compared ? `
+        <p class="plan-shows plan-example"><b>Example:</b> ${esc(fit.point)}</p>
+        <p class="plan-shows">Yours can be different. Check that it answers the question and that the quote proves it.</p>` : ""}
+      <p class="model-result" role="status">${esc(s.msg)}</p>
+      <div class="model-actions"><button type="button" class="check-btn" data-plan-point>${s.compared ? "Use my point" : "Compare with an example"}</button></div>`;
   },
 
   doneBody() {
@@ -216,6 +272,7 @@ const Planner = {
       return `
         <li class="plan-row">
           <span class="model-label">Paragraph ${i + 1}</span>
+          <span><b>Your point:</b> ${esc(a.point)}</span>
           <span class="plan-quote">“${esc(q.quote)}”</span>
           <span class="plan-src">${esc(this.source(q))}</span>
           <span><b>Technique:</b> ${esc(a.technique)}</span>
@@ -228,9 +285,11 @@ const Planner = {
       <p class="model-title">An argument you could make</p>
       <p class="plan-shows">${esc(s.plan.argument)}</p>
       <ol class="plan-rows">${rows}</ol>
-      <p class="plan-shows"><b>Now try it:</b> choose one paragraph from your plan and write it on paper.</p>
+      <p class="plan-shows"><b>Now try it:</b> choose one paragraph from your plan and write it on paper. Your plan isn’t saved here, so copy it first if you want to keep it.</p>
+      <p class="model-result" role="status">${esc(s.msg)}</p>
       <div class="model-actions">
         <a class="pill primary" href="#/text/${s.plan.text}/plan">Plan another question</a>
+        <button type="button" class="pill" data-plan-copy>Copy my plan</button>
         <button type="button" class="pill" data-plan-again>Try this one again</button>
         ${model ? `<a class="pill" href="#/text/${s.plan.text}/model/${model.id}">Complete a model paragraph</a>` : ""}
       </div>`;
@@ -246,13 +305,15 @@ const Planner = {
     const same = attr && [...main.querySelectorAll(`[${attr.name}]`)].find((el) => el.getAttribute(attr.name) === attr.value && !el.disabled);
     const target = (!top && same) || main.querySelector(".check-btn") || main.querySelector("button:not(:disabled)");
     if (target) target.focus({ preventScroll: true });
-    if (top) window.scrollTo(0, 0);
+    if (top) main.scrollIntoView({ block: "start" });   // a new step starts with the question at the top
   },
 };
 
 const AUTHOR = {
   macbeth: "Shakespeare", inspector: "Priestley", "jekyll-hyde": "Stevenson", frankenstein: "Shelley", "power-conflict": "the poet",
 };
+
+const AUTHOR_START = (textId) => { const a = AUTHOR[textId] || "The writer"; return `${a[0].toUpperCase()}${a.slice(1)} presents…`; };
 
 if (typeof app !== "undefined") {
   app.addEventListener("click", (event) => {
@@ -268,6 +329,15 @@ if (typeof app !== "undefined") {
     else if (hit("work")) { Planner.beginWork(); Planner.draw(true); }
     else if (tech) { Planner.chooseTechnique(tech.dataset.planTech); Planner.draw(); }
     else if (key) { Planner.chooseKey(Number(key.dataset.planKey)); Planner.draw(); }
+    else if (hit("point")) {
+      Planner.savePoint(app.querySelector("#plan-point").value);
+      Planner.draw(Planner.state.pointDone);
+    }
+    else if (hit("copy")) {
+      const say = (msg) => { Planner.state.msg = msg; Planner.draw(); };
+      Promise.resolve().then(() => navigator.clipboard.writeText(Planner.asText()))
+        .then(() => say("Copied. Paste it into a document to keep it."), () => say("This browser would not copy it. Select the plan and copy it yourself."));
+    }
     else if (hit("next")) { Planner.next(); Planner.draw(true); }
     else if (hit("again")) { Planner.start(Planner.state.plan); Planner.draw(true); }
   });

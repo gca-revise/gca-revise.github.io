@@ -2460,3 +2460,17 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-look.theme-dark .plan-card.bad .plan-src { color: #FFE4E6; }
 /* Card headings under a text's trail were dark on dark in light mode ("Model paragraphs", "Key vocab"). */
 .new-home .w-more .card h2 { color: #F1F5F9; }
+
+/* Essay planner: the question (large, stays in view) and the point the student writes. */
+.plan-question { position: sticky; top: 0; z-index: 5; max-width: 760px; margin: 16px 0 0; padding: 12px 18px 14px; border-radius: 16px; background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
+.plan-question p { margin: 2px 0 0; font-size: 22px; font-weight: 800; line-height: 1.25; }
+.plan-question u { text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.plan-question-label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+#plan-point { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 18px; line-height: 1.4; padding: 10px 12px; border: 2px solid #C9CCD8; border-radius: 12px; resize: vertical; }
+.plan-example { padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--tint); }
+@media (min-width: 760px) { .plan-question p { font-size: 30px; } }
+.new-look.theme-dark #plan-point { background: #0F172A; border-color: #475569; color: #F1F5F9; }
+.new-look.theme-dark .plan-example { background: #334155; }
+.plan-question + .plan-box { margin-top: 8px; }
+main.planner { padding-top: 8px; }
+#plan-point { scroll-margin-top: 150px; }

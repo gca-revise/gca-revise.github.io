@@ -1362,7 +1362,7 @@ showResults();
   {
     const quotes = ["a", "b", "c", "d", "x", "y"].map((id) => ({ id, text: "macbeth", quote: `Word, ${id}key here`, speaker: "S", act: "1" }));
     const plan = { id: "p", text: "macbeth", set: "s", question: "Q", argument: "A", approved: false,
-      fits: ["a", "b", "c", "d"].map((id) => ({ quote: id, technique: "Metaphor", wrong: ["Simile", "List"], keys: [id + "key"], shows: "shows " + id })),
+      fits: ["a", "b", "c", "d"].map((id) => ({ quote: id, technique: "Metaphor", wrong: ["Simile", "List"], keys: [id + "key"], point: "example", shows: "shows " + id })),
       others: ["x", "y"].map((id) => ({ quote: id, why_not: "no" })) };
     const keep = { quotes: Data.quotes, plans: Data.plans };
     Data.quotes = quotes; Data.plans = [plan];
@@ -1379,13 +1379,22 @@ showResults();
     check("planner: a rejected quote cannot be chosen again", s.picked.length === 0);
     Planner.toggle("b"); Planner.checkPicks(); Planner.beginWork();
     check("planner: chosen quotes are put in text order", s.good.join() === "a,b,c" && s.step === "work");
+    Planner.chooseTechnique("Metaphor");
+    Planner.savePoint("Too short");
+    check("planner: a point must be a sentence before anything else opens", !s.tech && !s.compared && s.msg !== "");
+    const write = () => { Planner.savePoint(" My  point about <b>guilt</b> here "); Planner.savePoint(s.point); };
+    Planner.savePoint("My point about guilt here");
+    check("planner: the example shows only after the student has written a point", s.compared && !s.pointDone);
+    write();
     Planner.chooseKey(1);
     Planner.chooseTechnique("Simile");
     check("planner: a wrong technique does not move on", !s.tech && !s.key && s.wrongTech.join() === "Simile");
     Planner.chooseTechnique("Metaphor"); Planner.chooseKey(0); Planner.next();
     check("planner: a weak key word does not move on", !s.key && s.at === 0 && s.wrongKeys.join() === "0");
-    for (let i = 0; i < 3; i++) { Planner.chooseTechnique("Metaphor"); Planner.chooseKey(1); Planner.next(); }
-    check("planner: three quotes make a finished plan", s.step === "done" && s.answers.map((x) => x.quote + x.key).join() === "aakey,bbkey,cckey");
+    for (let i = 0; i < 3; i++) { if (!s.pointDone) write(); Planner.chooseTechnique("Metaphor"); Planner.chooseKey(1); Planner.next(); }
+    check("planner: three quotes make a finished plan", s.step === "done" && s.answers.map((x) => x.quote + x.key).join() === "aakey,bbkey,cckey" && s.answers.every((x) => x.point === "My point about <b>guilt</b> here"));
+    check("planner: what the student typed is in the copied plan and never in saved progress",
+      Planner.asText().includes("Paragraph 3") && !JSON.stringify(Store.load()).includes("My point"));
     Data.quotes = keep.quotes; Data.plans = keep.plans;
     const real = await fetch("data/plans.json").then((r) => r.json());
     const allQuotes = await fetch("data/quotes.json").then((r) => r.json());

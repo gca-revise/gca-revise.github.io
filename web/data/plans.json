@@ -19,6 +19,7 @@
      "murder",
      "sleep"
     ],
+    "point": "Shakespeare presents guilt as something that takes away Macbeth's peace of mind.",
     "shows": "Macbeth treats sleep as a living thing he has killed, so his guilt means he will never feel peace again."
    },
    {
@@ -34,6 +35,7 @@
      "blood",
      "clean"
     ],
+    "point": "Shakespeare presents guilt as too great for Macbeth to escape.",
     "shows": "Not even a whole ocean could wash the blood away, so Macbeth's guilt feels too great to remove."
    },
    {
@@ -48,6 +50,7 @@
      "stepp'd",
      "wade"
     ],
+    "point": "Shakespeare presents guilt as something that traps Macbeth and leads him into more violence.",
     "shows": "Macbeth imagines wading through a river of blood, so he feels too deep in guilt to turn back."
    },
    {
@@ -62,6 +65,7 @@
      "damned",
      "spot"
     ],
+    "point": "Shakespeare presents guilt as a force that takes over Lady Macbeth's mind.",
     "shows": "Lady Macbeth orders the imagined blood to go, but it will not, so her guilt has taken control of her mind."
    },
    {
@@ -77,6 +81,7 @@
      "sweeten",
      "little"
     ],
+    "point": "Shakespeare presents guilt as permanent, even for someone who once seemed to feel none.",
     "shows": "All the perfumes in Arabia could not cover the smell of blood, so Lady Macbeth knows her guilt is permanent."
    }
   ],
@@ -116,6 +121,7 @@
      "imperfect",
      "more"
     ],
+    "point": "Shakespeare presents Macbeth's ambition as something the witches awaken in him.",
     "shows": "Macbeth orders the witches to tell him more, so his hunger for power is there from the start."
    },
    {
@@ -132,6 +138,7 @@
      "deep",
      "desires"
     ],
+    "point": "Shakespeare presents ambition as something Macbeth is ashamed of and wants to keep secret.",
     "shows": "Macbeth commands the stars to hide their light, so he already knows his ambition is wrong."
    },
    {
@@ -147,6 +154,7 @@
      "overleaps",
      "falls"
     ],
+    "point": "Shakespeare presents ambition as dangerous because it pushes people too far.",
     "shows": "Ambition is like a rider who jumps too far and falls, which hints at Macbeth's downfall."
    },
    {
@@ -160,6 +168,7 @@
      "fruitless",
      "crown"
     ],
+    "point": "Shakespeare presents ambition as disappointing, even when it succeeds.",
     "shows": "Macbeth has the crown but no children to inherit it, so his ambition has won him something empty."
    },
    {
@@ -175,6 +184,7 @@
      "desire",
      "content"
     ],
+    "point": "Shakespeare presents ambition as something that costs everything and brings no happiness.",
     "shows": "Lady Macbeth sets having nothing against having spent everything, so ambition has brought them no happiness."
    }
   ],
@@ -213,6 +223,7 @@
      "Fair",
      "foul"
     ],
+    "point": "Shakespeare presents a world where good and evil are hard to tell apart.",
     "shows": "Good and evil are swapped round, so from the very first scene nothing is what it seems."
    },
    {
@@ -228,6 +239,7 @@
      "truths",
      "betray"
     ],
+    "point": "Shakespeare presents the truth itself as something that can be used to deceive people.",
     "shows": "Banquo warns that evil uses small truths as tools, so something that looks helpful can be a trap."
    },
    {
@@ -243,6 +255,7 @@
      "serpent",
      "under"
     ],
+    "point": "Shakespeare presents Lady Macbeth as someone who uses a false appearance to hide her plans.",
     "shows": "Lady Macbeth orders her husband to hide his evil behind a gentle face."
    },
    {
@@ -257,6 +270,7 @@
      "mind",
      "false"
     ],
+    "point": "Shakespeare presents Macbeth as someone who can no longer tell what is real.",
     "shows": "Macbeth admits the dagger may only be in his mind, so he can no longer trust his own eyes."
    },
    {
@@ -270,6 +284,7 @@
      "daggers",
      "smiles"
     ],
+    "point": "Shakespeare presents friendly appearances as a sign of danger.",
     "shows": "Donalbain realises that a friendly smile can hide a murderer."
    }
   ],
@@ -309,6 +324,7 @@
      "partner",
      "greatness"
     ],
+    "point": "Shakespeare presents the Macbeths' marriage as unusually equal at the start of the play.",
     "shows": "Macbeth calls his wife his partner, which gives her a power that Jacobean wives were not expected to have."
    },
    {
@@ -323,6 +339,7 @@
      "kindness",
      "full"
     ],
+    "point": "Shakespeare presents Lady Macbeth as someone who sees kindness as weak and unmanly.",
     "shows": "Lady Macbeth links kindness to milk, so she sees her husband's gentleness as a female weakness."
    },
    {
@@ -336,6 +353,7 @@
      "milk",
      "gall"
     ],
+    "point": "Shakespeare presents Lady Macbeth as believing that she must reject her femininity to gain power.",
     "shows": "Lady Macbeth orders the spirits to swap her milk for poison, so she thinks she must lose her womanhood to be powerful."
    },
    {
@@ -351,6 +369,7 @@
      "dashed",
      "brains"
     ],
+    "point": "Shakespeare presents Lady Macbeth as willing to reject motherhood to get what she wants.",
     "shows": "The violent verbs show Lady Macbeth rejecting motherhood to prove how strong her will is."
    },
    {
@@ -364,6 +383,7 @@
      "Give",
      "daggers"
     ],
+    "point": "Shakespeare presents Lady Macbeth as the one in control after the murder.",
     "shows": "Lady Macbeth gives the orders and takes the weapons, so she takes on the role expected of a man."
    }
   ],
@@ -403,6 +423,7 @@
      "golden",
      "laced"
     ],
+    "point": "Shakespeare presents a true king as precious and holy.",
     "shows": "Duncan's body is described like precious metal, so a king's life is shown as sacred and valuable."
    },
    {
@@ -417,6 +438,7 @@
      "breach",
      "nature"
     ],
+    "point": "Shakespeare presents the murder of a king as an attack on nature itself.",
     "shows": "Duncan's wounds look like a hole torn in nature, so killing a king breaks the natural order."
    },
    {
@@ -431,6 +453,7 @@
      "feverous",
      "shake"
     ],
+    "point": "Shakespeare presents nature as reacting violently to the death of a rightful king.",
     "shows": "The earth shakes as if it has a fever, so nature itself is sick after the king's murder."
    },
    {
@@ -446,6 +469,7 @@
      "strangles",
      "lamp"
     ],
+    "point": "Shakespeare presents the world as falling into darkness when the natural order is broken.",
     "shows": "Night strangles the light of the sun, so the murder has turned the natural world upside down."
    },
    {
@@ -460,6 +484,7 @@
      "poor",
      "country"
     ],
+    "point": "Shakespeare presents a country as suffering when the wrong person is king.",
     "shows": "Scotland bleeds like a wounded person, so the whole country suffers under a false king."
    }
   ],
@@ -498,6 +523,7 @@
      "Fair",
      "foul"
     ],
+    "point": "Shakespeare presents the supernatural as a source of confusion and disorder.",
     "shows": "The witches mix up good and evil, so the supernatural brings confusion and disorder."
    },
    {
@@ -512,6 +538,7 @@
      "imperfect",
      "more"
     ],
+    "point": "Shakespeare presents the supernatural as tempting to Macbeth from the very start.",
     "shows": "Macbeth demands to hear more, so the supernatural has already tempted him."
    },
    {
@@ -527,6 +554,7 @@
      "truths",
      "betray"
     ],
+    "point": "Shakespeare presents the supernatural as something that cannot be trusted.",
     "shows": "Banquo sees the witches as tools of evil who use small truths to destroy people."
    },
    {
@@ -541,6 +569,7 @@
      "way",
      "going"
     ],
+    "point": "Shakespeare presents the supernatural as encouraging Macbeth towards a crime he was already considering.",
     "shows": "The dagger seems to guide Macbeth, but only the way he was already going, so the choice is still his."
    },
    {
@@ -556,6 +585,7 @@
      "woman",
      "born"
     ],
+    "point": "Shakespeare presents the supernatural as giving Macbeth a false sense of safety.",
     "shows": "Macbeth trusts the witches' promise that he is protected, so the supernatural makes him overconfident."
    }
   ],
