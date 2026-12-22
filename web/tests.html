@@ -1137,6 +1137,21 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
     Store.retiredIds().has("existing") && Store.retiredIds().has("restored"));
   Store.save(saved);
 
+  // "Got wrong last time" survives the merge that happens every time a signed-in student opens the site.
+  const lastA = Account.merge({ stats: { w1: { right: 1, wrong: 2, last: "w" } } }, { stats: { w1: { right: 1, wrong: 1, last: "r" } } });
+  const lastB = Account.merge({ stats: { w1: { right: 1, wrong: 1, last: "w" } } }, { stats: { w1: { right: 3, wrong: 1, last: "r" } } });
+  check("account merge: keeps the latest answer (from the side with more answers)", lastA.stats.w1.last === "w" && lastB.stats.w1.last === "r");
+
+  // Another person's leftover progress is never joined to the account that signs in.
+  check("account: work done without signing in, or by the same person, is joined; someone else's is not",
+    JSON.stringify(Account.localFor("me", "")) === JSON.stringify(Store.load())
+    && JSON.stringify(Account.localFor("me", "me")) === JSON.stringify(Store.load())
+    && Object.keys(Account.localFor("me", "someone-else")).length === 0);
+
+  // One odd record cannot spoil the teacher's tables.
+  check("class results: odd numbers in a student's record count as 0",
+    Classes.count("5") === 0 && Classes.count("<b>") === 0 && Classes.count(null) === 0 && Classes.count(-3) === 0 && Classes.count(7) === 7);
+
   // Sign-in error messages never leak raw technical text.
   check("account explain: rate limit, bad login, weak password and fallback use plain English",
     Account.explain({ status: 429 }).includes("Too many tries")
@@ -1336,6 +1351,55 @@ showResults();
     check("installable app: sw.js keeps only same-origin GET files and skips tests.html",
       swRes.ok && swText.includes('req.method !== "GET"') && swText.includes("url.origin !== self.location.origin")
       && swText.includes('url.pathname.endsWith("/tests.html")') && swText.includes("event.waitUntil"));
+  }
+  // ---- Saving to the account, with a pretend database ----
+  {
+    const keep = { client: Account.client, user: Account.user, saved: Store.load(), owner: Account.owner(), synced: Account.syncedFor };
+    const db = { state: { retired: ["old"], stats: { old: { right: 4, wrong: 0 } } }, readOk: true, writeOk: true, signedOut: 0 };
+    Account.client = {
+      from: () => ({
+        select: () => ({ eq: () => ({ maybeSingle: async () => (db.readOk ? { data: { state: db.state }, error: null } : { data: null, error: { message: "offline" } }) }) }),
+        upsert: async (row) => { if (!db.writeOk) return { error: { message: "offline" } }; db.state = JSON.parse(JSON.stringify(row.state)); return { error: null }; },
+      }),
+      auth: { signOut: async () => { db.signedOut += 1; } },
+    };
+    const start = (local, owner) => { Account.user = { id: "me" }; Account.syncedFor = ""; Account.leaveAnyway = false; Store.save(local, true); Account.setOwner(owner); };
+
+    start({ retired: ["new"] }, "");
+    db.readOk = false;
+    await Account.pullAndMerge();
+    const refused = await Account.push(Store.load());
+    check("account: if saved progress could not be loaded, nothing is uploaded over it", refused === false && db.state.retired.join() === "old");
+    db.readOk = true;
+    await Account.pullAndMerge();
+    check("account: once it loads, both are joined and uploaded", db.state.retired.includes("old") && db.state.retired.includes("new"));
+
+    Store.save({ ...Store.load(), retired: ["old", "new", "newest"] }, true);
+    db.writeOk = false;
+    await Account.signOut();
+    check("sign out: a failed save keeps the student signed in, keeps the progress and says so",
+      db.signedOut === 0 && !!Account.user && Store.retiredIds().has("newest") && Account.message.includes("Not signed out yet"));
+    db.writeOk = true;
+    await Account.signOut();
+    check("sign out: works once the save does, and clears this device",
+      db.signedOut === 1 && !Account.user && db.state.retired.includes("newest") && !Store.retiredIds().size && Account.owner() === "" && Account.message.includes("safe in your account"));
+
+    start({ retired: ["x"] }, "");
+    await Account.pullAndMerge();
+    db.writeOk = false;
+    await Account.signOut();
+    await Account.signOut();
+    check("sign out: a second tap signs out anyway, without claiming the progress is safe",
+      db.signedOut === 2 && !Account.user && !Account.message.includes("safe in your account"));
+    db.writeOk = true;
+
+    start({ retired: ["theirs"] }, "someone-else");
+    await Account.pullAndMerge();
+    check("account: a shared computer never adds the last person's progress to yours", !db.state.retired.includes("theirs") && Account.owner() === "me");
+
+    clearTimeout(Account.pushTimer);
+    Account.client = keep.client; Account.user = keep.user; Account.syncedFor = keep.synced; Account.message = ""; Account.leaveAnyway = false;
+    Store.save(keep.saved, true); Account.setOwner(keep.owner);
   }
   showResults();
 })().catch((err) => {

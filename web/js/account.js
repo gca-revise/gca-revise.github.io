@@ -13,6 +13,34 @@ const Account = {
   user: null,
   message: "",
   pushTimer: null,
+  syncedFor: "",        // the account whose saved progress has been joined with this device's (see pullAndMerge)
+  pulling: null,
+  leaveAnyway: false,   // set when a sign-out could not save: the next tap signs out regardless
+
+  // Whose progress is on this device (the account id), or "" if it was made without signing in.
+  OWNER_KEY: "gca-revise-owner",
+  owner() {
+    try { return localStorage.getItem(this.OWNER_KEY) || ""; } catch (e) { return ""; }
+  },
+  setOwner(id) {
+    try {
+      if (id) localStorage.setItem(this.OWNER_KEY, id);
+      else localStorage.removeItem(this.OWNER_KEY);
+    } catch (e) { /* saving is blocked: nothing is kept on this device anyway */ }
+  },
+  // The progress on this device that may be joined to account `id`: work done without signing in, or
+  // that person's own. Someone else's (their session ended without signing out) is never mixed in.
+  localFor(id, owner = this.owner()) {
+    return owner && owner !== id ? {} : Store.load();
+  },
+
+  // Redraw after progress has loaded, but never in the middle of a question.
+  redraw() {
+    if (typeof route !== "function") return;
+    const busy = typeof run !== "undefined" && run && run.phase;
+    if (busy && !(typeof Privacy !== "undefined" && Privacy.mustAgree())) return;
+    route();
+  },
 
   init() {
     this.enabled = true;
@@ -63,6 +91,10 @@ const Account = {
       const x = (a.stats || {})[id] || {};
       const y = (b.stats || {})[id] || {};
       const entry = { right: Math.max(x.right || 0, y.right || 0), wrong: Math.max(x.wrong || 0, y.wrong || 0) };
+      // The latest answer ("Got wrong last time"): taken from the side that has answered it more often.
+      const tries = (s) => (s.right || 0) + (s.wrong || 0);
+      const last = tries(x) >= tries(y) ? x.last || y.last : y.last || x.last;
+      if (last) entry.last = last;
       const choice = Math.max(x.choiceRight || 0, y.choiceRight || 0);
       if (choice) entry.choiceRight = choice;
       out.stats[id] = entry;
@@ -70,30 +102,52 @@ const Account = {
     return out;
   },
 
-  async pullAndMerge() {
-    const { data, error } = await this.client.from("user_progress").select("state").eq("user_id", this.user.id).maybeSingle();
-    if (error) {
-      this.message = "Signed in, but could not load your saved progress. Try refreshing the page.";
-      if (typeof route === "function") route();
-      return;
-    }
-    const merged = this.merge(Store.load(), (data && data.state) || {});
-    Store.save(merged, true);
-    await this.push(merged);
-    this.message = "";
-    if (typeof route === "function") route();
+  // Until this has worked once, nothing is uploaded: this device's copy could be missing what the
+  // account already holds, and would overwrite it.
+  pullAndMerge() {
+    if (!this.pulling) this.pulling = this.pullNow().catch(() => {}).finally(() => { this.pulling = null; });
+    return this.pulling;
   },
 
+  async pullNow() {
+    const id = this.user.id;
+    const { data, error } = await this.client.from("user_progress").select("state").eq("user_id", id).maybeSingle();
+    if (!this.user || this.user.id !== id) return;   // signed out (or changed) while loading
+    if (error) {
+      this.message = "Signed in, but could not load your saved progress. Try refreshing the page.";
+      this.redraw();
+      return;
+    }
+    const merged = this.merge(this.localFor(id), (data && data.state) || {});
+    Store.save(merged, true);
+    this.setOwner(id);
+    this.syncedFor = id;
+    await this.push(merged);
+    this.message = "";
+    this.redraw();
+  },
+
+  // Upload the progress. Resolves to true only if the database really took it (the library reports a
+  // failure in its answer; it does not throw an error).
   async push(state) {
-    if (!this.user) return;
-    await this.client.from("user_progress").upsert({ user_id: this.user.id, state, updated_at: new Date().toISOString() });
+    if (!this.user || this.syncedFor !== this.user.id) return false;
+    try {
+      const { error } = await this.client.from("user_progress").upsert({ user_id: this.user.id, state, updated_at: new Date().toISOString() });
+      return !error;
+    } catch (e) {
+      return false;
+    }
   },
 
   // Called by Store.save after each save; waits a moment so a quick run of answers is one upload.
-  queuePush(state) {
+  // It uploads whatever is saved when the wait is over, so it never sends an older copy.
+  queuePush() {
     if (!this.user) return;
     clearTimeout(this.pushTimer);
-    this.pushTimer = setTimeout(() => this.push(state), 1500);
+    this.pushTimer = setTimeout(() => {
+      if (this.user && this.syncedFor !== this.user.id) this.pullAndMerge();   // e.g. the page opened with no internet
+      else this.push(Store.load());
+    }, 1500);
   },
 
   // Turn the sign-in library's errors into plain English (its own text is never shown).
@@ -151,18 +205,27 @@ const Account = {
 
   // Signing out uploads the latest progress, then clears this computer's copy,
   // so the next person on a shared computer does not start with it.
+  // If the upload fails (no internet), nothing is cleared: the student is told, and a second tap signs out anyway.
   async signOut() {
     clearTimeout(this.pushTimer);
-    try {
-      await this.push(Store.load());
-    } catch (e) {
-      // Not saved this time; the account keeps what it had.
+    if (this.user && this.syncedFor !== this.user.id) await this.pullAndMerge();
+    const saved = await this.push(Store.load());
+    if (!saved && !this.leaveAnyway) {
+      this.leaveAnyway = true;
+      this.message = "Not signed out yet: your latest progress could not be saved. Check the internet and try again. If you sign out now, anything since your last save will be lost.";
+      if (typeof route === "function") route();
+      return;
     }
+    this.leaveAnyway = false;
     await this.client.auth.signOut({ scope: "local" });
     this.user = null;
+    this.syncedFor = "";
     if (typeof Classes !== "undefined") Classes.clear();
+    if (typeof Chest !== "undefined") Chest.clear();
     Store.reset();
-    this.message = "Signed out. Your progress is safe in your account.";
+    this.setOwner("");
+    this.message = saved ? "Signed out. Your progress is safe in your account."
+      : "Signed out. Your account has everything up to your last save.";
     location.hash = "#/settings";
     if (typeof route === "function") route();
   },
@@ -207,6 +270,7 @@ const Account = {
           <p>Signed in as <strong>${esc(this.user.email || "")}</strong>.</p>
           <div class="pills"><button type="button" class="pill primary" data-signout>Sign out</button></div>
           <p class="backup-note">On a shared computer, always sign out when you finish.</p>
+          ${this.leaveAnyway ? msg : ""}
         </section>
         <section class="card backup-card">
           <h2>Change my password</h2>
@@ -216,7 +280,7 @@ const Account = {
             <button type="submit" class="pill primary">Save new password</button>
           </form>
           <p class="backup-note">At least ${this.MIN_PASSWORD} characters, with capital letters, small letters and a number.</p>
-          ${msg}
+          ${this.leaveAnyway ? "" : msg}
         </section>
       </main>`;
     }
@@ -240,6 +304,14 @@ Account.init();
 
 document.addEventListener("click", (event) => {
   if (event.target.closest("[data-signout]")) Account.signOut();
+});
+
+// Coming back to a page left open for a while: fetch what was done on other devices first, so this
+// page's older copy is not saved over it.
+Account.hiddenAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") { Account.hiddenAt = Date.now(); return; }
+  if (Account.user && Account.hiddenAt && Date.now() - Account.hiddenAt > 10 * 60 * 1000) Account.pullAndMerge();
 });
 
 document.addEventListener("submit", (event) => {

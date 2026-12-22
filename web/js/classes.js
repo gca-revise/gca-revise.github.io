@@ -619,6 +619,13 @@ const Classes = {
     return out;
   },
 
+  // A saved count as a plain number: anything odd in a student's record counts as 0, so one damaged or
+  // edited record cannot spoil the table.
+  count(x) {
+    const n = typeof x === "number" ? x : 0;
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  },
+
   // One student's results for one set.
   cell(progress, set, items) {
     const p = progress || {};
@@ -626,13 +633,13 @@ const Classes = {
     let right = 0, wrong = 0;
     for (const it of items) {
       const st = (p.stats || {})[it.id];
-      if (st) { right += st.right || 0; wrong += st.wrong || 0; }
+      if (st) { right += this.count(st.right); wrong += this.count(st.wrong); }
     }
     const tried = right + wrong;
     return {
       done: status.done, total: status.total, complete: status.complete,
       pct: tried ? Math.round((right / tried) * 100) : null,
-      secs: (p.time || {})[set.id] || 0,
+      secs: this.count((p.time || {})[set.id]),
     };
   },
 
@@ -698,7 +705,8 @@ const Classes = {
       list.forEach((r, n) => {
         for (const id of ids) {
           const st = ((r.progress || {}).stats || {})[id];
-          if (st && (st.right || st.wrong)) { right += st.right || 0; wrong += st.wrong || 0; who.add(n); }
+          const r1 = st ? this.count(st.right) : 0, w1 = st ? this.count(st.wrong) : 0;
+          if (r1 || w1) { right += r1; wrong += w1; who.add(n); }
         }
       });
       return { label, right, wrong, people: who.size, pct: right + wrong ? Math.round((right / (right + wrong)) * 100) : null };

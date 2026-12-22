@@ -368,7 +368,8 @@ app.addEventListener("click", (event) => {
     return;
   }
   if (event.target.closest("[data-reset]")) {
-    if (window.confirm("Reset your progress?\n\nThis clears everything you have learned on this device. It cannot be undone.")) {
+    const where = typeof Account !== "undefined" && Account.user ? "on this device and in your account" : "on this device";
+    if (window.confirm(`Reset your progress?\n\nThis clears everything you have learned ${where}. It cannot be undone.`)) {
       Store.reset();
       route();
     }

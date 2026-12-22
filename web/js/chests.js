@@ -62,6 +62,11 @@ const Chest = {
   add(n = 1) {
     this.setCount(this.count() + n);
   },
+  // Signing out on a shared computer: unopened chests and a running boost do not pass to the next person.
+  clear() {
+    this.setCount(0);
+    try { localStorage.removeItem(this.BOOST_KEY); } catch (e) { /* ignore */ }
+  },
 
   // The boost that is running now: {mult, until} (until = a time in milliseconds), or null.
   boost(now = Date.now()) {
