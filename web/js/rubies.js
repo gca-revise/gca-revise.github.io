@@ -1,13 +1,15 @@
 // Rubies: the rare currency. They buy things for the avatar (avatar.js) and nothing else.
 //  - 1 for reaching the weekly points target, once a week.
+//  - 5 as a welcome gift, once, the first time a student is signed in (the teacher's decision, 23 Dec).
 //  - Sometimes 1 in a chest instead of points or a boost (chests.js).
-// Saved with the student's progress as three lists: the weeks that paid, the chests that paid, and what was
+// Saved with the student's progress as the gift, the weeks that paid, the chests that paid, and what was
 // bought (with the price paid, so changing a price later never changes anyone's balance).
-// The balance is always worked out from those lists and never saved as a number. That way, joining two
+// The balance is always worked out from those and never saved as a number. That way, joining two
 // devices cannot pay the same week twice.
 const Rubies = {
   CHEST_CHANCE: 0.1,    // about 1 chest in 10 holds a ruby
   DRY_LIMIT: 15,        // after 14 chests in a row without one, the 15th always does
+  WELCOME: 5,           // the one-off gift
   DEFAULT_TARGET: 100,  // for anyone who is not a student in a class
 
   // Prices, as "part:choice". Anything not listed is free: that is the starter kit.
@@ -45,6 +47,7 @@ const Rubies = {
       if (this.price(key)) owned[key] = Number.isInteger(paid) && paid >= 0 && paid <= 100 ? paid : this.price(key);
     }
     return {
+      gift: Number.isInteger(r.gift) && r.gift > 0 ? Math.min(r.gift, 20) : 0,
       weeks: list(r.weeks, /^\d{4}-\d{2}-\d{2}$/),
       chests: list(r.chests, /^[a-z0-9]{1,16}$/),
       owned,
@@ -64,7 +67,7 @@ const Rubies = {
   // both things are kept, and the balance shows 0 rather than less than nothing.
   balance(r = this.read()) {
     const spent = Object.values(r.owned).reduce((a, n) => a + n, 0);
-    return Math.max(0, r.weeks.length + r.chests.length - spent);
+    return Math.max(0, r.gift + r.weeks.length + r.chests.length - spent);
   },
 
   owns(key, r = this.read()) {
@@ -90,6 +93,7 @@ const Rubies = {
     // The run of chests without a ruby: from the side that has found more rubies, as it is the newer one.
     const gap = x.chests.length - y.chests.length;
     return {
+      gift: Math.max(x.gift, y.gift),   // one gift each, however many devices
       weeks: Array.from(new Set([...x.weeks, ...y.weeks])).sort(),
       chests: Array.from(new Set([...x.chests, ...y.chests])),
       owned,
@@ -104,6 +108,17 @@ const Rubies = {
     if (Account.syncedFor !== Account.user.id || typeof Classes === "undefined" || !Classes.mine) return null;
     const cls = Classes.mine.find((c) => c.role === "student");
     return (cls && Number(cls.weekly_target)) || this.DEFAULT_TARGET;
+  },
+
+  // The welcome gift, for anyone signed in who has not had it. Waits until the account's saved progress has
+  // loaded, so it is never given twice. True if it was given now.
+  welcome() {
+    if (typeof Account === "undefined" || !Account.user || Account.syncedFor !== Account.user.id) return false;
+    const r = this.read();
+    if (r.gift) return false;
+    r.gift = this.WELCOME;
+    this.write(r);
+    return true;
   },
 
   // Pay this week's ruby if the target has been reached and it has not been paid. True if it was paid now.

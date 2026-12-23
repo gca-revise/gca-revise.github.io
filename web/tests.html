@@ -1397,6 +1397,19 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   const nasty = row({ avatar: { look: { hair: "\"><script>", hat: "crown" } } });
   check("avatar: a board avatar can be tapped, and only known choices are drawn", nasty.includes("data-avatar-see") && !nasty.includes("<script"));
 
+  // The welcome gift.
+  const acc = { user: Account.user, synced: Account.syncedFor };
+  set({ rubies: { weeks: ["2026-12-14"], chests: [], owned: {} } });
+  Object.assign(Account, { user: null, syncedFor: "" });
+  check("rubies: no welcome gift for anyone signed out", !Rubies.welcome() && Rubies.balance() === 1);
+  Account.user = { id: "a" };
+  check("rubies: no welcome gift until the account's progress has loaded", !Rubies.welcome());
+  Account.syncedFor = "a";
+  check("rubies: 5 as a welcome gift, once", Rubies.welcome() && Rubies.balance() === 6 && !Rubies.welcome() && Rubies.balance() === 6);
+  Object.assign(Account, { user: acc.user, syncedFor: acc.synced });
+  clearTimeout(Account.pushTimer);
+  check("rubies: two devices share one gift", Rubies.merge({ gift: 5 }, { gift: 5 }).gift === 5 && Rubies.balance(Rubies.merge({ gift: 5 }, {})) === 5);
+
   // Who the dressing room says can see it.
   const was = { user: Account.user, client: Account.client, mine: Classes.mine, board: Classes.board, league: Classes.league };
   const says = (user, mine, board) => { Object.assign(Account, { user, client: {} }); Object.assign(Classes, { mine, board, league: null }); return Avatar.seenBy(); };

@@ -214,6 +214,7 @@ const Screens = {
         </div>
       </header>
       <main class="wrap">
+        ${Avatar.welcomeCard()}
         ${Screens.dueCard()}
         ${Screens.pointsCard()}
         ${typeof Classes !== "undefined" ? Classes.homeCard() : ""}
@@ -251,6 +252,7 @@ const Screens = {
       </header>
       <main class="wrap nh-main">
         ${signin}
+        ${Avatar.welcomeCard()}
         ${Screens.dueCard()}
         ${typeof Classes !== "undefined" ? Classes.homeCard() : ""}
         <h2 class="label">Your texts</h2>

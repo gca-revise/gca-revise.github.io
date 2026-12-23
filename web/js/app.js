@@ -250,7 +250,7 @@ function route() {
     window.scrollTo(0, 0);
     return;
   }
-  if (typeof Rubies !== "undefined") Rubies.check();   // e.g. the target was reached on another device
+  if (typeof Rubies !== "undefined") { Rubies.welcome(); Rubies.check(); }   // e.g. the target was reached on another device
   // A text this year group doesn't study (locked), or hasn't studied yet (a message first): see years.js.
   const gate = typeof Years !== "undefined" ? Years.gate(parts) : "";
   if (gate) {

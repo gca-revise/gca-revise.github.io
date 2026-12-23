@@ -139,6 +139,14 @@ const Avatar = {
       </section>`;
   },
 
+  // On the home screen, until a signed-in student has made an avatar: their gift, and a nudge to pick a hairstyle.
+  welcomeCard() {
+    const mine = typeof Classes !== "undefined" && Classes.signedIn() && Classes.mine;
+    const show = mine && mine.some((c) => c.role === "student") && Rubies.read().gift && !this.saved();
+    return `<div data-avatar-welcome>${show ? `
+      <a class="ruby-news av-welcome" href="#/avatar">${AvatarArt.ruby()}<div><b>You have ${Rubies.count(Rubies.balance())} to spend!</b><span>Make your avatar. Start by picking a free hairstyle.</span></div></a>` : ""}</div>`;
+  },
+
   // ---------- On the class and league boards ----------
   // A face to go beside a first name, or a plain initial for anyone who has not made an avatar.
   boardFace(r) {
@@ -231,7 +239,11 @@ const Avatar = {
     const target = Rubies.target() || Rubies.DEFAULT_TARGET;
     const paid = Rubies.read().weeks.includes(Points.weekKey());
     const week = paid ? "You’ve won this week’s ruby. The next one starts on Monday." : `Reach ${target} points this week to win a ruby. You have ${Points.weekly()}.`;
-    return `${week} A chest sometimes hides one too.${this.seenBy()}`;
+    return `${week} A chest sometimes hides one too.${this.giftLine()}${this.seenBy()}`;
+  },
+
+  giftLine() {
+    return typeof Account !== "undefined" && Account.client && !Account.user ? ` Sign in for ${Rubies.count(Rubies.WELCOME)} as a welcome gift.` : "";
   },
 
   // Who sees it. Students in a class are on the boards; teachers and anyone signed out are not.

@@ -49,6 +49,7 @@ const Classes = {
         this.league = league.data;
         this.boardAt = Date.now();
         Avatar.share();
+        Rubies.welcome();
         Rubies.check();
       } catch (e) {
         return false;  // offline, or the database is not ready: show nothing new
@@ -128,6 +129,8 @@ const Classes = {
   redraw() {
     const card = document.querySelector("[data-class-card]");
     if (card) card.outerHTML = this.homeCard();
+    const welcome = document.querySelector("[data-avatar-welcome]");
+    if (welcome) welcome.outerHTML = Avatar.welcomeCard();
     const lcard = document.querySelector("[data-league-card]");
     if (lcard && typeof Screens !== "undefined") lcard.outerHTML = Screens.leagueCard();
     if (location.hash === "#/avatar") Avatar.draw();

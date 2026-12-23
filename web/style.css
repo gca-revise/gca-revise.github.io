@@ -2540,3 +2540,6 @@ main.planner { padding-top: 8px; }
   .av-room { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; }
   .av-stage { position: sticky; top: 16px; align-self: start; }
 }
+a.ruby-news { text-decoration: none; margin: 0; }
+a.ruby-news:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+[data-avatar-welcome]:empty, [data-ruby-news]:empty { display: none; }
