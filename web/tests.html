@@ -1397,6 +1397,16 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   const nasty = row({ avatar: { look: { hair: "\"><script>", hat: "crown" } } });
   check("avatar: a board avatar can be tapped, and only known choices are drawn", nasty.includes("data-avatar-see") && !nasty.includes("<script"));
 
+  // Who the dressing room says can see it.
+  const was = { user: Account.user, client: Account.client, mine: Classes.mine, board: Classes.board, league: Classes.league };
+  const says = (user, mine, board) => { Object.assign(Account, { user, client: {} }); Object.assign(Classes, { mine, board, league: null }); return Avatar.seenBy(); };
+  const pupil = [{ class_name: "10 En 1", role: "student" }], staff = [{ class_name: "10 En 1", role: "teacher" }];
+  check("avatar: a student is told their class can see it", says({ id: "a" }, pupil, [{ is_me: true, avatar: null }]).includes("Your class and league group can see"));
+  check("avatar: teachers, and anyone signed out, are told the right thing",
+    says({ id: "a" }, staff, []).includes("Teachers are not on the boards") && says(null, null, null).includes("Sign in") && says({ id: "a" }, null, null) === "");
+  Object.assign(Account, { user: was.user, client: was.client });
+  Object.assign(Classes, { mine: was.mine, board: was.board, league: was.league });
+
   Avatar.trying = null;
   set(keep);
   if (keepLook === null) localStorage.removeItem(Avatar.KEY); else localStorage.setItem(Avatar.KEY, keepLook);

@@ -234,10 +234,14 @@ const Avatar = {
     return `${week} A chest sometimes hides one too.${this.seenBy()}`;
   },
 
-  // Who sees it. Nothing is said while a signed-in student's boards are still loading.
+  // Who sees it. Students in a class are on the boards; teachers and anyone signed out are not.
+  // Nothing is said while a signed-in person's classes are still loading.
   seenBy() {
     if (this.shared()) return " Your class and league group can see your avatar.";
-    return typeof Classes !== "undefined" && Classes.signedIn() && !Classes.mine ? "" : " Only you can see your avatar.";
+    if (typeof Classes === "undefined" || !Classes.signedIn()) return " Sign in, and your class and league group can see your avatar.";
+    if (!Classes.mine) return "";
+    if (Classes.isTeacher()) return " Students see each other’s avatars on the class and league boards. Teachers are not on the boards, so yours is not shown.";
+    return " Your avatar will show on the boards once you are in a class.";
   },
 
   tag(key) {
