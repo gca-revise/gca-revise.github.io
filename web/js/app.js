@@ -250,7 +250,11 @@ function route() {
     window.scrollTo(0, 0);
     return;
   }
-  if (parts[0] === "play" && typeof Games !== "undefined") {
+  // A text this year group doesn't study (locked), or hasn't studied yet (a message first): see years.js.
+  const gate = typeof Years !== "undefined" ? Years.gate(parts) : "";
+  if (gate) {
+    html = gate;
+  } else if (parts[0] === "play" && typeof Games !== "undefined") {
     // Hidden mini-game mock-ups (not linked from anywhere students see).
     Games.route(parts.slice(1));
     return;

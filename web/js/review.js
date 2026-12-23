@@ -74,9 +74,16 @@ const Review = {
     return Store.load().review || {};
   },
 
+  // The saved items without those from a text locked for this student's year (years.js). They stay saved.
+  open() {
+    const all = this.read();
+    if (typeof Years === "undefined") return all;
+    return Object.fromEntries(Object.entries(all).filter(([id]) => !Years.itemLocked(id)));
+  },
+
   // Has the student learned anything since this feature started? (If not, the home card is hidden.)
   hasAny() {
-    return Object.keys(this.read()).length > 0;
+    return Object.keys(this.open()).length > 0;
   },
 
   // Start the clock for an item that has just been learned. Pass `state` to change a save that the
@@ -107,7 +114,7 @@ const Review = {
 
   // Today's due ids, most overdue first, capped at `limit`. Items whose data is missing are dropped quietly.
   dueItems(limit = this.DAILY_CAP) {
-    const ids = Review.dueIds(this.read(), Review.today());
+    const ids = Review.dueIds(this.open(), Review.today());
     const ready = [], missing = [];
     for (const id of ids) {
       if (Review.buildItem(id)) ready.push(id);
@@ -161,7 +168,9 @@ const Review = {
     }
     const w = Data.vocab.find((x) => x.id === bare);
     if (!w || !w.texts || !w.texts.length) return null;
-    return { ...w, id, review: { textId: w.texts[0], kind: "type" } };
+    // A word shared by several texts is asked under one that is not locked for this student.
+    const textId = (typeof Years !== "undefined" && w.texts.find((t) => !Years.isLocked(t))) || w.texts[0];
+    return { ...w, id, review: { textId, kind: "type" } };
   },
 };
 

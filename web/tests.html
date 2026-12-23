@@ -32,6 +32,7 @@
 <script src="js/classes.js"></script>
 <script src="js/chest-art.js"></script>
 <script src="js/chests.js"></script>
+<script src="js/years.js"></script>
 <script src="js/games.js"></script>
 <script src="js/planner.js"></script>
 <script>
@@ -41,6 +42,24 @@ function check(name, condition) { results.push({ name, ok: !!condition }); }
 // Make a set of words: w1..wN.
 function words(n) {
   return Array.from({ length: n }, (_, i) => ({ id: `w${i + 1}`, word: `Word${i + 1}`, definition: `def ${i + 1}` }));
+}
+
+// ---- Year groups (years.js) ----
+{
+  const dec = new Date(2026, 11, 23), sep = new Date(2027, 8, 1), aug = new Date(2027, 7, 31);
+  const is = (list, id) => list.length === 1 && list[0] === id;
+  check("years: the class name gives the year", Years.yearOf("10 En 7") === 10 && Years.yearOf("11 En 8") === 11
+    && Years.yearOf("Test class") === null && Years.yearOf("110 En 1") === null && Years.yearOf(null) === null);
+  check("years: teachers have no year", Years.yearFrom([{ class_name: "10 En 7", role: "teacher" }]) === null
+    && Years.yearFrom([{ class_name: "10 En 7", role: "student" }]) === 10 && Years.yearFrom([]) === null);
+  check("years: Year 10 are locked out of Jekyll and Hyde, Year 11 out of Frankenstein",
+    is(Years.lockedFor(10, dec), "jekyll-hyde") && is(Years.lockedFor(11, dec), "frankenstein") && !Years.lockedFor(null, dec).length);
+  check("years: the lock follows today's Year 10 into Year 11 in September",
+    is(Years.lockedFor(11, aug), "frankenstein") && is(Years.lockedFor(11, sep), "jekyll-hyde") && is(Years.lockedFor(10, sep), "jekyll-hyde"));
+  check("years: looking at a text or a set is not a quiz; everything deeper is",
+    !Years.quizText(["text", "macbeth"]) && !Years.quizText(["text", "macbeth", "set", "x"]) && !Years.quizText(["techniques", "all", "type"])
+    && ["vocab-type", "quotes-gap", "model", "plan"].every((p) => Years.quizText(["text", "macbeth", p]) === "macbeth")
+    && Years.quizText(["text", "macbeth", "set", "x", "lesson", "1"]) === "macbeth");
 }
 
 // ---- Typed answers ----

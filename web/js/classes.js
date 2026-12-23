@@ -42,6 +42,7 @@ const Classes = {
         if (!this.signedIn() || Account.user.id !== userId) return false;
         this.forUser = userId;
         this.mine = mine.data;
+        if (typeof Years !== "undefined") Years.note(mine.data);
         this.board = board.data;
         this.league = league.data;
         this.boardAt = Date.now();

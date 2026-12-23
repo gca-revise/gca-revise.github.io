@@ -175,7 +175,7 @@ const Games = {
 
   // Which texts have enough for each game.
   textsFor(game) {
-    const list = Data.texts.map((t) => t.id);
+    const list = Data.texts.map((t) => t.id).filter((id) => typeof Years === "undefined" || !Years.isLocked(id));
     if (game === "sprint") return list.filter((id) => Games.sprintItems(Data.quotes, id).length >= 4);
     if (game === "rain") return [...list, "techniques"].filter((id) => Games.rainWords(id).length >= 4);
     return list.filter((id) => Games.chainItemsFor(id).length >= 4);

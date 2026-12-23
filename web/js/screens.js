@@ -103,7 +103,7 @@ const Screens = {
     const all = Review.dueCount();
     const n = Math.min(all, Review.DAILY_CAP);
     if (!n) {
-      const next = Review.nextDue(Review.read());
+      const next = Review.nextDue(Review.open());
       const days = next ? Review.daysBetween(Review.today(), next) : 0;
       const when = days <= 1 ? "tomorrow" : `in ${days} days`;
       return `
@@ -180,7 +180,7 @@ const Screens = {
         <a class="text-card" data-text="${esc(t.id)}" href="#/text/${t.id}" style="--accent:${look.colour}">
           <div class="badge">${badge}</div>
           <div class="tc-name">${esc(t.name)}</div>
-          <div class="tc-tag">${setsDone} / ${sets.length} sets</div>
+          <div class="tc-tag">${typeof Years !== "undefined" && Years.isLocked(t.id) ? "Locked" : `${setsDone} / ${sets.length} sets`}</div>
           ${progressBar(setsDone, sets.length)}
         </a>`;
       }

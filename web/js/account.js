@@ -67,7 +67,10 @@ const Account = {
       this.user = session ? session.user : null;
       if (this.user && this.user.id !== was) {
         // Defer: calling the database from inside this callback can freeze the sign-in library.
-        setTimeout(() => this.pullAndMerge(), 0);
+        setTimeout(() => {
+          this.pullAndMerge();
+          if (typeof Years !== "undefined") Years.arrived();
+        }, 0);
       } else if (!this.user) {
         this.draw();
       }
@@ -254,6 +257,7 @@ const Account = {
     this.syncedFor = "";
     if (typeof Classes !== "undefined") Classes.clear();
     if (typeof Chest !== "undefined") Chest.clear();
+    if (typeof Years !== "undefined") Years.clear();
     Store.reset();
     this.setOwner("");
     this.message = saved ? "Signed out. Your progress is safe in your account."
