@@ -30,8 +30,13 @@
 <script src="js/mixer.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/classes.js"></script>
+<script src="js/avatar-art.js"></script>
+<script src="js/object-art.js"></script>
+<script src="js/avatar-objects.js"></script>
+<script src="js/rubies.js"></script>
 <script src="js/chest-art.js"></script>
 <script src="js/chests.js"></script>
+<script src="js/avatar.js"></script>
 <script src="js/years.js"></script>
 <script src="js/games.js"></script>
 <script src="js/planner.js"></script>
@@ -1302,7 +1307,7 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   check("chest: points prizes are 1 to 10", rolls.filter((r) => r.type === "points").every((r) => r.n >= 1 && r.n <= 10));
   check("chest: boosts are 5 or 10 minutes at x1.5 or x2", rolls.filter((r) => r.type === "boost").every((r) => [5, 10].includes(r.minutes) && [1.5, 2].includes(r.mult)));
   check("chest: a lesson earns a surprise chest about 1 time in 4", Chest.LESSON_CHANCE === 0.25);
-  check("chest: both kinds of prize turn up", rolls.some((r) => r.type === "points") && rolls.some((r) => r.type === "boost"));
+  check("chest: all three kinds of prize turn up", ["points", "boost", "ruby"].every((t) => rolls.some((r) => r.type === t)));
   const saveBoost = localStorage.getItem("gca-boost");
   localStorage.removeItem("gca-boost");
   check("chest: no boost means points are unchanged", Chest.boosted(3) === 3);
@@ -1315,6 +1320,86 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   Chest.startBoost(5, 1.5, 1000 + 60000);
   check("chest: a second boost adds time and keeps the stronger multiplier", Chest.boost(1000 + 60000).mult === 2 && Chest.boost(1000 + 60000).until === 1000 + 10 * 60000);
   if (saveBoost === null) localStorage.removeItem("gca-boost"); else localStorage.setItem("gca-boost", saveBoost);
+}
+
+// ---- Rubies and avatars (rubies.js, avatar.js) ----
+{
+  const keep = Store.load(), keepLook = localStorage.getItem(Avatar.KEY);
+  const week = Points.weekKey();
+  const set = (state) => Store.save(state, true);
+
+  // The weekly ruby.
+  set({ pts: { life: 99, week, wk: 99, earned: [] } });
+  check("rubies: none before the weekly target", !Rubies.check(100) && Rubies.balance() === 0);
+  Points.add(1);
+  check("rubies: reaching the target pays one, once", Rubies.balance() === 1 && !Rubies.check(100) && Rubies.balance() === 1);
+  check("rubies: nothing is paid while the target is still unknown", !Rubies.check(null));
+  Rubies.fresh = Rubies.shown = false;
+
+  // Buying.
+  set({ rubies: { weeks: ["2026-12-07", "2026-12-14"], chests: ["a", "b"], owned: {} } });
+  check("rubies: too dear a thing is refused, and costs nothing", !Rubies.buy(["hat:crown"]) && Rubies.balance() === 4 && !Rubies.owns("hat:crown"));
+  check("rubies: buying takes the price once", Rubies.buy(["face:grin"]) && Rubies.balance() === 1 && !Rubies.buy(["face:grin"]) && Rubies.balance() === 1);
+  check("rubies: damaged or made-up records are ignored", (() => {
+    const c = Rubies.clean({ weeks: ["2026-12-07", "2026-12-07", 5, "<b>"], chests: "x", owned: { "hat:crown": -5, "hat:gun": 1, __proto__: 1 }, dry: "9" });
+    return c.weeks.length === 1 && !c.chests.length && Object.keys(c.owned).join() === "hat:crown" && c.owned["hat:crown"] === 12 && c.dry === 0;
+  })());
+
+  // Two devices.
+  const m = Account.merge(
+    { rubies: { weeks: ["2026-12-07"], chests: ["a"], owned: { "face:grin": 3 }, dry: 9 } },
+    { rubies: { weeks: ["2026-12-07", "2026-12-14"], chests: ["a", "b"], owned: { "face:calm": 3 }, dry: 1 } }).rubies;
+  check("rubies: joining two devices keeps everything and pays each week once", m.weeks.length === 2 && m.chests.length === 2 && "face:grin" in m.owned && "face:calm" in m.owned);
+  check("rubies: spending the same rubies twice shows 0, never less", Rubies.balance(m) === 0);
+  check("rubies: the run of empty chests comes from the newer side", m.dry === 1);
+  check("rubies: a progress code carries them", Rubies.balance(Backup.unpack(JSON.parse(JSON.stringify(Backup.pack({ rubies: { weeks: ["2026-12-07"], chests: ["a"], owned: {} } })))).rubies) === 2);
+
+  // Chests.
+  set({ rubies: { dry: 13 } });
+  check("rubies: 14 empty chests in a row are possible", !Rubies.chestHasRuby(() => 0.99));
+  Rubies.chestOpened(false);
+  check("rubies: the 15th chest in a row always has one", Rubies.chestHasRuby(() => 0.99) && Chest.roll(() => 0.99).type === "ruby");
+  Rubies.chestOpened(true);
+  check("rubies: a chest ruby is added and the count starts again", Rubies.balance() === 1 && Rubies.read().dry === 0);
+
+  // Prices and choices.
+  const keys = Object.values(Avatar.TABS).flatMap(([part, list]) => list.map(([v]) => `${part}:${v}`))
+    .concat(AvatarArt.HAIR.map((_, i) => `hairColour:${i}`), AvatarArt.CLOTH.map((_, i) => `cloth:${i}`));
+  check("avatar: every price is for something that exists", Object.keys(Rubies.COST).every((k) => keys.includes(k)));
+  check("avatar: every object costs something", Object.keys(Avatar.INFO).every((k) => Rubies.price("object:" + k) > 0));
+  check("avatar: hair for everyone, natural colours and skin tones are free",
+    ["none", "short", "afro", "long", "curls", "canerows", "locs", "hijab", "turban"].every((h) => !Rubies.price("hair:" + h))
+    && [0, 1, 2, 3, 4].every((i) => !Rubies.price("hairColour:" + i)) && AvatarArt.SKIN.every((_, i) => !Rubies.price("skin:" + i)));
+  check("avatar: the plain starting look is free", !Avatar.toBuy(Avatar.START, Rubies.clean()).length);
+  check("avatar: an unknown choice falls back to the plain one",
+    JSON.stringify(Avatar.clean({ hair: "<img>", skin: 99, hat: "gun", outfit: 3, glasses: "yes" })) === JSON.stringify(Avatar.START));
+  const covered = { ...Avatar.START, hair: "hijab", hairColour: 6, wrap: 2, colour: 2 };
+  check("avatar: a hidden hair colour is not charged for, and one colour is paid for once", Avatar.toBuy(covered, Rubies.clean()).join() === "cloth:2");
+
+  // Trying on and wearing.
+  set({ rubies: { weeks: [], chests: [], owned: {} } });
+  localStorage.removeItem(Avatar.KEY);
+  Avatar.trying = Avatar.look();
+  Avatar.set("hat", "crown");
+  Avatar.set("skin", "1");
+  check("avatar: free changes are kept, things only tried on are not", Avatar.trying.hat === "crown" && Avatar.look().hat === "" && Avatar.look().skin === 1);
+  check("avatar: with no board showing avatars, the look stays off the saved progress", !Avatar.shared() && !("avatar" in Store.load()));
+  localStorage.setItem(Avatar.KEY, JSON.stringify({ who: "someone-else", at: 1, look: { skin: 0 } }));
+  check("avatar: a shared computer never shows the last person's avatar", Avatar.look().skin === Avatar.START.skin);
+  Avatar.clear();
+  check("avatar: joining two devices keeps the newer look", Account.merge({ avatar: { at: 5, look: { skin: 1 } } }, { avatar: { at: 2, look: { skin: 2 } } }).avatar.at === 5);
+  check("avatar: 200 random looks are all real choices that fit", Array.from({ length: 200 }, () => Avatar.shuffle()).every((l) => AvatarArt.fits(l) && JSON.stringify(Avatar.clean(l)) === JSON.stringify({ ...Avatar.START, ...l })));
+
+  // Boards.
+  const row = (r) => Classes.rowHtml({ first_name: "Ann", points: 1, is_me: false, ...r }, 0);
+  check("avatar: a board without avatars looks as it did", !row({}).includes("lb-av") && row({}).includes("Ann"));
+  check("avatar: a classmate with no avatar has an initial and nothing to tap", row({ avatar: null }).includes("lb-av-none") && !row({ avatar: null }).includes("<button"));
+  const nasty = row({ avatar: { look: { hair: "\"><script>", hat: "crown" } } });
+  check("avatar: a board avatar can be tapped, and only known choices are drawn", nasty.includes("data-avatar-see") && !nasty.includes("<script"));
+
+  Avatar.trying = null;
+  set(keep);
+  if (keepLook === null) localStorage.removeItem(Avatar.KEY); else localStorage.setItem(Avatar.KEY, keepLook);
 }
 
 function showResults() {

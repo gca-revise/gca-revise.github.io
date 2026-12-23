@@ -52,6 +52,8 @@ const Backup = {
     if (l.length) out.l = l;
     // Points: [lifetime, week (Monday), this week].
     if (state.pts) out.p = [state.pts.life || 0, state.pts.week || "", state.pts.wk || 0];
+    // Rubies, and what they bought.
+    if (state.rubies && typeof Rubies !== "undefined") out.g = Rubies.clean(state.rubies);
     return out;
   },
 
@@ -83,6 +85,7 @@ const Backup = {
       if (!Array.isArray(p) || p.length !== 3 || !goodCount(p[0]) || !goodCount(p[2]) || !/^(\d{4}-\d{2}-\d{2})?$/.test(p[1])) return null;
       out.pts = { life: p[0], week: p[1], wk: p[2], earned: [] };
     }
+    if (data.g !== undefined && typeof Rubies !== "undefined") out.rubies = Rubies.clean(data.g);
     return out;
   },
 

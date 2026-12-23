@@ -91,6 +91,8 @@ const Account = {
     if ((a.streak || b.streak) && typeof Streak !== "undefined") out.streak = Streak.merge(a.streak, b.streak);
     // "Due today" review dates from either side are kept.
     if ((a.review || b.review) && typeof Review !== "undefined") out.review = Review.merge(a.review, b.review);
+    if ((a.rubies || b.rubies) && typeof Rubies !== "undefined") out.rubies = Rubies.merge(a.rubies, b.rubies);
+    if ((a.avatar || b.avatar) && typeof Avatar !== "undefined") out.avatar = Avatar.merge(a.avatar, b.avatar);
     // Time per set: keep the larger figure from either side.
     if (a.time || b.time) {
       out.time = {};
@@ -257,6 +259,7 @@ const Account = {
     this.syncedFor = "";
     if (typeof Classes !== "undefined") Classes.clear();
     if (typeof Chest !== "undefined") Chest.clear();
+    if (typeof Avatar !== "undefined") Avatar.clear();
     if (typeof Years !== "undefined") Years.clear();
     Store.reset();
     this.setOwner("");

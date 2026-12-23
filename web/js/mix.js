@@ -359,6 +359,7 @@ const Mix = {
           </div>
           ${tiles ? `<div class="done-grid"><div class="tiles">${tiles}</div></div>` : ""}
           ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what you got wrong (${missed.count})</button>${missed.html}` : ""}
+          ${Rubies.newsBox()}
           ${Chest.cardHtml()}
           <p class="points-line">Points this week: <b>${Points.weekly()}</b> · Lifetime: <b>${Points.lifetime()}</b></p>
           ${showBoard ? `<div data-board-move>${run.boardHtml || ""}</div>` : ""}

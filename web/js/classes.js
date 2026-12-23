@@ -34,7 +34,9 @@ const Classes = {
         if (mine.error) throw mine.error;
         let board = { data: [] }, league = { data: null };
         if (mine.data.some((c) => c.role === "student")) {
-          board = await Account.client.rpc("class_leaderboard");
+          // class_board is class_leaderboard with avatars. Without it (not switched on yet), no avatars are shown.
+          const withAvatars = await Account.client.rpc("class_board");
+          board = !withAvatars.error && Array.isArray(withAvatars.data) ? withAvatars : await Account.client.rpc("class_leaderboard");
           if (board.error) throw board.error;
           league = await Account.client.rpc("league_info");
           if (league.error) league = { data: null };  // leagues are extra: the class board still shows
@@ -46,6 +48,8 @@ const Classes = {
         this.board = board.data;
         this.league = league.data;
         this.boardAt = Date.now();
+        Avatar.share();
+        Rubies.check();
       } catch (e) {
         return false;  // offline, or the database is not ready: show nothing new
       } finally {
@@ -126,6 +130,7 @@ const Classes = {
     if (card) card.outerHTML = this.homeCard();
     const lcard = document.querySelector("[data-league-card]");
     if (lcard && typeof Screens !== "undefined") lcard.outerHTML = Screens.leagueCard();
+    if (location.hash === "#/avatar") Avatar.draw();
     if (location.hash === "#/settings" && typeof route === "function") route();
     if (location.hash === "#/leaderboard") this.fillBoard();
   },
@@ -187,14 +192,14 @@ const Classes = {
       <h2>${esc(b.name)}</h2>
       <p class="points-label">You're <b>${this.ordinal(b.me + 1)}</b> of ${b.rows.length}. ${this.chase(b)}</p>
       <ol class="lb-list">${b.rows.map((r, i) => this.rowHtml(r, i)).join("")}</ol>
-      <p class="lb-note">Only your class can see this board, and only first names are shown.</p>${chain}`;
+      <p class="lb-note">Only your class can see this board. It shows first names and avatars, never full names.</p>${chain}`;
   },
 
   rowHtml(r, i, pointsShown = r.points, extra = "") {
     const medal = i < 3 ? ` lb-medal-${i + 1}` : "";
     return `<li class="lb-row${r.is_me ? " me" : ""}${extra}" data-key="${r.is_me ? "me" : esc(r.first_name) + i}">
       <span class="lb-rank${medal}">${i + 1}</span>
-      <span class="lb-name">${esc(r.first_name || "?")}${r.is_me ? " (you)" : ""}</span>
+      ${Avatar.boardName(r)}
       <span class="lb-pts"${r.is_me ? " data-my-points" : ""}>${pointsShown}</span></li>`;
   },
 
@@ -482,7 +487,7 @@ const Classes = {
       ${this.chainHtml(l.league)}
       <p class="points-label"><b>${this.leaguePlace(l, b)}.</b> ${this.leagueLine(l, b)}</p>
       <ol class="lb-list">${items.join("")}</ol>
-      <p class="lb-note">${rules} Groups can mix students from different classes and nearby links. Only first names are shown, and only for students with points.</p>`;
+      <p class="lb-note">${rules} Groups can mix students from different classes and nearby links. Only first names and avatars are shown, and only for students with points.</p>`;
   },
 
   // Monday: how last week went, shown once per week on this device.

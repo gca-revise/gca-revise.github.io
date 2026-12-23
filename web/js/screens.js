@@ -157,6 +157,7 @@ const Screens = {
             ${tile(s.points, "Points")}${tile(s.bestStreak, "Best streak")}${tile(s.right, "Right", "#17724B")}${tile(s.wrong, "To look at again", "#B42A47", true)}
           </div></div>
           ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what to look at again (${missed.count})</button>${missed.html}` : ""}
+          ${Rubies.newsBox()}
           <p class="points-line">Points this week: <b>${Points.weekly()}</b> · Lifetime: <b>${Points.lifetime()}</b></p>
           <div class="done-btns">
             <a class="done-main-btn" href="#/">Back to home</a>
@@ -321,6 +322,7 @@ const Screens = {
           <img class="me-crest-img" src="img/crest.png" alt="School crest">
           <div><div class="me-crest-name">GCA Revise</div><div class="me-crest-sub">Lifetime points: <b>${Points.lifetime()}</b></div></div>
         </section>` : ""}
+        ${typeof Avatar !== "undefined" ? Avatar.meCard() : ""}
         ${account}
         ${teacher}
         <section class="card backup-card">

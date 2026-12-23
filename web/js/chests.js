@@ -1,7 +1,7 @@
 // Chests and buzzes (on for everyone; ?mix=off is the escape, see plan-mixed-lessons.md).
 //  - A chest is won for finishing a lesson for the first time (and one more for finishing a set).
-//    Tap it to open: 1 to 10 bonus points, or a points boost (x1.5 or x2) for 5 or 10 minutes.
-//    Nothing is bought; chests are only earned. Later, avatars could be another prize.
+//    Tap it to open: 1 to 10 bonus points, a points boost (x1.5 or x2) for 5 or 10 minutes, or now and then
+//    a ruby (rubies.js), which buys things for the avatar. Chests themselves are only earned, never bought.
 //  - Haptic feedback: a short buzz on phones that support it (answers, chests).
 // Chests and the boost are kept on this device only (localStorage), not in the saved progress.
 
@@ -46,8 +46,9 @@ const Chest = {
   BOOST_KEY: "gca-boost",
 
   // What is in a chest. random() gives a number from 0 up to (not including) 1.
-  // About 7 in 10 are points (1 to 10); the rest are a boost.
+  // About 1 in 10 is a ruby. Of the rest, about 7 in 10 are points (1 to 10) and the others are a boost.
   roll(random = Math.random) {
+    if (Rubies.chestHasRuby(random)) return { type: "ruby" };
     if (random() < 0.7) return { type: "points", n: 1 + Math.floor(random() * 10) };
     return { type: "boost", minutes: random() < 0.5 ? 5 : 10, mult: random() < 0.5 ? 1.5 : 2 };
   },
@@ -93,15 +94,10 @@ const Chest = {
     if (this.count() < 1) return null;
     this.setCount(this.count() - 1);
     const prize = this.roll(random);
+    Rubies.chestOpened(prize.type === "ruby");
     if (prize.type === "points") Points.add(prize.n, []);
-    else this.startBoost(prize.minutes, prize.mult);
+    else if (prize.type === "boost") this.startBoost(prize.minutes, prize.mult);
     return prize;
-  },
-
-  prizeText(prize) {
-    return prize.type === "points"
-      ? `<span class="celebrate-num">+${prize.n}</span> bonus ${prize.n === 1 ? "point" : "points"}!`
-      : `<span class="celebrate-num">×${prize.mult}</span> points for ${prize.minutes} minutes!`;
   },
 
   // The little pill shown while a boost runs: "x2 boost, 4 min left".
@@ -215,13 +211,13 @@ Chest.stage = {
       this.art.burst();
       Sound.chestOpen();
       Haptic.chest();
-      const big = prize.type === "points" ? `+${prize.n}` : `×${prize.mult}`;
-      const label = prize.type === "points"
+      const big = prize.type === "ruby" ? AvatarArt.ruby() : prize.type === "points" ? `+${prize.n}` : `×${prize.mult}`;
+      const label = prize.type === "ruby" ? "You found a ruby! Spend it on your avatar." : prize.type === "points"
         ? (prize.n === 1 ? "bonus point" : "bonus points")
         : `points for ${prize.minutes} minutes`;
       const prizeBox = el.querySelector("[data-cs-prize]");
       prizeBox.innerHTML = `<div class="cs-big">${prize.type === "boost" ? "⚡ " : ""}${big}</div><div class="cs-label">${label}</div>`;
-      el.querySelector("[data-cs-title]").textContent = prize.type === "points" && prize.n >= 8 ? "Jackpot!" : "Nice one!";
+      el.querySelector("[data-cs-title]").textContent = prize.type === "ruby" ? "A rare find!" : prize.type === "points" && prize.n >= 8 ? "Jackpot!" : "Nice one!";
       const more = Chest.count();
       const collect = el.querySelector("[data-cs-collect]");
       collect.textContent = more ? `Open next chest (${more} left)` : "Collect";
@@ -246,6 +242,8 @@ Chest.stage = {
     // Bring the end-of-lesson screen up to date: points line, and the chest card.
     const line = document.querySelector(".points-line");
     if (line) line.innerHTML = `Points this week: <b>${Points.weekly()}</b> · Lifetime: <b>${Points.lifetime()}</b>`;
+    const news = document.querySelector("[data-ruby-news]");
+    if (news) news.innerHTML = Rubies.newsHtml();   // bonus points can reach the weekly target
     const card = document.querySelector("[data-chest-card]");
     if (card) {
       if (Chest.count()) card.outerHTML = Chest.cardHtml();

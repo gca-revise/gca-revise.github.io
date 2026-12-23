@@ -4,7 +4,7 @@
 // Change VERSION when the wording changes: everyone is then asked to agree again.
 // Without signing in nothing leaves the device, so no agreement is needed.
 const Privacy = {
-  VERSION: "2026-12-04",
+  VERSION: "2026-12-23",
 
   // Does this signed-in person still need to agree to the current wording?
   needsAgreement(user) {
@@ -63,10 +63,10 @@ const Privacy = {
         <section class="card backup-card">
           <h2>Your information</h2>
           <ul class="privacy-list">
-            <li>We keep only what the site needs: your <strong>school email</strong>, <strong>first name</strong>, <strong>class</strong> and your <strong>revision progress</strong> (what you have learned and your points).</li>
+            <li>We keep only what the site needs: your <strong>school email</strong>, <strong>first name</strong>, <strong>class</strong> and your <strong>revision progress</strong> (what you have learned, your points and rubies, and the avatar you make).</li>
             <li>It is kept safe by <strong>Supabase</strong>, on servers in <strong>London, UK</strong>. Your password is scrambled so nobody can read it.</li>
             <li>Your information is <strong>never sold</strong>, never used for adverts, and <strong>never used for anything else</strong>.</li>
-            <li>Your class (and your league group, if leagues are on) can see your first name and points this week. Your teacher can see your progress.</li>
+            <li>Your class (and your league group, if leagues are on) can see your first name, points this week and avatar. Your teacher can see your progress.</li>
           </ul>
           <div class="pills"><a class="pill" href="#/privacy">Read the full privacy statement</a></div>
         </section>
@@ -94,6 +94,7 @@ const Privacy = {
         <li>your first name (not your surname) and your class, for example 11 En 2</li>
         <li>your password, but only as a scrambled code that nobody can turn back into the password, not even your teacher</li>
         <li>your progress: what you have learned, what you got right and wrong, your points, streak and league, which steps you have finished, how long you have spent revising, and when you last used the site</li>
+        <li>your rubies, what you have bought with them, and the cartoon avatar you make in the dressing room (its skin tone, hair, clothes and so on). It does not have to look like you, and you do not have to make one</li>
         <li>whether you have agreed to this statement, and when</li>
         <li>a short security record of sign-ins (the time and the internet address used)</li>
       </ul>
@@ -108,9 +109,9 @@ const Privacy = {
     ["Who can see it", `
       <ul class="privacy-list">
         <li><strong>You</strong> can see your own progress.</li>
-        <li><strong>Your class</strong> can see your first name and your points this week on the class leaderboard.</li>
-        <li><strong>Your league group</strong> (if leagues are switched on for your class) can see your first name and points this week. They may be in other classes at the school.</li>
-        <li><strong>Your teacher</strong> can see your first name, school email and progress, for their own classes only.</li>
+        <li><strong>Your class</strong> can see your first name, your points this week and your avatar on the class leaderboard.</li>
+        <li><strong>Your league group</strong> (if leagues are switched on for your class) can see your first name, points this week and avatar. They may be in other classes at the school.</li>
+        <li><strong>Your teacher</strong> can see your first name, school email, progress and avatar, for their own classes only.</li>
         <li><strong>Supabase</strong>, the company that stores the information, may only use it to run the site for the school.</li>
         <li>Nobody else.</li>
       </ul>`],
@@ -139,7 +140,7 @@ const Privacy = {
     }).join("");
     const contents = this.sections.map(([title], i) =>
       `<li><button type="button" class="link-btn" data-privacy-jump="${i + 1}">${title}</button></li>`).join("");
-    return this.head("Privacy statement", `How GCA Revise looks after your information. Last updated 4 December 2026.`, back) + `
+    return this.head("Privacy statement", `How GCA Revise looks after your information. Last updated 23 December 2026.`, back) + `
       <main class="wrap">
         <section class="card backup-card">
           <h2>Contents</h2>

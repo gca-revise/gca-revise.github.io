@@ -250,6 +250,7 @@ function route() {
     window.scrollTo(0, 0);
     return;
   }
+  if (typeof Rubies !== "undefined") Rubies.check();   // e.g. the target was reached on another device
   // A text this year group doesn't study (locked), or hasn't studied yet (a message first): see years.js.
   const gate = typeof Years !== "undefined" ? Years.gate(parts) : "";
   if (gate) {
@@ -315,6 +316,8 @@ function route() {
     html = Classes.teacherScreen(0);
   } else if (parts[0] === "settings" && parts.length === 1) {
     html = Screens.settings();
+  } else if (parts[0] === "avatar" && parts.length === 1) {
+    html = Avatar.screen();
   } else if (parts[0] === "privacy" && parts.length === 1) {
     html = Privacy.screen();
   } else if (parts[0] === "account" && parts.length === 1) {
@@ -335,7 +338,7 @@ function route() {
   }
   if (typeof Look !== "undefined" && Look.isHome) {
     const tab = parts[0] === "leaderboard" ? "league"
-      : ["settings", "account", "backup", "privacy", "teacher"].includes(parts[0]) ? "me"
+      : ["settings", "avatar", "account", "backup", "privacy", "teacher"].includes(parts[0]) ? "me"
       : "learn";
     html += Screens.tabBar(tab);
   }
@@ -393,8 +396,9 @@ app.addEventListener("click", (event) => {
   }
   if (event.target.closest("[data-reset]")) {
     const where = typeof Account !== "undefined" && Account.user ? "on this device and in your account" : "on this device";
-    if (window.confirm(`Reset your progress?\n\nThis clears everything you have learned ${where}. It cannot be undone.`)) {
+    if (window.confirm(`Reset your progress?\n\nThis clears everything you have learned, your points, your rubies and what you bought with them ${where}. It cannot be undone.`)) {
       Store.reset();
+      Avatar.clear();
       route();
     }
     return;

@@ -84,6 +84,7 @@ const Points = {
     };
     Store.save(state);
     if (n > 0 && typeof Streak !== "undefined") Streak.mark();
+    if (typeof Rubies !== "undefined") Rubies.check();   // the weekly target may just have been reached
     return n;
   },
 

@@ -314,6 +314,7 @@ Object.assign(Screens, {
             <div class="tricky"><div class="side-label">Your trickiest words</div>${trickyRows}</div>
           </div>
           ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what you got wrong (${missed.count})</button>${missed.html}` : ""}` : ""}
+          ${Rubies.newsBox()}
           ${s.mode === "learn" ? `<p class="points-line">Points this week: <b>${Points.weekly()}</b> · Lifetime: <b>${Points.lifetime()}</b></p>` : ""}
           <div class="done-btns">
             <button type="button" class="done-main-btn" data-action="again">${run.textId === "techniques" ? "Practise techniques again" : `Practise ${esc(t.name)} ${run.subject === "quote" ? "quotes" : "vocab"} again`}</button>
