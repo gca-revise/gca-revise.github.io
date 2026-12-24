@@ -73,6 +73,7 @@ const Avatar = {
     const [part, value] = key.split(":");
     if (part === "cloth") return "fabric colour";
     if (part === "hairColour") return "hair colour";
+    if (part === "hair") return "this hairstyle";   // styles are never named on screen (the teacher's decision, 24 Dec)
     const tab = Object.values(this.TABS).find(([p]) => p === part);
     return ((tab && tab[1].find(([v]) => v === value)) || ["", ""])[1];
   },
@@ -274,14 +275,13 @@ const Avatar = {
   tag(key) {
     if (!Rubies.price(key)) return `<span class="av-own">Free</span>`;
     if (Rubies.owns(key)) return `<span class="av-own">Yours</span>`;
-    if (!Rubies.costOf(key)) return `<span class="av-own">Free pick</span>`;
     return `<span class="av-price">${AvatarArt.ruby()}${Rubies.price(key)}</span>`;
   },
 
   dots(part, label) {
     const list = AvatarArt[this.COLOURS[part]];
     return `<h3 class="av-sub">${label}</h3><div class="av-dots">${list.map((c, i) => `
-      <div class="av-dotw"><button type="button" class="av-dot" id="av-${part}-${i}" data-av-set="${part}" data-v="${i}" aria-pressed="${this.trying[part] === i}" aria-label="${label} ${i + 1}" style="background:${c[0]}"></button>${this.tag(this.key(part, i))}</div>`).join("")}</div>`;
+      <div class="av-dotw"><button type="button" class="av-dot" id="av-${part}-${i}" data-av-set="${part}" data-v="${i}" aria-pressed="${this.trying[part] === i}" aria-label="${label} ${i + 1}" style="background:${c[0]}"></button>${["skin", "hairColour"].includes(part) && !Rubies.price(this.key(part, i)) ? "" : this.tag(this.key(part, i))}</div>`).join("")}</div>`;
   },
 
   tile(part, value, name) {
@@ -290,7 +290,9 @@ const Avatar = {
     const pic = part === "object" && thing && thing.svg
       ? `<span class="av-obj"><svg viewBox="0 0 60 60" aria-hidden="true">${thing.svg}</svg></span>`
       : AvatarArt.svg({ ...look, hat: bare ? "" : look.hat, object: "", [part]: value }, bare);
-    return `<button type="button" class="av-item" id="av-item-${value || "none"}" data-av-set="${part}" data-v="${value}" aria-pressed="${look[part] === value}">${pic}<span>${name}</span>${this.tag(this.key(part, value))}</button>`;
+    // Hairstyles show no words, only a price when there is one: the picture says it. Screen readers still hear the name.
+    const words = part !== "hair" ? `<span>${name}</span>${this.tag(this.key(part, value))}` : Rubies.pickOpen() ? "" : this.tag(this.key(part, value));
+    return `<button type="button"${part === "hair" ? ` aria-label="${name}"` : ""} class="av-item${words ? "" : " av-plain"}" id="av-item-${value || "none"}" data-av-set="${part}" data-v="${value}" aria-pressed="${look[part] === value}">${pic}${words}</button>`;
   },
 
   panelHtml() {
@@ -310,7 +312,7 @@ const Avatar = {
       more = this.dots("skin", "Skin tone") + `<h3 class="av-sub">Glasses (free)</h3><div class="av-tabs">${glasses(false, "Off")}${glasses(true, "On")}</div>`;
     }
     const pick = part === "hair" && Rubies.pickOpen()
-      ? `<div class="av-says"><b>Pick any one hairstyle for free</b>After that, each other style costs ${Rubies.count(Rubies.price("hair:short"))}. The hijab and turban are always free.</div>` : "";
+      ? `<div class="av-says"><b>Pick any one hairstyle for free</b>After that, each other style costs ${Rubies.count(Rubies.price("hair:short"))}.</div>` : "";
     return pick + grid(list) + more;
   },
 
@@ -323,9 +325,9 @@ const Avatar = {
     document.querySelector("[data-av-purse]").innerHTML = Rubies.purse();
     document.querySelector("[data-av-how]").textContent = this.howLine();
     $("av-big").innerHTML = AvatarArt.svg(look, false, "Your avatar");
-    $("av-note").textContent = !fits ? "This hat doesn’t go over a turban. The crown and wreath do."
+    $("av-note").textContent = !fits ? "This hat doesn’t fit over this style. The crown and wreath do."
       : !keys.length ? "Everything you’re wearing is yours."
-      : !cost ? `Your free hairstyle: ${keys.map((k) => this.nameOf(k)).join(", ")}?`
+      : !cost ? "Pick this as your free hairstyle?"
       : `Trying on: ${keys.map((k) => this.nameOf(k)).join(", ")}.${cost > have ? ` You need ${cost - have} more.` : ""}`;
     $("av-buy").innerHTML = !keys.length ? "All yours" : cost ? `Buy for ${cost} ${AvatarArt.ruby()}` : "Pick for free";
     $("av-buy").disabled = !keys.length || cost > have || !fits;
@@ -363,7 +365,7 @@ const Avatar = {
     const pick = Rubies.pickOpen() && keys.find((k) => k.startsWith("hair:"));
     const names = keys.map((k) => this.nameOf(k)).join(", ");
     const box = this.dialog(`<div class="av-big">${AvatarArt.svg(this.trying, false, "Your avatar")}</div>
-      <h2 id="av-dialog-title">${cost ? `Spend ${Rubies.count(cost)}?` : "Pick this one?"}</h2><p>${cost ? `${names.charAt(0).toUpperCase() + names.slice(1)}. You’ll have ${left} left. ` : ""}${pick ? `${this.nameOf(pick)} will be your one free hairstyle. Other styles cost ${Rubies.count(Rubies.price(pick))} each.` : ""}</p>
+      <h2 id="av-dialog-title">${cost ? `Spend ${Rubies.count(cost)}?` : "Pick this one?"}</h2><p>${cost ? `${names.charAt(0).toUpperCase() + names.slice(1)}. You’ll have ${left} left. ` : ""}${pick ? `This will be your one free hairstyle. Other styles cost ${Rubies.count(Rubies.price(pick))} each.` : ""}</p>
       <div class="av-acts"><button type="button" class="av-btn" data-av-close>Not yet</button><button type="button" class="av-btn av-go" data-av-yes>${cost ? "Buy" : "Pick"}</button></div>`);
     box.querySelector("[data-av-yes]").addEventListener("click", () => {
       if (Rubies.buy(keys)) {

@@ -2555,3 +2555,4 @@ a.ruby-news:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
 }
 .set-contents details[open] > summary::after, details.set-contents[open] > summary::after, .set-word-item[open] > summary::after,
 .set-word-item details[open] > summary::after { transform: rotate(-135deg); }
+.av-item.av-plain { padding-bottom: 0; }

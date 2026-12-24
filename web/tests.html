@@ -1383,7 +1383,12 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   Avatar.set("hair", "hijab");
   check("avatar: the hijab and turban are always free, and leave the free pick open", Avatar.look().hair === "hijab" && Rubies.pickOpen()
     && ["hijab", "turban"].every((h) => !Avatar.toBuy({ ...Avatar.START, hair: h }, none).length));
+  const tile = (v, n) => Avatar.tile("hair", v, n).replace(/aria-label="[^"]*"/, "");
+  check("avatar: hairstyles show no words, but keep their name for screen readers", !/Afro|Free/.test(tile("afro", "Afro")) && Avatar.tile("hair", "afro", "Afro").includes('aria-label="Afro"'));
+  check("avatar: skin tones and free hair colours show no words", !Avatar.dots("skin", "Skin tone").includes("Free") && !Avatar.dots("hairColour", "Hair colour").includes("Free") && Avatar.dots("hairColour", "Hair colour").includes("av-price"));
+  check("avatar: no message names a hairstyle", hairs.every((k) => Avatar.nameOf(k) === "this hairstyle"));
   Rubies.buy(["hair:afro"]);
+  check("avatar: after the free pick, the other hairstyles show their price", Avatar.tile("hair", "bun", "Bun").includes("av-price"));
   check("avatar: a hijab can still be worn for free after the pick", Avatar.onlyOwned({ ...Avatar.START, hair: "hijab" }).hair === "hijab");
   Avatar.clear();
   check("avatar: natural hair colours and skin tones are free",
