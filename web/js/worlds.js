@@ -55,6 +55,10 @@ const Worlds = {
   isWide() {
     return typeof Look !== "undefined" && Look.isHome && (window.innerWidth || 0) >= 1024;
   },
+  // A set not reached yet shows its number. (It was a padlock, but every set can be opened at any time.)
+  setNumber(n) {
+    return `<span class="ws-num">${n}</span>`;
+  },
   // "(Acts 1–2)" stays together on one line.
   keepActs(name) {
     return name.replace(/\(Acts? [^)]*\)/, (x) => x.replace(/ /g, "\u00A0").replace(/–/g, "\u2060–\u2060"));
@@ -133,7 +137,7 @@ const Worlds = {
           <div class="ww-disc" style="margin-top:-4px">${disc}</div>
           <a class="ww-name" href="${href}" tabindex="-1" aria-hidden="true" style="margin-top:10px">${nameLabel("now_label", s.name, s.blurb)}</a></div>`;
       }
-      const disc = T(isDone ? "done" : "lock");
+      const disc = isDone ? T("done") : T("lock").replace(/<svg[\s\S]*<\/svg>/, () => this.setNumber(i + 1));
       return `<div class="ww-stone ${isDone ? "is-done" : "is-future"}" style="left:${left}px;top:${y - 32}px${isDone ? "" : ";opacity:.7"}">
         <a class="ww-disc" href="${href}" aria-label="${label}">${disc}</a>
         <a class="ww-name" href="${href}" tabindex="-1" aria-hidden="true" style="margin-top:7px">${nameLabel("done_label", s.name)}</a></div>`;
@@ -198,7 +202,7 @@ const Worlds = {
       const off = offsets[n % offsets.length];
       n++;
       const cls = isDone ? "is-done" : isCurrent ? "is-current" : "is-future";
-      const icon = isDone ? icons.done : isCurrent ? icons.play : icons.lock;
+      const icon = isDone ? icons.done : isCurrent ? icons.play : this.setNumber(i + 1);
       const state = isDone ? "complete" : isCurrent ? "next" : "upcoming";
       return `
         <div class="ws-step${i === 2 ? " is-slot" : ""}" style="margin-left:${off}px">
