@@ -255,7 +255,8 @@ const Engine = {
     const sameType = word.type ? candidates.filter((o) => o.type === word.type) : [];
     const otherType = word.type ? candidates.filter((o) => o.type !== word.type) : candidates;
     // Then the same ending (-ing, -ed, plural -s), so the grammar of the gap does not give the answer away.
-    const ending = (w) => (/(ing|ed)$|[^s]s$/i.exec(w.word) || [""])[0].replace(/^[^s]s$/i, "s").toLowerCase();
+    // (Awoke and done are past forms like the -ed ones.)
+    const ending = (w) => /^(awoke|done)$/i.test(w.word) ? "ed" : (/(ing|ed)$|[^s]s$/i.exec(w.word) || [""])[0].replace(/^[^s]s$/i, "s").toLowerCase();
     const alike = sameType.filter((o) => ending(o) === ending(word));
     // Verbs show their ending most, and a text has few of them: borrow matching ones from the other texts.
     if (word.type === "verb" && alike.length < count - 1) {
@@ -631,8 +632,14 @@ const QuoteTools = {
     return capital && found.start !== first.start ? found.text : found.text.toLowerCase();
   },
 
+  // Does the label under a question ("Ozymandias, Percy Bysshe Shelley") give away the missing word?
+  labelGivesAway(q, label) {
+    return !!(q.gap_word && QuoteTools.findGap(label, q.gap_word));
+  },
+
   slug(text) {
-    return String(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    // Accents are dropped first, so "The Emigrée" keeps the id it had as "The Emigree" (and its saved progress).
+    return String(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   },
 
   // Items for a quotes game on one text. game: "gap" or "who".
@@ -678,6 +685,71 @@ const QuoteTools = {
   ODD_OPTIONS: ["boneless", "disinfectant", "fairy", "animal", "chuck", "trenched", "feverous", "massiveness", "millions",
     "juggernaut", "troglodytic", "reinvasion", "pedant", "archangel", "adam", "ogre", "hare", "dynamite", "spools", "blackthorns"],
 
+  // A name or any word with a capital letter stands out among ordinary words, so it is never a wrong option.
+  oddOption(label) {
+    return QuoteTools.ODD_OPTIONS.includes(label.toLowerCase()) || /^\p{Lu}/u.test(label);
+  },
+
+  // Hand-picked wrong options, for gaps where the other gap words of the text would not fit the sentence
+  // (names, words with a capital letter, plurals and verbs). Four each, so the three shown vary.
+  // The capital letter matters: "Hell" (Power and Conflict) is not "hell" (Frankenstein).
+  BETTER_OPTIONS: {
+    // Power and Conflict
+    Ozymandias: ["Alexander", "Prometheus", "Augustus", "Solomon"],
+    Duchess: ["Countess", "Princess", "Empress", "Mistress"],
+    Neptune: ["Apollo", "Jupiter", "Hercules", "Mercury"],
+    Hell: ["Death", "War", "Fear", "Fate"],
+    Beirut: ["Baghdad", "Sarajevo", "Kabul", "Hanoi"],
+    despair: ["rejoice", "kneel", "tremble", "obey"],
+    glittering: ["spinning", "drifting", "spreading", "floating"],
+    blundered: ["surrendered", "wandered", "deserted", "panicked"],
+    bombarded: ["surrounded", "comforted", "deafened", "abandoned"],
+    awoke: ["stopped", "jumped", "turned", "shouted"],
+    bursts: ["falls", "screams", "appears", "moves"],
+    bandage: ["cover", "stitch", "button", "lock"],
+    carving: ["working", "spelling", "shouting", "digging"],
+    sneer: ["voice", "smile", "glance", "tone"],
+    manacles: ["memories", "prisons", "weapons", "shadows"],
+    commands: ["warnings", "presents", "lectures", "excuses"],
+    guts: ["bones", "lungs", "wounds", "nerves"],
+    spasms: ["petals", "ribbons", "sheets", "flashes"],
+    tyrants: ["soldiers", "rumours", "secrets", "sorrows"],
+    incantations: ["memories", "emotions", "instructions", "ambitions"],
+    better: ["easier", "braver", "quicker", "kinder"],
+    hare: ["leaf", "ball", "bird", "flag"],
+    living: ["money", "medals", "freedom", "revenge"],
+    // Frankenstein
+    caresses: ["glances", "whispers", "letters", "lullabies"],
+    bounds: ["friends", "secrets", "enemies", "tools"],
+    species: ["family", "kingdom", "nation", "village"],
+    crimes: ["sorrows", "dreams", "nightmares", "fears"],
+    tortures: ["lies", "prayers", "secrets", "hopes"],
+    devils: ["giants", "angels", "heroes", "children"],
+    Whence: ["When", "Why", "How", "Whither"],
+    bitterly: ["sometimes", "hardly", "quietly", "never"],
+    mine: ["loved", "safe", "free", "happy"],
+    wedding: ["birthday", "winter", "summer", "final"],
+    Adam: ["Noah", "Cain", "Abel", "Moses"],
+    // Jekyll and Hyde
+    Seek: ["Find", "Hunt", "Catch", "Chase"],
+    Strange: ["Curious", "Secret", "Dark", "Tragic"],
+    God: ["Lord", "Heaven", "Death", "Father"],
+    sinners: ["villains", "doctors", "servants", "strangers"],
+    blasphemies: ["discoveries", "drawings", "confessions", "mistakes"],
+    deathly: ["slightly", "strangely", "suddenly", "hardly"],
+    truly: ["simply", "always", "happily", "rarely"],
+    deadliest: ["strangest", "smallest", "oldest", "quietest"],
+    // An Inspector Calls
+    privileges: ["pleasures", "opinions", "holidays", "secrets"],
+    millions: ["hundreds", "dozens", "crowds", "families"],
+    hysterically: ["cheerfully", "politely", "quietly", "angrily"],
+    weightily: ["nervously", "quickly", "softly", "cheerfully"],
+    brighter: ["softer", "warmer", "darker", "louder"],
+    // Macbeth
+    done: ["lost", "gone", "said", "past"],
+    strangles: ["swallows", "buries", "darkens", "covers"],
+  },
+
   optionPool(quotes, textId, game, characters = []) {
     const pool = [];
     const seen = new Set();
@@ -685,9 +757,9 @@ const QuoteTools = {
       if (!seen.has(id)) { seen.add(id); pool.push({ id, word, type }); }
     };
     if (game === "gap") {
-      for (const item of QuoteTools.items(quotes, textId, "gap")) if (!QuoteTools.ODD_OPTIONS.includes(item.word.toLowerCase())) add(item.answerId, item.word, item.type);
+      for (const item of QuoteTools.items(quotes, textId, "gap")) if (!QuoteTools.oddOption(item.word)) add(item.answerId, item.word, item.type);
       // Verbs from the other texts, for when this text has too few with the right ending (see makeChoices).
-      pool.elsewhere = quotes.filter((q) => q.text !== textId && q.gap_type === "verb" && q.gap_word && !QuoteTools.ODD_OPTIONS.includes(q.gap_word.toLowerCase()))
+      pool.elsewhere = quotes.filter((q) => q.text !== textId && q.gap_type === "verb" && q.gap_word && !QuoteTools.oddOption(QuoteTools.gapLabel(q.quote, q.gap_word)))
         .map((q) => ({ id: "gap:" + q.gap_word.toLowerCase(), word: q.gap_word.toLowerCase(), type: "verb" }));
     } else {
       // (The one-off speaker "Title" is never offered as a wrong option.)
@@ -699,7 +771,12 @@ const QuoteTools = {
 
   // A function that makes the four options for an item.
   optionsFor(pool, random = Math.random) {
-    return (item) => Engine.makeChoices({ id: item.answerId, word: item.word, type: item.type }, pool, pool.elsewhere || [], 4, random);
+    return (item) => {
+      const better = String(item.answerId).startsWith("gap:") && Object.hasOwn(QuoteTools.BETTER_OPTIONS, item.word)
+        ? QuoteTools.BETTER_OPTIONS[item.word].map((w) => ({ id: "gap:" + w.toLowerCase(), word: w })) : null;
+      if (better) return Engine.makeChoices({ id: item.answerId, word: item.word }, better, pool, 4, random);
+      return Engine.makeChoices({ id: item.answerId, word: item.word, type: item.type }, pool, pool.elsewhere || [], 4, random);
+    };
   },
 
   // ---- Master it: the core quotes (master = yes) ----
@@ -820,7 +897,8 @@ const QuoteTools = {
 
   // Items for the Choose it step of a set's lesson: one per quote in the set. For poetry (no speakers),
   // a quote can be asked two ways, "fill the gap" or "which poem?", so it keeps both versions and
-  // `variantOptionsFor` picks one each time. Quotes with no gap word are only asked as "which poem?".
+  // `variantOptionsFor` picks one each time. Quotes with no gap word are only asked as "which poem?", and a
+  // quote that names its poem (My name is Ozymandias...) is only asked as "fill the gap" if it has one.
   lessonQuoteItems(quotes, textId, quoteIds) {
     const gaps = QuoteTools.items(quotes, textId, "gap").filter((i) => quoteIds.has(i.id));
     if (textId !== "power-conflict") return gaps;
@@ -830,6 +908,7 @@ const QuoteTools = {
       const gap = gapById[who.id];
       const variants = { who: { word: who.word, answerId: who.answerId, type: "" } };
       if (gap) variants.gap = { word: gap.word, answerId: gap.answerId, type: gap.type };
+      if (gap && Engine.normalise(who.quote.quote).includes(Engine.normalise(who.word))) delete variants.who;
       return { ...who, variants, variant: "who" };
     });
   },

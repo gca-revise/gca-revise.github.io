@@ -3,6 +3,7 @@
   "id": "ambition",
   "word": "Ambition",
   "definition": "A strong desire to do or achieve something.",
+  "type": "noun",
   "texts": [
    "macbeth",
    "frankenstein"
@@ -31,6 +32,7 @@
   "id": "hamartia",
   "word": "Hamartia",
   "definition": "A character flaw that leads to their downfall in a tragedy.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -53,6 +55,7 @@
   "id": "conspire",
   "word": "Conspire",
   "definition": "Make secret plans with someone to commit a harmful act.",
+  "type": "verb",
   "texts": [
    "macbeth"
   ],
@@ -75,6 +78,7 @@
   "id": "devious",
   "word": "Devious",
   "definition": "Someone who uses underhand tactics to harm, trick or lead others astray.",
+  "type": "adjective",
   "texts": [
    "macbeth"
   ],
@@ -97,6 +101,7 @@
   "id": "embodiment-of-masculinity",
   "word": "Embodiment of masculinity",
   "definition": "When someone or something seems to represent what it means to be “manly”.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -119,6 +124,7 @@
   "id": "tragic-hero",
   "word": "Tragic hero",
   "definition": "A character who begins the play in a position of high status in society and is deeply respected by others, but who has a hamartia (fatal flaw) that leads to their downfall.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -138,6 +144,7 @@
   "id": "thane",
   "word": "Thane",
   "definition": "A Scottish lord.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -157,6 +164,7 @@
   "id": "fate",
   "word": "Fate",
   "definition": "An unavoidable future that you cannot control.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -178,6 +186,7 @@
   "id": "free-will",
   "word": "Free will",
   "definition": "The power to choose your own path without influence.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -200,6 +209,7 @@
   "id": "inevitable",
   "word": "Inevitable",
   "definition": "Something that is unavoidable.",
+  "type": "adjective",
   "texts": [
    "macbeth"
   ],
@@ -222,6 +232,7 @@
   "id": "prophecy",
   "word": "Prophecy",
   "definition": "A prediction of what will happen in the future.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -241,6 +252,7 @@
   "id": "catalyst",
   "word": "Catalyst",
   "definition": "Something that prompts and encourages the events to happen.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -263,6 +275,7 @@
   "id": "subvert-gender-expectations",
   "word": "Subvert gender expectations",
   "definition": "Going against the usual ideas about how men or women should behave.",
+  "type": "verb",
   "texts": [
    "macbeth"
   ],
@@ -285,6 +298,7 @@
   "id": "deception",
   "word": "Deception",
   "definition": "Lying or tricking someone.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -307,6 +321,7 @@
   "id": "facade",
   "word": "Façade",
   "definition": "Giving a false outward appearance.",
+  "type": "noun",
   "texts": [
    "macbeth",
    "jekyll-hyde",
@@ -339,6 +354,7 @@
   "id": "the-divine-right-to-rule",
   "word": "The Divine Right to Rule",
   "definition": "The belief that God has chosen and anointed the King to govern the country.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -360,6 +376,7 @@
   "id": "duties-of-hospitality",
   "word": "Duties of hospitality",
   "definition": "The belief that a host should guard and protect their guests from harm.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -381,6 +398,7 @@
   "id": "soliloquy",
   "word": "Soliloquy",
   "definition": "A speech where the character expresses their inner thoughts and feelings to the audience.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -400,6 +418,7 @@
   "id": "kinsman",
   "word": "Kinsman",
   "definition": "A relative.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -419,6 +438,7 @@
   "id": "emasculate",
   "word": "Emasculate",
   "definition": "Make a man feel like they are not “manly” enough.",
+  "type": "verb",
   "texts": [
    "macbeth"
   ],
@@ -441,6 +461,7 @@
   "id": "belittle",
   "word": "Belittle",
   "definition": "Make someone feel small and worthless.",
+  "type": "verb",
   "texts": [
    "macbeth"
   ],
@@ -463,6 +484,7 @@
   "id": "hallucination",
   "word": "Hallucination",
   "definition": "Seeing something that is not real but is created by the mind.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -485,6 +507,7 @@
   "id": "conjuration",
   "word": "Conjuration",
   "definition": "Using magic to make something appear in physical form.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -506,6 +529,7 @@
   "id": "consumed",
   "word": "Consumed",
   "definition": "Feeling overwhelmed by an emotion, like it is swallowing you.",
+  "type": "adjective",
   "texts": [
    "macbeth",
    "power-conflict"
@@ -532,6 +556,7 @@
   "id": "suppress",
   "word": "Suppress",
   "definition": "Trying to stop or hide an emotion by burying it deep down.",
+  "type": "verb",
   "texts": [
    "macbeth"
   ],
@@ -554,6 +579,7 @@
   "id": "the-natural-order",
   "word": "The natural order",
   "definition": "The way things are meant to be in the universe, with everything and everyone in its proper place.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -576,6 +602,7 @@
   "id": "supernatural",
   "word": "Supernatural",
   "definition": "Something that is magical and unnatural.",
+  "type": "adjective",
   "texts": [
    "macbeth"
   ],
@@ -595,6 +622,7 @@
   "id": "paranoid",
   "word": "Paranoid",
   "definition": "Feeling like people are trying to get you, making you scared and suspicious.",
+  "type": "adjective",
   "texts": [
    "macbeth"
   ],
@@ -617,6 +645,7 @@
   "id": "exposition",
   "word": "Exposition",
   "definition": "This establishes the tragic hero and their hamartia.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -641,6 +670,7 @@
   "id": "rising-action",
   "word": "Rising action",
   "definition": "Here the situation worsens because of the early decisions of the tragic hero.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -665,6 +695,7 @@
   "id": "pivotal-moment",
   "word": "Pivotal moment",
   "definition": "This is the turning point where the tragic hero’s plans go wrong.",
+  "type": "noun",
   "texts": [
    "macbeth",
    "frankenstein"
@@ -697,6 +728,7 @@
   "id": "falling-action",
   "word": "Falling action",
   "definition": "This shows the gradual downfall of the tragic hero.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -721,6 +753,7 @@
   "id": "resolution",
   "word": "Resolution",
   "definition": "Here the tragic hero finally suffers their tragic fate, usually death.",
+  "type": "noun",
   "texts": [
    "macbeth",
    "inspector"
@@ -753,6 +786,7 @@
   "id": "embodiment",
   "word": "Embodiment",
   "definition": "Giving something a physical form or body.",
+  "type": "noun",
   "texts": [
    "macbeth",
    "jekyll-hyde",
@@ -787,6 +821,7 @@
   "id": "self-fulfilling-prophecy",
   "word": "Self-fulfilling prophecy",
   "definition": "This is when you know a prediction of the future, and by knowing it, you cause it to happen.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -809,6 +844,7 @@
   "id": "tyrant",
   "word": "Tyrant",
   "definition": "A cruel ruler who has too much power.",
+  "type": "noun",
   "texts": [
    "macbeth",
    "power-conflict"
@@ -836,6 +872,7 @@
   "id": "body-politic",
   "word": "Body politic",
   "definition": "The belief that a country is like a living person, with the King as its head.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -857,6 +894,7 @@
   "id": "psychological-unravelling",
   "word": "Psychological unravelling",
   "definition": "This is when your mind begins to fall apart.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -879,6 +917,7 @@
   "id": "hubris",
   "word": "Hubris",
   "definition": "Feeling overconfident.",
+  "type": "noun",
   "texts": [
    "macbeth",
    "jekyll-hyde",
@@ -900,7 +939,7 @@
    },
    {
     "text": "power-conflict",
-    "sentence": "Ozymandias’s hubris is captured by his boast, “Look on my Works, ye Mighty, and despair!”, which Shelley undercuts by showing only “lone and level sands” where his empire once stood."
+    "sentence": "Ozymandias’ hubris is captured by his boast, “Look on my Works, ye Mighty, and despair!”, which Shelley undercuts by showing only “lone and level sands” where his empire once stood."
    }
   ],
   "examples_approved": false,
@@ -911,6 +950,7 @@
   "id": "desensitised",
   "word": "Desensitised",
   "definition": "No longer feeling shock, after experiencing something shocking or upsetting many times.",
+  "type": "adjective",
   "texts": [
    "macbeth"
   ],
@@ -933,6 +973,7 @@
   "id": "nihilistic",
   "word": "Nihilistic",
   "definition": "Describes a person who believes that life has no meaning or purpose.",
+  "type": "adjective",
   "texts": [
    "macbeth"
   ],
@@ -955,6 +996,7 @@
   "id": "anagnorisis",
   "word": "Anagnorisis",
   "definition": "When a tragic hero realises something shocking, usually when it is too late to change his fate.",
+  "type": "noun",
   "texts": [
    "macbeth",
    "jekyll-hyde",
@@ -987,6 +1029,7 @@
   "id": "nihilism",
   "word": "Nihilism",
   "definition": "The belief that life has no meaning or purpose.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],
@@ -1006,6 +1049,7 @@
   "id": "patriarchal",
   "word": "Patriarchal",
   "definition": "A society ruled and controlled by men.",
+  "type": "adjective",
   "texts": [
    "macbeth",
    "power-conflict"
@@ -1030,6 +1074,7 @@
   "id": "third-person-limited",
   "word": "Third-person limited",
   "definition": "The story is told using “he” or “she”, but only shows what one character sees, thinks and feels.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1051,6 +1096,7 @@
   "id": "narration",
   "word": "Narration",
   "definition": "The voice that tells the story. It refers to who is telling the events, how much they know, and how the story is presented to the reader.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1072,6 +1118,7 @@
   "id": "focalisation",
   "word": "Focalisation",
   "definition": "The technique of telling a story through the eyes of one particular character or viewpoint.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1093,6 +1140,7 @@
   "id": "vicarious-pleasure",
   "word": "Vicarious pleasure",
   "definition": "Getting enjoyment from watching someone else do something.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1115,6 +1163,7 @@
   "id": "duality",
   "word": "Duality",
   "definition": "Having two opposite sides.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1137,6 +1186,7 @@
   "id": "physiognomy",
   "word": "Physiognomy",
   "definition": "The study of a person’s facial appearance to understand their personality.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1156,6 +1206,7 @@
   "id": "transgress",
   "word": "Transgress",
   "definition": "Go beyond the limits of what is morally, socially, or legally acceptable.",
+  "type": "verb",
   "texts": [
    "jekyll-hyde",
    "frankenstein"
@@ -1183,6 +1234,7 @@
   "id": "detective-novel",
   "word": "Detective novel",
   "definition": "A genre in which a logical investigator works out who committed a crime.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1205,6 +1257,7 @@
   "id": "gothic-literature",
   "word": "Gothic literature",
   "definition": "A genre of writing that often explores fears, the way the past haunts the present and may include the supernatural.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde",
    "frankenstein"
@@ -1233,6 +1286,7 @@
   "id": "inherent",
   "word": "Inherent",
   "definition": "An essential characteristic or feature.",
+  "type": "adjective",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1254,6 +1308,7 @@
   "id": "heresy",
   "word": "Heresy",
   "definition": "Going against religious laws and beliefs.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1275,6 +1330,7 @@
   "id": "graphology",
   "word": "Graphology",
   "definition": "Analysing handwriting to determine someone’s personality traits.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1297,6 +1353,7 @@
   "id": "traumatised",
   "word": "Traumatised",
   "definition": "Describes the long-lasting shock caused by a disturbing experience.",
+  "type": "adjective",
   "texts": [
    "jekyll-hyde",
    "frankenstein"
@@ -1325,6 +1382,7 @@
   "id": "seven-deadly-sins",
   "word": "Seven deadly sins",
   "definition": "Wrath, lust, greed, gluttony, pride, envy and sloth.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1344,6 +1402,7 @@
   "id": "virtue",
   "word": "Virtue",
   "definition": "The opposite of a sin.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1363,6 +1422,7 @@
   "id": "the-abject",
   "word": "The abject",
   "definition": "A concept describing what is repulsive, degraded, or expelled to maintain personal identity or social rules. It provokes disgust and fascination.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1384,6 +1444,7 @@
   "id": "satanic",
   "word": "Satanic",
   "definition": "Describes something evil, like the Devil.",
+  "type": "adjective",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1405,6 +1466,7 @@
   "id": "hellish-imagery",
   "word": "Hellish imagery",
   "definition": "When a writer describes something in a way that makes it seem like Hell.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1427,6 +1489,7 @@
   "id": "pious",
   "word": "Pious",
   "definition": "Something religious.",
+  "type": "adjective",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1446,6 +1509,7 @@
   "id": "blasphemy",
   "word": "Blasphemy",
   "definition": "Saying something disrespectful about God.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1465,6 +1529,7 @@
   "id": "epistolary",
   "word": "Epistolary",
   "definition": "A story that is written in the style of diaries, letters or newspaper articles.",
+  "type": "adjective",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1487,6 +1552,7 @@
   "id": "addiction",
   "word": "Addiction",
   "definition": "Being physically and mentally dependent on something.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1509,6 +1575,7 @@
   "id": "atavism",
   "word": "Atavism",
   "definition": "Reverting to a more primitive or animalistic state.",
+  "type": "noun",
   "texts": [
    "jekyll-hyde"
   ],
@@ -1528,6 +1595,7 @@
   "id": "morality",
   "word": "Morality",
   "definition": "Understanding the difference between right and wrong behaviour.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1550,6 +1618,7 @@
   "id": "set",
   "word": "Set",
   "definition": "The stage scenery and props used to create a scene.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1572,6 +1641,7 @@
   "id": "stage-directions",
   "word": "Stage directions",
   "definition": "The descriptions in the script explaining what happens in the performance. This includes the lighting, set changes and costumes.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1594,6 +1664,7 @@
   "id": "rose-tinted-spectacles",
   "word": "Rose-tinted spectacles",
   "definition": "When you see things in a happy and romantic way that is not the truth.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1613,6 +1684,7 @@
   "id": "dramatic-irony",
   "word": "Dramatic irony",
   "definition": "When the audience knows something that the characters do not.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1635,6 +1707,7 @@
   "id": "ignorant",
   "word": "Ignorant",
   "definition": "Lacking knowledge or awareness.",
+  "type": "adjective",
   "texts": [
    "inspector"
   ],
@@ -1657,6 +1730,7 @@
   "id": "inspect",
   "word": "Inspect",
   "definition": "Look at closely to assess the condition and to discover any flaws.",
+  "type": "verb",
   "texts": [
    "inspector"
   ],
@@ -1678,7 +1752,8 @@
  {
   "id": "omnipotent",
   "word": "Omnipotent",
-  "definition": "All powerful.",
+  "definition": "All-powerful.",
+  "type": "adjective",
   "texts": [
    "inspector",
    "power-conflict"
@@ -1704,7 +1779,8 @@
  {
   "id": "omniscient",
   "word": "Omniscient",
-  "definition": "All knowing.",
+  "definition": "All-knowing.",
+  "type": "adjective",
   "texts": [
    "inspector"
   ],
@@ -1726,6 +1802,7 @@
   "id": "capitalism",
   "word": "Capitalism",
   "definition": "An economic system where people own their own property and business.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1748,6 +1825,7 @@
   "id": "socialism",
   "word": "Socialism",
   "definition": "An economic system where the rich help the poor to better the whole of society.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1770,6 +1848,7 @@
   "id": "exploitation",
   "word": "Exploitation",
   "definition": "Using someone for your own benefit, often treating them like an object.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1792,6 +1871,7 @@
   "id": "didactic-message",
   "word": "Didactic message",
   "definition": "A lesson that uses the characters to make a strongly worded criticism of society.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1811,6 +1891,7 @@
   "id": "class-system",
   "word": "Class system",
   "definition": "A structure where society is organised into groups based on wealth and status.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1833,6 +1914,7 @@
   "id": "vulnerable",
   "word": "Vulnerable",
   "definition": "Being fragile and at risk of harm.",
+  "type": "adjective",
   "texts": [
    "inspector"
   ],
@@ -1855,6 +1937,7 @@
   "id": "disempowered",
   "word": "Disempowered",
   "definition": "Having your power taken away.",
+  "type": "adjective",
   "texts": [
    "inspector",
    "power-conflict"
@@ -1871,7 +1954,7 @@
    },
    {
     "text": "power-conflict",
-    "sentence": "The Duchess is disempowered by her husband, who admits “I gave commands; / Then all smiles stopped together”, a chilling euphemism for her silencing."
+    "sentence": "In ‘My Last Duchess’, the Duchess is disempowered by her husband, who admits “I gave commands; / Then all smiles stopped together”, a chilling euphemism for her silencing."
    }
   ],
   "examples_approved": false,
@@ -1882,6 +1965,7 @@
   "id": "upper-class",
   "word": "Upper class",
   "definition": "Those with the most power and wealth. Often these are aristocracy who have inherited land and titles.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1901,6 +1985,7 @@
   "id": "middle-class",
   "word": "Middle class",
   "definition": "Those with some power and wealth. They have professional jobs, often working in business, and often enjoy privileges and opportunities not available to people in manual, low-paid jobs.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1920,6 +2005,7 @@
   "id": "working-class",
   "word": "Working class",
   "definition": "People with low-paying jobs, often involving physical labour. These are often the poorest people in society.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1939,6 +2025,7 @@
   "id": "sin",
   "word": "Sin",
   "definition": "An immoral act against God.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1960,6 +2047,7 @@
   "id": "morality-play",
   "word": "Morality play",
   "definition": "A medieval drama that taught the audience how to be good people.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -1979,6 +2067,7 @@
   "id": "exploit",
   "word": "Exploit",
   "definition": "To use or take advantage of someone (verb).",
+  "type": "verb",
   "texts": [
    "inspector"
   ],
@@ -2001,6 +2090,7 @@
   "id": "degrade",
   "word": "Degrade",
   "definition": "To treat someone disrespectfully and make them feel inferior.",
+  "type": "verb",
   "texts": [
    "inspector"
   ],
@@ -2023,6 +2113,7 @@
   "id": "progressive",
   "word": "Progressive",
   "definition": "Wants things in society to change and improve for the better.",
+  "type": "adjective",
   "texts": [
    "inspector"
   ],
@@ -2044,6 +2135,7 @@
   "id": "conservative",
   "word": "Conservative",
   "definition": "Wants things in society to stay the same and resists change.",
+  "type": "adjective",
   "texts": [
    "inspector"
   ],
@@ -2066,6 +2158,7 @@
   "id": "prejudice",
   "word": "Prejudice",
   "definition": "Judging someone based upon bias without proper reasons or evidence (a thought).",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -2088,6 +2181,7 @@
   "id": "discrimination",
   "word": "Discrimination",
   "definition": "Treating someone differently and unfairly due to a prejudiced view (an action).",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -2110,6 +2204,7 @@
   "id": "abuse-of-power",
   "word": "Abuse of power",
   "definition": "Using your authority unfairly to mistreat or hurt others.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -2132,6 +2227,7 @@
   "id": "accountable",
   "word": "Accountable",
   "definition": "Taking responsibility for something and accepting that you have a duty to take care of it.",
+  "type": "adjective",
   "texts": [
    "inspector"
   ],
@@ -2154,6 +2250,7 @@
   "id": "cliff-hanger",
   "word": "Cliff-hanger",
   "definition": "When the story ends with things being unresolved, often finishing with a dramatic moment.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -2176,6 +2273,7 @@
   "id": "circular-narrative",
   "word": "Circular narrative",
   "definition": "When the ending links in some way to the beginning of the story.",
+  "type": "noun",
   "texts": [
    "inspector"
   ],
@@ -2198,6 +2296,7 @@
   "id": "futile",
   "word": "Futile",
   "definition": "Pointless and meaningless (adjective).",
+  "type": "adjective",
   "texts": [
    "power-conflict"
   ],
@@ -2219,6 +2318,7 @@
   "id": "cannon-fodder",
   "word": "Cannon-fodder",
   "definition": "People who are sent to their deaths by being told to charge at the enemy’s big guns.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2241,6 +2341,7 @@
   "id": "ballad",
   "word": "Ballad",
   "definition": "A narrative poem often spoken aloud (usually to remember famous tragedies, battles or heroes).",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2260,6 +2361,7 @@
   "id": "disillusioned",
   "word": "Disillusioned",
   "definition": "Discovering something is not as good as you thought.",
+  "type": "adjective",
   "texts": [
    "power-conflict"
   ],
@@ -2281,6 +2383,7 @@
   "id": "post-traumatic-stress-disorder-ptsd",
   "word": "Post-traumatic stress disorder (PTSD)",
   "definition": "A psychological condition caused by an extremely shocking or distressing event. Long after the event, the person experiences intense, disturbing thoughts and emotions.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2303,6 +2406,7 @@
   "id": "delusional",
   "word": "Delusional",
   "definition": "Having a misplaced belief in things that are clearly not true.",
+  "type": "adjective",
   "texts": [
    "power-conflict"
   ],
@@ -2311,7 +2415,7 @@
   "examples_high": [
    {
     "text": "power-conflict",
-    "sentence": "The soldier’s early idealism seems delusional once the reality of the battlefield replaces his “patriotic tear” with sweat and terror, since nothing he was told prepared him for the violence he now faces."
+    "sentence": "In ‘Bayonet Charge’, the soldier’s early idealism seems delusional once the reality of the battlefield replaces his “patriotic tear” with sweat and terror, since nothing he was told prepared him for the violence he now faces."
    }
   ],
   "examples_approved": false,
@@ -2322,6 +2426,7 @@
   "id": "patriotism",
   "word": "Patriotism",
   "definition": "Pride and love for one’s country.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2341,6 +2446,7 @@
   "id": "nationalism",
   "word": "Nationalism",
   "definition": "Love for one’s country to an extreme (to the detriment of other countries).",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2360,6 +2466,7 @@
   "id": "disposable",
   "word": "Disposable",
   "definition": "Something you can throw away easily after using it.",
+  "type": "adjective",
   "texts": [
    "power-conflict"
   ],
@@ -2382,6 +2489,7 @@
   "id": "indoctrinated",
   "word": "Indoctrinated",
   "definition": "Repeating a belief to someone until they accept it without question.",
+  "type": "adjective",
   "texts": [
    "power-conflict"
   ],
@@ -2404,6 +2512,7 @@
   "id": "volta",
   "word": "Volta",
   "definition": "A turning point in a poem.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2426,6 +2535,7 @@
   "id": "the-sublime",
   "word": "The sublime",
   "definition": "Feeling like you are in the presence of a higher or greater power. It is so great and powerful it is difficult to fully understand.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2448,6 +2558,7 @@
   "id": "romantic-movement",
   "word": "Romantic Movement",
   "definition": "A collection of philosophers, writers and artists in the later 18th century who had shared ideas about humanity and society: nature is supreme, people should follow their emotions and imagination, and people should not be controlled but should be free.",
+  "type": "noun",
   "texts": [
    "power-conflict",
    "frankenstein"
@@ -2474,6 +2585,7 @@
   "id": "epic-poem",
   "word": "Epic poem",
   "definition": "A long narrative in verse that tells the story of a hero’s journey as they embark on a grand adventure.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2493,6 +2605,7 @@
   "id": "war-veteran",
   "word": "War veteran",
   "definition": "A person who has once served in the army and has experienced conflict.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2515,6 +2628,7 @@
   "id": "photojournalist",
   "word": "Photojournalist",
   "definition": "A photographer who takes images to be used by the news to tell the news story.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2536,6 +2650,7 @@
   "id": "complicit",
   "word": "Complicit",
   "definition": "Sharing part-responsibility for wrong-doing with other people.",
+  "type": "adjective",
   "texts": [
    "power-conflict"
   ],
@@ -2558,6 +2673,7 @@
   "id": "apathy",
   "word": "Apathy",
   "definition": "Not feeling concerned or interested in something.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2580,6 +2696,7 @@
   "id": "grief",
   "word": "Grief",
   "definition": "Deep sadness caused by loss, often someone’s death.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2602,6 +2719,7 @@
   "id": "fragility",
   "word": "Fragility",
   "definition": "Something weak that can be easily broken and destroyed.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2622,7 +2740,8 @@
  {
   "id": "transience",
   "word": "Transience",
-  "definition": "All things (moments, emotions, life and objects) are temporary, fleeting and constantly changing.",
+  "definition": "The state of being temporary, fleeting and constantly changing, like moments, emotions, life and objects.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2631,7 +2750,7 @@
   "examples_high": [
    {
     "text": "power-conflict",
-    "sentence": "The poem’s focus on thin, light-filled paper emphasises transience, since the borders drawn on maps and the monuments of cities are as temporary as the pages themselves."
+    "sentence": "In ‘Tissue’, Dharker’s focus on thin, light-filled paper emphasises transience, since the borders drawn on maps and the monuments of cities are as temporary as the pages themselves."
    }
   ],
   "examples_approved": false,
@@ -2642,6 +2761,7 @@
   "id": "oppression",
   "word": "Oppression",
   "definition": "Being unfairly treated or controlled by someone with more power.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2664,6 +2784,7 @@
   "id": "colonisation",
   "word": "Colonisation",
   "definition": "Where a country takes control over the native people of an area.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2686,6 +2807,7 @@
   "id": "direct-victims-of-war",
   "word": "Direct victims of war",
   "definition": "Soldiers who are personally involved in the fighting.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2705,6 +2827,7 @@
   "id": "indirect-victims-of-war",
   "word": "Indirect victims of war",
   "definition": "Other people affected by war who are not soldiers.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2724,6 +2847,7 @@
   "id": "trauma",
   "word": "Trauma",
   "definition": "Emotional shock caused by distressing events.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2743,6 +2867,7 @@
   "id": "guilt",
   "word": "Guilt",
   "definition": "Feeling responsible for wrongdoing.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2762,6 +2887,7 @@
   "id": "conflict",
   "word": "Conflict",
   "definition": "A struggle between opposing forces.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2781,6 +2907,7 @@
   "id": "power",
   "word": "Power",
   "definition": "Control or influence over others.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2800,6 +2927,7 @@
   "id": "identity",
   "word": "Identity",
   "definition": "Sense of self shaped by experiences.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2819,6 +2947,7 @@
   "id": "memory",
   "word": "Memory",
   "definition": "How past experiences are remembered (often distorted).",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2827,7 +2956,7 @@
   "examples_high": [
    {
     "text": "power-conflict",
-    "sentence": "In ‘The Emigree’, Rumens shows how memory preserves a city in perfect sunlight, even though the speaker knows that the real place has changed: “I am branded by an impression of sunlight”."
+    "sentence": "In ‘The Emigrée’, Rumens shows how memory preserves a city in perfect sunlight, even though the speaker knows that the real place has changed: “I am branded by an impression of sunlight”."
    }
   ],
   "examples_approved": false,
@@ -2838,6 +2967,7 @@
   "id": "indirect-effects",
   "word": "Indirect effects",
   "definition": "Consequences that affect people not directly involved.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2857,6 +2987,7 @@
   "id": "romanticism",
   "word": "Romanticism",
   "definition": "The belief that nature is powerful and should be respected.",
+  "type": "noun",
   "texts": [
    "power-conflict"
   ],
@@ -2876,6 +3007,7 @@
   "id": "appropriate-divine-power",
   "word": "Appropriate divine power",
   "definition": "To steal the abilities and authority of a God.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -2898,6 +3030,7 @@
   "id": "frame-narrative",
   "word": "Frame narrative",
   "definition": "A story within a story.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -2920,6 +3053,7 @@
   "id": "entitled",
   "word": "Entitled",
   "definition": "Feeling like you deserve special treatment or privileges.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -2941,6 +3075,7 @@
   "id": "sense-of-superiority",
   "word": "Sense of superiority",
   "definition": "Believing that you are better than others.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -2962,6 +3097,7 @@
   "id": "scientific-ambition",
   "word": "Scientific ambition",
   "definition": "Wanting to make great discoveries through experiments and research.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -2983,6 +3119,7 @@
   "id": "absolute-power",
   "word": "Absolute power",
   "definition": "Having authority or control without any limits.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3004,6 +3141,7 @@
   "id": "displace",
   "word": "Displace",
   "definition": "Pushing someone out of the role they should have.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -3025,6 +3163,7 @@
   "id": "marginalise",
   "word": "Marginalise",
   "definition": "Push someone to the edge of society, making them feel powerless.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -3046,6 +3185,7 @@
   "id": "isolation",
   "word": "Isolation",
   "definition": "Being lonely and separated from others.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3069,6 +3209,7 @@
   "id": "sense-of-self",
   "word": "Sense of self",
   "definition": "The way a person sees themselves.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3091,6 +3232,7 @@
   "id": "dehumanise",
   "word": "Dehumanise",
   "definition": "Treat someone as though they’re not human.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -3114,6 +3256,7 @@
   "id": "enlightenment",
   "word": "Enlightenment",
   "definition": "The Age of Reason: a period of scientific discovery and the development of knowledge from the end of the 1600s until 1815.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3135,6 +3278,7 @@
   "id": "cautionary-tale",
   "word": "Cautionary tale",
   "definition": "A story that warns us of the dangers of doing something, such as transgressing the laws of nature in the hunt for divine power.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3156,6 +3300,7 @@
   "id": "imagery",
   "word": "Imagery",
   "definition": "The use of symbolism and strong images to allow the reader to picture what is described. It includes similes, metaphors and personification.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3177,6 +3322,7 @@
   "id": "enterprise",
   "word": "Enterprise",
   "definition": "An important project.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3198,6 +3344,7 @@
   "id": "desolation",
   "word": "Desolation",
   "definition": "Place that’s empty, ruined or destroyed.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3219,6 +3366,7 @@
   "id": "solitudes",
   "word": "Solitudes",
   "definition": "Place where you’re alone.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3240,6 +3388,7 @@
   "id": "satiate",
   "word": "Satiate",
   "definition": "Satisfy your desire.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -3261,6 +3410,7 @@
   "id": "laborious",
   "word": "Laborious",
   "definition": "Takes lots of hard work.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3282,6 +3432,7 @@
   "id": "encompassed",
   "word": "Encompassed",
   "definition": "Completely surrounded.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3303,6 +3454,7 @@
   "id": "assailed",
   "word": "Assailed",
   "definition": "Attacked.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3324,6 +3476,7 @@
   "id": "bitterly",
   "word": "Bitterly",
   "definition": "Feeling something with extreme sadness or hatred.",
+  "type": "adverb",
   "texts": [
    "frankenstein"
   ],
@@ -3345,6 +3498,7 @@
   "id": "emaciated",
   "word": "Emaciated",
   "definition": "Extremely thin and weak.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3366,6 +3520,7 @@
   "id": "fatigue",
   "word": "Fatigue",
   "definition": "Tiredness and exhaustion.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3387,6 +3542,7 @@
   "id": "decaying-frame",
   "word": "Decaying frame",
   "definition": "A person’s skeletal structure that is weak and crippled.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3408,6 +3564,7 @@
   "id": "rambles",
   "word": "Rambles",
   "definition": "Walking for pleasure (usually in the countryside).",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3429,6 +3586,7 @@
   "id": "inexhaustible",
   "word": "Inexhaustible",
   "definition": "Never runs out.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3450,6 +3608,7 @@
   "id": "caresses",
   "word": "Caresses",
   "definition": "Lovingly touch or stroke.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -3470,7 +3629,8 @@
  {
   "id": "benevolent",
   "word": "Benevolent",
-  "definition": "All loving.",
+  "definition": "All-loving.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3492,6 +3652,7 @@
   "id": "idol",
   "word": "Idol",
   "definition": "Something you love and admire.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3513,6 +3674,7 @@
   "id": "fervent",
   "word": "Fervent",
   "definition": "A strong enthusiasm.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3534,6 +3696,7 @@
   "id": "longing",
   "word": "Longing",
   "definition": "A deep desire.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3555,6 +3718,7 @@
   "id": "penetrate",
   "word": "Penetrate",
   "definition": "Break into something, usually with a sharp point.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -3576,6 +3740,7 @@
   "id": "invulnerable",
   "word": "Invulnerable",
   "definition": "Impossible to hurt.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3597,6 +3762,7 @@
   "id": "pioneer",
   "word": "Pioneer",
   "definition": "Lead people to explore something new.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -3618,6 +3784,7 @@
   "id": "charnel-houses",
   "word": "Charnel-houses",
   "definition": "A building that stores dead bodies or skeletons.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3639,6 +3806,7 @@
   "id": "inherited",
   "word": "Inherited",
   "definition": "Handed down something that someone no longer uses.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3660,6 +3828,7 @@
   "id": "profane",
   "word": "Profane",
   "definition": "Treating something holy and sacred with disrespect.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3681,6 +3850,7 @@
   "id": "insensible",
   "word": "Insensible",
   "definition": "Does not feel it.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3702,6 +3872,7 @@
   "id": "immutable-laws",
   "word": "Immutable laws",
   "definition": "The rules of nature that can never be changed.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3723,6 +3894,7 @@
   "id": "serene",
   "word": "Serene",
   "definition": "Peaceful and calm.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3744,6 +3916,7 @@
   "id": "ecstasy",
   "word": "Ecstasy",
   "definition": "Pure and extreme joy.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3765,6 +3938,7 @@
   "id": "livid",
   "word": "Livid",
   "definition": "Heavily bruised.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3786,6 +3960,7 @@
   "id": "miniature",
   "word": "Miniature",
   "definition": "Small painting of someone’s face.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3807,6 +3982,7 @@
   "id": "elude-all-pursuit",
   "word": "Elude all pursuit",
   "definition": "Escape being captured.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -3828,6 +4004,7 @@
   "id": "infuse",
   "word": "Infuse",
   "definition": "Put into something.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -3849,6 +4026,7 @@
   "id": "convulsive",
   "word": "Convulsive",
   "definition": "Sudden, violent shaking.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3870,6 +4048,7 @@
   "id": "lustrous",
   "word": "Lustrous",
   "definition": "Softly shining (reflects light without glittering).",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3891,6 +4070,7 @@
   "id": "inarticulate",
   "word": "Inarticulate",
   "definition": "Unclear words/sounds, unable to communicate.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3912,6 +4092,7 @@
   "id": "demoniacal",
   "word": "Demoniacal",
   "definition": "Possessed by an evil spirit.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3933,6 +4114,7 @@
   "id": "wretched",
   "word": "Wretched",
   "definition": "Someone unhappy, unfortunate, or disgusting.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -3954,6 +4136,7 @@
   "id": "grievously",
   "word": "Grievously",
   "definition": "Seriously and badly.",
+  "type": "adverb",
   "texts": [
    "frankenstein"
   ],
@@ -3975,6 +4158,7 @@
   "id": "refuge",
   "word": "Refuge",
   "definition": "Find safety from harm.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -3996,6 +4180,7 @@
   "id": "hovel",
   "word": "Hovel",
   "definition": "A small, poor and dirty shelter.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4017,6 +4202,7 @@
   "id": "innumerable-chinks",
   "word": "Innumerable chinks",
   "definition": "Too many small gaps to count.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4038,6 +4224,7 @@
   "id": "barbarity",
   "word": "Barbarity",
   "definition": "Savagery and cruelty.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4059,6 +4246,7 @@
   "id": "virtuous",
   "word": "Virtuous",
   "definition": "Morally good and pure.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4080,6 +4268,7 @@
   "id": "base",
   "word": "Base",
   "definition": "Lacking morals or goodness.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4101,6 +4290,7 @@
   "id": "blot",
   "word": "Blot",
   "definition": "A terrible stain or flaw.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4122,6 +4312,7 @@
   "id": "blot-upon-the-earth",
   "word": "Blot upon the earth",
   "definition": "An ugly thing that ruins the world around it.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4143,6 +4334,7 @@
   "id": "disowned",
   "word": "Disowned",
   "definition": "Abandoned.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4164,6 +4356,7 @@
   "id": "wretch",
   "word": "Wretch",
   "definition": "A person who is terrible, poor and unfortunate.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4185,6 +4378,7 @@
   "id": "irresolute",
   "word": "Irresolute",
   "definition": "Unsure.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4206,6 +4400,7 @@
   "id": "deserted",
   "word": "Deserted",
   "definition": "Abandoned.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4227,6 +4422,7 @@
   "id": "amiable",
   "word": "Amiable",
   "definition": "Kind and friendly.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4248,6 +4444,7 @@
   "id": "despair",
   "word": "Despair",
   "definition": "Give up hope.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -4269,6 +4466,7 @@
   "id": "benefactor",
   "word": "Benefactor",
   "definition": "A person who supports someone who needs help.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4290,6 +4488,7 @@
   "id": "consternation",
   "word": "Consternation",
   "definition": "Alarmed or worried.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4311,6 +4510,7 @@
   "id": "benevolence",
   "word": "Benevolence",
   "definition": "Kindness.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4332,6 +4532,7 @@
   "id": "vengeance",
   "word": "Vengeance",
   "definition": "Revenge.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4353,6 +4554,7 @@
   "id": "unprejudiced",
   "word": "Unprejudiced",
   "definition": "Has no prejudices, will treat him fairly and kindly.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4374,6 +4576,7 @@
   "id": "imbibed",
   "word": "Imbibed",
   "definition": "Swallowed, taken in.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -4395,6 +4598,7 @@
   "id": "desolate",
   "word": "Desolate",
   "definition": "Lonely and deserted.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4416,6 +4620,7 @@
   "id": "ogre",
   "word": "Ogre",
   "definition": "An ugly monster in fairytales.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4437,6 +4642,7 @@
   "id": "loaded-me-with-epithets",
   "word": "Loaded me with epithets",
   "definition": "Called me horrible names.",
+  "type": "verb",
   "texts": [
    "frankenstein"
   ],
@@ -4458,6 +4664,7 @@
   "id": "interchange-of-sympathies",
   "word": "Interchange of sympathies",
   "definition": "Show each other kindness and love.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4479,6 +4686,7 @@
   "id": "insurmountable-barriers",
   "word": "Insurmountable barriers",
   "definition": "Obstacles that cannot be overcome.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4500,6 +4708,7 @@
   "id": "submission-of-abject-slavery",
   "word": "Submission of abject slavery",
   "definition": "Allow myself to become a hopeless slave.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4521,6 +4730,7 @@
   "id": "inextinguishable",
   "word": "Inextinguishable",
   "definition": "It will never die.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4542,6 +4752,7 @@
   "id": "countenances",
   "word": "Countenances",
   "definition": "Faces.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4563,6 +4774,7 @@
   "id": "supplication",
   "word": "Supplication",
   "definition": "A heartfelt plea to God.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4584,6 +4796,7 @@
   "id": "abhorred",
   "word": "Abhorred",
   "definition": "Disgusting and hated.",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4605,6 +4818,7 @@
   "id": "fitter-emblem-of-my-condition",
   "word": "Fitter emblem of my condition",
   "definition": "A better representation of my life.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4626,6 +4840,7 @@
   "id": "miscarriage-of-justice",
   "word": "Miscarriage of justice",
   "definition": "When an innocent person is punished or a criminal escapes punishment.",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4647,6 +4862,7 @@
   "id": "justice-system",
   "word": "The justice system",
   "definition": "The organisations that keep fairness in society and punish wrongdoers (the police, courts and prisons).",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4668,6 +4884,7 @@
   "id": "justice",
   "word": "Justice",
   "definition": "Something that is fair (fairness). (noun)",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4689,6 +4906,7 @@
   "id": "injustice",
   "word": "Injustice",
   "definition": "Something that is not fair (unfairness). (noun)",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4710,6 +4928,7 @@
   "id": "unjust",
   "word": "Unjust",
   "definition": "Describes something that is not fair. (adjective)",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4731,6 +4950,7 @@
   "id": "just",
   "word": "Just",
   "definition": "Describes something that is fair. (adjective)",
+  "type": "adjective",
   "texts": [
    "frankenstein"
   ],
@@ -4752,6 +4972,7 @@
   "id": "humanity",
   "word": "Humanity",
   "definition": "The characteristic qualities of people (love, kindness, sympathy).",
+  "type": "noun",
   "texts": [
    "frankenstein"
   ],
@@ -4776,6 +4997,7 @@
   "id": "the-great-chain-of-being",
   "word": "The great chain of being",
   "definition": "The Jacobean belief that everything has a fixed place on a ladder, with God at the top, then the king, then everyone else, down to animals and plants.",
+  "type": "noun",
   "texts": [
    "macbeth"
   ],

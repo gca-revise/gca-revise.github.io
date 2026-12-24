@@ -455,7 +455,8 @@ button.pill { border: 0; font-family: inherit; cursor: pointer; }
 /* Set complete */
 .done-main {
   max-width: 900px; width: 100%; margin: 0 auto;
-  padding: 40px 20px 28px; display: flex; flex-direction: column; gap: 24px; flex: 1; color: #fff;
+  padding: 62px 20px 28px; /* the top is clear for the "Lesson done!" banner */
+  display: flex; flex-direction: column; gap: 24px; flex: 1; color: #fff;
 }
 .done-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
 .done-crest { width: 64px; height: auto; }
@@ -517,7 +518,7 @@ button.pill { border: 0; font-family: inherit; cursor: pointer; }
   .fb-note { font-size: 16px; margin-top: 0; }
   .fb-btn { width: auto; height: 64px; padding: 0 40px; border-radius: 18px; font-size: 20px; }
 
-  .done-main { padding: 40px 24px; }
+  .done-main { padding: 62px 24px 40px; }
   .done-head { flex-direction: row; text-align: left; gap: 20px; }
   .done-crest { width: 72px; }
   .done-head h1 { font-size: 52px; }
@@ -548,6 +549,7 @@ button.pill { border: 0; font-family: inherit; cursor: pointer; }
 .wrong .mc-hint { color: #5A2A35; }
 .dots { display: inline-flex; gap: 4px; }
 .dot-sm { width: 10px; height: 10px; border-radius: 5px; display: inline-block; }
+.dot-empty { box-shadow: inset 0 0 0 1.5px currentColor; } /* an outline, so it shows on a pale background */
 
 .choices { display: flex; flex-direction: column; gap: 10px; }
 .choice {

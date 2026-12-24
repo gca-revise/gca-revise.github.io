@@ -364,7 +364,7 @@ Object.assign(Screens, {
   dots(have, needed, filled, empty) {
     let html = "";
     for (let i = 0; i < needed; i++) {
-      html += `<span class="dot-sm" style="background:${i < have ? filled : empty}"></span>`;
+      html += `<span class="dot-sm${i < have ? "" : " dot-empty"}" style="background:${i < have ? filled : empty}"></span>`;
     }
     return `<span class="dots" aria-hidden="true">${html}</span>`;
   },

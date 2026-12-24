@@ -1219,6 +1219,20 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
     const opts = QuoteTools.optionsFor(QuoteTools.optionPool(qs, "one", "gap"))(QuoteTools.items(qs, "one", "gap")[0]);
     return opts.length === 4 && opts.every((o) => /ing$/.test(o.word));
   })());
+  check("quote questions: the label under a question never needs to show the missing word", (() => {
+    const q = { quote: "My name is Ozymandias, King of Kings", gap_word: "Ozymandias" };
+    return QuoteTools.labelGivesAway(q, "Ozymandias, Percy Bysshe Shelley") && !QuoteTools.labelGivesAway(q, "London, William Blake");
+  })());
+  check("quote questions: a quote that names its poem is not asked as Which poem?", (() => {
+    const mk = (id, quote, gap_word) => ({ id, text: "power-conflict", poem: "Ozymandias", quote, gap_word, gap_type: "noun" });
+    const items = QuoteTools.lessonQuoteItems([mk("a", "My name is Ozymandias, King of Kings", "Ozymandias"), mk("b", "Sneer of cold command", "sneer")], "power-conflict", new Set(["a", "b"]));
+    return Object.keys(items[0].variants).join() === "gap" && Object.keys(items[1].variants).join() === "who,gap";
+  })());
+  check("options: hand-picked ones match the capital letter of the answer and never count as right",
+    Object.entries(QuoteTools.BETTER_OPTIONS).every(([word, list]) => list.length === 4 && list.every((o) =>
+      /^\p{Lu}/u.test(o) === /^\p{Lu}/u.test(word) && !Engine.isCorrect(o, word))));
+  check("options: a word with a capital letter is never a wrong option for an ordinary gap", QuoteTools.oddOption("Neptune") && !QuoteTools.oddOption("sneer"));
+  check("poems: an accent in a title does not change its saved id", QuoteTools.slug("The Emigrée") === "the-emigree");
   check("options: the same ending is preferred", (() => {
     const v = ["hoping", "running", "eating", "refuse", "strangled"].map((w) => ({ id: w, word: w, type: "verb" }));
     return Engine.makeChoices({ id: "c", word: "competing", type: "verb" }, v, [], 4).every((o) => /ing$/.test(o.word));

@@ -51,7 +51,10 @@ Object.assign(Screens, {
   // The pill under the quote: where it is from (not shown if that would give the answer away).
   quotePill(run, q) {
     const look = TEXT_LOOK[run.textId];
-    const text = run.game === "who" && run.textId === "power-conflict" ? Data.text(run.textId).name : Screens.quoteSource(q);
+    // The poem's name is left out when it is the answer, or when it has the missing word in it.
+    const source = Screens.quoteSource(q);
+    const hide = (run.game === "who" && run.textId === "power-conflict") || QuoteTools.labelGivesAway(q, source);
+    const text = hide ? Data.text(run.textId).name : source;
     return `<div class="text-pill"><span class="dot"></span>${esc(text)}</div>`;
   },
 
@@ -220,7 +223,10 @@ Object.assign(Screens, {
         : QuoteTools.masterItems(Data.quotes, item.quote.text, "mfinish");
       for (const other of Engine.shuffle(others)) {
         if (other.id === item.id || !other.rest) continue;
-        for (const w of QuoteTools.tileWords(other.rest)) {
+        for (const tile of QuoteTools.tileWords(other.rest)) {
+          // No capitals or commas from the other quote: they would show that the tile is a decoy.
+          if (/^\P{L}*\p{Lu}/u.test(tile) && !/^I\b/.test(tile)) continue;
+          const w = tile.replace(/[^\p{L}\p{N}]+$/u, "").replace(/^[^\p{L}\p{N}]+/u, "");
           const n = Engine.normalise(w);
           if (n && !have.has(n) && !spare.some((s) => Engine.normalise(s) === n)) spare.push(w);
         }
