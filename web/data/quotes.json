@@ -894,7 +894,7 @@
   "poem": "",
   "poet": "",
   "speaker": "Macbeth",
-  "quote": "I am in blood stepp'd in so far that, should I wade no more",
+  "quote": "I am in blood stepped in so far that, should I wade no more",
   "master": false,
   "gap_word": "wade",
   "gap_type": "verb",
@@ -938,7 +938,7 @@
   "poem": "",
   "poet": "",
   "speaker": "Macbeth",
-  "quote": "Give to the edge o' the sword, his wife, his babes, and all unfortunate souls",
+  "quote": "Give to the edge of the sword, his wife, his babes, and all unfortunate souls",
   "master": false,
   "gap_word": "babes",
   "gap_type": "noun",
@@ -1182,7 +1182,7 @@
   "poem": "",
   "poet": "",
   "speaker": "Macbeth",
-  "quote": "I'll fight till from my bones my flesh be hack'd. Give me my armour.",
+  "quote": "I'll fight till from my bones my flesh be hacked. Give me my armour.",
   "master": false,
   "gap_word": "armour",
   "gap_type": "noun",
@@ -4079,7 +4079,7 @@
   "poem": "London",
   "poet": "William Blake",
   "speaker": "",
-  "quote": "Mind-forg’d manacles",
+  "quote": "Mind-forged manacles",
   "master": true,
   "gap_word": "manacles",
   "gap_type": "noun",
@@ -4089,7 +4089,7 @@
    "Noun choice"
   ],
   "technique_notes": [
-   "“manacles” suggests imprisonment, while “mind-forg’d” implies people are trapped by their own thoughts or by society’s ideas, highlighting psychological oppression."
+   "“manacles” suggests imprisonment, while “mind-forged” implies people are trapped by their own thoughts or by society’s ideas, highlighting psychological oppression."
   ],
   "context": "",
   "note": "People are mentally trapped and controlled by society. ‘Manacles’ are chains, but these are in the mind.",
@@ -4148,7 +4148,7 @@
   "poem": "London",
   "poet": "William Blake",
   "speaker": "",
-  "quote": "Blackning Church appalls",
+  "quote": "Blackening Church appalls",
   "master": false,
   "gap_word": "",
   "gap_type": "",
@@ -4158,7 +4158,7 @@
    "Symbolism"
   ],
   "technique_notes": [
-   "“blackning” suggests moral corruption, while the Church symbolises institutions that should protect people but instead contribute to their suffering."
+   "“blackening” suggests moral corruption, while the Church symbolises institutions that should protect people but instead contribute to their suffering."
   ],
   "context": "",
   "note": "Blake criticises the Church for being corrupt and failing to help the poor.",
