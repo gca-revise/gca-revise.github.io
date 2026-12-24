@@ -420,8 +420,12 @@ const Screens = {
   // The Quotes card: Know it (every quote) and Master it (the core quotes).
   quotesCard(id, knowLearned, knowTotal, retired) {
     const master = Data.masterProgress(id, retired);
-    const pills = (buttons) => buttons.map(([label, href, finished], i) =>
-      `<a class="pill${i === 0 ? " primary" : ""}" href="${href}">${esc(label)}${finished ? " \u2713" : ""}</a>`).join("");
+    // The highlighted button is the first one with something left to learn.
+    const pills = (buttons) => {
+      const next = Math.max(0, buttons.findIndex(([, , finished]) => !finished));
+      return buttons.map(([label, href, finished], i) =>
+        `<a class="pill${i === next ? " primary" : ""}" href="${href}">${esc(label)}${finished ? " \u2713" : ""}</a>`).join("");
+    };
     // The Master it bar counts finished games (a quote is mastered once it is done in all three).
     const block = (title, hint, done, total, unit, buttons, barDone = done, barTotal = total) => `
       <div class="level">
@@ -433,12 +437,14 @@ const Screens = {
     // The two drills do not cover the same quotes (some have no gap word), so each shows its own count.
     const drill = (game) => {
       const items = QuoteTools.items(Data.quotes, id, game);
-      return `${items.filter((i) => retired.has(i.id)).length} of ${items.length}`;
+      const done = items.filter((i) => retired.has(i.id)).length;
+      return { text: `${done} of ${items.length}`, finished: items.length > 0 && done === items.length };
     };
+    const gap = drill("gap"), who = drill("who");
     const whoName = id === "power-conflict" ? "Which poem?" : "Who said it?";
-    const know = block("Know it", `Pick the answer. Learned so far: Fill the gap ${drill("gap")}, ${whoName} ${drill("who")}.`, knowLearned, knowTotal, "quote", [
-      ["Fill the gap", `#/text/${id}/quotes-gap`],
-      [whoName, `#/text/${id}/quotes-who`],
+    const know = block("Know it", `Pick the answer. Learned so far: Fill the gap ${gap.text}, ${whoName} ${who.text}.`, knowLearned, knowTotal, "quote", [
+      ["Fill the gap", `#/text/${id}/quotes-gap`, gap.finished],
+      [whoName, `#/text/${id}/quotes-who`, who.finished],
     ]);
     const mastery = master.total
       ? block("Master it", "Your core quotes. Do all three games to master a quote.", master.mastered, master.total, "quote", [
