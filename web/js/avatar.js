@@ -50,7 +50,7 @@ const Avatar = {
     for (const part of Object.keys(this.START)) if (!Rubies.owns(this.key(part, look[part]), rubies)) out[part] = instead[part];
     // Before the free pick, everyone wears the plain short hair. After it, only a style they have.
     const hairs = Rubies.hairs(rubies);
-    if (hairs.length && !hairs.includes(out.hair)) out.hair = hairs[0];
+    if (hairs.length && !Rubies.owns(`hair:${out.hair}`, rubies)) out.hair = hairs[0];
     return AvatarArt.fits(out) ? out : { ...out, hat: "" };
   },
 
@@ -157,7 +157,7 @@ const Avatar = {
   // On the home screen, until a signed-in student has picked their free hairstyle: their gift, and a nudge to pick.
   welcomeCard() {
     const mine = typeof Classes !== "undefined" && Classes.signedIn() && Classes.mine;
-    const show = mine && mine.some((c) => c.role === "student") && Rubies.read().gift && Rubies.pickOpen();
+    const show = mine && mine.some((c) => c.role === "student") && Rubies.read().gift && Rubies.pickOpen() && this.look().hair === this.START.hair;
     return `<div data-avatar-welcome>${show ? `
       <a class="ruby-news av-welcome" href="#/avatar">${AvatarArt.ruby()}<div><b>You have ${Rubies.count(Rubies.balance())} to spend!</b><span>Make your avatar. Start by picking any hairstyle for free.</span></div></a>` : ""}</div>`;
   },
@@ -310,7 +310,7 @@ const Avatar = {
       more = this.dots("skin", "Skin tone") + `<h3 class="av-sub">Glasses (free)</h3><div class="av-tabs">${glasses(false, "Off")}${glasses(true, "On")}</div>`;
     }
     const pick = part === "hair" && Rubies.pickOpen()
-      ? `<div class="av-says"><b>Pick any one hairstyle for free</b>After that, each other style costs ${Rubies.count(Rubies.price("hair:short"))}.</div>` : "";
+      ? `<div class="av-says"><b>Pick any one hairstyle for free</b>After that, each other style costs ${Rubies.count(Rubies.price("hair:short"))}. The hijab and turban are always free.</div>` : "";
     return pick + grid(list) + more;
   },
 

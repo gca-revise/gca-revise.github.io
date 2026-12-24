@@ -14,10 +14,11 @@ const Rubies = {
 
   // Prices, as "part:choice". Anything not listed is free: that is the starter kit.
   // Hair (the teacher's decision, 24 Dec): each student picks any one style for free, and every other style is 2.
+  // The hijab and turban are always free and do not use up the pick, so nobody pays to cover their hair.
   // Every natural hair colour stays free, so everyone can look like themselves without paying.
   COST: {
     "hair:none": 2, "hair:short": 2, "hair:afro": 2, "hair:long": 2, "hair:curls": 2, "hair:canerows": 2, "hair:locs": 2,
-    "hair:hijab": 2, "hair:turban": 2, "hair:quiff": 2, "hair:bun": 2, "hair:puffs": 2, "hair:braids": 2,
+    "hair:quiff": 2, "hair:bun": 2, "hair:puffs": 2, "hair:braids": 2,
     "hairColour:5": 5, "hairColour:6": 5, "hairColour:7": 5,
     "face:grin": 3, "face:calm": 3,
     "hat:laurel": 6, "hat:trilby": 6, "hat:top": 8, "hat:witch": 9, "hat:crown": 12,
