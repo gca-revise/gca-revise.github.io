@@ -7,6 +7,11 @@
   "act": "1",
   "scene": "",
   "quote": "",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-ambition",
+   "mac-t-structure"
+  ],
   "question": "Tap the events of Act 1 in the order they happen.",
   "shape": "order",
   "explain": "Act 1 takes Macbeth from loyal soldier to a man ready to kill his king.",
@@ -28,6 +33,10 @@
   "act": "1",
   "scene": "2",
   "quote": "",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-ambition"
+  ],
   "question": "Why does Duncan give Macbeth the title Thane of Cawdor?",
   "shape": "choose",
   "explain": "The old Thane of Cawdor was a traitor whom Duncan had trusted. This hints at what the new one will do.",
@@ -56,6 +65,11 @@
   "act": "1",
   "scene": "3",
   "quote": "",
+  "sets": [
+   "mac-c-witches",
+   "mac-t-appearance",
+   "mac-t-fate"
+  ],
   "question": "What do the witches promise Banquo?",
   "shape": "choose",
   "explain": "Banquo will never be king himself. This promise is why Macbeth later wants Banquo and his son dead.",
@@ -84,6 +98,11 @@
   "act": "1",
   "scene": "4",
   "quote": "",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-ambition",
+   "mac-t-kingship"
+  ],
   "question": "Which news from Duncan worries Macbeth?",
   "shape": "choose",
   "explain": "Malcolm now stands between Macbeth and the crown, so Macbeth calls on the stars to hide his “black and deep desires”.",
@@ -112,6 +131,12 @@
   "act": "1",
   "scene": "7",
   "quote": "",
+  "sets": [
+   "mac-c-rise",
+   "mac-c-lady",
+   "mac-t-ambition",
+   "mac-t-gender"
+  ],
   "question": "Why does Macbeth first decide not to kill Duncan?",
   "shape": "choose",
   "explain": "Macbeth knows the murder is wrong. Lady Macbeth changes his mind by calling him a coward and questioning his manhood.",
@@ -140,6 +165,11 @@
   "act": "2",
   "scene": "",
   "quote": "",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-guilt",
+   "mac-t-structure"
+  ],
   "question": "Tap the events of Act 2 in the order they happen.",
   "shape": "order",
   "explain": "Almost all of Act 2 happens in one night, so the murder and its discovery feel fast and tense.",
@@ -161,6 +191,11 @@
   "act": "2",
   "scene": "2",
   "quote": "",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-guilt",
+   "mac-t-gender"
+  ],
   "question": "Why does Lady Macbeth go to Duncan’s room after the murder?",
   "shape": "choose",
   "explain": "Macbeth is too horrified to return, so Lady Macbeth takes control: “Give me the daggers.”",
@@ -189,6 +224,11 @@
   "act": "2",
   "scene": "2",
   "quote": "",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-guilt",
+   "mac-t-gender"
+  ],
   "question": "Why doesn’t Lady Macbeth kill Duncan herself?",
   "shape": "choose",
   "explain": "This is an early sign that she is not as heartless as she pretends to be.",
@@ -217,6 +257,10 @@
   "act": "2",
   "scene": "3",
   "quote": "",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-appearance"
+  ],
   "question": "What reason does Macbeth give for killing the guards?",
   "shape": "choose",
   "explain": "It also means the guards can never say they are innocent. Macduff is the one who asks why he did it.",
@@ -245,6 +289,11 @@
   "act": "2",
   "scene": "3",
   "quote": "",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-appearance",
+   "mac-t-kingship"
+  ],
   "question": "Where do Duncan’s sons go?",
   "shape": "choose",
   "explain": "They fear they will be killed next, but running away makes them look guilty.",
@@ -273,6 +322,10 @@
   "act": "3",
   "scene": "",
   "quote": "",
+  "sets": [
+   "mac-c-fall",
+   "mac-t-structure"
+  ],
   "question": "Tap the events of Act 3 in the order they happen.",
   "shape": "order",
   "explain": "In Act 3 Macbeth has the crown but no peace, and other people begin to turn against him.",
@@ -294,6 +347,10 @@
   "act": "3",
   "scene": "1",
   "quote": "",
+  "sets": [
+   "mac-c-fall",
+   "mac-t-ambition"
+  ],
   "question": "Why does Macbeth want Banquo dead?",
   "shape": "choose",
   "explain": "Macbeth calls his own crown “fruitless”, because it will not pass to a child of his. He also fears Banquo’s character.",
@@ -322,6 +379,10 @@
   "act": "3",
   "scene": "3",
   "quote": "",
+  "sets": [
+   "mac-c-witches",
+   "mac-t-fate"
+  ],
   "question": "What happens to Banquo’s son, Fleance?",
   "shape": "choose",
   "explain": "Because Fleance lives, the witches’ promise to Banquo can still come true.",
@@ -350,6 +411,10 @@
   "act": "3",
   "scene": "4",
   "quote": "",
+  "sets": [
+   "mac-c-fall",
+   "mac-t-guilt"
+  ],
   "question": "What is strange about Banquo’s ghost at the feast?",
   "shape": "choose",
   "explain": "The guests see their king shouting at an empty seat. The ghost could be real, or it could come from his guilty mind.",
@@ -378,6 +443,10 @@
   "act": "3",
   "scene": "4",
   "quote": "",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-appearance"
+  ],
   "question": "How does Lady Macbeth explain her husband’s behaviour at the feast?",
   "shape": "choose",
   "explain": "She protects him in public, but this is one of the last times that she is in control.",
@@ -406,6 +475,11 @@
   "act": "4",
   "scene": "",
   "quote": "",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-kingship",
+   "mac-t-structure"
+  ],
   "question": "Tap the events of Act 4 in the order they happen.",
   "shape": "order",
   "explain": "Act 4 shows Macbeth at his cruellest and gives Macduff a personal reason to fight him.",
@@ -426,6 +500,10 @@
   "act": "4",
   "scene": "1",
   "quote": "",
+  "sets": [
+   "mac-c-witches",
+   "mac-t-fate"
+  ],
   "question": "What does the second apparition, a bloody child, tell Macbeth?",
   "shape": "choose",
   "explain": "Macbeth feels safe, but the promise hides a trick. He finds out too late how Macduff was born.",
@@ -454,6 +532,10 @@
   "act": "4",
   "scene": "1",
   "quote": "",
+  "sets": [
+   "mac-c-fall",
+   "mac-c-scots"
+  ],
   "question": "Why does Macbeth order an attack on Macduff’s castle?",
   "shape": "choose",
   "explain": "Macduff is out of reach, so Macbeth kills his innocent family instead. He no longer stops to think first.",
@@ -482,6 +564,10 @@
   "act": "4",
   "scene": "3",
   "quote": "",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-appearance"
+  ],
   "question": "Why does Malcolm pretend that he would be a terrible king?",
   "shape": "choose",
   "explain": "Malcolm fears that Macbeth has sent Macduff to trap him. Macduff’s despair for Scotland proves that he can be trusted.",
@@ -510,6 +596,10 @@
   "act": "4",
   "scene": "3",
   "quote": "",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-kingship"
+  ],
   "question": "How does the King of England help Malcolm?",
   "shape": "choose",
   "explain": "Siward leads the English soldiers. With Macduff, they return to Scotland to remove Macbeth.",
@@ -538,6 +628,10 @@
   "act": "5",
   "scene": "",
   "quote": "",
+  "sets": [
+   "mac-c-fall",
+   "mac-t-structure"
+  ],
   "question": "Tap the events of Act 5 in the order they happen.",
   "shape": "order",
   "explain": "The witches’ promises fail one after another, until Macbeth has nothing left to protect him.",
@@ -560,6 +654,11 @@
   "act": "5",
   "scene": "1",
   "quote": "",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-guilt",
+   "mac-t-gender"
+  ],
   "question": "Who watches Lady Macbeth sleepwalking?",
   "shape": "choose",
   "explain": "They overhear her talking about the murders. Macbeth is away preparing for war: the couple who planned everything together are now apart.",
@@ -588,6 +687,11 @@
   "act": "5",
   "scene": "4",
   "quote": "",
+  "sets": [
+   "mac-c-fall",
+   "mac-c-witches",
+   "mac-t-fate"
+  ],
   "question": "How does Birnam Wood “move”?",
   "shape": "choose",
   "explain": "The witches’ promise sounded impossible, but it comes true in an ordinary way that Macbeth didn’t expect.",
@@ -616,6 +720,10 @@
   "act": "5",
   "scene": "8",
   "quote": "",
+  "sets": [
+   "mac-c-witches",
+   "mac-t-fate"
+  ],
   "question": "Why is Macduff able to kill Macbeth?",
   "shape": "choose",
   "explain": "Macbeth thinks he can’t be killed by “one of woman born”. Macduff’s birth shows how the witches misled him.",
@@ -644,6 +752,10 @@
   "act": "5",
   "scene": "8",
   "quote": "",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-kingship"
+  ],
   "question": "What does Malcolm invite everyone to at the end?",
   "shape": "choose",
   "explain": "The rightful king returns and order is restored. Macbeth was crowned at Scone too, so the play comes full circle.",
@@ -672,6 +784,10 @@
   "act": "4",
   "scene": "3",
   "quote": "Thy royal father was a most sainted king",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-kingship"
+  ],
   "question": "Which belief about kings does “sainted” link to?",
   "shape": "choose",
   "explain": "This is the divine right of kings. Use it to explain why killing Duncan is a sin as well as a crime.",
@@ -700,6 +816,12 @@
   "act": "2",
   "scene": "3",
   "quote": "His gashed stabs looked like a breach in nature",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-ambition",
+   "mac-t-guilt",
+   "mac-t-kingship"
+  ],
   "question": "Why might this description of Duncan’s body have shocked a Jacobean audience?",
   "shape": "choose",
   "explain": "Killing a king is called regicide. “Breach in nature” suggests that the murder has torn a hole in the world itself.",
@@ -728,6 +850,9 @@
   "act": "2",
   "scene": "3",
   "quote": "The earth was feverous and did shake",
+  "sets": [
+   "mac-t-kingship"
+  ],
   "question": "Why would the earth shake when a king is murdered?",
   "shape": "choose",
   "explain": "In the great chain of being, everything had its place below God. Removing the king throws the whole chain into disorder.",
@@ -749,6 +874,70 @@
   ]
  },
  {
+  "id": "mac-cx-15",
+  "text": "macbeth",
+  "kind": "context",
+  "group": "Kings and God",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-ambition"
+  ],
+  "question": "Duncan is murdered while he is a guest in Macbeth’s castle. Why does this make the crime even worse?",
+  "shape": "choose",
+  "explain": "This is called the duty of hospitality. In Act 1 Scene 7, Macbeth says that as the host he should “shut the door” against a murderer, not carry the knife himself.",
+  "approved": false,
+  "answer": "A host had a duty to protect his guests",
+  "wrong": [
+   {
+    "text": "Guests were not allowed to bring any guards with them",
+    "why": ""
+   },
+   {
+    "text": "Only family members could stay in a castle",
+    "why": ""
+   },
+   {
+    "text": "Kings were never allowed to sleep away from home",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-cx-16",
+  "text": "macbeth",
+  "kind": "context",
+  "group": "Kings and God",
+  "act": "4",
+  "scene": "3",
+  "quote": "Bleed, bleed, poor country!",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-kingship"
+  ],
+  "question": "Which belief does this image of a bleeding country link to?",
+  "shape": "choose",
+  "explain": "This is called the body politic. If the king is a tyrant, the whole country suffers with him.",
+  "approved": false,
+  "answer": "A country is like a body, with the king as its head",
+  "wrong": [
+   {
+    "text": "A country is like a ship, with the soldiers as its crew",
+    "why": ""
+   },
+   {
+    "text": "A country is like a family, with the witches as its mothers",
+    "why": ""
+   },
+   {
+    "text": "A country is like a farm, with the thanes as its owners",
+    "why": ""
+   }
+  ]
+ },
+ {
   "id": "mac-cx-04",
   "text": "macbeth",
   "kind": "context",
@@ -756,6 +945,9 @@
   "act": "",
   "scene": "",
   "quote": "",
+  "sets": [
+   "mac-t-ambition"
+  ],
   "question": "Who was king when Macbeth was first performed, in about 1606?",
   "shape": "choose",
   "explain": "James became King of England in 1603. A play about Scotland, kings and witches matched his interests.",
@@ -784,6 +976,10 @@
   "act": "3",
   "scene": "1",
   "quote": "Our fears in Banquo stick deep",
+  "sets": [
+   "mac-c-fall",
+   "mac-c-witches"
+  ],
   "question": "Banquo is shown as a man to respect and even fear. Why might this have pleased James I?",
   "shape": "choose",
   "explain": "The witches promise that Banquo’s descendants will be kings. James I saw himself as one of them, so an honourable Banquo flattered him.",
@@ -812,9 +1008,13 @@
   "act": "4",
   "scene": "1",
   "quote": "By the pricking of my thumbs, something wicked this way comes",
+  "sets": [
+   "mac-c-witches",
+   "mac-t-fate"
+  ],
   "question": "What was James I’s link to witchcraft?",
   "shape": "choose",
-  "explain": "Many people at the time thought that witches were real and dangerous, so these scenes could be truly frightening.",
+  "explain": "James believed that witches had raised storms to delay his bride’s ship. Many people thought that witches were real and dangerous, so these scenes could be truly frightening.",
   "approved": false,
   "answer": "He wrote a book about it, called Daemonologie",
   "wrong": [
@@ -840,6 +1040,10 @@
   "act": "1",
   "scene": "3",
   "quote": "Instruments of darkness tell us truths to… betray us",
+  "sets": [
+   "mac-c-witches",
+   "mac-t-fate"
+  ],
   "question": "What did many people at the time believe about witches?",
   "shape": "choose",
   "explain": "Banquo sees the danger: a true promise can still be a trap. Use this to compare him with Macbeth.",
@@ -868,6 +1072,9 @@
   "act": "1",
   "scene": "1",
   "quote": "Fair is foul and foul is fair",
+  "sets": [
+   "mac-t-fate"
+  ],
   "question": "Why might this chant have worried a Jacobean audience?",
   "shape": "choose",
   "explain": "People believed that God had given the world an order. The witches want the opposite, so they are a threat from their first scene.",
@@ -896,6 +1103,9 @@
   "act": "2",
   "scene": "3",
   "quote": "There's daggers in men's smiles",
+  "sets": [
+   "mac-t-appearance"
+  ],
   "question": "Which event of 1605 made hidden traitors a very real fear?",
   "shape": "choose",
   "explain": "Catholic plotters tried to blow up James I and Parliament. A play about killing a king, written soon afterwards, would feel dangerous and topical.",
@@ -924,6 +1134,10 @@
   "act": "",
   "scene": "",
   "quote": "",
+  "sets": [
+   "mac-t-appearance",
+   "mac-t-fate"
+  ],
   "question": "After the Gunpowder Plot, people worried about “equivocation”. What does it mean?",
   "shape": "choose",
   "explain": "It came up at the trial of a priest linked to the plot, and the Porter jokes about it in Act 2. Use it for the witches’ half-truths.",
@@ -952,6 +1166,9 @@
   "act": "5",
   "scene": "8",
   "quote": "I bear a charmed life, which must not yield to one of woman born",
+  "sets": [
+   "mac-c-fall"
+  ],
   "question": "How have the witches misled Macbeth here?",
   "shape": "choose",
   "explain": "This is equivocation. Macbeth thinks that no man can harm him, but Macduff was cut from his mother’s womb.",
@@ -980,6 +1197,10 @@
   "act": "1",
   "scene": "5",
   "quote": "Take my milk for gall",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-gender"
+  ],
   "question": "What were women in Shakespeare’s time expected to be?",
   "shape": "choose",
   "explain": "Lady Macbeth wants her motherly milk swapped for bitter gall, so that she can be cruel. Use the word “patriarchal” to describe this society.",
@@ -1008,6 +1229,11 @@
   "act": "1",
   "scene": "5",
   "quote": "Too full of the milk of human kindness",
+  "sets": [
+   "mac-c-rise",
+   "mac-c-lady",
+   "mac-t-gender"
+  ],
   "question": "Lady Macbeth is complaining about her husband. What idea about men does this link to?",
   "shape": "choose",
   "explain": "Milk links kindness to mothers, so she makes Macbeth sound weak and womanly. The play often links manhood with violence.",
@@ -1036,6 +1262,10 @@
   "act": "4",
   "scene": "3",
   "quote": "",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-gender"
+  ],
   "question": "Macduff hears that his family is dead. How does he challenge ideas about manhood?",
   "shape": "choose",
   "explain": "Malcolm tells him to take it like a man. Macduff’s answer offers a different idea of manhood, which makes him a useful contrast to Macbeth.",
@@ -1064,6 +1294,10 @@
   "act": "1",
   "scene": "4",
   "quote": "Stars hide your fires, let not light see my black and deep desires",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-ambition"
+  ],
   "question": "Which is the strongest comment on Macbeth’s ambition?",
   "shape": "choose",
   "explain": "It explains what the stars symbolise, uses the imperative to show what Macbeth wants, and links to sin, which mattered to a Jacobean audience.",
@@ -1092,6 +1326,10 @@
   "act": "1",
   "scene": "7",
   "quote": "Vaulting ambition which overleaps itself and falls",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-ambition"
+  ],
   "question": "Which is the strongest comment on Macbeth’s ambition?",
   "shape": "choose",
   "explain": "It explains the picture behind the personification, links it to the end of the play, and uses the idea of a tragic hero’s flaw.",
@@ -1120,11 +1358,15 @@
   "act": "2",
   "scene": "2",
   "quote": "Will all great Neptune's ocean wash this blood clean from my hand?",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-guilt"
+  ],
   "question": "Which is the strongest comment on Macbeth’s guilt?",
   "shape": "choose",
-  "explain": "It explains the size of the image, names the technique, and links to why killing a king was a sin.",
+  "explain": "It explains the size of the image, names the technique, and links to why killing a king was a sin. You could contrast this with Lady Macbeth, who suppresses her guilt.",
   "approved": false,
-  "answer": "The hyperbole of a whole ocean failing to clean one hand suggests that his guilt is permanent, because nothing can wash away the sin of killing a king.",
+  "answer": "The hyperbole of a whole ocean failing to clean one hand suggests that he is consumed by guilt, because nothing can wash away the sin of killing a king.",
   "wrong": [
    {
     "text": "Macbeth has just killed Duncan and there is blood on his hands. He is so nervous that a knocking sound frightens him.",
@@ -1148,6 +1390,10 @@
   "act": "3",
   "scene": "2",
   "quote": "O full of scorpions is my mind dear wife",
+  "sets": [
+   "mac-c-fall",
+   "mac-t-appearance"
+  ],
   "question": "Which is the strongest comment on Macbeth’s state of mind?",
   "shape": "choose",
   "explain": "It explains what scorpions suggest, then links the image to the bigger story of what the crown has cost him.",
@@ -1176,11 +1422,15 @@
   "act": "3",
   "scene": "4",
   "quote": "I am in blood stepped in so far that, should I wade no more",
+  "sets": [
+   "mac-c-fall",
+   "mac-t-guilt"
+  ],
   "question": "Which is the strongest comment on how Macbeth has changed?",
   "shape": "choose",
   "explain": "It explains the image and compares Macbeth with how he was before, which answers the question about change.",
   "approved": false,
-  "answer": "The metaphor turns blood into a river that he is halfway across, so going on seems no harder than turning back. The man who was horrified by one murder is now desensitised.",
+  "answer": "The metaphor turns blood into a river that he is halfway across, so going on seems no harder than turning back. The man who was horrified by one murder is now trapped in a cycle of violence.",
   "wrong": [
    {
     "text": "Macbeth says this after the feast, where Banquo’s ghost frightened him in front of all his guests. He is alone with his wife, and he has just decided to visit the witches again the next day.",
@@ -1204,6 +1454,9 @@
   "act": "5",
   "scene": "5",
   "quote": "Out, out, brief candle!",
+  "sets": [
+   "mac-c-fall"
+  ],
   "question": "Which is the strongest comment on how Macbeth sees life?",
   "shape": "choose",
   "explain": "It explains how the metaphor works, then its effect, and uses precise vocabulary to sum up what Macbeth now believes.",
@@ -1219,8 +1472,8 @@
     "why": "This counts the techniques but doesn’t explain them."
    },
    {
-    "text": "“Brief” means short, so Macbeth is saying that his wife’s life was over too quickly.",
-    "why": "This explains one word, but he is talking about all life, not only his wife’s."
+    "text": "“Brief” means short, so Macbeth is saying that his wife’s life was over quickly.",
+    "why": "This explains one word well. What does the candle suggest, and what does Macbeth now believe about life?"
    }
   ]
  },
@@ -1232,11 +1485,15 @@
   "act": "1",
   "scene": "5",
   "quote": "Look like the innocent flower, but be the serpent under it",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-appearance"
+  ],
   "question": "Which is the strongest comment on how Lady Macbeth plans to deceive Duncan?",
   "shape": "choose",
   "explain": "It explains both images, then links the serpent to a Bible story that a Jacobean audience knew well.",
   "approved": false,
-  "answer": "The flower symbolises innocence and the serpent symbolises evil, like the Devil who tempted Eve. The contrast shows a kind welcome being used to cover a sinful plan.",
+  "answer": "The flower symbolises innocence and the serpent symbolises evil, like the Devil who tempted Eve. The contrast shows her hiding a sinful plan behind a façade of kindness.",
   "wrong": [
    {
     "text": "Lady Macbeth says this to her husband before Duncan arrives at their castle. She tells Macbeth to leave the rest of the plan to her, because she has already decided what must happen.",
@@ -1260,11 +1517,15 @@
   "act": "1",
   "scene": "5",
   "quote": "Take my milk for gall",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-gender"
+  ],
   "question": "Which is the strongest comment on Lady Macbeth and gender?",
   "shape": "choose",
   "explain": "It explains both symbols and links them to what a patriarchal society expected of women.",
   "approved": false,
-  "answer": "Milk symbolises a mother’s care and gall symbolises bitterness. Swapping one for the other suggests that she rejects the gentle role that society expected of women.",
+  "answer": "Milk symbolises a mother’s care and gall is a bitter poison. Swapping one for the other suggests that she wants to be ruthless, which subverts what society expected of women.",
   "wrong": [
    {
     "text": "Lady Macbeth calls on evil spirits here. She has just read her husband’s letter and heard that Duncan is coming to stay that very night, so there isn’t much time to prepare for his arrival.",
@@ -1275,7 +1536,7 @@
     "why": "This names the techniques but doesn’t say what they symbolise."
    },
    {
-    "text": "“Gall” is a bitter liquid made in the body, so she wants something unpleasant to replace something pleasant.",
+    "text": "“Gall” is a bitter poison, so she wants something unpleasant to replace something pleasant.",
     "why": "This explains the word well, but it doesn’t say why she wants this, or link it to gender."
    }
   ]
@@ -1288,6 +1549,10 @@
   "act": "2",
   "scene": "2",
   "quote": "A little water clears us of this deed",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-guilt"
+  ],
   "question": "Which is the strongest comment on how Lady Macbeth reacts to the murder?",
   "shape": "choose",
   "explain": "It explains the effect of “little” and links this moment to her sleepwalking, which shows knowledge of the whole play.",
@@ -1316,11 +1581,15 @@
   "act": "5",
   "scene": "1",
   "quote": "Out, damned spot! out, I say!",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-guilt"
+  ],
   "question": "Which is the strongest comment on how Lady Macbeth has changed?",
   "shape": "choose",
   "explain": "It uses the imperative to compare the powerful Lady Macbeth of Acts 1 and 2 with the broken one of Act 5.",
   "approved": false,
-  "answer": "Her imperatives once gave orders to Macbeth and to evil spirits, but the stain won’t obey her. This suggests that guilt has taken away control of her own mind.",
+  "answer": "Her imperatives once gave orders to Macbeth and to evil spirits, but the stain won’t obey her. This suggests a psychological unravelling, because guilt now controls her mind.",
   "wrong": [
    {
     "text": "Lady Macbeth is sleepwalking here. A doctor and a gentlewoman watch her as she rubs her hands together, as if she were washing them, and they are shocked by what she says.",
@@ -1344,6 +1613,11 @@
   "act": "1",
   "scene": "1",
   "quote": "Fair is foul and foul is fair",
+  "sets": [
+   "mac-c-witches",
+   "mac-t-appearance",
+   "mac-t-fate"
+  ],
   "question": "Which is the strongest comment on how the witches are presented?",
   "shape": "choose",
   "explain": "It names the technique, explains how the words mirror each other, and says what this shows about the witches.",
@@ -1372,6 +1646,10 @@
   "act": "2",
   "scene": "3",
   "quote": "His silver skin laced with his golden blood",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-kingship"
+  ],
   "question": "Which is the strongest comment on how Duncan is presented as a king?",
   "shape": "choose",
   "explain": "It explains the precious metals and links them to the divine right of kings. It also answers the question that was asked.",
@@ -1400,6 +1678,10 @@
   "act": "4",
   "scene": "3",
   "quote": "Bleed, bleed, poor country!",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-kingship"
+  ],
   "question": "Which is the strongest comment on how Macbeth’s rule affects Scotland?",
   "shape": "choose",
   "explain": "It names personification, explains the image, and links to a belief from the time.",
@@ -1428,6 +1710,11 @@
   "act": "5",
   "scene": "8",
   "quote": "This dead butcher and his fiend-like queen",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-gender",
+   "mac-t-kingship"
+  ],
   "question": "Which is the strongest comment on how Malcolm presents Macbeth?",
   "shape": "choose",
   "explain": "It explains the metaphor, then questions whether Malcolm’s view is fair, which is a high-level skill.",
@@ -1456,6 +1743,11 @@
   "act": "1",
   "scene": "3",
   "quote": "Instruments of darkness tell us truths to… betray us",
+  "sets": [
+   "mac-c-witches",
+   "mac-t-appearance",
+   "mac-t-fate"
+  ],
   "question": "Which is the strongest comment on how the supernatural is presented?",
   "shape": "choose",
   "explain": "It explains two word choices and uses them to show what Banquo understands about evil.",
@@ -1473,6 +1765,980 @@
    {
     "text": "Banquo doesn’t trust the witches, even though what they said has turned out to be true.",
     "why": "This idea is right, but it needs words from the quote to prove it."
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-12",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "4",
+  "quote": "Stars hide your fires, let not light see my black and deep desires",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-ambition"
+  ],
+  "question": "What could Shakespeare be suggesting by having Macbeth ask for darkness?",
+  "shape": "choose",
+  "explain": "Macbeth wants his “black and deep desires” hidden because he knows they are sinful. Shakespeare shows a man who chooses evil with his eyes open.",
+  "approved": false,
+  "answer": "We often know when our ambition is wrong",
+  "wrong": [
+   {
+    "text": "We are always braver when we act at night",
+    "why": ""
+   },
+   {
+    "text": "Ambition only matters to kings and soldiers",
+    "why": ""
+   },
+   {
+    "text": "God doesn’t notice what people secretly want",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-13",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "7",
+  "quote": "Vaulting ambition which overleaps itself and falls",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-ambition"
+  ],
+  "question": "What warning could Shakespeare be giving with this image of a fall?",
+  "shape": "choose",
+  "explain": "Macbeth is trying to rise above his place in the Great Chain of Being. The verb “falls” warns us how that will end.",
+  "approved": false,
+  "answer": "Reaching too far can cost us everything",
+  "wrong": [
+   {
+    "text": "Success always comes to those who aim high",
+    "why": ""
+   },
+   {
+    "text": "Only foolish people have any ambition",
+    "why": ""
+   },
+   {
+    "text": "It is safest to let others take the risks",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-14",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "2",
+  "scene": "2",
+  "quote": "Macbeth does murder sleep",
+  "sets": [
+   "mac-c-rise",
+   "mac-t-guilt"
+  ],
+  "question": "What could Shakespeare be teaching us through this line?",
+  "shape": "choose",
+  "explain": "Sleep represents innocence and healing. By killing Duncan, Macbeth also kills his own peace of mind.",
+  "approved": false,
+  "answer": "Doing wrong can destroy our own peace",
+  "wrong": [
+   {
+    "text": "Tired people are more likely to commit crimes",
+    "why": ""
+   },
+   {
+    "text": "Kings should never sleep without their guards",
+    "why": ""
+   },
+   {
+    "text": "Bad dreams can tell us what will happen next",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-15",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "3",
+  "scene": "2",
+  "quote": "Nought's had, all's spent where our desire is got without content",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-ambition"
+  ],
+  "question": "What could Shakespeare be warning us about through this line?",
+  "shape": "choose",
+  "explain": "Lady Macbeth is queen, but she isn’t content. Their ambition has cost them everything and given them nothing that lasts.",
+  "approved": false,
+  "answer": "Getting what we want may not make us happy",
+  "wrong": [
+   {
+    "text": "We should never stop wanting more than we have",
+    "why": ""
+   },
+   {
+    "text": "A royal title is the only way to be happy",
+    "why": ""
+   },
+   {
+    "text": "Things always get better if we wait long enough",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-16",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "5",
+  "scene": "1",
+  "quote": "All the perfumes of Arabia will not sweeten this little hand",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-guilt"
+  ],
+  "question": "What could Shakespeare be teaching us through this line?",
+  "shape": "choose",
+  "explain": "Even a whole country’s perfume can’t cover the smell of blood. Her guilt is inside her mind, so nothing outside can fix it.",
+  "approved": false,
+  "answer": "Nothing we buy or own can remove our guilt",
+  "wrong": [
+   {
+    "text": "Rich people find it easier to be forgiven",
+    "why": ""
+   },
+   {
+    "text": "Small crimes soon stop troubling us",
+    "why": ""
+   },
+   {
+    "text": "Guilt is only a problem for the poor",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-17",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "7",
+  "quote": "I would… have plucked my nipple from his boneless gums and dashed the brains out",
+  "sets": [
+   "mac-c-lady",
+   "mac-t-gender"
+  ],
+  "question": "What could Shakespeare be warning us about through this shocking image?",
+  "shape": "choose",
+  "explain": "Lady Macbeth says that she would kill her own baby rather than break a promise like Macbeth’s. The image is meant to horrify us, not to make us agree.",
+  "approved": false,
+  "answer": "The desire for power can drive out love and pity",
+  "wrong": [
+   {
+    "text": "We must keep our promises, whatever they cost",
+    "why": ""
+   },
+   {
+    "text": "Mothers are too gentle to want any power",
+    "why": ""
+   },
+   {
+    "text": "Children should always obey their parents",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-18",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "3",
+  "scene": "4",
+  "quote": "Blood will have blood",
+  "sets": [
+   "mac-c-fall"
+  ],
+  "question": "What could Shakespeare be warning us about through this line?",
+  "shape": "choose",
+  "explain": "Macbeth is trapped in a cycle of violence. Each murder leads to another, until he becomes a victim of violence himself.",
+  "approved": false,
+  "answer": "Violence leads to more violence",
+  "wrong": [
+   {
+    "text": "Violence is soon forgotten",
+    "why": ""
+   },
+   {
+    "text": "Violence keeps a country strong",
+    "why": ""
+   },
+   {
+    "text": "Violence only hurts weak people",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-19",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "5",
+  "scene": "8",
+  "quote": "I bear a charmed life, which must not yield to one of woman born",
+  "sets": [
+   "mac-c-fall"
+  ],
+  "question": "What could Shakespeare be warning us about here?",
+  "shape": "choose",
+  "explain": "This is hubris, which means too much pride. Macbeth trusts the prophecy so much that he doesn’t look for the trap in it.",
+  "approved": false,
+  "answer": "Too much confidence can blind us to danger",
+  "wrong": [
+   {
+    "text": "Confident people are always protected by luck",
+    "why": ""
+   },
+   {
+    "text": "Brave people can never be beaten in a fight",
+    "why": ""
+   },
+   {
+    "text": "Danger goes away if we refuse to think about it",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-20",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "4",
+  "scene": "1",
+  "quote": "Give to the edge of the sword, his wife, his babes, and all unfortunate souls",
+  "sets": [
+   "mac-c-fall"
+  ],
+  "question": "What could Shakespeare be showing us about tyrants through this order?",
+  "shape": "choose",
+  "explain": "Macduff’s wife and children have done nothing wrong. Macbeth is now killing people who are no threat to him at all.",
+  "approved": false,
+  "answer": "Innocent people pay for a tyrant’s fears",
+  "wrong": [
+   {
+    "text": "Tyrants only harm those who fight against them",
+    "why": ""
+   },
+   {
+    "text": "A ruler must be cruel to be respected",
+    "why": ""
+   },
+   {
+    "text": "Families are safe if they stay at home",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-21",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "2",
+  "scene": "4",
+  "quote": "Dark night strangles the travelling lamp",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-kingship"
+  ],
+  "question": "What could Shakespeare be suggesting by making the day turn dark?",
+  "shape": "choose",
+  "explain": "Killing the king breaks the natural order. The darkness “strangles” the light, just as Macbeth has destroyed a good king.",
+  "approved": false,
+  "answer": "One evil act can affect the whole world",
+  "wrong": [
+   {
+    "text": "Nature stays the same, whatever people do",
+    "why": ""
+   },
+   {
+    "text": "Evil things only ever happen at night",
+    "why": ""
+   },
+   {
+    "text": "Good always wins quickly, without any help",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-22",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "4",
+  "scene": "3",
+  "quote": "Thy royal father was a most sainted king",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-kingship"
+  ],
+  "question": "What could Shakespeare be teaching us about good kings through Duncan?",
+  "shape": "choose",
+  "explain": "Shakespeare contrasts the “sainted” Duncan with Macbeth, who rules through fear. James I would have liked the idea of a holy king.",
+  "approved": false,
+  "answer": "A true king is respected for his goodness",
+  "wrong": [
+   {
+    "text": "A true king is feared by all his people",
+    "why": ""
+   },
+   {
+    "text": "A true king wins every battle himself",
+    "why": ""
+   },
+   {
+    "text": "A true king never trusts anybody",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-23",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "4",
+  "scene": "3",
+  "quote": "Untitled tyrant",
+  "sets": [
+   "mac-c-scots",
+   "mac-t-kingship"
+  ],
+  "question": "What could Shakespeare be teaching us about power through this insult?",
+  "shape": "choose",
+  "explain": "“Untitled” means that Macbeth has no right to the crown. He has the power of a king, but he hasn’t earned any loyalty.",
+  "approved": false,
+  "answer": "Taking the crown doesn’t make you a true king",
+  "wrong": [
+   {
+    "text": "Any strong man has a right to be the king",
+    "why": ""
+   },
+   {
+    "text": "A king should be free to do whatever he likes",
+    "why": ""
+   },
+   {
+    "text": "A king has no need for his people’s support",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-24",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "1",
+  "quote": "Fair is foul and foul is fair",
+  "sets": [
+   "mac-c-witches",
+   "mac-t-appearance"
+  ],
+  "question": "What could Shakespeare be warning us about with this line?",
+  "shape": "choose",
+  "explain": "The warning comes in the very first scene. Duncan then trusts the wrong people, and Macbeth trusts the wrong promises.",
+  "approved": false,
+  "answer": "We shouldn’t trust how things first appear",
+  "wrong": [
+   {
+    "text": "Good and evil are easy to tell apart",
+    "why": ""
+   },
+   {
+    "text": "Beautiful things are always evil",
+    "why": ""
+   },
+   {
+    "text": "Bad weather makes people do bad things",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-25",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "3",
+  "scene": "4",
+  "quote": "Hence, horrible shadow! Unreal mockery, hence!",
+  "sets": [
+   "mac-c-witches",
+   "mac-t-guilt"
+  ],
+  "question": "What could Shakespeare be suggesting when Macbeth can’t get rid of the ghost?",
+  "shape": "choose",
+  "explain": "A shadow follows you everywhere, like guilt. Macbeth can order murders, but he can’t command his own mind.",
+  "approved": false,
+  "answer": "We can’t order our guilt to go away",
+  "wrong": [
+   {
+    "text": "A strong king can command anything he likes",
+    "why": ""
+   },
+   {
+    "text": "Dead people should be remembered with a feast",
+    "why": ""
+   },
+   {
+    "text": "Seeing things is a sign of great power",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-26",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "4",
+  "scene": "1",
+  "quote": "By the pricking of my thumbs, something wicked this way comes",
+  "sets": [
+   "mac-c-witches",
+   "mac-t-fate"
+  ],
+  "question": "The “wicked” thing is Macbeth. What could Shakespeare be suggesting?",
+  "shape": "choose",
+  "explain": "At the start, Macbeth was a hero and the witches were the evil ones. Now even they call him “wicked”.",
+  "approved": false,
+  "answer": "A human can become as evil as any witch",
+  "wrong": [
+   {
+    "text": "Evil only comes from magic, not from people",
+    "why": ""
+   },
+   {
+    "text": "Wicked people are easy to spot and avoid",
+    "why": ""
+   },
+   {
+    "text": "Witches are kinder than most people think",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-27",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "3",
+  "quote": "Instruments of darkness tell us truths to… betray us",
+  "sets": [
+   "mac-t-appearance",
+   "mac-t-fate"
+  ],
+  "question": "What could Shakespeare be warning us about through Banquo?",
+  "shape": "choose",
+  "explain": "The witches’ first promise comes true, so Macbeth trusts the rest. Banquo sees that this could be how the trap works.",
+  "approved": false,
+  "answer": "A truth can be used to lead us into harm",
+  "wrong": [
+   {
+    "text": "The truth always protects the people who hear it",
+    "why": ""
+   },
+   {
+    "text": "Evil people are never able to tell the truth",
+    "why": ""
+   },
+   {
+    "text": "We should never listen to what our friends say",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-28",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "2",
+  "scene": "1",
+  "quote": "Thou marshall'st me the way I was going",
+  "sets": [
+   "mac-t-fate"
+  ],
+  "question": "The dagger leads Macbeth where he was already going. What could Shakespeare be suggesting?",
+  "shape": "choose",
+  "explain": "The dagger doesn’t give Macbeth a new idea. It symbolises his own ambition, so he can’t put all the blame on fate.",
+  "approved": false,
+  "answer": "Temptation works on desires that we already have",
+  "wrong": [
+   {
+    "text": "Temptation only works on people born evil",
+    "why": ""
+   },
+   {
+    "text": "Temptation always comes from our closest friends",
+    "why": ""
+   },
+   {
+    "text": "Temptation goes away once we give in to it",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-29",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "2",
+  "scene": "3",
+  "quote": "There's daggers in men's smiles",
+  "sets": [
+   "mac-t-appearance"
+  ],
+  "question": "What could Shakespeare be warning us about through this line?",
+  "shape": "choose",
+  "explain": "Donalbain realises that his father’s killer may be one of the friendly faces around him. Macbeth’s welcome was a façade.",
+  "approved": false,
+  "answer": "The people close to us may be a danger to us",
+  "wrong": [
+   {
+    "text": "Our enemies always look like enemies",
+    "why": ""
+   },
+   {
+    "text": "People who smile a lot are weak",
+    "why": ""
+   },
+   {
+    "text": "It is dangerous to be too friendly",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-30",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "5",
+  "quote": "Too full of the milk of human kindness",
+  "sets": [
+   "mac-t-gender"
+  ],
+  "question": "What could Shakespeare be showing us about people who want power?",
+  "shape": "choose",
+  "explain": "Lady Macbeth treats kindness as a fault, but the play shows us what happens when it is lost.",
+  "approved": false,
+  "answer": "They may see kindness as a weakness",
+  "wrong": [
+   {
+    "text": "They are always kinder than they look",
+    "why": ""
+   },
+   {
+    "text": "They never notice other people’s kindness",
+    "why": ""
+   },
+   {
+    "text": "They become kinder when they succeed",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-31",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "5",
+  "scene": "8",
+  "quote": "This dead butcher and his fiend-like queen",
+  "sets": [
+   "mac-t-gender"
+  ],
+  "question": "Think about how Malcolm describes Lady Macbeth. What could Shakespeare be showing us?",
+  "shape": "choose",
+  "explain": "“Fiend-like” makes her sound like a demon. But we have seen her guilt, so we may ask if this description is fair.",
+  "approved": false,
+  "answer": "Powerful women may be seen as monsters",
+  "wrong": [
+   {
+    "text": "Women are always more cruel than men",
+    "why": ""
+   },
+   {
+    "text": "Queens have more power than kings do",
+    "why": ""
+   },
+   {
+    "text": "Women in power are soon forgotten",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-01",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Shakespeare’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-c-rise"
+  ],
+  "question": "What could Shakespeare be warning us about through Macbeth’s rise?",
+  "shape": "choose",
+  "explain": "Macbeth starts the play as a hero. His fall is frightening because he isn’t a monster at the beginning.",
+  "approved": false,
+  "answer": "Ambition can corrupt even a brave and loyal man",
+  "wrong": [
+   {
+    "text": "Soldiers should never be given rewards by their king",
+    "why": ""
+   },
+   {
+    "text": "Brave people always become dangerous in the end",
+    "why": ""
+   },
+   {
+    "text": "Nobody should ever try to improve their life",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-02",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Shakespeare’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-c-fall"
+  ],
+  "question": "What could Shakespeare be teaching us through Macbeth’s downfall?",
+  "shape": "choose",
+  "explain": "Each murder is meant to make Macbeth safe, but it leaves him more alone and more afraid.",
+  "approved": false,
+  "answer": "Power taken by murder brings fear, not peace",
+  "wrong": [
+   {
+    "text": "A king is safe once all his enemies are dead",
+    "why": ""
+   },
+   {
+    "text": "A strong king never needs to feel afraid",
+    "why": ""
+   },
+   {
+    "text": "A bad king can always rely on his friends",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-03",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Shakespeare’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-c-lady"
+  ],
+  "question": "What could Shakespeare be warning us about through Lady Macbeth?",
+  "shape": "choose",
+  "explain": "Nobody puts Lady Macbeth on trial. Her guilt destroys her instead, after she broke the natural order.",
+  "approved": false,
+  "answer": "People who do evil may be punished by their own minds",
+  "wrong": [
+   {
+    "text": "Wives should always make their husbands’ decisions",
+    "why": ""
+   },
+   {
+    "text": "People who are never caught can forget what they did",
+    "why": ""
+   },
+   {
+    "text": "Strong people are never troubled by what they have done",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-04",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Shakespeare’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-c-scots"
+  ],
+  "question": "What could Shakespeare be teaching us through Malcolm and Macduff?",
+  "shape": "choose",
+  "explain": "Both men grieve for Scotland. This contrasts with Macbeth, who uses the country to protect himself.",
+  "approved": false,
+  "answer": "Good leaders care about their country before themselves",
+  "wrong": [
+   {
+    "text": "Good leaders never show that they are upset",
+    "why": ""
+   },
+   {
+    "text": "Good leaders must never leave their own country",
+    "why": ""
+   },
+   {
+    "text": "Good leaders should trust everyone they meet",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-05",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Shakespeare’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-c-witches"
+  ],
+  "question": "What could Shakespeare be teaching us through the witches and Banquo?",
+  "shape": "choose",
+  "explain": "The witches tell the truth, but not all of it. Banquo sees the danger, while Macbeth hears what he wants to hear.",
+  "approved": false,
+  "answer": "A half-truth can be more dangerous than a lie",
+  "wrong": [
+   {
+    "text": "Anyone who tells the future should be obeyed",
+    "why": ""
+   },
+   {
+    "text": "A promise that comes true must be a good one",
+    "why": ""
+   },
+   {
+    "text": "It is always wrong to be suspicious of strangers",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-06",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Shakespeare’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-t-ambition"
+  ],
+  "question": "What could Shakespeare be warning us about ambition?",
+  "shape": "choose",
+  "explain": "Ambition is Macbeth’s hamartia, or fatal flaw. It causes his own downfall, and it makes the whole of Scotland suffer too.",
+  "approved": false,
+  "answer": "Unchecked ambition can destroy a person and a country",
+  "wrong": [
+   {
+    "text": "Ambition is safe as long as it is kept a secret",
+    "why": ""
+   },
+   {
+    "text": "Ambition always makes people happier in the end",
+    "why": ""
+   },
+   {
+    "text": "Ambition is only dangerous in people who are weak",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-07",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Shakespeare’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-t-guilt"
+  ],
+  "question": "What could Shakespeare be teaching us about guilt?",
+  "shape": "choose",
+  "explain": "Blood that won’t wash off and sleep that won’t come show guilt returning, however hard the couple try to hide it.",
+  "approved": false,
+  "answer": "Guilt can’t be washed away or hidden for ever",
+  "wrong": [
+   {
+    "text": "Guilt fades quickly if nobody finds out",
+    "why": ""
+   },
+   {
+    "text": "Guilt is only felt by people who are caught",
+    "why": ""
+   },
+   {
+    "text": "Guilt can be cured by staying busy",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-08",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Shakespeare’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-t-appearance"
+  ],
+  "question": "What could Shakespeare be warning us about appearances?",
+  "shape": "choose",
+  "explain": "Duncan trusts the Macbeths and is murdered in their home. The play asks us to look beneath the surface.",
+  "approved": false,
+  "answer": "Evil can hide behind a friendly face",
+  "wrong": [
+   {
+    "text": "Friendly people should never be trusted at all",
+    "why": ""
+   },
+   {
+    "text": "People who look dangerous are always evil",
+    "why": ""
+   },
+   {
+    "text": "A good liar will never be found out",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-09",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Shakespeare’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-t-gender"
+  ],
+  "question": "What could Shakespeare be suggesting about gender and power?",
+  "shape": "choose",
+  "explain": "Lady Macbeth says that killing would make Macbeth a man. Macduff, who grieves for his family, shows another way.",
+  "approved": false,
+  "answer": "Linking manhood with violence leads to cruelty",
+  "wrong": [
+   {
+    "text": "Men can only be brave if they never feel sad",
+    "why": ""
+   },
+   {
+    "text": "Women in the play have no influence at all",
+    "why": ""
+   },
+   {
+    "text": "Kindness is a weakness in men and in women",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-10",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Shakespeare’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-t-kingship"
+  ],
+  "question": "What could Shakespeare be teaching us about kings?",
+  "shape": "choose",
+  "explain": "Scotland weeps and bleeds under Macbeth, and only the rightful king can heal it. This would have pleased James I.",
+  "approved": false,
+  "answer": "A country suffers when its king has no right to rule",
+  "wrong": [
+   {
+    "text": "A country does best under a king whom everyone fears",
+    "why": ""
+   },
+   {
+    "text": "A country is not affected by who its king is",
+    "why": ""
+   },
+   {
+    "text": "A country should choose a new king every few years",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "mac-ms-11",
+  "text": "macbeth",
+  "kind": "message",
+  "group": "Shakespeare’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "mac-t-fate"
+  ],
+  "question": "What could Shakespeare be teaching us about fate and choice?",
+  "shape": "choose",
+  "explain": "Banquo hears a promise too, but he doesn’t kill for it. Macbeth chooses to, which makes it a self-fulfilling prophecy.",
+  "approved": false,
+  "answer": "We may be tempted, but we are responsible for our choices",
+  "wrong": [
+   {
+    "text": "Fate controls us, so nobody can be blamed for anything",
+    "why": ""
+   },
+   {
+    "text": "Predictions only come true if everybody believes in them",
+    "why": ""
+   },
+   {
+    "text": "It is safest to do whatever we are told will happen",
+    "why": ""
    }
   ]
  }

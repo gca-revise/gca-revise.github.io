@@ -1,15 +1,21 @@
-// Rounds: short groups of questions on the story of a text, its context, and which analysis is strongest.
+// Questions on what happens in a text, its context, which analysis is strongest, and the writer's message.
+// They are scattered through the lessons of the sets named in the data (Data.lessonSteps, mixer.js): what
+// happens comes first, then context, and analysis and message come last. #/text/<text>/story (or context,
+// analysis, message) lists them all in rounds, for checking; those rounds earn no points and save nothing.
 // The questions come from rounds.csv (built into data/rounds.json). Two shapes:
 //   "choose": one right answer, wrong ones (each may carry its own reason), then an explanation.
 //   "order":  tap the events in the order they happen.
 // Students see only questions the teacher has approved. ?extras=on shows the others on that device as well,
-// for checking (?extras=off stops that). For now a round earns no points and saves nothing.
+// for checking (?extras=off stops that).
 const Rounds = {
   KINDS: {
-    story: { name: "Story of the play", blurb: "Who does what, and in what order." },
-    context: { name: "Context", blurb: "The ideas and events behind the play, linked to quotes." },
-    analysis: { name: "Best analysis", blurb: "All four comments are true. Which is the strongest?" },
+    story: { name: "What happens", ao: "AO1" },
+    context: { name: "Context", ao: "AO3" },
+    analysis: { name: "Best analysis", ao: "AO2" },
+    message: { name: "The writer’s message", ao: "AO3" },
   },
+  // The assessment objective (what the exam marks are for) that a question practises, in students' words.
+  AO: { AO1: "Knowing the text", AO2: "How it is written", AO3: "Message and context" },
   state: null,
 
   preview() {
@@ -17,6 +23,12 @@ const Rounds = {
   },
   questionsFor(textId, kind) {
     return Data.rounds.filter((q) => q.text === textId && q.kind === kind && (q.approved || this.preview()));
+  },
+  // The questions of a kind that belong in a set, as lesson items (see Data.lessonSteps).
+  itemsFor(set, kind) {
+    return this.questionsFor(set.text, kind).filter((q) => q.sets.includes(set.id)).map((q) => ({
+      id: "rd:" + q.id, round: q, word: q.question, definition: q.shape === "order" ? q.events.join(" → ") : q.answer,
+    }));
   },
   // The groups of a kind, in the order of the data: [{id, name, questions}].
   groupsFor(textId, kind) {
@@ -87,6 +99,47 @@ const Rounds = {
     this.open();
   },
 
+  // ---- One question inside a set's lesson (see Mix.show) ----
+
+  startOne(q, again) {
+    this.state = { textId: q.text, kind: q.kind, group: null, queue: [{ q, again: !!again }], at: 0, right: 0, missed: [] };
+    this.open();
+  },
+  // The question has been answered: save it, score it like any other question, and keep the streak going.
+  scoreInLesson() {
+    const s = run.session, right = this.state.wasRight, id = s.items[0].id;
+    if (right) {
+      s.right += 1;
+      s.streak += 1;
+      s.bestStreak = Math.max(s.bestStreak, s.streak);
+    } else {
+      s.wrong += 1;
+      s.streak = 0;
+    }
+    Store.recordAnswer(id, right, right);
+    run.lastGain = Points.forAnswer(id, right, !s.missed[id], s.streak);
+    if (!right) s.missed[id] = (s.missed[id] || 0) + 1;
+    run.earned = (run.earned || 0) + run.lastGain;
+    s.points = run.earned;
+    if (right) {
+      Sound.ding();
+      Celebrate.check(s.streak);
+    } else Sound.miss();
+    if (typeof Haptic !== "undefined") Haptic[right ? "right" : "wrong"]();
+    run.phase = right ? "right" : "wrong";
+  },
+  lessonScreen(run) {
+    const look = TEXT_LOOK[run.textId];
+    return `
+      <div class="run q" data-text="${esc(run.textId)}" style="--accent:${look.colour};--tint:${look.tint}">
+        ${Screens.runBar(run, true)}
+        <main class="wrap rounds">${this.body()}</main>
+      </div>`;
+  },
+  inLesson() {
+    return typeof run !== "undefined" && !!run && run.kind === "round";
+  },
+
   // ---- The screens ----
 
   page(textId, title, sub, back, inner) {
@@ -96,19 +149,7 @@ const Rounds = {
       <main class="wrap rounds" style="--accent:${look.colour};--tint:${look.tint}">${inner}</main>`;
   },
 
-  // The cards on a text's own screen, one for each kind with something to show.
-  cards(textId) {
-    return Object.keys(this.KINDS).map((kind) => {
-      const list = this.questionsFor(textId, kind);
-      if (!list.length) return "";
-      const hidden = list.some((q) => !q.approved);
-      return `
-        <a class="card core-card rounds-card" href="#/text/${textId}/${kind}">
-          <div class="card-top"><h2>${esc(this.KINDS[kind].name)}</h2><span class="count">${plural(list.length, "question")}</span></div>
-          <p class="level-hint">${esc(this.KINDS[kind].blurb)}${hidden ? " <b>Preview: students can’t see this yet.</b>" : ""}</p></a>`;
-    }).join("");
-  },
-
+  // A list of every round of one kind, for checking the questions (not linked from the students' screens).
   listScreen(textId, kind) {
     const groups = this.groupsFor(textId, kind);
     if (!groups.length) return Screens.notFound();
@@ -147,9 +188,17 @@ const Rounds = {
       const mark = cls === " ok" ? `<span class="plan-why">✓ ${q.kind === "analysis" ? "Strongest" : "Right answer"}</span>` : cls === " bad" && !order ? `<span class="plan-why">✗ Your answer</span>` : "";
       return `<button type="button" class="plan-card${cls}" data-round-tap="${i}"${s.done || (order && s.slips.includes(i)) ? " disabled" : ""}>${esc(o.text)}${mark}${why}</button>`;
     }).join("");
+    const lesson = this.inLesson();
     const last = s.at + 1 >= s.queue.length;
+    const count = lesson ? Mix.countCard(run.mix) : null;
+    const lastInLesson = lesson && run.mix.index >= run.mix.queue.length - 1 && (s.wasRight || item.again);
+    const next = lesson
+      ? `<button type="button" class="check-btn" data-action="next">${lastInLesson ? "Finish lesson" : "Continue"}</button>`
+      : `<button type="button" class="check-btn" data-round-next>${last ? "See your result" : "Next question"}</button>`;
+    const gain = lesson && s.done && s.wasRight ? Screens.gainText(run) : "";
     return `
-      <p class="model-title">Question ${s.at + 1} of ${s.queue.length}${item.again ? " · Another go" : ""}</p>
+      <p class="model-title">${lesson ? `${this.KINDS[q.kind].name} · ${count.label.split(" · ")[0]} ${count.count}` : `Question ${s.at + 1} of ${s.queue.length}${item.again ? " · Another go" : ""}`}</p>
+      <p class="rounds-ao"><b>${this.KINDS[q.kind].ao}</b> ${this.AO[this.KINDS[q.kind].ao]}</p>
       ${q.quote ? `<p class="plan-big">“${esc(q.quote)}”</p>` : ""}
       ${q.quote || q.kind !== "context" ? `<p class="plan-src">${esc(this.where(q))}</p>` : ""}
       <h2 class="plan-h" tabindex="-1">${esc(q.question)}</h2>
@@ -157,9 +206,9 @@ const Rounds = {
       ${options ? `<div class="plan-list">${options}</div>` : ""}
       <div role="status">
         ${s.msg ? `<p class="model-result">${esc(s.msg)}</p>` : ""}
-        ${s.done ? `<p class="plan-shows plan-example"><b>${s.wasRight ? "Correct!" : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
+        ${s.done ? `<p class="plan-shows plan-example"><b>${s.wasRight ? `Correct!${gain}` : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
       </div>
-      ${s.done ? `<div class="model-actions"><button type="button" class="check-btn" data-round-next>${last ? "See your result" : "Next question"}</button></div>` : ""}`;
+      ${s.done ? `<div class="model-actions">${next}</div>` : ""}`;
   },
 
   doneBody() {
@@ -183,31 +232,26 @@ const Rounds = {
     const main = app.querySelector("main.rounds");
     if (!main) return;
     main.innerHTML = this.body();
-    const target = top ? main.querySelector("h2") : main.querySelector("[data-round-next]") || main.querySelector("[data-round-tap]:not(:disabled)");
+    const target = top ? main.querySelector("h2") : main.querySelector("[data-round-next], [data-action='next']") || main.querySelector("[data-round-tap]:not(:disabled)");
     if (target) target.focus({ preventScroll: true });
     if (top) window.scrollTo(0, 0);
     else if (this.state.done) target.scrollIntoView({ block: "nearest" });
   },
 };
 
-// Put the cards on the text screen, under "Start here: Core knowledge".
-(() => {
-  if (typeof Screens === "undefined") return;   // the rule checks load this file without the screens
-  const text = Screens.text;
-  Screens.text = (id) => {
-    const html = text.call(Screens, id);
-    const cards = Data.text(id) ? Rounds.cards(id) : "";
-    if (!cards) return html;
-    const core = /<a class="card core-card"[\s\S]*?<\/a>/;
-    return core.test(html) ? html.replace(core, (m) => m + cards) : html.replace(/<main[^>]*>/, (m) => m + cards);
-  };
-})();
-
 if (typeof app !== "undefined") {
   app.addEventListener("click", (event) => {
     if (!Rounds.state || !event.target.closest("main.rounds")) return;
     const tap = event.target.closest("[data-round-tap]");
-    if (tap) { Rounds.tap(Number(tap.dataset.roundTap)); Rounds.draw(); }
+    if (tap) {
+      const before = Rounds.state.done;
+      Rounds.tap(Number(tap.dataset.roundTap));
+      if (Rounds.inLesson() && Rounds.state.done && !before) {
+        Rounds.scoreInLesson();
+        drawRun(true);   // the streak and the bar at the top change too
+      }
+      Rounds.draw();
+    }
     else if (event.target.closest("[data-round-next]")) { Rounds.next(); Rounds.draw(true); }
     else if (event.target.closest("[data-round-again]")) { Rounds.start(Rounds.state.textId, Rounds.state.kind, Rounds.state.group); Rounds.draw(true); }
   });

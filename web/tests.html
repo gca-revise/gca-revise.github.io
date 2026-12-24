@@ -1595,7 +1595,7 @@ showResults();
     const order = { id: "r2", text: "macbeth", kind: "analysis", group: "Act 1", quote: "", question: "Order", shape: "order", explain: "E", approved: true, events: ["one", "two", "three"] };
     Data.rounds = [choose, order];
     check("rounds: a question the teacher has not approved is hidden, and shown once approved",
-      Rounds.questionsFor("macbeth", "analysis").length === 1 && (choose.approved = true) && Rounds.questionsFor("macbeth", "analysis").length === 2 && Rounds.cards("inspector") === "");
+      Rounds.questionsFor("macbeth", "analysis").length === 1 && (choose.approved = true) && Rounds.questionsFor("macbeth", "analysis").length === 2 && Rounds.questionsFor("inspector", "analysis").length === 0);
     const s = Rounds.start("macbeth", "analysis", Rounds.groupsFor("macbeth", "analysis")[0]);
     const tapText = (text) => Rounds.tap(s.options.findIndex((o) => o.text === text));
     check("rounds: nothing shows which answer is right before one is chosen", !/ ok"|thin|Strongest/.test(Rounds.questionBody()));
@@ -1615,6 +1615,23 @@ showResults();
     check("rounds: a second miss does not come back again, and later slips are forgotten", s.wasRight && s.queue.length === 4 && s.right === 0);
     Rounds.next();
     check("rounds: the round ends with a result", !Rounds.current() && Rounds.doneBody().includes("0 of 2"));
+    check("rounds: every kind says which assessment objective it practises", Object.values(Rounds.KINDS).every((k) => Rounds.AO[k.ao]));
+    // Scattered through a set's lessons.
+    const set = { id: "zz", text: "macbeth" };
+    const make = (kind, n, approved = true) => Array.from({ length: n }, (_, i) => ({ ...choose, id: kind + i, kind, sets: ["zz"], approved }));
+    Data.rounds = make("story", 4, false);
+    check("rounds: a set gets no questions the teacher has not approved", Rounds.itemsFor(set, "story").length === 0);
+    Data.rounds = [...make("message", 1), ...make("analysis", 2), ...make("context", 2), ...make("story", 4), ...make("story", 1).map((q) => ({ ...q, id: "other", sets: ["yy"] }))];
+    const extra = Data.EXTRA_KINDS.map((key) => ({ key, items: Rounds.itemsFor(set, key), extra: true }));
+    check("rounds: a set gets only its own questions", extra.reduce((n, x) => n + x.items.length, 0) === 9);
+    const words = Array.from({ length: 24 }, (_, i) => ({ id: "w" + i, word: "word" + i, definition: "meaning " + i }));
+    const asked = Mixer.plan([{ key: "choose", items: words }, { key: "typeword", items: words }, ...extra]).lessons.flatMap((l) => l.questions.map((q) => q.step));
+    const first = (k) => asked.indexOf(k), last2 = (k) => asked.lastIndexOf(k);
+    check("rounds: a set asks what happens first, then context, then analysis, and ends on the message",
+      first("story") === 0 && last2("story") < first("analysis") && last2("context") < first("analysis") && first("message") === asked.length - 1 && last2("analysis") < first("message"));
+    const line = (id, master) => ({ id, text: "macbeth", quote: "Quote " + id, speaker: "S" + id, act: "1", scene: id, master });
+    const where = Data.quoteMatchItems([line("1", ""), line("2", "yes"), line("3", ""), line("4", "yes")]).filter((i) => i.kind === "where").map((i) => i.quote.id);
+    check("matching: only core quotes are matched to their scene", where.every((id) => id === "2" || id === "4"));
     Data.rounds = keep;
     Rounds.state = null;
   }

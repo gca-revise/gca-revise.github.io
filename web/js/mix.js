@@ -25,11 +25,17 @@ const Mix = {
     return Store.lessonFlags()[set.id] || {};
   },
 
+  // A set finished before new questions were added stays finished (its completion bonus has been paid).
+  settled(set) {
+    return Points.read().sets.includes(set.id) && Screens.setStatus(set).complete;
+  },
+
   // What comes next in a set: {type: "lesson", n} | {type: "model"} | {type: "plan"} | {type: "complete"}.
   // Lessons after the planned ones (n above the count) are catch-up lessons on what is not yet learned.
   nextTarget(set) {
     const { plan } = this.info(set);
     const flags = this.flags(set);
+    if (this.settled(set)) return { type: "complete" };
     for (const l of plan.lessons) if (!flags["lm" + l.n]) return { type: "lesson", n: l.n };
     const pending = Screens.setStatus(set).steps.filter((x) => !x.done);
     if (pending.some((x) => !["model", "build", "plan"].includes(x.id))) return { type: "lesson", n: plan.lessons.length + 1 };
@@ -151,6 +157,12 @@ const Mix = {
       game.bestStreak = m.bestStreak;
       game.newRound();
       Object.assign(run, { kind: "match", session: game, subject: undefined, game: undefined, level: "know", covered: new Set(), wrongIds: new Set() });
+    } else if (q.item.round) {
+      // What happens, context, analysis or message: played by rounds.js, scored like the other questions.
+      const s = { mode: "learn", items: [q.item], current: q.item, right: 0, wrong: 0, points: 0, streak: m.streak, bestStreak: m.bestStreak, missed: {} };
+      if (q.retry) s.missed[q.item.id] = 1;
+      Rounds.startOne(q.item.round, q.retry);
+      Object.assign(run, { kind: "round", session: s, subject: undefined, game: undefined, level: "know" });
     } else {
       const typed = !["choose", "tech", "meaning"].includes(q.step);
       const session = new Session({
@@ -250,9 +262,11 @@ const Mix = {
     const { plan, parts } = this.info(set);
     const flags = this.flags(set);
     const extra = ["build", "model", "plan"].filter((key) => parts.some((p) => p.key === key));
+    const total = plan.lessons.length + extra.length;
+    if (this.settled(set)) return { done: total, total };
     return {
       done: plan.lessons.filter((l) => flags["lm" + l.n]).length + extra.filter((key) => flags[key]).length,
-      total: plan.lessons.length + extra.length,
+      total,
     };
   },
 
@@ -262,8 +276,9 @@ const Mix = {
     const flags = this.flags(set);
     const status = Screens.setStatus(set);
     const target = this.nextTarget(set);
+    const settled = this.settled(set);
     const rows = plan.lessons.map((l) => {
-      const done = !!flags["lm" + l.n];
+      const done = settled || !!flags["lm" + l.n];
       const isNext = target.type === "lesson" && target.n === l.n;
       const shown = this.questionsFor(set, l.n);   // what will really be asked (not the planned count)
       return `
@@ -286,7 +301,7 @@ const Mix = {
     for (const [part, key, name] of [[build, "build", "Build it"], [model, "model", core ? "Complete it" : "Complete the paragraph"], [essay, "plan", "Plan an essay"]]) {
       if (!part) continue;
       num += 1;
-      const done = !!flags[key];
+      const done = settled || !!flags[key];
       rows.push(`
       <li class="step-row${done ? " is-done" : ""}${target.type === key ? " is-next" : ""}">
         <a class="step-link" href="#/text/${set.text}/set/${set.id}/${key}/go">

@@ -673,8 +673,9 @@ const Classes = {
     const p = progress || {};
     const status = Data.lessonProgress(set, new Set(Array.isArray(p.retired) ? p.retired : []), p.lessons || {}, []);
     // The essay plan was added later, and the markbook cannot see who finished the set before that,
-    // so here a set counts as complete once everything except the plan is done.
-    const needed = status.steps.filter((x) => x.id !== "plan");
+    // so here a set counts as complete once everything except the plan is done. The same goes for the
+    // questions on what happens, context, analysis and message.
+    const needed = status.steps.filter((x) => x.id !== "plan" && x.id !== "extra");
     let right = 0, wrong = 0;
     for (const it of items) {
       const st = (p.stats || {})[it.id];

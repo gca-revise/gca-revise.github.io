@@ -165,8 +165,8 @@ const Data = {
   },
 
   // The sections a lesson is shown as (each holds one or more parts, played one after the other).
-  SECTION_NAMES: { choose: "Choose it", qmatch: "Match the quote", type: "Type the gap", typeit: "Type it", model: "Complete the paragraph", tech: "Spot the technique", meaning: "What it shows", build: "Build it", plan: "Plan an essay" },
-  PART_SECTION: { choose: "choose", match: "choose", qmatch: "qmatch", type: "type", finish: "typeit", typeword: "typeit", model: "model", tech: "tech", meaning: "meaning", build: "build", plan: "plan" },
+  SECTION_NAMES: { choose: "Choose it", qmatch: "Match the quote", type: "Type the gap", typeit: "Type it", model: "Complete the paragraph", tech: "Spot the technique", meaning: "What it shows", build: "Build it", plan: "Plan an essay", extra: "What happens and why" },
+  PART_SECTION: { choose: "choose", match: "choose", qmatch: "qmatch", type: "type", finish: "typeit", typeword: "typeit", model: "model", tech: "tech", meaning: "meaning", build: "build", plan: "plan", story: "extra", context: "extra", analysis: "extra", message: "extra" },
 
   // The labels a quote can be matched to: who said it, and where it is from.
   quoteWho(q) {
@@ -181,13 +181,15 @@ const Data = {
 
   // Items for "Match the quote": each quote is paired with whichever of who-said-it / where-it-is-from
   // is the less shared in this set (so the pairs are easier to tell apart). The label is shown on the left.
-  quoteMatchItems(quotes) {
+  // Matching a quote to its act and scene (or chapter) is hard, so only core quotes are matched that way
+  // (teacher, 24 Dec). `anyScene` gives the pairs as they were before that rule.
+  quoteMatchItems(quotes, anyScene = false) {
     const count = (list) => list.reduce((m, l) => (l ? m.set(l, (m.get(l) || 0) + 1) : m), new Map());
     const who = count(quotes.map((q) => this.quoteWho(q)));
     const where = count(quotes.map((q) => this.quoteWhere(q)));
     const items = [];
     for (const q of quotes) {
-      const a = this.quoteWho(q), b = this.quoteWhere(q);
+      const a = this.quoteWho(q), b = q.poem || q.master || anyScene ? this.quoteWhere(q) : "";
       const useWho = a && (!b || who.get(a) < where.get(b));
       const label = useWho ? a : b;
       if (label) items.push({ id: "qm:" + q.id, word: label, definition: q.quote, quote: q, kind: useWho ? "who" : "where" });
@@ -199,6 +201,18 @@ const Data = {
       .map((q) => ({ id: "qm:" + q.id, word: q.note.trim(), definition: q.quote, quote: q, kind: "meaning" }));
     if (meanings.length >= 2) return meanings;
     return new Set(items.map((i) => i.word)).size >= 2 ? items : [];
+  },
+
+  // Would this set have asked for the scenes of quotes that are not core quotes?
+  matchedScenes(quotes) {
+    return this.quoteMatchItems(quotes, true).some((i) => i.kind === "where" && !i.quote.poem && !i.quote.master);
+  },
+
+  // Questions on what happens, context, analysis and message (rounds.js). Only the mixed lessons can play them.
+  EXTRA_KINDS: ["story", "context", "analysis", "message"],
+  extraParts(set) {
+    if (typeof Rounds === "undefined" || typeof Mix === "undefined" || !Mix.enabled()) return [];
+    return this.EXTRA_KINDS.map((key) => ({ key, items: Rounds.itemsFor(set, key), extra: true }));
   },
 
   planItems(set) {
@@ -224,16 +238,21 @@ const Data = {
     const core = set.kind === "core";
     const tech = core ? QuoteTools.masterItems(this.quotes, set.text, "mtech", this.techniques, quoteIds) : [];
     const meaning = core ? QuoteTools.masterItems(this.quotes, set.text, "mmean", this.techniques, quoteIds) : [];
+    const extra = this.extraParts(set);
+    // Questions on what happens take the place of matching quotes to scenes, in a set that has them.
+    const story = extra.some((x) => x.key === "story" && x.items.length);
+    const qmatch = story && this.matchedScenes(setQuotes) ? [] : this.quoteMatchItems(setQuotes);
     const parts = [
       { key: "choose", items: [...gapItems, ...words] },
       { key: "match", items: words.length >= 2 ? words : [], flag: "match" },
-      { key: "qmatch", items: this.quoteMatchItems(setQuotes), flag: "qmatch" },
+      { key: "qmatch", items: qmatch, flag: "qmatch" },
       { key: "tech", items: tech },
       { key: "meaning", items: meaning },
       { key: "type", items: typed },
       { key: "finish", items: finish },
       // Key vocab typed from the meaning. Own ids (tv:), so choosing a word never skips typing it.
       { key: "typeword", items: words.map((w) => ({ ...w, id: "tv:" + w.id })) },
+      ...extra,
       // The teacher's model paragraph for the set (typed gaps). Done when every gap is typed right; saved by a flag.
       // Core sets only: tap the phrases of each short model's analysis into order (see model-screens.js).
       { key: "build", items: core ? models.filter((m) => (m.tiles || []).length).map((m) => ({ id: "build:" + m.id, model: m })) : [], flag: "build" },
@@ -250,7 +269,7 @@ const Data = {
     const nameOf = (sectionId) => (core && sectionId === "model" ? "Complete it" : this.SECTION_NAMES[sectionId]);
     return parts.map((x, i) => {
       const section = order.indexOf(x.sectionId);
-      const next = parts[i + 1];
+      const next = parts.slice(i + 1).find((y) => !y.extra);   // the old one-step-at-a-time screens skip the extra questions
       return {
         ...x, section, sections: order.length, sectionName: nameOf(x.sectionId),
         next: next ? next.key : null,
@@ -291,9 +310,9 @@ const Data = {
     for (const part of parts) {
       let sec = sections[part.section];
       if (!sec) sec = sections[part.section] = { id: part.sectionId, name: part.sectionName, total: 0, learned: 0, done: true, key: null, parts: [] };
-      // The essay plan was added later: a set whose completion bonus was already paid stays complete.
-      const paid = part.key === "plan" && (paidSets || (typeof Points !== "undefined" ? Points.read().sets : [])).includes(set.id);
-      const learned = part.flag ? (saved[part.flag] || paid ? part.items.length : 0) : part.items.filter((i) => retired.has(i.id)).length;
+      // The essay plan and the extra questions were added later: a set whose completion bonus was already paid stays complete.
+      const paid = (part.key === "plan" || part.extra) && (paidSets || (typeof Points !== "undefined" ? Points.read().sets : [])).includes(set.id);
+      const learned = part.flag ? (saved[part.flag] || paid ? part.items.length : 0) : paid ? part.items.length : part.items.filter((i) => retired.has(i.id)).length;
       const done = learned === part.items.length;
       sec.total += part.items.length;
       sec.learned += learned;

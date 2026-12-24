@@ -70,8 +70,8 @@ function startLessonStep(textId, setId, stepKey, revise, carry) {
   const set = Data.setById(setId);
   const parts = set && set.text === textId ? Data.lessonSteps(set) : [];
   const part = parts.find((x) => x.key === stepKey);
-  if (!part) {
-    location.hash = `#/text/${textId}`;
+  if (!part || part.extra) {   // the extra questions are played only inside mixed lessons
+    location.hash = part ? `#/text/${textId}/set/${setId}` : `#/text/${textId}`;
     return;
   }
   const lesson = {

@@ -12,6 +12,7 @@ const STEP_HELP = {
   meaning: "Pick what each core quote shows.",
   build: "Tap the phrases into order to build the analysis of each core quote.",
   model: "Read a model paragraph and type the missing words. Get every gap right to finish.",
+  extra: "What happens, the context, the strongest analysis and the writer’s message.",
   plan: "Pick three quotes for an exam question, write a point for each and build a plan.",
 };
 
@@ -331,6 +332,7 @@ Object.assign(Screens, {
     if (run.kind === "model") return Screens.modelGaps(run.textId, run.model.id, run.lesson);
     if (run.kind === "build") return Screens.buildScreen(run);
     if (run.kind === "plan") return Planner.stepScreen(run);
+    if (run.kind === "round") return Rounds.lessonScreen(run);
     // Choose it mixes quotes and key vocab: draw each question with the right kind of screen.
     if (run.lesson.key === "choose" && run.session.current) {
       const isQuote = !!run.session.current.quote;

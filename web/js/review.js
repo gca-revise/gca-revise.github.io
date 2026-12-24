@@ -90,6 +90,7 @@ const Review = {
   // caller is about to save itself (as Store.recordAnswer does); otherwise this saves on its own.
   // An item that already has a review date keeps it.
   onLearned(id, state) {
+    if (String(id).startsWith("rd:")) return;   // story, context, analysis and message questions are not reviewed (yet)
     const target = state || Store.load();
     target.review = target.review || {};
     if (!target.review[id]) target.review[id] = Review.learnedEntry(Review.today());
