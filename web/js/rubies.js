@@ -13,10 +13,11 @@ const Rubies = {
   DEFAULT_TARGET: 100,  // for anyone who is not a student in a class
 
   // Prices, as "part:choice". Anything not listed is free: that is the starter kit.
-  // Hair rule (the teacher's decision): every student must find hair that suits them for free, so straight,
-  // curly, afro, locs, short braids, hijab, turban and all the natural colours stay off this list.
+  // Hair (the teacher's decision, 24 Dec): each student picks any one style for free, and every other style is 2.
+  // Every natural hair colour stays free, so everyone can look like themselves without paying.
   COST: {
-    "hair:quiff": 4, "hair:bun": 4, "hair:puffs": 5, "hair:braids": 6,
+    "hair:none": 2, "hair:short": 2, "hair:afro": 2, "hair:long": 2, "hair:curls": 2, "hair:canerows": 2, "hair:locs": 2,
+    "hair:hijab": 2, "hair:turban": 2, "hair:quiff": 2, "hair:bun": 2, "hair:puffs": 2, "hair:braids": 2,
     "hairColour:5": 5, "hairColour:6": 5, "hairColour:7": 5,
     "face:grin": 3, "face:calm": 3,
     "hat:laurel": 6, "hat:trilby": 6, "hat:top": 8, "hat:witch": 9, "hat:crown": 12,
@@ -74,13 +75,26 @@ const Rubies = {
     return !this.price(key) || Object.prototype.hasOwnProperty.call(r.owned, key);
   },
 
+  // The hairstyles this student has. The first one is free, so until there is one, the free pick is still open.
+  hairs(r = this.read()) {
+    return Object.keys(r.owned).filter((k) => k.startsWith("hair:")).map((k) => k.slice(5));
+  },
+  pickOpen(r = this.read()) { return !this.hairs(r).length; },
+
+  // What one thing costs this student, and what a list of things comes to (a look has only one hairstyle).
+  costOf(key, r = this.read()) {
+    return key.startsWith("hair:") && this.pickOpen(r) ? 0 : this.price(key);
+  },
+  total(keys, r = this.read()) { return keys.reduce((a, k) => a + this.costOf(k, r), 0); },
+
   // Buy a list of things in one go. False (and nothing changes) if there are not enough rubies.
   buy(keys) {
     const r = this.read();
     const want = Array.from(new Set(keys)).filter((k) => !this.owns(k, r));
-    const cost = want.reduce((a, k) => a + this.price(k), 0);
+    const paid = want.map((k) => [k, this.costOf(k, r)]);
+    const cost = this.total(want, r);
     if (!want.length || cost > this.balance(r)) return false;
-    want.forEach((k) => { r.owned[k] = this.price(k); });
+    paid.forEach(([k, price]) => { r.owned[k] = price; });
     this.write(r);
     return true;
   },

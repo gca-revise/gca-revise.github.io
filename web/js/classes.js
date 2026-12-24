@@ -50,6 +50,7 @@ const Classes = {
         this.boardAt = Date.now();
         Avatar.share();
         Rubies.welcome();
+        Avatar.keepHair();
         Rubies.check();
       } catch (e) {
         return false;  // offline, or the database is not ready: show nothing new

@@ -1367,14 +1367,26 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
     .concat(AvatarArt.HAIR.map((_, i) => `hairColour:${i}`), AvatarArt.CLOTH.map((_, i) => `cloth:${i}`));
   check("avatar: every price is for something that exists", Object.keys(Rubies.COST).every((k) => keys.includes(k)));
   check("avatar: every object costs something", Object.keys(Avatar.INFO).every((k) => Rubies.price("object:" + k) > 0));
-  check("avatar: hair for everyone, natural colours and skin tones are free",
-    ["none", "short", "afro", "long", "curls", "canerows", "locs", "hijab", "turban"].every((h) => !Rubies.price("hair:" + h))
-    && [0, 1, 2, 3, 4].every((i) => !Rubies.price("hairColour:" + i)) && AvatarArt.SKIN.every((_, i) => !Rubies.price("skin:" + i)));
-  check("avatar: the plain starting look is free", !Avatar.toBuy(Avatar.START, Rubies.clean()).length);
+  const hairs = Avatar.TABS.Hair[1].map(([v]) => "hair:" + v), none = Rubies.clean();
+  check("avatar: every hairstyle is free as the first pick, and 2 rubies after it", hairs.length === 13
+    && hairs.every((k) => Rubies.costOf(k, none) === 0) && hairs.every((k) => Rubies.costOf(k, Rubies.clean({ owned: { "hair:afro": 0 } })) === 2));
+  check("avatar: natural hair colours and skin tones are free",
+    [0, 1, 2, 3, 4].every((i) => !Rubies.price("hairColour:" + i)) && AvatarArt.SKIN.every((_, i) => !Rubies.price("skin:" + i)));
+  check("avatar: the plain starting look costs nothing", Rubies.total(Avatar.toBuy(Avatar.START, none), none) === 0);
+  check("avatar: buying a hat does not use up the free hairstyle", Avatar.toBuy({ ...Avatar.START, hat: "laurel" }, none).join() === "hat:laurel");
+  set({ rubies: { weeks: ["2026-12-07", "2026-12-14"], chests: [], owned: {} } });
+  check("rubies: the first hairstyle is free and the second costs 2", Rubies.buy(["hair:locs"]) && Rubies.balance() === 2 && Rubies.buy(["hair:bun"]) && Rubies.balance() === 0 && !Rubies.buy(["hair:afro"]));
+  check("avatar: after the pick, only hair they have is worn", Avatar.onlyOwned({ ...Avatar.START, hair: "afro" }).hair === "locs" && Avatar.onlyOwned({ ...Avatar.START, hair: "bun" }).hair === "bun");
+  set({ rubies: { weeks: ["2026-12-07"], chests: [], owned: {} }, avatar: { at: 9e15, look: { ...Avatar.START, hair: "long" } } });
+  Avatar.keepHair();
+  check("avatar: hair chosen before it cost anything is kept as the free pick", Avatar.look().hair === "long" && Rubies.balance() === 1 && !Rubies.pickOpen());
+  set({ avatar: { at: 9e15, look: { ...Avatar.START, skin: 1 } } });
+  Avatar.keepHair();
+  check("avatar: the short hair everyone starts in is not a pick", Rubies.pickOpen() && Avatar.look().skin === 1);
   check("avatar: an unknown choice falls back to the plain one",
     JSON.stringify(Avatar.clean({ hair: "<img>", skin: 99, hat: "gun", outfit: 3, glasses: "yes" })) === JSON.stringify(Avatar.START));
   const covered = { ...Avatar.START, hair: "hijab", hairColour: 6, wrap: 2, colour: 2 };
-  check("avatar: a hidden hair colour is not charged for, and one colour is paid for once", Avatar.toBuy(covered, Rubies.clean()).join() === "cloth:2");
+  check("avatar: a hidden hair colour is not charged for, and one colour is paid for once", Avatar.toBuy(covered, Rubies.clean({ owned: { "hair:hijab": 0 } })).join() === "cloth:2");
 
   // Trying on and wearing.
   set({ rubies: { weeks: [], chests: [], owned: {} } });
