@@ -55,6 +55,10 @@ const Worlds = {
   isWide() {
     return typeof Look !== "undefined" && Look.isHome && (window.innerWidth || 0) >= 1024;
   },
+  // "(Acts 1–2)" stays together on one line.
+  keepActs(name) {
+    return name.replace(/\(Acts? [^)]*\)/, (x) => x.replace(/ /g, "\u00A0").replace(/–/g, "\u2060–\u2060"));
+  },
   _wideCache: {},
   fetchWide(id) {
     if (!this._wideCache[id]) {
@@ -102,7 +106,7 @@ const Worlds = {
     }
     const activeIdx = sets.findIndex((s) => !Screens.setStatus(s).complete);
     const nameLabel = (kind, setName, blurb) => {
-      const name = setName.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2");   // never split "Acts 1–2" over two lines
+      const name = this.keepActs(setName);
       const d = document.createElement("div");
       d.innerHTML = T(kind);
       const el = d.firstElementChild;
@@ -201,7 +205,7 @@ const Worlds = {
           ${showStart && i >= 2 ? `<div class="ws-start bob" aria-hidden="true">START</div>` : ""}
           <a class="ws-stone ${cls}" href="#/text/${esc(textId)}/set/${esc(s.id)}" aria-label="${esc(s.name)} (${state})">
             <span class="ws-disc">${icon || ""}</span>
-            <span class="ws-text">${showStart && i < 2 ? `<span class="ws-start is-inline bob" aria-hidden="true">START</span>` : ""}<span class="ws-label">${esc(s.name)}</span>${isCurrent && s.blurb ? `<span class="ws-sub">${esc(s.blurb)}</span>` : ""}</span>
+            <span class="ws-text">${showStart && i < 2 ? `<span class="ws-start is-inline bob" aria-hidden="true">START</span>` : ""}<span class="ws-label">${esc(this.keepActs(s.name))}</span>${isCurrent && s.blurb ? `<span class="ws-sub">${esc(s.blurb)}</span>` : ""}</span>
           </a>
         </div>${i === 2 ? `<div class="ws-chest-gap"></div>` : ""}`;
     }).join("");

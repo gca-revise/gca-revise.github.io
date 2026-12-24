@@ -382,6 +382,17 @@ const Activity = {
 document.addEventListener("click", () => Activity.tick(), true);
 document.addEventListener("keydown", () => Activity.tick(), true);
 
+// Enter always presses Continue while an answer or a finished round is showing, wherever the focus is.
+// Buttons and links that have the focus themselves answer to Enter already.
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.repeat || event.defaultPrevented || !run || run.phase === "question") return;
+  if (document.querySelector("[aria-modal='true']")) return;
+  const next = app.querySelector("[data-action='next'], [data-action='round']");
+  if (!next || (event.target.closest && event.target.closest("a, button, input, textarea, summary") && event.target !== next)) return;
+  event.preventDefault();
+  next.click();
+});
+
 // Clicks: the Learn the set / Revise everything switch, Next word, and Practise again.
 // The Sound switch (on the Settings screen).
 document.addEventListener("click", (event) => {

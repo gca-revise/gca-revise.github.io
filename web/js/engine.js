@@ -669,6 +669,11 @@ const QuoteTools = {
   },
 
   // Wrong options for a quote question: other gap words from the text, or other characters / poems.
+  // Gap words so particular to their own quote that they are a giveaway as a wrong option anywhere else.
+  // They are still asked about; they are just never offered as a wrong answer.
+  ODD_OPTIONS: ["boneless", "disinfectant", "fairy", "animal", "chuck", "trenched", "feverous", "massiveness", "millions",
+    "juggernaut", "troglodytic", "reinvasion", "pedant", "archangel", "adam", "ogre", "hare", "dynamite", "spools", "blackthorns"],
+
   optionPool(quotes, textId, game, characters = []) {
     const pool = [];
     const seen = new Set();
@@ -676,7 +681,7 @@ const QuoteTools = {
       if (!seen.has(id)) { seen.add(id); pool.push({ id, word, type }); }
     };
     if (game === "gap") {
-      for (const item of QuoteTools.items(quotes, textId, "gap")) add(item.answerId, item.word, item.type);
+      for (const item of QuoteTools.items(quotes, textId, "gap")) if (!QuoteTools.ODD_OPTIONS.includes(item.word.toLowerCase())) add(item.answerId, item.word, item.type);
     } else {
       // (The one-off speaker "Title" is never offered as a wrong option.)
       for (const item of QuoteTools.items(quotes, textId, "who")) if (item.word !== "Title") add(item.answerId, item.word);

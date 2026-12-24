@@ -108,7 +108,7 @@
   "examples_high": [
    {
     "text": "macbeth",
-    "sentence": "The Captain’s gruesome account of Macbeth unseaming Macdonwald “from the nave to th’ chops” presents him as the embodiment of masculinity, equating manliness with violence."
+    "sentence": "The Captain’s gruesome account of Macbeth unseaming Macdonwald “from nave to chaps” presents him as the embodiment of masculinity, equating manliness with violence."
    }
   ],
   "examples_approved": true,
@@ -358,7 +358,7 @@
  },
  {
   "id": "duties-of-hospitality",
-  "word": "Duties of Hospitality",
+  "word": "Duties of hospitality",
   "definition": "The belief that a host should guard and protect their guests from harm.",
   "texts": [
    "macbeth"

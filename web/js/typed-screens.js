@@ -54,6 +54,13 @@ Object.assign(Screens, {
     return n > 0 ? ` +${n} ${n === 1 ? "pt" : "pts"}` : "";
   },
 
+  // Why a right answer won nothing, so the missing point is never a mystery.
+  noPointNote(run) {
+    const s = run.session;
+    if (run.lastGain !== 0 || !run.last || !run.last.correct || !Points.counts(s.mode)) return "";
+    return s.missed[s.current.id] ? " No point for a second try." : " No new point: it has already scored this week.";
+  },
+
   // The line after a right answer that teaches an item. In a mixed lesson the same quote or word comes
   // back later in a harder kind of question, so it must not promise that it is gone.
   learnedNote(run, thing, state = "learned") {
@@ -220,7 +227,7 @@ Object.assign(Screens, {
       const bodyParts = [];
       if (sentenceHtml) bodyParts.push(`<p class="nl-tray-ctx">${sentenceHtml}</p>`);
       if (run.textId === "techniques" && w.effect) bodyParts.push(`<p class="nl-tray-ctx">${esc(w.effect)}</p>`);
-      bodyParts.push(`<p class="nl-tray-note">${note}</p>`);
+      bodyParts.push(`<p class="nl-tray-note">${note}${Screens.noPointNote(run)}</p>`);
       return `
         <div class="run ${right ? "right" : near ? "near" : "wrong"} nl-has-tray" data-text="${esc(run.textId)}">
           ${Screens.runBar(run, true)}
@@ -460,7 +467,7 @@ Object.assign(Screens, {
       const bodyParts = [];
       if (sentenceHtml) bodyParts.push(`<p class="nl-tray-ctx">${sentenceHtml}</p>`);
       if (run.textId === "techniques" && w.effect) bodyParts.push(`<p class="nl-tray-ctx">${esc(w.effect)}</p>`);
-      bodyParts.push(`<p class="nl-tray-note">${note}</p>`);
+      bodyParts.push(`<p class="nl-tray-note">${note}${Screens.noPointNote(run)}</p>`);
       return `
         <div class="run ${right ? "right" : "wrong"} mc-fb nl-has-tray" data-text="${esc(run.textId)}">
           ${Screens.runBar(run, true)}

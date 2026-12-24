@@ -11,6 +11,13 @@ Object.assign(Screens, {
     return name;
   },
 
+  // Who says it, to go before quoteSource. Left out when the speaker has the same name as the text
+  // ("Macbeth, Act 1 Scene 4", not "Macbeth, Macbeth, Act 1 Scene 4").
+  quoteSpeaker(run, q) {
+    if (run.textId === "power-conflict" || !q.speaker || q.speaker === Data.text(q.text).name) return "";
+    return `${esc(q.speaker)}, `;
+  },
+
   // The quote as a question (gaps blank) or as an answer (the missing part in bold).
   quoteHtml(q, run, reveal) {
     if (run.game === "gap" || run.game === "mgap") {
@@ -120,7 +127,7 @@ Object.assign(Screens, {
       }
       return `<div class="choice is-dim${o.word.length > 50 ? " long" : ""}">${letter}<span class="choice-text">${esc(o.word)}</span></div>`;
     }).join("");
-    const speaker = run.textId === "power-conflict" ? "" : (q.speaker ? `${esc(q.speaker)}, ` : "");
+    const speaker = Screens.quoteSpeaker(run, q);
     const source = `${speaker}${esc(Screens.quoteSource(q))}`
       + (run.game === "mtech" && (q.technique_matches || []).length ? `<br>Techniques labelled: ${esc(q.technique_matches.map((n) => QuoteTools.techniqueLabel(Data.techniques.find((t) => t.name === n) || { name: n })).join(", "))}` : "");
     const note = run.sentence
@@ -146,7 +153,7 @@ Object.assign(Screens, {
       const headline = right ? `Spot on!${Screens.gainText(run)}` : (answerText && answerText.length <= 40 ? Screens.wrongHeadline(run, answerText) : "Not quite");
       const bodyParts = [`<p class="nl-tray-ctx">${source}</p>`];
       if (run.sentence) bodyParts.push(`<p class="nl-tray-ctx">${esc(run.sentence)}</p>`);
-      bodyParts.push(`<p class="nl-tray-note">${message}</p>`);
+      bodyParts.push(`<p class="nl-tray-note">${message}${Screens.noPointNote(run)}</p>`);
       return `
         <div class="run ${right ? "right" : "wrong"} mc-fb nl-has-tray" data-text="${esc(run.textId)}">
           ${Screens.runBar(run, true)}
@@ -289,7 +296,7 @@ Object.assign(Screens, {
     const learn = s.mode === "learn";
     const finished = s.isComplete();
     const finish = run.game === "mfinish";
-    const speaker = run.textId === "power-conflict" ? "" : (q.speaker ? `${esc(q.speaker)}, ` : "");
+    const speaker = Screens.quoteSpeaker(run, q);
     const note = run.sentence
       ? `<p class="fb-sentence"><span class="fb-sentence-label">About this quote</span><span class="fb-sentence-body">${esc(run.sentence)}</span></p>`
       : "";
@@ -311,7 +318,7 @@ Object.assign(Screens, {
       const headline = right ? `Spot on!${Screens.gainText(run)}` : finish ? (near ? "Almost there!" : "Not quite") : near ? `Almost! It's ${item.word}` : Screens.wrongHeadline(run, item.word);
       const bodyParts = [`<p class="nl-tray-ctx">${speaker}${esc(Screens.quoteSource(q))}</p>`];
       if (run.sentence) bodyParts.push(`<p class="nl-tray-ctx">${esc(run.sentence)}</p>`);
-      bodyParts.push(`<p class="nl-tray-note">${message}</p>`);
+      bodyParts.push(`<p class="nl-tray-note">${message}${Screens.noPointNote(run)}</p>`);
       return `
         <div class="run ${right ? "right" : near ? "near" : "wrong"} nl-has-tray" data-text="${esc(run.textId)}">
           ${Screens.runBar(run, true)}
