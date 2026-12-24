@@ -1068,7 +1068,7 @@
   "shape": "choose",
   "explain": "It explains what the stars symbolise, uses the imperative to show what Macbeth wants, and links to sin, which mattered to a Jacobean audience.",
   "approved": false,
-  "answer": "The stars symbolise God, and the imperative “hide” shows Macbeth commanding them to go dark. He wants to hide his plan from God because he knows that his ambition is sinful.",
+  "answer": "The stars symbolise God, and the imperative “hide” commands them to go dark. This suggests that Macbeth wants to hide his plan from God because he knows it is sinful.",
   "wrong": [
    {
     "text": "Macbeth says this just after Duncan names Malcolm as his heir. This is bad news for Macbeth, because Malcolm is now next in line to be king and Macbeth will have to act if he wants the crown.",
@@ -1206,9 +1206,9 @@
   "quote": "Out, out, brief candle!",
   "question": "Which is the strongest comment on how Macbeth sees life?",
   "shape": "choose",
-  "explain": "It explains the metaphor through one word, then uses precise vocabulary to sum up what Macbeth now believes.",
+  "explain": "It explains how the metaphor works, then its effect, and uses precise vocabulary to sum up what Macbeth now believes.",
   "approved": false,
-  "answer": "The candle stands for life, so “brief” makes living seem short and easily snuffed out. After all his crimes, Macbeth finds no meaning in it: his view is nihilistic.",
+  "answer": "The metaphor compares life to a candle, a small flame that is soon blown out. This makes life seem short and fragile, and shows that Macbeth has become nihilistic.",
   "wrong": [
    {
     "text": "Macbeth says this just after he hears that his wife is dead, while an army is on its way to attack him in his castle. Soon a messenger will tell him that Birnam Wood is moving.",
@@ -1236,7 +1236,7 @@
   "shape": "choose",
   "explain": "It explains both images, then links the serpent to a Bible story that a Jacobean audience knew well.",
   "approved": false,
-  "answer": "A flower hiding a serpent shows a kind welcome being used to cover murder. The serpent also recalls the Devil tempting Eve, which makes her plan seem sinful.",
+  "answer": "The flower symbolises innocence and the serpent symbolises evil, like the Devil who tempted Eve. The contrast shows a kind welcome being used to cover a sinful plan.",
   "wrong": [
    {
     "text": "Lady Macbeth says this to her husband before Duncan arrives at their castle. She tells Macbeth to leave the rest of the plan to her, because she has already decided what must happen.",
@@ -1264,7 +1264,7 @@
   "shape": "choose",
   "explain": "It explains both symbols and links them to what a patriarchal society expected of women.",
   "approved": false,
-  "answer": "Milk stands for a mother’s care, so swapping it for bitter gall shows her rejecting the gentle role that society expected of women, in order to be cruel enough to kill.",
+  "answer": "Milk symbolises a mother’s care and gall symbolises bitterness. Swapping one for the other suggests that she rejects the gentle role that society expected of women.",
   "wrong": [
    {
     "text": "Lady Macbeth calls on evil spirits here. She has just read her husband’s letter and heard that Duncan is coming to stay that very night, so there isn’t much time to prepare for his arrival.",
@@ -1376,7 +1376,7 @@
   "shape": "choose",
   "explain": "It explains the precious metals and links them to the divine right of kings. It also answers the question that was asked.",
   "approved": false,
-  "answer": "“Silver” and “golden” make Duncan’s body seem precious, even holy. His murder looks like a crime against a king chosen by God, not only against a man.",
+  "answer": "The imagery of “silver” and “golden” compares his body to precious metals. This makes Duncan seem holy, so his murder looks like a crime against a king chosen by God.",
   "wrong": [
    {
     "text": "Macbeth describes the body to the others after Macduff finds it. He is also explaining why he killed the two guards outside the room.",
@@ -1404,7 +1404,7 @@
   "shape": "choose",
   "explain": "It names personification, explains the image, and links to a belief from the time.",
   "approved": false,
-  "answer": "Scotland is personified as a wounded body, so Macbeth’s rule seems to be killing the whole country. This links to the idea of the body politic, with the king as its head.",
+  "answer": "The personification turns Scotland into a wounded body that is losing blood. This suggests that Macbeth is killing the whole country, and links to the idea of the body politic.",
   "wrong": [
    {
     "text": "Macduff says this to Malcolm in England, where he has gone to ask him to come back to Scotland and help to defeat Macbeth.",
@@ -1430,9 +1430,9 @@
   "quote": "This dead butcher and his fiend-like queen",
   "question": "Which is the strongest comment on how Malcolm presents Macbeth?",
   "shape": "choose",
-  "explain": "It explains the metaphor, then questions whether the speaker can be trusted, which is a high-level skill.",
+  "explain": "It explains the metaphor, then questions whether Malcolm’s view is fair, which is a high-level skill.",
   "approved": false,
-  "answer": "“Butcher” suggests a man who killed without feeling, as if people were meat. But this is an enemy’s view, and it leaves out the guilt that we have seen Macbeth suffer.",
+  "answer": "The metaphor “butcher” compares Macbeth to a man who cuts up animals. This makes him seem to kill without feeling, although the audience has also seen his guilt.",
   "wrong": [
    {
     "text": "Malcolm says this at the end of the play, after Macduff has killed Macbeth and the thanes have greeted Malcolm as their new king.",
