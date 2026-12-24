@@ -270,6 +270,6 @@ Object.assign(Sound, {
 document.addEventListener("click", (event) => {
   if (!event.target.closest("[data-haptic-toggle]")) return;
   Haptic.setWanted(!Haptic.wanted());
-  if (typeof route === "function") route();
+  if (typeof routeInPlace === "function") routeInPlace();
   Haptic.buzz(12);   // a short buzz so they can feel it when it is switched on
 });

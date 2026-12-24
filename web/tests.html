@@ -1210,6 +1210,13 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   check("privacy: agreed to this wording, no need to ask", Privacy.needsAgreement({ user_metadata: { terms_agreed: Privacy.VERSION } }) === false);
   check("privacy: no account data in rule checks, so no agree screen", Privacy.mustAgree() === false);
   const agreeHtml = Privacy.agreeScreen();
+  // 24 Dec: fixes after an AI agent's play-test.
+  check("quote tiles: a dash is never a tile of its own", QuoteTools.tileWords("together – for lower costs").join("|") === "together –|for|lower|costs" && QuoteTools.tileWords("– now go").join("|") === "– now|go");
+  check("quote tiles: joined up they still mark as right", QuoteTools.checkEnding(QuoteTools.tileWords("together – for lower costs").join(" "), "together – for lower costs") === "right");
+  check("options: the same ending is preferred", (() => {
+    const v = ["hoping", "running", "eating", "refuse", "strangled"].map((w) => ({ id: w, word: w, type: "verb" }));
+    return Engine.makeChoices({ id: "c", word: "competing", type: "verb" }, v, [], 4).every((o) => /ing$/.test(o.word));
+  })());
   check("privacy: agree screen has a required tick box and a sign-out choice", /type="checkbox" name="agree" required/.test(agreeHtml) && agreeHtml.includes("data-signout"));
   check("privacy: agree screen lists the password rule", agreeHtml.includes("not share my password"));
   const full = Privacy.screen();

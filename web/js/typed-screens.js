@@ -47,6 +47,28 @@ Object.assign(Screens, {
     return run.textId === "techniques" ? Engine.blankWord(w.definition, w.word) : w.definition;
   },
 
+  // The points really won by the last answer: " +1 pt", " +2 pts" with a chest boost, or "" for none
+  // (a word scores once a week, and a second go after a miss never scores).
+  gainText(run) {
+    const n = run.lastGain === undefined ? 1 : run.lastGain;
+    return n > 0 ? ` +${n} ${n === 1 ? "pt" : "pts"}` : "";
+  },
+
+  // The line after a right answer that teaches an item. In a mixed lesson the same quote or word comes
+  // back later in a harder kind of question, so it must not promise that it is gone.
+  learnedNote(run, thing, state = "learned") {
+    return run.mix
+      ? `This ${thing} is learned. It may come back in a different kind of question.`
+      : `This ${thing} is ${state}. You won't see it again in this set.`;
+  },
+
+  // After a wrong answer: "I don't know" was not a guess, so it is not told "Not quite".
+  wrongHeadline(run, answer) {
+    const r = run.last || {};
+    const skipped = r.chosenId === "__idk__" || (r.chosenId === undefined && !r.typed);
+    return skipped ? `It's ${answer}` : `Not quite. It's ${answer}`;
+  },
+
   // "word" for key vocab, "technique" on the Techniques screens.
   noun(run) {
     return run.textId === "techniques" ? "technique" : "word";
@@ -135,7 +157,7 @@ Object.assign(Screens, {
               <span class="chip">Points ${s.points}</span>
             </div>
             <section class="q-card">
-              <div class="q-label">Which ${Screens.noun(run)} means</div>
+              <div class="q-label">Which ${Screens.noun(run)}${/\s/.test(w.word) && run.textId !== "techniques" ? " or phrase" : ""} means</div>
               <div class="q-text">${esc(Screens.shownDefinition(run, w))}</div>
               <div class="pill-row"><div class="text-pill"><span class="dot"></span>${esc(Screens.contextName(run))}</div>${Screens.tagPill(w, run.textId)}</div>
             </section>
@@ -175,14 +197,14 @@ Object.assign(Screens, {
       : "";
     const sentence = Screens.sentenceBox(run, w, sentenceHtml);
     const chips = right
-      ? `<div class="chips"><span class="chip">+1 point</span><span class="chip">Streak ${s.streak}</span></div>`
+      ? `<div class="chips">${Screens.gainText(run) ? `<span class="chip">${Screens.gainText(run)}</span>` : ""}<span class="chip">Streak ${s.streak}</span></div>`
       : "";
     let note;
     if (run.review) {
       note = Screens.reviewNote(right, run);
     } else if (right) {
       note = s.mode === "learn"
-        ? "This word is learned. You won't see it again in this set."
+        ? Screens.learnedNote(run, "word")
         : "Nice one. Revise everything keeps going until you stop.";
     } else if (near) {
       note = s.mode === "learn"
@@ -194,7 +216,7 @@ Object.assign(Screens, {
         : "No points this time.";
     }
     if (typeof Look !== "undefined" && Look.isNew) {
-      const headline = right ? "Spot on! +1 pt" : near ? `Almost! It's ${w.word}` : `Nearly! It's ${w.word}`;
+      const headline = right ? `Spot on!${Screens.gainText(run)}` : near ? `Almost! It's ${w.word}` : Screens.wrongHeadline(run, w.word);
       const bodyParts = [];
       if (sentenceHtml) bodyParts.push(`<p class="nl-tray-ctx">${sentenceHtml}</p>`);
       if (run.textId === "techniques" && w.effect) bodyParts.push(`<p class="nl-tray-ctx">${esc(w.effect)}</p>`);
@@ -205,7 +227,7 @@ Object.assign(Screens, {
           <main class="run-main">
             <div class="run-left">
               <section class="q-card">
-                <div class="q-label">Which ${Screens.noun(run)} means</div>
+                <div class="q-label">Which ${Screens.noun(run)}${/\s/.test(w.word) && run.textId !== "techniques" ? " or phrase" : ""} means</div>
                 <div class="q-text">${esc(Screens.shownDefinition(run, w))}</div>
                 <div class="pill-row"><div class="text-pill"><span class="dot"></span>${esc(Screens.contextName(run))}</div>${Screens.tagPill(w, run.textId)}</div>
               </section>
@@ -350,7 +372,7 @@ Object.assign(Screens, {
         <div class="side-card">
           <div class="side-label">${learn ? "This word needs" : run.review ? "Due today" : "Revise everything"}</div>
           ${learn
-            ? `<div class="side-need">${have} of ${needed} right answers ${Screens.dots(have, needed, "var(--run-fill)", "var(--run-line)")}</div>`
+            ? `<div class="side-need">${needed === 1 ? (have ? "Learned" : "Get it right to learn it") : `${Math.min(have, needed)} of ${needed} right answers`} ${Screens.dots(have, needed, "var(--run-fill)", "var(--run-line)")}</div>`
             : run.review
             ? `<div class="side-need">Each one is asked once. Get it right and it comes back later.</div>`
             : `<div class="side-need">Asks about everything. Your progress isn’t affected.</div>`}
@@ -383,7 +405,7 @@ Object.assign(Screens, {
               <span class="mc-hint">${learn ? (run.session.needed === 1 ? "Get it right to learn it" : "Get it right twice to learn it") : run.review ? "Due today review" : "Revising everything"}</span>
             </div>
             <section class="q-card">
-              <div class="q-label">Which ${Screens.noun(run)} means</div>
+              <div class="q-label">Which ${Screens.noun(run)}${/\s/.test(w.word) && run.textId !== "techniques" ? " or phrase" : ""} means</div>
               <div class="q-text">${esc(Screens.shownDefinition(run, w))}</div>
               <div class="pill-row"><div class="text-pill"><span class="dot"></span>${esc(Screens.contextName(run))}</div>${Screens.tagPill(w, run.textId)}</div>
             </section>
@@ -423,7 +445,7 @@ Object.assign(Screens, {
       note = Screens.reviewNote(right, run);
     } else if (right && learn) {
       note = r.retiredNow
-        ? "This word is learned. You won't see it again in this set."
+        ? Screens.learnedNote(run, "word")
         : `${needed - have === 1 ? "One more right answer" : `${needed - have} more right answers`} and “${esc(w.word)}” is learned.`;
     } else if (right) {
       note = "Nice one. Revise everything keeps going until you stop.";
@@ -431,10 +453,10 @@ Object.assign(Screens, {
       note = learn ? "This word will come back later. No points this time." : "No points this time.";
     }
     const chips = right
-      ? `<div class="chips"><span class="chip">+1 point</span><span class="chip">Streak ${s.streak}</span></div>`
+      ? `<div class="chips">${Screens.gainText(run) ? `<span class="chip">${Screens.gainText(run)}</span>` : ""}<span class="chip">Streak ${s.streak}</span></div>`
       : "";
     if (typeof Look !== "undefined" && Look.isNew) {
-      const headline = right ? "Spot on! +1 pt" : `Nearly! It's ${w.word}`;
+      const headline = right ? `Spot on!${Screens.gainText(run)}` : Screens.wrongHeadline(run, w.word);
       const bodyParts = [];
       if (sentenceHtml) bodyParts.push(`<p class="nl-tray-ctx">${sentenceHtml}</p>`);
       if (run.textId === "techniques" && w.effect) bodyParts.push(`<p class="nl-tray-ctx">${esc(w.effect)}</p>`);
@@ -463,11 +485,11 @@ Object.assign(Screens, {
         ${Screens.runBar(run, false)}
         <main class="run-main">
           <div class="run-left">
-            ${learn ? `<div class="mc-row"><span class="mc-chip">Choose the answer${Screens.dots(have, needed, "var(--run-fill)", "var(--run-line)")}</span><span class="mc-hint">${have} of ${needed} right answers</span></div>` : ""}
+            ${learn ? `<div class="mc-row"><span class="mc-chip">Choose the answer${Screens.dots(have, needed, "var(--run-fill)", "var(--run-line)")}</span><span class="mc-hint">${needed === 1 ? "Learned" : `${Math.min(have, needed)} of ${needed} right answers`}</span></div>` : ""}
             <div class="mc-banner">
               <span class="mc-banner-icon">${right ? checkIconSmall : crossIconSmall}</span>
               <span class="mc-banner-text" id="fb-result">${right ? "Correct!" : "Not quite"}</span>
-              ${right ? `<span class="mc-banner-side">+1 point · Streak ${s.streak}</span>` : `<span class="mc-banner-side">No points this time</span>`}
+              ${right ? `<span class="mc-banner-side">${Screens.gainText(run) ? `${Screens.gainText(run)} · ` : ""}Streak ${s.streak}</span>` : `<span class="mc-banner-side">No points this time</span>`}
             </div>
             <p class="mc-def">${esc(w.definition)}</p>
             <div class="choices">${rows}</div>

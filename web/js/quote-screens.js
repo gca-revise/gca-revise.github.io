@@ -29,8 +29,12 @@ Object.assign(Screens, {
   },
 
   quoteLabel(run) {
-    if (run.game === "gap") return "Fill the gap";
-    if (run.game === "mgap") return "Type the missing word";
+    if (run.game === "gap" || run.game === "mgap") {
+      const q = run.session.current.quote;
+      const gaps = QuoteTools.gapPieces(q.quote, q.gap_word).filter((p) => p.gap).length;
+      const same = gaps > 1 ? " (the same word each time)" : "";   // "Unsinkable, absolutely unsinkable"
+      return (run.game === "gap" ? "Fill the gap" : "Type the missing word") + same;
+    }
     if (run.game === "mfinish") return "Finish the quote";
     if (run.game === "mtech") return "Which technique does this quote use?";
     if (run.game === "mmean") return "What does this quote show?";
@@ -127,7 +131,7 @@ Object.assign(Screens, {
       message = Screens.reviewNote(right, run);
     } else if (right && learn) {
       message = r.retiredNow
-        ? `This quote is ${run.level === "master" ? "mastered" : "learned"}. You won't see it again in this set.`
+        ? Screens.learnedNote(run, "quote", run.level === "master" ? "mastered" : "learned")
         : `${needed - have === 1 ? "One more right answer" : `${needed - have} more right answers`} and you know this quote.`;
     } else if (right) {
       message = "Nice one. Revise everything keeps going until you stop.";
@@ -135,11 +139,11 @@ Object.assign(Screens, {
       message = learn ? "This quote will come back later. No points this time." : "No points this time.";
     }
     const chips = right
-      ? `<div class="chips"><span class="chip">+1 point</span><span class="chip">Streak ${s.streak}</span></div>`
+      ? `<div class="chips">${Screens.gainText(run) ? `<span class="chip">${Screens.gainText(run)}</span>` : ""}<span class="chip">Streak ${s.streak}</span></div>`
       : "";
     if (typeof Look !== "undefined" && Look.isNew) {
       const answerText = (s.options.find((o) => o.id === item.answerId) || {}).word || "";
-      const headline = right ? "Spot on! +1 pt" : (answerText && answerText.length <= 40 ? `Nearly! It's ${answerText}` : "Not quite");
+      const headline = right ? `Spot on!${Screens.gainText(run)}` : (answerText && answerText.length <= 40 ? Screens.wrongHeadline(run, answerText) : "Not quite");
       const bodyParts = [`<p class="nl-tray-ctx">${source}</p>`];
       if (run.sentence) bodyParts.push(`<p class="nl-tray-ctx">${esc(run.sentence)}</p>`);
       bodyParts.push(`<p class="nl-tray-note">${message}</p>`);
@@ -170,11 +174,11 @@ Object.assign(Screens, {
         ${Screens.runBar(run, false)}
         <main class="run-main">
           <div class="run-left">
-            ${learn ? `<div class="mc-row"><span class="mc-chip">Choose the answer${Screens.dots(have, needed, "var(--run-fill)", "var(--run-line)")}</span><span class="mc-hint">${have} of ${needed} right answers</span></div>` : ""}
+            ${learn ? `<div class="mc-row"><span class="mc-chip">Choose the answer${Screens.dots(have, needed, "var(--run-fill)", "var(--run-line)")}</span><span class="mc-hint">${needed === 1 ? "Learned" : `${Math.min(have, needed)} of ${needed} right answers`}</span></div>` : ""}
             <div class="mc-banner">
               <span class="mc-banner-icon">${right ? checkIconSmall : crossIconSmall}</span>
               <span class="mc-banner-text" id="fb-result">${right ? "Correct!" : "Not quite"}</span>
-              ${right ? `<span class="mc-banner-side">+1 point · Streak ${s.streak}</span>` : `<span class="mc-banner-side">No points this time</span>`}
+              ${right ? `<span class="mc-banner-side">${Screens.gainText(run) ? `${Screens.gainText(run)} · ` : ""}Streak ${s.streak}</span>` : `<span class="mc-banner-side">No points this time</span>`}
             </div>
             <div class="fb-quote">
               <p class="q-quote">“${Screens.quoteHtml(q, run, true)}”</p>
@@ -201,12 +205,15 @@ Object.assign(Screens, {
   // the student taps them in order. The state lives on run.tiles and is made once per question.
   quoteTiles(run, item) {
     if (!run.tiles || run.tiles.itemId !== item.id) {
-      const rest = item.rest.split(/\s+/).filter(Boolean);
+      const rest = QuoteTools.tileWords(item.rest);
       const have = new Set(rest.map((w) => Engine.normalise(w)));
       const spare = [];
-      for (const other of run.session.items) {
+      // A mixed lesson's session holds one quote only, so the decoys come from the other quotes of the text.
+      const others = run.session.items.length > 1 ? run.session.items
+        : QuoteTools.masterItems(Data.quotes, item.quote.text, "mfinish");
+      for (const other of Engine.shuffle(others)) {
         if (other.id === item.id || !other.rest) continue;
-        for (const w of other.rest.split(/\s+/)) {
+        for (const w of QuoteTools.tileWords(other.rest)) {
           const n = Engine.normalise(w);
           if (n && !have.has(n) && !spare.some((s) => Engine.normalise(s) === n)) spare.push(w);
         }
@@ -225,7 +232,7 @@ Object.assign(Screens, {
       <form id="answer-form" class="answer tile-form" autocomplete="off">
         <div class="tile-tray${t.chosen.length ? "" : " is-empty"}" aria-label="Your answer" aria-live="polite">${placed || `<span class="tile-placeholder">Tap the words below, in order</span>`}</div>
         <div class="tile-bank" role="group" aria-label="Words to choose from">${bank}</div>
-        <p class="hint">Some words are decoys. Tap a word you have placed to take it back.</p>
+        <p class="hint">${t.bank.length > QuoteTools.tileWords(item.rest).length ? "Some words are decoys. " : ""}Tap a word you have placed to take it back.</p>
         <button type="submit" class="check-btn"${t.chosen.length ? "" : " disabled"}>Check</button>
       </form>`;
   },
@@ -290,7 +297,7 @@ Object.assign(Screens, {
     if (run.review) {
       message = (near ? (finish ? "So close. A few words are off. " : "So close. Check the spelling. ") : "") + Screens.reviewNote(right, run);
     } else if (right) {
-      message = learn ? "This quote is mastered. You won't see it again in this set." : "Nice one. Revise everything keeps going until you stop.";
+      message = learn ? Screens.learnedNote(run, "quote", "mastered") : "Nice one. Revise everything keeps going until you stop.";
     } else if (near) {
       message = finish ? "So close. A few words are off. " : "So close. Check the spelling. ";
       message += learn ? "No points this time, and this quote will come back later." : "No points this time.";
@@ -298,10 +305,10 @@ Object.assign(Screens, {
       message = learn ? "This quote will come back later. No points this time." : "No points this time.";
     }
     const chips = right
-      ? `<div class="chips"><span class="chip">+1 point</span><span class="chip">Streak ${s.streak}</span></div>`
+      ? `<div class="chips">${Screens.gainText(run) ? `<span class="chip">${Screens.gainText(run)}</span>` : ""}<span class="chip">Streak ${s.streak}</span></div>`
       : "";
     if (typeof Look !== "undefined" && Look.isNew) {
-      const headline = right ? "Spot on! +1 pt" : finish ? (near ? "Almost there!" : "Not quite") : near ? `Almost! It's ${item.word}` : `Nearly! It's ${item.word}`;
+      const headline = right ? `Spot on!${Screens.gainText(run)}` : finish ? (near ? "Almost there!" : "Not quite") : near ? `Almost! It's ${item.word}` : Screens.wrongHeadline(run, item.word);
       const bodyParts = [`<p class="nl-tray-ctx">${speaker}${esc(Screens.quoteSource(q))}</p>`];
       if (run.sentence) bodyParts.push(`<p class="nl-tray-ctx">${esc(run.sentence)}</p>`);
       bodyParts.push(`<p class="nl-tray-note">${message}</p>`);

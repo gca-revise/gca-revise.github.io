@@ -101,7 +101,8 @@ const Worlds = {
       return;
     }
     const activeIdx = sets.findIndex((s) => !Screens.setStatus(s).complete);
-    const nameLabel = (kind, name, blurb) => {
+    const nameLabel = (kind, setName, blurb) => {
+      const name = setName.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2");   // never split "Acts 1–2" over two lines
       const d = document.createElement("div");
       d.innerHTML = T(kind);
       const el = d.firstElementChild;
@@ -126,12 +127,12 @@ const Worlds = {
         return `<div class="ww-stone is-current" style="left:${left}px;top:${y - 32}px">
           ${i === activeIdx ? `<div class="ww-start" aria-hidden="true">${T("start")}</div>` : ""}
           <div class="ww-disc" style="margin-top:-4px">${disc}</div>
-          <div class="ww-name" style="margin-top:10px">${nameLabel("now_label", s.name, s.blurb)}</div></div>`;
+          <a class="ww-name" href="${href}" tabindex="-1" aria-hidden="true" style="margin-top:10px">${nameLabel("now_label", s.name, s.blurb)}</a></div>`;
       }
       const disc = T(isDone ? "done" : "lock");
-      return `<div class="ww-stone ${isDone ? "is-done" : "is-future"}" style="left:${left}px;top:${y - 32}px${isDone ? "" : ";opacity:.55"}">
+      return `<div class="ww-stone ${isDone ? "is-done" : "is-future"}" style="left:${left}px;top:${y - 32}px${isDone ? "" : ";opacity:.7"}">
         <a class="ww-disc" href="${href}" aria-label="${label}">${disc}</a>
-        <div class="ww-name" style="margin-top:7px">${nameLabel("done_label", s.name)}</div></div>`;
+        <a class="ww-name" href="${href}" tabindex="-1" aria-hidden="true" style="margin-top:7px">${nameLabel("done_label", s.name)}</a></div>`;
     }).join("");
     host.classList.add("is-built");
     host.style.background = ww.dataset.floor;

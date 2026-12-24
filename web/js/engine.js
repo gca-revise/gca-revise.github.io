@@ -254,7 +254,11 @@ const Engine = {
     const candidates = usable(pool);
     const sameType = word.type ? candidates.filter((o) => o.type === word.type) : [];
     const otherType = word.type ? candidates.filter((o) => o.type !== word.type) : candidates;
-    let wrong = [...closest(sameType), ...closest(otherType)].slice(0, count - 1);
+    // Then the same ending (-ing, -ed, plural -s), so the grammar of the gap does not give the answer away.
+    const ending = (w) => (/(ing|ed)$|[^s]s$/i.exec(w.word) || [""])[0].replace(/^[^s]s$/i, "s").toLowerCase();
+    const alike = sameType.filter((o) => ending(o) === ending(word));
+    const unlike = sameType.filter((o) => ending(o) !== ending(word));
+    let wrong = [...closest(alike), ...closest(unlike), ...closest(otherType)].slice(0, count - 1);
     if (wrong.length < count - 1) wrong = wrong.concat(closest(usable(extra)).slice(0, count - 1 - wrong.length));
     return Engine.shuffle([word, ...wrong], random);
   },
@@ -689,6 +693,19 @@ const QuoteTools = {
   // ---- Master it: the core quotes (master = yes) ----
 
   MAX_TYPED_WORDS: 8,
+
+  // The words of a quote's ending as tiles. A dash on its own is joined to the word before it (or after it,
+  // at the start), so nobody has to place punctuation.
+  tileWords(text) {
+    const out = [];
+    let lead = "";
+    for (const t of String(text).split(/\s+/).filter(Boolean)) {
+      if (/[\p{L}\p{N}]/u.test(t)) { out.push(lead + t); lead = ""; }
+      else if (out.length) out[out.length - 1] += " " + t;
+      else lead = t + " ";
+    }
+    return out;
+  },
 
   // A quote cut in half: the start is shown, the rest is what the student types.
   // The start is the smaller half (an odd quote gives the student the longer ending).

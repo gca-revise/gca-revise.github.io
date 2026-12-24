@@ -163,6 +163,7 @@ const Mix = {
         game: q.step === "tech" ? "mtech" : q.step === "meaning" ? "mmean" : q.step === "choose" ? (isQuote ? (q.item.variant === "who" ? "who" : "gap") : undefined) : q.step === "type" ? "mgap" : q.step === "finish" ? "mfinish" : undefined,
       });
     }
+    run.session.points = run.earned;   // the points so far in the lesson, not 0 for each new question
     drawRun();
   },
 
@@ -379,7 +380,7 @@ const Mix = {
     // The side card says which question of the lesson this is (not "learned x of 1").
     const at = Math.min(r.mix.index + 1, r.mix.queue.length);
     html = html.replace(/<div class="side-label">Learned<\/div><div class="side-big">[^<]*<\/div>/g, () => `<div class="side-label">Question</div><div class="side-big">${at} of ${r.mix.queue.length}</div>`);
-    // A running chest boost: show it, and show the points really won (the screens say "+1 pt").
+    // A running chest boost: show it.
     const pill = Chest.boostPill();
     // The bar at the top shows how far through the lesson you are (it fills as each question is answered).
     const total = r.mix.queue.length;
@@ -388,7 +389,6 @@ const Mix = {
     html = html.replace(/<div class="nl-track" role="img" aria-label="[^"]*"><div class="nl-fill" style="width:[^"]*">/,
       () => `<div class="nl-track" role="img" aria-label="${answered} of ${total} questions"><div class="nl-fill" style="width:${percent}%">`);
     if (pill) html = html.replace("<main", () => pill + "<main");
-    if (pill && r.lastGain > 1 && r.phase !== "question") html = html.replace(/\+1 pt\b/g, `+${r.lastGain} pts`);
     // Button wording: "Continue" after every question (right or wrong), and "Finish lesson" on the real
     // last one. (The question screens say "See results" whenever their one-question session is over,
     // which is every time here, so it is rewritten.) A missed question comes round again, so a missed

@@ -132,7 +132,9 @@ function startLessonStep(textId, setId, stepKey, revise, carry) {
 function startReview() {
   const items = Engine.shuffle(Review.dueItems().map((id) => Review.buildItem(id)).filter(Boolean));
   if (!items.length) {
-    location.hash = "#/";
+    run = null;
+    app.innerHTML = Screens.reviewEmpty() + (typeof Look !== "undefined" && Look.isHome ? Screens.tabBar("review") : "");
+    window.scrollTo(0, 0);
     return;
   }
   const session = new ReviewSession({ items });
@@ -212,7 +214,7 @@ function drawRun(keepScroll) {
   app.innerHTML = run.review && run.phase === "complete" ? Screens.reviewDone(run) : Screens.run(run);
   if (!keepScroll) window.scrollTo(0, 0);
   // Put the cursor where the student needs it: the answer box, or the Next button.
-  const target = app.querySelector("#answer") || app.querySelector("[data-action='next']");
+  const target = app.querySelector("#answer") || app.querySelector("[data-action='next'], [data-action='round']");
   if (target) target.focus({ preventScroll: true });
   if (target && target.id === "answer") keepQuoteInView();
 }
@@ -347,6 +349,13 @@ function route() {
   if (typeof Install !== "undefined") Install.syncBanner(["", "#", "#/"].includes(location.hash));
 }
 
+// Redraw the same screen without jumping to the top (the switches on Settings).
+function routeInPlace() {
+  const y = window.scrollY;
+  route();
+  window.scrollTo(0, y);
+}
+
 // Time spent: while a quiz is open, each tap or key press adds the time since the last one,
 // up to a minute (so walking away from the screen does not count). Saved per set.
 const Activity = {
@@ -379,11 +388,11 @@ document.addEventListener("click", (event) => {
   if (event.target.closest("[data-sound]")) Sound.toggle();
   if (event.target.closest("[data-theme-toggle]") && typeof Look !== "undefined") {
     Look.setDark(!Look.dark);
-    route();
+    routeInPlace();
   }
   if (event.target.closest("[data-motion-toggle]") && typeof Look !== "undefined") {
     Look.setReduceMotion(!Look.reduceMotion());
-    route();
+    routeInPlace();
   }
 });
 

@@ -64,7 +64,11 @@ Object.assign(Screens, {
     } else {
       status = lost ? "Keep going. This round will not score." : g.slips ? "One slip used. Another will lose the point." : g.explainUsed ? "Clue used: no bonus this round, but the point is still yours." : (q ? `Pick a quote, then ${how}.` : "Pick a word, then its meaning.");
     }
-    const rows = g.left.map((w, i) => Screens.matchCell(g, "w", w) + Screens.matchCell(g, "m", g.right[i])).join("");
+    // The quotes go on the left (the instructions say "Pick a quote, then..."); for words, the word does.
+    const rows = g.left.map((w, i) => {
+      const cells = [Screens.matchCell(g, "w", w), Screens.matchCell(g, "m", g.right[i])];
+      return (q ? cells.reverse() : cells).join("");
+    }).join("");
     return `
       <div class="run q match" data-text="${esc(run.textId)}" style="--accent:${look.colour};--tint:${look.tint}">
         ${Screens.runBar(run, true)}
@@ -77,7 +81,7 @@ Object.assign(Screens, {
             <div class="m-grid${g.qmeaning ? " m-notes" : ""}">${rows}</div>
             <div class="m-status-row">
               <div class="m-status${g.slip ? " m-status-slip" : ""}" role="status"><span class="dot-sm" style="background:${g.slip ? "#B42A47" : "var(--navy)"}"></span>${esc(status)}</div>
-              ${g.pending && !g.explain ? `<button type="button" class="m-explain-btn" data-action="explain">Explain more</button>` : ""}
+              ${g.pending && !g.explain && !(q && g.pending.side === "w") ? `<button type="button" class="m-explain-btn" data-action="explain">Explain more</button>` : ""}
             </div>
             ${Screens.matchExplain(run)}
           </div>
@@ -95,8 +99,9 @@ Object.assign(Screens, {
     const g = run.session;
     const perfect = g.slips === 0;
     const scored = g.scoring();
-    const rows = g.left.map((w) =>
-      `<div class="md-row"><span class="md-word">${esc(w.word)}</span><span class="md-def">${esc(w.definition)}</span></div>`).join("");
+    const rows = g.left.map((w) => (g.qmatch
+      ? `<div class="md-row md-quote"><span class="md-word">${esc(w.definition)}</span><span class="md-def">${esc(w.word)}</span></div>`
+      : `<div class="md-row"><span class="md-word">${esc(w.word)}</span><span class="md-def">${esc(w.definition)}</span></div>`)).join("");
     const slipText = g.slips === 1 ? "1 slip" : `${g.slips} slips`;
     return `
       <div class="run ${scored ? "right" : "near"} match-done" data-text="${esc(run.textId)}">
@@ -105,16 +110,16 @@ Object.assign(Screens, {
           <h1>${scored ? "All matched!" : "Round complete"}</h1>
           <p class="md-sub">${perfect
             ? (g.explainUsed
-              ? `All ${g.words.length} pairs, no slips. One point (no bonus, as a clue was used).`
-              : `All ${g.words.length} pairs, no slips and no clues. Bonus point!`)
+              ? `All ${g.words.length} pairs, no slips.${g.lastEarned ? " One point (no bonus, as a clue was used)." : ""}`
+              : `All ${g.words.length} pairs, no slips and no clues.${g.lastEarned ? " Bonus point!" : ""}`)
             : scored
-              ? `All ${g.words.length} pairs, with just 1 slip. You still get the point.`
+              ? `All ${g.words.length} pairs, with just 1 slip.${g.lastEarned ? " You still get the point." : ""}`
               : `All ${g.words.length} pairs found, but with ${slipText}. No point this round.`}</p>
           <div class="md-list">${rows}
             <p class="md-note">No slips and no clues earns a bonus point. One slip is allowed. Two slips and the round scores nothing.</p>
           </div>
           <div class="chips">${scored
-            ? `${g.lastEarned ? `<span class="chip">+${g.lastEarned} point${g.lastEarned === 1 ? "" : "s"}</span>` : ""}<span class="chip">Streak ${g.streak}</span>`
+            ? `${g.lastEarned ? `<span class="chip">+${g.lastEarned} point${g.lastEarned === 1 ? "" : "s"}</span>` : `<span class="chip">Already scored this week</span>`}<span class="chip">Streak ${g.streak}</span>`
             : `<span class="chip">No point this round</span><span class="chip">Streak 0</span>`}</div>
           <div class="md-btns">
             <button type="button" class="fb-btn md-next" data-action="round">${run.mix ? "Continue" : run.lesson && run.covered.size >= g.items.length ? "Finish this step" : "Next round"}</button>

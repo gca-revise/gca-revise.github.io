@@ -123,7 +123,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
   font-weight: 800; font-size: 20px;
 }
 .tc-name { grid-area: name; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 18px; }
-.tc-tag { grid-area: tag; font-size: 13px; font-weight: 600; color: var(--muted); }
+.tc-tag { grid-area: tag; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--muted); }
 .text-card .bar { grid-area: bar; }
 .tc-learned { grid-area: learned; font-size: 13px; font-weight: 600; color: var(--muted); }
 
@@ -676,6 +676,9 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
 .md-row { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 10px 14px; }
 .md-word { width: 104px; flex: none; font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
 .md-def { font-size: 14px; color: var(--muted); }
+/* Quotes: both sides are sentences, so they share the width */
+.md-quote .md-word, .md-quote .md-def { flex: 1 1 0; width: auto; min-width: 0; }
+.md-quote .md-word { font-size: 15px; }
 .md-note { font-size: 13px; font-weight: 600; color: var(--muted); }
 .match-done.right .chip { border-color: transparent; color: #155E3E; }
 .md-btns { margin-top: auto; padding-top: 12px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -702,6 +705,7 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
   .md-row { padding: 14px 20px; border-radius: 16px; gap: 16px; }
   .md-word { width: 150px; font-size: 20px; }
   .md-def { font-size: 17px; }
+  .md-quote .md-word { font-size: 17px; }
   .md-btns { flex-direction: row; justify-content: center; margin-top: 0; }
   .md-btns .fb-btn { width: auto; }
   .md-back { min-height: 64px; padding: 0 40px; border-radius: 18px; background: #fff; text-decoration: none; font-weight: 700; font-size: 20px; color: var(--navy); }
@@ -2074,7 +2078,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   width: 66px; height: 66px; background: var(--wa-cur); border-bottom: 6px solid var(--wa-cur-edge);
   box-shadow: var(--wa-cur-glow);
 }
-.world-art .ws-stone.is-future { opacity: var(--wa-lock-opacity, .55); }
+.world-art .ws-stone.is-future { opacity: var(--wa-lock-opacity, .7); }
 .world-art .ws-stone.is-future .ws-disc { background: var(--wa-lock); border-bottom: 5px solid var(--wa-lock-edge); }
 .world-art .ws-text { display: flex; flex-direction: column; gap: 2px; max-width: 150px; }
 .world-art .ws-label { font-weight: 800; font-size: 14px; line-height: 1.25; }
@@ -2204,7 +2208,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .world-wide .ww-stone { position: absolute; width: 190px; display: flex; flex-direction: column; align-items: center; }
 .world-wide .ww-disc { display: block; color: inherit; }
 .world-wide .ww-start { position: absolute; top: -46px; left: 50%; transform: translateX(-50%); }
-.world-wide .ww-name { width: 100%; }
+.world-wide .ww-name { display: block; width: 100%; color: inherit; text-decoration: none; }
 .world-wide a:focus-visible { outline: 3px solid #FDE68A; outline-offset: 3px; border-radius: 50%; }
 .world-wide .w-more { max-width: 1100px; margin: 0 auto; }
 
@@ -2543,3 +2547,11 @@ main.planner { padding-top: 8px; }
 a.ruby-news { text-decoration: none; margin: 0; }
 a.ruby-news:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
 [data-avatar-welcome]:empty, [data-ruby-news]:empty { display: none; }
+
+/* Rows that open and close: an arrow, so it is clear they can be tapped */
+.set-contents summary::after, .set-word-item summary::after {
+  content: ""; flex: none; width: 9px; height: 9px; margin: 0 6px 0 auto;
+  border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .15s;
+}
+.set-contents details[open] > summary::after, details.set-contents[open] > summary::after, .set-word-item[open] > summary::after,
+.set-word-item details[open] > summary::after { transform: rotate(-135deg); }

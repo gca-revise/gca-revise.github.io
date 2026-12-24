@@ -130,6 +130,21 @@ const Screens = {
     return right ? `Well remembered. You’ll see this again ${gap}.` : "This one comes back tomorrow. No points this time.";
   },
 
+  // The Review tab when nothing is due: say so, and say when something will be.
+  reviewEmpty() {
+    const next = Review.hasAny() ? Review.nextDue(Review.open()) : null;
+    const days = next ? Math.max(1, Review.daysBetween(Review.today(), next)) : 0;
+    return `
+      <header class="page-head" style="--accent:#222C69;--tint:#E3E7F6"><div class="wrap head-inner"><h1>Review</h1></div></header>
+      <main class="wrap">
+        <section class="card">
+          <h2>Nothing to review right now</h2>
+          <p>${next ? `Your next review is ${days === 1 ? "tomorrow" : `in ${days} days`}.` : "Learn some words and quotes first. They come back here for a quick check, so you don’t forget them."}</p>
+          <div class="pills"><a class="pill primary" href="#/">Pick a text</a></div>
+        </section>
+      </main>`;
+  },
+
   // The end of a Due today review: a short summary, in the same style as the end of a lesson step.
   reviewDone(run) {
     const s = run.session;
@@ -244,10 +259,10 @@ const Screens = {
       ? `<div class="nh-signin-row"><a class="pill primary nh-signin" href="#/account">Sign in</a></div>` : "";
     const techSets = techItems.length;
     return `
-      <div class="nh-welcome"><h1>Welcome back</h1><p>Pick up where you left off.</p></div>
+      <div class="nh-welcome">${Store.retiredIds().size || Points.lifetime() ? "<h1>Welcome back</h1><p>Pick up where you left off.</p>" : "<h1>Welcome</h1><p>Pick a text and start revising.</p>"}</div>
       <header class="nh-strip" aria-label="Your stats">
         <span class="nh-stat nh-streak${typeof Streak !== "undefined" && Streak.doneToday() ? " is-on" : ""}" title="Days in a row">${flame}<b>${streak}</b><span class="nh-unit">${streak === 1 ? "day" : "days"}</span></span>
-        <span class="nh-stat nh-points" title="Points this week">${bolt}<b>${Points.weekly()}</b><span class="nh-unit">this week</span></span>
+        <span class="nh-stat nh-points" title="Points this week">${bolt}<b>${Points.weekly()}</b><span class="nh-unit">${Points.weekly() === 1 ? "pt" : "pts"} this week</span></span>
         <a class="nh-league" href="#/leaderboard">${mine ? esc(Classes.leagueName(mine.league)) : "League"}</a>
       </header>
       <main class="wrap nh-main">
