@@ -303,6 +303,8 @@ function route() {
     html = Screens.modelGaps(parts[1], parts[3]);
   } else if (parts[0] === "text" && parts[2] === "plan" && [3, 4].includes(parts.length) && Data.text(parts[1])) {
     html = parts.length === 3 ? Planner.listScreen(parts[1]) : Planner.screen(parts[1], parts[3]);
+  } else if (parts[0] === "text" && Object.keys(Rounds.KINDS).includes(parts[2]) && [3, 4].includes(parts.length) && Data.text(parts[1])) {
+    html = parts.length === 3 ? Rounds.listScreen(parts[1], parts[2]) : Rounds.screen(parts[1], parts[2], parts[3]);
   } else if (parts[0] === "text" && parts.length === 3) {
     html = Screens.comingSoon(`#/text/${parts[1]}`, "Back to the text");
   } else if (parts[0] === "backup" && parts.length === 1) {

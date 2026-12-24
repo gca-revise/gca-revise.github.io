@@ -2575,3 +2575,15 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
 @media (min-width: 1024px) { .new-home.theme-dark .nh-league { background: var(--nl-tile); } }
 
 .ws-num { font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px; line-height: 1; color: #FFFFFF; }
+
+/* Rounds: story, context and best analysis questions (rounds.js). */
+.rounds-card { display: block; margin: 12px 16px; text-decoration: none; color: inherit; }
+.rounds .plan-box { margin-top: 16px; }
+.rounds .plan-card { width: 100%; }
+.rounds .plan-big { line-height: 1.35; }
+.rounds .plan-src:empty { display: none; }
+.rounds-order, .rounds-missed { margin: 0 0 14px; padding-left: 26px; line-height: 1.45; }
+.rounds-order li, .rounds-missed li { padding: 5px 0; }
+.rounds-order li::marker { font-weight: 800; }
+.rounds-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.rounds [data-round-next] { scroll-margin-bottom: 110px; }

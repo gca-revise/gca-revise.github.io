@@ -40,6 +40,7 @@
 <script src="js/years.js"></script>
 <script src="js/games.js"></script>
 <script src="js/planner.js"></script>
+<script src="js/rounds.js"></script>
 <script>
 const results = [];
 function check(name, condition) { results.push({ name, ok: !!condition }); }
@@ -1586,6 +1587,38 @@ showResults();
       swRes.ok && swText.includes('req.method !== "GET"') && swText.includes("url.origin !== self.location.origin")
       && swText.includes('url.pathname.endsWith("/tests.html")') && swText.includes("event.waitUntil"));
   }
+  // ---- Rounds (story, context, best analysis) ----
+  {
+    const keep = Data.rounds;
+    const choose = { id: "r1", text: "macbeth", kind: "analysis", group: "Act 1", quote: "Q", question: "Which?", shape: "choose", explain: "E", approved: false,
+      answer: "best", wrong: ["a", "b", "c"].map((text) => ({ text, why: "thin " + text })) };
+    const order = { id: "r2", text: "macbeth", kind: "analysis", group: "Act 1", quote: "", question: "Order", shape: "order", explain: "E", approved: true, events: ["one", "two", "three"] };
+    Data.rounds = [choose, order];
+    check("rounds: a question the teacher has not approved is hidden, and shown once approved",
+      Rounds.questionsFor("macbeth", "analysis").length === 1 && (choose.approved = true) && Rounds.questionsFor("macbeth", "analysis").length === 2 && Rounds.cards("inspector") === "");
+    const s = Rounds.start("macbeth", "analysis", Rounds.groupsFor("macbeth", "analysis")[0]);
+    const tapText = (text) => Rounds.tap(s.options.findIndex((o) => o.text === text));
+    check("rounds: nothing shows which answer is right before one is chosen", !/ ok"|thin|Strongest/.test(Rounds.questionBody()));
+    Rounds.next();
+    check("rounds: a question cannot be skipped", s.at === 0);
+    tapText("a"); tapText("best");
+    check("rounds: only the first choice counts, and a miss comes back once at the end", s.right === 0 && s.missed.length === 1 && s.queue.length === 3 && s.queue[2].again);
+    check("rounds: best analysis explains every weaker answer", ["thin a", "thin b", "thin c", "Strongest"].every((x) => Rounds.questionBody().includes(x)));
+    Rounds.next();
+    check("rounds: events never start in the right order", s.options.some((o, i) => o.i !== i));
+    tapText("two");
+    check("rounds: an event tapped too early is not placed", s.placed === 0 && s.msg !== "");
+    ["one", "two", "three"].forEach(tapText);
+    check("rounds: a slip in the order is a miss, but the round goes on", s.done && !s.wasRight && s.queue.length === 4);
+    Rounds.next(); tapText("b"); Rounds.next();
+    ["one", "two", "three"].forEach(tapText);
+    check("rounds: a second miss does not come back again, and later slips are forgotten", s.wasRight && s.queue.length === 4 && s.right === 0);
+    Rounds.next();
+    check("rounds: the round ends with a result", !Rounds.current() && Rounds.doneBody().includes("0 of 2"));
+    Data.rounds = keep;
+    Rounds.state = null;
+  }
+
   // ---- Essay planner ----
   {
     const quotes = ["a", "b", "c", "d", "x", "y"].map((id) => ({ id, text: "macbeth", quote: `Word, ${id}key here`, speaker: "S", act: "1" }));
