@@ -324,10 +324,10 @@ const Mix = {
     const missed = Screens.missedBox(m.missed, items);
     const tile = (num, label, colour, tappable) =>
       tappable && missed.count
-        ? `<button type="button" class="tile tile-tap" data-toggle-wrong aria-label="Show what you got wrong"><div class="tile-num" style="color:${colour}">${num}</div><div class="tile-label">${label} <span class="tile-more">tap to see</span></div></button>`
+        ? `<button type="button" class="tile tile-tap" data-toggle-wrong aria-label="${num} to look at again: show the list"><div class="tile-num" style="color:${colour}">${num}</div><div class="tile-label">${label} <span class="tile-more">tap to see</span></div></button>`
         : `<div class="tile"><div class="tile-num"${colour ? ` style="color:${colour}"` : ""}>${num}</div><div class="tile-label">${label}</div></div>`;
     const tiles = played
-      ? `${tile(points, "Points")}${tile(m.bestStreak, "Best streak")}${tile(m.right, "Right", "#17724B")}${tile(m.wrong, "Wrong along the way", "#B42A47", true)}` : "";
+      ? `${tile(points, "Points")}${tile(m.bestStreak, "Best streak")}${tile(m.right, "Right", "#17724B")}${tile(missed.count, "To look at again", "#B42A47", true)}` : "";
     const heading = complete ? "Set complete!" : played ? `Lesson ${m.n} done!` : "Nothing left to ask";
     let message;
     if (complete) message = `You've finished every lesson of ${esc(set.name)}. Well done.${m.bonus ? ` Bonus: +${m.bonus} points for completing the set!` : ""}`;
@@ -335,14 +335,18 @@ const Mix = {
     else if (m.target.type === "plan") message = `Lessons finished. Next up: plan an essay with these quotes.`;
     else if (m.target.type === "model") message = `Lessons finished. Next up: complete the model paragraph.`;
     else if (m.target.type === "lesson" && m.target.n > m.L) message = `Some answers still need another go. One more practice lesson will sort them.`;
-    else message = `Next up: lesson ${m.target.n} of ${m.L}.`;
+    else {
+      const after = this.info(set).parts.filter((p) => ["build", "model", "plan"].includes(p.key)).length;
+      message = `Next up: lesson ${m.target.n} of ${m.L}${after ? `, then ${after === 1 ? "one more activity" : `${after} more activities`}` : ""}.`;
+    }
     const nextLabel = m.target.type === "build" ? "Next: build the analysis"
       : m.target.type === "model" ? "Next: complete the paragraph"
       : m.target.type === "plan" ? "Next: plan an essay"
       : m.target.type === "lesson" ? (m.target.n > m.L ? "Practise what is left" : `Next: lesson ${m.target.n}`) : "";
     const base = `#/text/${run.textId}/set/${m.setId}`;
     const buttons = complete
-      ? `<a class="done-main-btn" href="${base}/choose/revise">Revise this set again</a>
+      ? `${Screens.nextSetLink(set)}
+         <a class="${Screens.nextSet(set) ? "done-outline" : "done-main-btn"}" href="${base}/choose/revise">Revise this set again</a>
          <a class="done-outline" href="#/text/${run.textId}">Back to ${esc(Data.text(run.textId).name)}</a>
          <a class="done-plain" href="${base}">See the set</a>`
       : `<a class="done-main-btn" href="${nextHref}">${esc(nextLabel)}</a>
@@ -359,7 +363,7 @@ const Mix = {
             </div>
           </div>
           ${tiles ? `<div class="done-grid"><div class="tiles">${tiles}</div></div>` : ""}
-          ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what you got wrong (${missed.count})</button>${missed.html}` : ""}
+          ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what to look at again (${missed.count})</button>${missed.html}` : ""}
           ${Rubies.newsBox()}
           ${Chest.cardHtml()}
           <p class="points-line">Points this week: <b>${Points.weekly()}</b> · Lifetime: <b>${Points.lifetime()}</b></p>

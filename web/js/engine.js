@@ -853,7 +853,10 @@ const QuoteTools = {
     const info = Object.fromEntries(techniques.filter((t) => t.spot !== false).map((t) => [t.name, t]));
     // The teacher's own labels come first (technique_primary); the lesson labels are the fallback.
     const first = q.technique_primary && q.technique_primary.length ? q.technique_primary : (q.technique_matches || []);
-    const names = first.filter((n) => info[n]);
+    const hidden = QuoteTools.NOT_IN_QUOTE[q.id] || [];
+    const known = first.filter((n) => info[n]);
+    const seen = known.filter((n) => !hidden.includes(n));
+    const names = seen.length ? seen : known;
     const plain = names.filter((n) => info[n].category !== "Word types");
     return plain.length ? plain : names;
   },
@@ -934,6 +937,13 @@ const QuoteTools = {
       pool.filter((p) => p.id !== item.id).map((p) => ({ id: p.id, word: p.word })), [], 4, random);
   },
 
+  // Labels that are true of the poem or scene but cannot be seen in the quote itself (the second half of the
+  // contrast, or the repeat, is somewhere else), so Spot the technique does not ask for them.
+  NOT_IN_QUOTE: {
+    "pc-lo-01": ["Repetition"], "pc-lb-02": ["Repetition"], "pc-lb-03": ["Juxtaposition"], "pc-co-02": ["Repetition"],
+    "pc-re-04": ["Enjambment"], "pc-wp-02": ["Juxtaposition"], "pc-ka-03": ["Juxtaposition"], "aic-5-03": ["Juxtaposition", "Foil"],
+  },
+
   // Groups of techniques that overlap so much that one should not be offered as a wrong answer for another.
   closeTechniques: [
     ["Oxymoron", "Juxtaposition", "Antithesis", "Paradox"],
@@ -941,6 +951,14 @@ const QuoteTools = {
     ["Alliteration", "Consonance", "Sibilance", "Fricative", "Plosive"],
     // Repeated words and patterns overlap too.
     ["Repetition", "Chiasmus", "Anaphora"],
+    // Imagery is the wider word for all of these, and a symbol is often a metaphor too.
+    ["Imagery", "Symbol", "Metaphor", "Extended metaphor"],
+    ["Imagery", "Simile"],
+    ["Imagery", "Personification"],
+    ["Imagery", "Religious imagery"],
+    // "Look, ye Mighty" is a command and speaks to someone.
+    ["Imperative (command)", "Direct address"],
+    ["Irony", "Verbal irony", "Dramatic irony"],
   ],
 
   // Wrong options for "Spot the technique": other techniques, preferring the same kind
@@ -958,10 +976,11 @@ const QuoteTools = {
       const head = new RegExp("^" + pick.replace(/\s*\(.*\)$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(ism|s)?(?![a-z])", "i");
       const match = notes.find((n) => head.test(n));
       if (match) item.examples = [match];
-      const labelled = new Set(item.quote.technique_matches || []);
+      const own = new Set(item.quote.technique_matches || []);
+      const labelled = new Set(own);
       // Techniques too close to a labelled one are never wrong options (e.g. Juxtaposition for an Oxymoron).
       for (const group of QuoteTools.closeTechniques) {
-        if (group.some((n) => labelled.has(n))) group.forEach((n) => labelled.add(n));
+        if (group.some((n) => own.has(n))) group.forEach((n) => labelled.add(n));
       }
       const as = (t) => ({ id: "tech:" + QuoteTools.slug(t.name), word: QuoteTools.techniqueLabel(t) });
       const others = techniques.filter((t) => t.name !== pick && !labelled.has(t.name));

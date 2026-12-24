@@ -971,6 +971,8 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
   background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, 0.55);
   font: 700 16px 'Figtree', sans-serif; cursor: pointer;
 }
+/* The new look's finished screens are light or dark, so the button follows the page (white on white was blank). */
+.new-look .run.done .wrong-toggle { color: var(--nl-ink); border-color: var(--nl-muted); }
 .wrong-box {
   margin-top: 12px; padding: 16px; border-radius: 16px; background: #fff; color: var(--ink);
   display: flex; flex-direction: column; gap: 10px; text-align: left;
@@ -1995,6 +1997,8 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-home .w-more .card p,
 .new-home .w-more .level-hint,
 .new-home .w-more .count { color: #94A3B8; }
+/* The switch sits on a dark panel in both themes: the option not chosen, and the line under it, need light text. */
+.new-home .w-more .mode-btn:not(.on), .new-home .w-more .mode-help { color: #CBD5E1; }
 
 .new-home .world.is-still .csteam,
 .new-home .world.is-still .cbub,
@@ -2242,6 +2246,9 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 #install-banner { position: fixed; left: 12px; right: 12px; bottom: 76px; z-index: 40; display: flex; align-items: center; gap: 8px; flex-direction: row; flex-wrap: wrap; padding: 10px 14px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.18); font-size: 15px; }
 #install-banner span { flex: 1 1 160px; }
 @media (min-width: 1024px) { #install-banner { left: auto; right: 24px; bottom: 24px; max-width: 420px; } }
+
+/* Room to scroll the last card clear of the install banner. */
+@media (max-width: 1023px) { body:has(.nl-tabbar):has(#install-banner) { padding-bottom: 210px; } }
 
 /* Chest open scene */
 .chest-stage { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; color: #fff;

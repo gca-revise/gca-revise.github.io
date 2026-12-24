@@ -1824,7 +1824,7 @@
  {
   "id": "socialism",
   "word": "Socialism",
-  "definition": "An economic system where the rich help the poor to better the whole of society.",
+  "definition": "A system where important industries and resources are shared or owned by the public, so that everyone benefits.",
   "type": "noun",
   "texts": [
    "inspector"
@@ -4333,7 +4333,7 @@
  {
   "id": "disowned",
   "word": "Disowned",
-  "definition": "Abandoned.",
+  "definition": "Rejected by someone who says you have nothing to do with them.",
   "type": "adjective",
   "texts": [
    "frankenstein"
@@ -4399,7 +4399,7 @@
  {
   "id": "deserted",
   "word": "Deserted",
-  "definition": "Abandoned.",
+  "definition": "Left behind and alone.",
   "type": "adjective",
   "texts": [
    "frankenstein"
@@ -4597,7 +4597,7 @@
  {
   "id": "desolate",
   "word": "Desolate",
-  "definition": "Lonely and deserted.",
+  "definition": "Empty, lonely and without hope.",
   "type": "adjective",
   "texts": [
    "frankenstein"

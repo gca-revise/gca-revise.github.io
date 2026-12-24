@@ -33,7 +33,7 @@ Object.assign(Screens, {
     }).join("");
     const bank = m.gaps.slice().sort((a, b) => a.localeCompare(b)).map((w) => `<button type="button" class="bank-word" data-word="${esc(w)}" aria-pressed="false">${esc(w)}</button>`).join("");
     return `
-      ${Screens.pageHead("Complete the paragraph", (lesson && lesson.modelNote ? lesson.modelNote + ": " : "") + m.title, look.colour, look.tint)}
+      ${Screens.pageHead("Complete the paragraph", (lesson && lesson.modelNote ? lesson.modelNote + ": " : "") + m.title, look.colour, look.tint, lesson ? `#/text/${textId}/set/${lesson.setId}` : "#/")}
       <main class="wrap" data-text="${esc(textId)}" style="--accent:${look.colour};--tint:${look.tint}">
         <form id="model-form" class="model-box model-gaps" autocomplete="off"${lesson ? " data-lesson" : ""}>
           <p class="model-title">Word bank (alphabetical, each used once)</p>
@@ -83,7 +83,7 @@ Object.assign(Screens, {
       .map((x) => `<button type="button" class="build-tile" data-build-tile="${x.id}"${locked ? " disabled" : ""}>${esc(x.text)}</button>`).join("");
     const title = (lesson.modelNote ? lesson.modelNote + ": " : "") + m.title;
     return `
-      ${Screens.pageHead("Build it", title, look.colour, look.tint)}
+      ${Screens.pageHead("Build it", title, look.colour, look.tint, `#/text/${run.textId}/set/${lesson.setId}`)}
       <main class="wrap" data-text="${esc(run.textId)}" style="--accent:${look.colour};--tint:${look.tint}">
         <section class="model-box build-box">
           <p class="model-title">${esc(evidence.label || "Evidence")}</p>

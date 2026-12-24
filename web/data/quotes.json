@@ -1418,7 +1418,7 @@
   "techniques": [],
   "technique_notes": [],
   "context": "",
-  "note": "This describes Mr Hyde’s home. It shows the unpleasant, dangerous side of London.",
+  "note": "This describes the building Mr Hyde goes in and out of, which turns out to be the back of Dr Jekyll’s house. It shows the unpleasant, dangerous side of London.",
   "technique_matches": [],
   "technique_primary": []
  },
@@ -1907,7 +1907,7 @@
   "techniques": [],
   "technique_notes": [],
   "context": "",
-  "note": "This describes the dark night of Carew’s murder. The darkness sets a threatening mood.",
+  "note": "This describes the fog in Soho as Mr Utterson goes to Hyde’s rooms, the morning after Carew’s murder. The darkness sets a threatening mood.",
   "technique_matches": [],
   "technique_primary": []
  },
@@ -2457,8 +2457,8 @@
    "Verb – “roaring”: Animal imagery. Violence and power.",
    "Foreshadowing: Suggests repression of desires eventually leads to explosion & loss of control."
   ],
-  "context": "Jekyll describes how Hyde emerged after years of repression. Repressed evil has grown stronger and more uncontrollable.",
-  "note": "Jekyll describes how Hyde burst out after years of being held back. ‘Devil’ shows Hyde stands for pure evil, and that evil you repress can come back stronger.",
+  "context": "Jekyll describes how Hyde emerged after two months of repression. Repressed evil has grown stronger and more uncontrollable.",
+  "note": "Jekyll describes how Hyde burst out after two months of being held back. ‘Devil’ shows Hyde stands for pure evil, and that evil you repress can come back stronger.",
   "technique_matches": [
    "Imagery",
    "Metaphor",
@@ -2822,7 +2822,7 @@
    "Pejorative simile / dismissive colloquial tone."
   ],
   "technique_notes": [
-   "Birling trivialises collective solidarity as chaotic, insect-like conformity. By branding social responsibility as “nonsense”, his unbridled individualism acts as the moral cue that summons the Inspector’s doorbell. (The sheet also lists “Cranks” with this quote.)"
+   "Birling trivialises collective solidarity as chaotic, insect-like conformity. By branding social responsibility as “nonsense”, his unbridled individualism acts as the moral cue that summons the Inspector’s doorbell."
   ],
   "context": "Dismissing socialist principles immediately before Goole arrives.",
   "note": "Mr Birling mocks socialist ideas about working together. This shows he is a capitalist who puts money first.",
@@ -3824,7 +3824,7 @@
    "Adjective"
   ],
   "technique_notes": [
-   "Guide labels: adjective “antique”; the speaker does not see the statue, he only hears about it from the traveller."
+   "Adjective – “antique”: Makes the land sound ancient and far away. The speaker never sees the statue, and only hears about it from the traveller."
   ],
   "context": "",
   "note": "The speaker does not see the statue in person, but only hears about it from a traveller.",
@@ -3989,7 +3989,7 @@
    "Juxtaposition"
   ],
   "technique_notes": [
-   "Guide label: juxtaposition of what the statue says with “decay” and “wreck”."
+   "Juxtaposition – The statue’s proud words are set against “decay” and “wreck”, so its boast sounds empty."
   ],
   "context": "",
   "note": "The statue’s proud words contrast with ‘decay’ and ‘wreck’. The proud ruler has been destroyed.",
@@ -4020,7 +4020,7 @@
    "Alliteration"
   ],
   "technique_notes": [
-   "Lesson labels: the adjective “cold”; alliteration of “c”."
+   "Adjective – “cold”: Makes the ruler seem harsh and unfeeling. The alliteration of the hard “c” in “cold command” adds to this."
   ],
   "context": "",
   "note": "The statue’s face shows a cold, commanding ruler. ‘Cold’ and the repeated ‘c’ sound make him seem harsh.",
@@ -4054,7 +4054,7 @@
    "Symbol"
   ],
   "technique_notes": [
-   "Guide labels (“chartered streets” and “chartered Thames”): adjective “chartered”; repetition; symbol of the river Thames."
+   "Adjective – “chartered”: Means owned or controlled. Blake uses this repetition for the streets and the river Thames. The river is a symbol of nature, and even that is controlled."
   ],
   "context": "",
   "note": "‘Chartered’ means owned and controlled by someone. Even the streets and the river are controlled, which shows how trapped people are.",
@@ -4190,7 +4190,7 @@
    "Symbolism"
   ],
   "technique_notes": [
-   "Guide label: symbol of “harlots”."
+   "Symbol – “Harlots”: They symbolise how poverty and society harm the young."
   ],
   "context": "",
   "note": "‘Harlots’ means prostitutes. Blake uses them to show how poverty and society harm the young.",
@@ -4331,7 +4331,7 @@
    "Title"
   ],
   "technique_notes": [
-   "Guide/lesson labels: possessive pronoun “my” (ownership); adjective “last”; the title “Duchess”; the Duchess is never given a name or voice."
+   "Possessive pronoun – “my”: Shows ownership. “Duchess” is only her title: she is never given a name or a voice. The adjective “last” makes her sound like one of a series."
   ],
   "context": "",
   "note": "The Duke calls her ‘my’ Duchess, as if he owns her. She is known by her title, not her name.",
@@ -4537,7 +4537,7 @@
    "Verb choice"
   ],
   "technique_notes": [
-   "Lesson labels: “someone” (those in command mentioned in passing) is juxtaposed with the repeated “noble six hundred”; the verb “blundered”."
+   "Verb – “blundered”: Shows that a careless mistake led to the deaths. “Someone” is mentioned only in passing, in juxtaposition with the “noble six hundred”, who are praised again and again."
   ],
   "context": "",
   "note": "Someone in command made a mistake. They are mentioned only in passing, while the soldiers are praised again and again.",
@@ -4640,7 +4640,7 @@
    "Symbolism"
   ],
   "technique_notes": [
-   "Lesson labels (“Half-known faces. All their eyes are ice”): third-person pronoun “their”; symbol “eyes”; adjective “half-known”; metaphor “eyes are ice” (ice is brittle and fragile).",
+   "Pronoun – “their”: Makes the dead men seem distant, as if the speaker hardly knows them.",
    "Metaphor – “eyes are ice”: Ice is brittle and fragile, suggesting the soldiers are frozen, numb and close to death.",
    "Symbol – “eyes”: Represent the men’s inner lives, which are frozen and emptied by the war."
   ],
@@ -4699,7 +4699,6 @@
    "Juxtaposition"
   ],
   "technique_notes": [
-   "Guide labels: simile; juxtaposition of “tame” and “savage”.",
    "Simile – “like a tame cat turned savage”: The sea, usually familiar and calm, suddenly turns wild and dangerous.",
    "Juxtaposition – “tame” against “savage”: The contrast shows how quickly nature can turn from safe to threatening."
   ],
@@ -4734,7 +4733,7 @@
    "Semantic field of war"
   ],
   "technique_notes": [
-   "Guide labels: plosive consonants create the sound of the storm; the semantic field of war (e.g. “blast”)."
+   "Plosive – The hard “b” sounds in “blows” and “blast” create the sound of the storm. “Blast” also belongs to the semantic field of war, so the storm seems like an attack."
   ],
   "context": "",
   "note": "The harsh ‘b’ sounds create the sound of the storm. ‘Blast’ suggests war.",
@@ -4767,7 +4766,7 @@
    "Symbolism"
   ],
   "technique_notes": [
-   "Guide labels: violent verb “bombarded”; symbolism of the “empty air”."
+   "Violent verb – “bombarded”: Makes the storm sound like an attack in war. The “empty air” is a symbol of a danger that cannot be seen or fought."
   ],
   "context": "",
   "note": "The storm attacks like a war. ‘Bombarded’ is a violent verb, and the air seems empty yet dangerous.",
@@ -4905,7 +4904,7 @@
    "Symbolism"
   ],
   "technique_notes": [
-   "Lesson labels: hellish imagery “flame”; violent imagery (a dying rabbit); symbolism of the “hare”."
+   "Hellish imagery – “flame”: Makes the battlefield seem like hell. The dying hare is a symbol of innocent life destroyed by war."
   ],
   "context": "",
   "note": "The dying hare is described with violent, hellish imagery. ‘Flame’ makes the battlefield seem like hell.",
@@ -5049,7 +5048,7 @@
    "Violent verb"
   ],
   "technique_notes": [
-   "Lesson labels: symbolism (when he closes his eyes he remembers the soldier); enjambment; plosive “b”; violent verb “bursts”."
+   "Violent verb – “bursts”: The plosive “b” sounds harsh, like the shooting. It is a symbol of the memory that returns whenever he closes his eyes."
   ],
   "context": "",
   "note": "When he closes his eyes, he remembers the soldier. The conflict is now in his mind.",
@@ -5085,7 +5084,7 @@
    "Volta"
   ],
   "technique_notes": [
-   "Lesson: this is the volta; the conflict has moved from the battlefield to the soldier’s mind, and the poem focuses on the aftermath of war."
+   "Volta – This is the turning point. The conflict has moved from the battlefield to the soldier’s mind, and the poem now focuses on the aftermath of war."
   ],
   "context": "",
   "note": "This is the volta, the turning point of the poem. The conflict has moved from the battlefield to the soldier’s mind.",
@@ -5115,7 +5114,7 @@
    "In media res"
   ],
   "technique_notes": [
-   "Lesson: the poem starts in the middle of the action, suggesting this story is one of many that haunt the soldier."
+   "In medias res – The poem starts in the middle of the action, suggesting this story is one of many that haunt the soldier."
   ],
   "context": "",
   "note": "The poem starts in the middle of the action. This suggests this is one of many stories that haunt the soldier.",
@@ -5319,7 +5318,7 @@
    "List of three"
   ],
   "technique_notes": [
-   "Lesson labels: caesura; plosive consonants “b” and “p”; a list of three places of conflict."
+   "Caesura – The full stops make the reader pause on each place. The list of three places of conflict and the plosive “b” and “p” sounds make it sound like a list of horrors."
   ],
   "context": "",
   "note": "A list of three places of conflict. The short sentences and hard ‘b’ and ‘p’ sounds sound like a list of horrors.",
@@ -5354,7 +5353,7 @@
    "Collective pronoun"
   ],
   "technique_notes": [
-   "Lesson labels: declarative statement (matter-of-fact tone); the final line of the poem; collective pronoun “they”."
+   "Declarative statement – The matter-of-fact tone of the poem’s final line makes the lack of care sound like a plain truth. The collective pronoun “they” keeps those people distant."
   ],
   "context": "",
   "note": "The final line of the poem. It is matter-of-fact, and shows that people do not care about the suffering he photographs.",
@@ -5408,7 +5407,7 @@
    "Semantic field"
   ],
   "technique_notes": [
-   "Lesson: the semantic field of light (“luminous”, “daylight”) against the semantic field of hard stone (“buildings”, “capitals”, “monoliths”)."
+   "Semantic field – Words to do with light (“luminous”, “daylight”) are set against words to do with hard stone (“buildings”, “capitals”, “monoliths”)."
   ],
   "context": "",
   "note": "Light is set against hard stone. Daylight breaks through the hard buildings, which suggests freedom against control.",
@@ -5461,7 +5460,7 @@
    "Caesura"
   ],
   "technique_notes": [
-   "Guide labels: the past tense “There was once”; the caesura."
+   "Caesura – The pause after “country” makes the speaker sound thoughtful or sad. The past tense “There was once” shows that the country, as the speaker knew it, is gone."
   ],
   "context": "",
   "note": "The poem begins by describing a country that is now in the past. The speaker left it as a child.",
@@ -5585,7 +5584,7 @@
    "Creole dialect"
   ],
   "technique_notes": [
-   "Guide labels: the metaphor of being blinded; the Creole dialect “me”."
+   "Metaphor – Being blinded stands for being kept from the truth about your own history. The Creole dialect “me” is the speaker’s own voice."
   ],
   "context": "",
   "note": "‘Bandage up me eye’ uses the Creole dialect ‘me’. It is a metaphor for being blinded.",
@@ -5616,7 +5615,7 @@
    "Repetition"
   ],
   "technique_notes": [
-   "Guide labels: the pronoun “dem”; repetition (“Dem tell me / Dem tell me”)."
+   "Repetition – “Dem tell me” comes back again and again, which shows how often the speaker is told what to think. The pronoun “dem” keeps the people in power distant and unnamed."
   ],
   "context": "",
   "note": "‘Dem’ is Creole dialect for ‘they’. The repetition shows how often people are told what to think.",
@@ -5648,7 +5647,7 @@
    "Metaphor"
   ],
   "technique_notes": [
-   "Guide label: the metaphor of “carving”."
+   "Metaphor – “carving”: The speaker is shaping an identity by hand, with effort, like a sculptor."
   ],
   "context": "",
   "note": "‘Carving’ is a metaphor. The speaker is shaping their own identity with effort.",
@@ -5676,7 +5675,7 @@
   "finish_prompt": "",
   "techniques": [],
   "technique_notes": [
-   "Lesson slide: “What does this symbol suggest?”"
+   "Symbol – “thorn”: Suggests that Toussaint was a painful problem for the French who ruled Haiti."
   ],
   "context": "",
   "note": "",
@@ -5704,7 +5703,7 @@
   "finish_prompt": "A healing",
   "techniques": [],
   "technique_notes": [
-   "Lesson slide: “What does this symbol suggest?” (about Mary Seacole)."
+   "Symbol – “healing star”, “yellow sunrise”: Mary Seacole is linked with light and hope for the wounded soldiers."
   ],
   "context": "",
   "note": "These images show hope and healing. They describe Mary Seacole.",
@@ -6930,7 +6929,7 @@
   "chapter_title": "",
   "poem": "",
   "poet": "",
-  "speaker": "Victor Frankenstein",
+  "speaker": "The Creature",
   "quote": "I was the slave, not the master, of an impulse which I detested yet could not disobey",
   "master": false,
   "gap_word": "impulse",
@@ -6938,8 +6937,8 @@
   "finish_prompt": "I was the",
   "techniques": [],
   "technique_notes": [],
-  "context": "Sheet says The Creature, but in the novel it is Victor speaking (about his urge for revenge), so speaker changed to Victor Frankenstein",
-  "note": "Victor says his rage and hatred controlled him. He was a slave to them, not their master.",
+  "context": "The Creature speaks to Walton after Victor’s death, about killing Elizabeth.",
+  "note": "The Creature tells Walton that his need for revenge controlled him. He was a slave to it, not its master.",
   "technique_matches": [],
   "technique_primary": []
  },

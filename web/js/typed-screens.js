@@ -309,7 +309,7 @@ Object.assign(Screens, {
     const missed = played ? Screens.missedBox(Object.keys(s.missed), s.items) : { count: 0, html: "" };
     const tile = (num, label, colour, tappable) =>
       tappable && missed.count
-        ? `<button type="button" class="tile tile-tap" data-toggle-wrong aria-label="Show what you got wrong"><div class="tile-num" style="color:${colour}">${num}</div><div class="tile-label">${label} <span class="tile-more">tap to see</span></div></button>`
+        ? `<button type="button" class="tile tile-tap" data-toggle-wrong aria-label="${num} to look at again: show the list"><div class="tile-num" style="color:${colour}">${num}</div><div class="tile-label">${label} <span class="tile-more">tap to see</span></div></button>`
         : `<div class="tile"><div class="tile-num"${colour ? ` style="color:${colour}"` : ""}>${num}</div><div class="tile-label">${label}</div></div>`;
     const tricky = s.trickiest(3);
     const trickyRows = tricky.length
@@ -338,11 +338,11 @@ Object.assign(Screens, {
               ${tile(isNew ? `<span data-countup="${s.points}">${s.points}</span>` : s.points, "Points")}
               ${tile(s.bestStreak, "Best streak")}
               ${tile(s.right, "Right", "#17724B")}
-              ${tile(s.wrong, "Wrong along the way", "#B42A47", true)}
+              ${tile(missed.count, "To look at again", "#B42A47", true)}
             </div>
             <div class="tricky"><div class="side-label">Your trickiest words</div>${trickyRows}</div>
           </div>
-          ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what you got wrong (${missed.count})</button>${missed.html}` : ""}` : ""}
+          ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what to look at again (${missed.count})</button>${missed.html}` : ""}` : ""}
           ${Rubies.newsBox()}
           ${s.mode === "learn" ? `<p class="points-line">Points this week: <b>${Points.weekly()}</b> · Lifetime: <b>${Points.lifetime()}</b></p>` : ""}
           <div class="done-btns">

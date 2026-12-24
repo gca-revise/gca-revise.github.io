@@ -23,6 +23,17 @@ Object.assign(Screens, {
     return { ...progress, nextIndex, next: nextIndex >= 0 ? progress.steps[nextIndex] : null };
   },
 
+  // The set to go on to after finishing one: the next one on the trail still to do, or an earlier one missed.
+  nextSet(set) {
+    const sets = Data.setsFor(set.text);
+    const at = sets.findIndex((s) => s.id === set.id);
+    return sets.slice(at + 1).concat(sets.slice(0, Math.max(at, 0))).find((s) => s.id !== set.id && !Screens.setStatus(s).complete) || null;
+  },
+  nextSetLink(set) {
+    const next = Screens.nextSet(set);
+    return next ? `<a class="done-main-btn" href="#/text/${next.text}/set/${next.id}">Next set: ${esc(next.name)}</a>` : "";
+  },
+
   setCard(set) {
     const status = Screens.setStatus(set);
     const pct = status.total ? Math.round((status.done / status.total) * 100) : 0;
@@ -88,9 +99,9 @@ Object.assign(Screens, {
       ${Screens.pageHead("Before you start", set.name, look.colour, look.tint)}
       <main class="wrap" style="--accent:${look.colour};--tint:${look.tint}">
         <div class="card">
-          <p>Step ${waiting + 1}, <strong>${esc(earlier.name)}</strong>, is not finished yet. It introduces the key words and quotes that this step asks about, so it works best in order.</p>
+          <p><strong>${esc(earlier.name)}</strong> is not finished yet. It introduces the key words and quotes that this step asks about, so it works best in order.</p>
           <div class="pills">
-            <a class="pill primary big" href="${base}/${earlier.key}">Go to step ${waiting + 1}, ${esc(earlier.name)}</a>
+            <a class="pill primary big" href="${base}/${earlier.key}">Go to ${esc(earlier.name)}</a>
             <a class="pill" href="${base}/${stepKey}/go">Carry on with this step</a>
           </div>
         </div>
@@ -203,7 +214,7 @@ Object.assign(Screens, {
     const count = quotes.length + words.length + others.length;
     return {
       count,
-      html: `<section class="wrong-box" id="wrong-box" hidden><p class="wrong-title">What you got wrong (${count})</p>${Screens.setItems(words, quotes)}${extra}</section>`,
+      html: `<section class="wrong-box" id="wrong-box" hidden><p class="wrong-title">To look at again (${count})</p>${Screens.setItems(words, quotes)}${extra}</section>`,
     };
   },
 
@@ -241,10 +252,10 @@ Object.assign(Screens, {
     const bonus = run.bonus || 0;
     const tile = (num, label, colour, tappable) =>
       tappable && missed.count
-        ? `<button type="button" class="tile tile-tap" data-toggle-wrong aria-label="Show what you got wrong"><div class="tile-num" style="color:${colour}">${num}</div><div class="tile-label">${label} <span class="tile-more">tap to see</span></div></button>`
+        ? `<button type="button" class="tile tile-tap" data-toggle-wrong aria-label="${num} to look at again: show the list"><div class="tile-num" style="color:${colour}">${num}</div><div class="tile-label">${label} <span class="tile-more">tap to see</span></div></button>`
         : `<div class="tile"><div class="tile-num"${colour ? ` style="color:${colour}"` : ""}>${num}</div><div class="tile-label">${label}</div></div>`;
     const tiles = !played ? "" : !isMatch
-      ? `${tile(s.points + (c.earned || 0) + bonus, "Points")}${tile(Math.max(s.bestStreak, c.bestStreak || 0), "Best streak")}${tile(s.right + (c.right || 0), "Right", "#17724B")}${tile(s.wrong + (c.wrong || 0), "Wrong along the way", "#B42A47", true)}`
+      ? `${tile(s.points + (c.earned || 0) + bonus, "Points")}${tile(Math.max(s.bestStreak, c.bestStreak || 0), "Best streak")}${tile(s.right + (c.right || 0), "Right", "#17724B")}${tile(missed.count, "To look at again", "#B42A47", true)}`
       : `${tile(s.points + (c.earned || 0) + bonus, "Points")}${tile(Math.max(s.bestStreak, c.bestStreak || 0), "Best streak")}${tile(s.perfectRounds, "Perfect rounds", "#17724B")}${tile(s.rounds, "Rounds")}`;
     const base = `#/text/${run.textId}/set/${lesson.setId}`;
     const tail = lesson.revise ? "/revise" : "";
@@ -265,7 +276,7 @@ Object.assign(Screens, {
         if (slot) run.boardHtml = slot.innerHTML;
       }, 2500)), 0);
     }
-    const heading = last ? (lesson.revise ? "Revision finished!" : "Set complete!") : `Step ${lesson.section + 1} done!`;
+    const heading = last ? (lesson.revise ? "Revision finished!" : "Set complete!") : (isModel ? "Paragraph complete!" : isBuild ? "Analysis built!" : isPlan ? "Essay plan done!" : `${esc(lesson.name)}: done!`);
     const message = last
       ? (lesson.revise
         ? `That was one more pass through ${esc(set.name)}.`
@@ -280,7 +291,8 @@ Object.assign(Screens, {
         ? `${esc(lesson.name)} is finished. Next up: ${esc(nextName)}.`
         : `You already know all of these, so there was nothing to ask. Next up: ${esc(nextName)}.`);
     const buttons = last
-      ? `<a class="done-main-btn" href="${base}/choose/revise">Revise this set again</a>
+      ? `${Screens.nextSetLink(set)}
+         <a class="${Screens.nextSet(set) ? "done-outline" : "done-main-btn"}" href="${base}/choose/revise">Revise this set again</a>
          <a class="done-outline" href="#/text/${run.textId}">Back to ${esc(Data.text(run.textId).name)}</a>
          <a class="done-plain" href="${base}">See the set</a>`
       : `<a class="done-main-btn" href="${base}/${next}${tail}">Next: ${esc(nextName)}</a>
@@ -300,7 +312,7 @@ Object.assign(Screens, {
             ? `<p class="bonus-sign">+${Points.MODEL_BONUS} points waiting! Finish the other steps to win them.</p>` : ""}
           ${(isModel || isPlan) && last && run.bonus ? `<p class="bonus-sign">+${run.bonus} points for finishing the set!</p>` : ""}
           ${tiles ? `<div class="done-grid"><div class="tiles">${tiles}</div></div>` : ""}
-          ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what you got wrong (${missed.count})</button>${missed.html}` : ""}
+          ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what to look at again (${missed.count})</button>${missed.html}` : ""}
           ${Rubies.newsBox()}
           ${lesson.revise ? "" : `<p class="points-line">Points this week: <b>${Points.weekly()}</b> · Lifetime: <b>${Points.lifetime()}</b></p>`}
           ${showBoard ? `<div data-board-move>${run.boardHtml || ""}</div>` : ""}

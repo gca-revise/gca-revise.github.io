@@ -152,7 +152,7 @@ const Screens = {
     const missed = Screens.missedBox(wrongIds, s.items);
     const tile = (num, label, colour, tappable) =>
       tappable && missed.count
-        ? `<button type="button" class="tile tile-tap" data-toggle-wrong aria-label="Show what you got wrong"><div class="tile-num" style="color:${colour}">${num}</div><div class="tile-label">${label} <span class="tile-more">tap to see</span></div></button>`
+        ? `<button type="button" class="tile tile-tap" data-toggle-wrong aria-label="${num} to look at again: show the list"><div class="tile-num" style="color:${colour}">${num}</div><div class="tile-label">${label} <span class="tile-more">tap to see</span></div></button>`
         : `<div class="tile"><div class="tile-num"${colour ? ` style="color:${colour}"` : ""}>${num}</div><div class="tile-label">${label}</div></div>`;
     const total = s.right + s.wrong;
     const message = s.wrong
@@ -169,7 +169,7 @@ const Screens = {
             </div>
           </div>
           <div class="done-grid"><div class="tiles">
-            ${tile(s.points, "Points")}${tile(s.bestStreak, "Best streak")}${tile(s.right, "Right", "#17724B")}${tile(s.wrong, "To look at again", "#B42A47", true)}
+            ${tile(s.points, "Points")}${tile(s.bestStreak, "Best streak")}${tile(s.right, "Right", "#17724B")}${tile(missed.count, "To look at again", "#B42A47", true)}
           </div></div>
           ${missed.count ? `<button type="button" class="wrong-toggle" data-toggle-wrong>See what to look at again (${missed.count})</button>${missed.html}` : ""}
           ${Rubies.newsBox()}
@@ -378,12 +378,13 @@ const Screens = {
   },
 
   // Header shared by "inside a text" and Techniques.
-  pageHead(title, subtitle, colour, tint) {
+  // `back` is where the arrow goes: the set for a step of a set, otherwise all texts.
+  pageHead(title, subtitle, colour, tint, back = "#/") {
     return `
       <header class="page-head" style="--accent:${colour};--tint:${tint}">
         <div class="wrap head-inner">
           <div class="head-top">
-            <a class="back" href="#/" aria-label="Back to all texts">${backIcon}</a>
+            <a class="back" href="${back}" aria-label="${back === "#/" ? "Back to all texts" : "Back to the set"}">${backIcon}</a>
             <a class="brand-link" href="#/" aria-label="GCA Revise home">
               <img class="crest-small" src="img/crest.png" alt="School crest">
               <span class="head-brand">GCA Revise</span>
@@ -429,9 +430,15 @@ const Screens = {
         ${progressBar(barDone, barTotal)}
         <div class="pills">${pills(buttons)}</div>
       </div>`;
-    const know = block("Know it", "Every quote. Pick the answer.", knowLearned, knowTotal, "quote", [
+    // The two drills do not cover the same quotes (some have no gap word), so each shows its own count.
+    const drill = (game) => {
+      const items = QuoteTools.items(Data.quotes, id, game);
+      return `${items.filter((i) => retired.has(i.id)).length} of ${items.length}`;
+    };
+    const whoName = id === "power-conflict" ? "Which poem?" : "Who said it?";
+    const know = block("Know it", `Pick the answer. Learned so far: Fill the gap ${drill("gap")}, ${whoName} ${drill("who")}.`, knowLearned, knowTotal, "quote", [
       ["Fill the gap", `#/text/${id}/quotes-gap`],
-      [id === "power-conflict" ? "Which poem?" : "Who said it?", `#/text/${id}/quotes-who`],
+      [whoName, `#/text/${id}/quotes-who`],
     ]);
     const mastery = master.total
       ? block("Master it", "Your core quotes. Do all three games to master a quote.", master.mastered, master.total, "quote", [

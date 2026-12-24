@@ -140,7 +140,7 @@ const Planner = {
   stepScreen(run) {
     const look = TEXT_LOOK[run.textId];
     return `
-      ${Screens.pageHead("Essay planner", Data.setById(run.lesson.setId).name, look.colour, look.tint)}
+      ${Screens.pageHead("Essay planner", Data.setById(run.lesson.setId).name, look.colour, look.tint, `#/text/${run.textId}/set/${run.lesson.setId}`)}
       <main class="wrap planner" style="--accent:${look.colour};--tint:${look.tint}">${this.body()}</main>`;
   },
   // Is the planner being played inside a set (rather than from the list of questions)?

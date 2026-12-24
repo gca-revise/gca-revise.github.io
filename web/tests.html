@@ -1233,6 +1233,17 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
       /^\p{Lu}/u.test(o) === /^\p{Lu}/u.test(word) && !Engine.isCorrect(o, word))));
   check("options: a word with a capital letter is never a wrong option for an ordinary gap", QuoteTools.oddOption("Neptune") && !QuoteTools.oddOption("sneer"));
   check("poems: an accent in a title does not change its saved id", QuoteTools.slug("The Emigrée") === "the-emigree");
+  check("techniques: Imagery is never a wrong option for a symbol, nor Direct address for a command", (() => {
+    const T = ["Symbol", "Imagery", "Metaphor", "Simile", "Imperative (command)", "Direct address", "List", "Pathos", "Verb", "Noun", "Adverb", "Rule of three"]
+      .map((name) => ({ name, category: "x" }));
+    const ask = (name) => QuoteTools.techOptionsFor(T)({ quote: { id: "z", technique_primary: [name], technique_matches: [name] } }).map((o) => o.word);
+    for (let i = 0; i < 40; i++) {
+      if (ask("Symbol").some((w) => /^(Imagery|Metaphor)/.test(w)) || ask("Imperative (command)").some((w) => /^Direct/.test(w))) return false;
+    }
+    return true;
+  })());
+  check("techniques: a contrast that is not in the quote is not asked for", QuoteTools.techniqueChoices(
+    { id: "pc-lb-03", technique_primary: ["Juxtaposition", "Verb"] }, [{ name: "Juxtaposition", category: "a" }, { name: "Verb", category: "Word types" }]).join() === "Verb");
   check("options: the same ending is preferred", (() => {
     const v = ["hoping", "running", "eating", "refuse", "strangled"].map((w) => ({ id: w, word: w, type: "verb" }));
     return Engine.makeChoices({ id: "c", word: "competing", type: "verb" }, v, [], 4).every((o) => /ing$/.test(o.word));
@@ -1633,6 +1644,11 @@ showResults();
       check("planner: the plan is never one of a mixed lesson's questions", Mixer.units(Data.lessonSteps(set)).length === 0);
       Data.plans = keepP; Store.save(saved, true);
     }
+    const realVocab = await fetch("data/vocab.json").then((r) => r.json());
+    const clues = realVocab.flatMap((w) => w.texts.map((t) => t + ":" + Engine.normalise(w.definition)));
+    check("key words: no two words of a text share the same clue", new Set(clues).size === clues.length);
+    const realNotes = await fetch("data/quotes.json").then((r) => r.json());
+    check("quotes: no notes to the teacher in what students read", !realNotes.some((q) => [q.note, ...(q.technique_notes || [])].some((n) => /\bsheet\b|^(guide|lesson)\b/i.test(n || ""))));
     const real = await fetch("data/plans.json").then((r) => r.json());
     const allQuotes = await fetch("data/quotes.json").then((r) => r.json());
     check("planner: every key word in the real data can be tapped in its quote", real.length > 0 && real.every((p) => p.fits.every((f) => {
