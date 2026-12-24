@@ -385,7 +385,7 @@ document.addEventListener("keydown", () => Activity.tick(), true);
 // Enter always presses Continue while an answer or a finished round is showing, wherever the focus is.
 // Buttons and links that have the focus themselves answer to Enter already.
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter" || event.repeat || event.defaultPrevented || !run || run.phase === "question") return;
+  if ((event.key !== "Enter" && event.keyCode !== 13) || event.repeat || event.defaultPrevented || !run || run.phase === "question") return;
   if (document.querySelector("[aria-modal='true']")) return;
   const next = app.querySelector("[data-action='next'], [data-action='round']");
   if (!next || (event.target.closest && event.target.closest("a, button, input, textarea, summary") && event.target !== next)) return;

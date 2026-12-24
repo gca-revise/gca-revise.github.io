@@ -256,7 +256,7 @@ const Mix = {
             <span class="step-name">Lesson ${l.n}</span>
             <span class="step-help">${esc(Mixer.describe(shown))}</span>
           </span>
-          <span class="step-count">${shown.length} questions</span>
+          <span class="step-count">${done ? "Done" : `${shown.length} questions`}</span>
         </a>
       </li>`;
     });

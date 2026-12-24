@@ -257,6 +257,10 @@ const Engine = {
     // Then the same ending (-ing, -ed, plural -s), so the grammar of the gap does not give the answer away.
     const ending = (w) => (/(ing|ed)$|[^s]s$/i.exec(w.word) || [""])[0].replace(/^[^s]s$/i, "s").toLowerCase();
     const alike = sameType.filter((o) => ending(o) === ending(word));
+    // Verbs show their ending most, and a text has few of them: borrow matching ones from the other texts.
+    if (word.type === "verb" && alike.length < count - 1) {
+      alike.push(...usable(extra.filter((o) => o.type === "verb" && ending(o) === ending(word))).slice(0, count - 1 - alike.length));
+    }
     const unlike = sameType.filter((o) => ending(o) !== ending(word));
     let wrong = [...closest(alike), ...closest(unlike), ...closest(otherType)].slice(0, count - 1);
     if (wrong.length < count - 1) wrong = wrong.concat(closest(usable(extra)).slice(0, count - 1 - wrong.length));
@@ -682,6 +686,9 @@ const QuoteTools = {
     };
     if (game === "gap") {
       for (const item of QuoteTools.items(quotes, textId, "gap")) if (!QuoteTools.ODD_OPTIONS.includes(item.word.toLowerCase())) add(item.answerId, item.word, item.type);
+      // Verbs from the other texts, for when this text has too few with the right ending (see makeChoices).
+      pool.elsewhere = quotes.filter((q) => q.text !== textId && q.gap_type === "verb" && q.gap_word && !QuoteTools.ODD_OPTIONS.includes(q.gap_word.toLowerCase()))
+        .map((q) => ({ id: "gap:" + q.gap_word.toLowerCase(), word: q.gap_word.toLowerCase(), type: "verb" }));
     } else {
       // (The one-off speaker "Title" is never offered as a wrong option.)
       for (const item of QuoteTools.items(quotes, textId, "who")) if (item.word !== "Title") add(item.answerId, item.word);
@@ -692,7 +699,7 @@ const QuoteTools = {
 
   // A function that makes the four options for an item.
   optionsFor(pool, random = Math.random) {
-    return (item) => Engine.makeChoices({ id: item.answerId, word: item.word, type: item.type }, pool, [], 4, random);
+    return (item) => Engine.makeChoices({ id: item.answerId, word: item.word, type: item.type }, pool, pool.elsewhere || [], 4, random);
   },
 
   // ---- Master it: the core quotes (master = yes) ----

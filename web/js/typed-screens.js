@@ -377,7 +377,7 @@ Object.assign(Screens, {
     return `
       <aside class="run-side">
         <div class="side-card">
-          <div class="side-label">${learn ? "This word needs" : run.review ? "Due today" : "Revise everything"}</div>
+          <div class="side-label">${learn ? (run.subject === "quote" ? "This quote" : `This ${Screens.noun(run)}`) : run.review ? "Due today" : "Revise everything"}</div>
           ${learn
             ? `<div class="side-need">${needed === 1 ? (have ? "Learned" : "Get it right to learn it") : `${Math.min(have, needed)} of ${needed} right answers`} ${Screens.dots(have, needed, "var(--run-fill)", "var(--run-line)")}</div>`
             : run.review

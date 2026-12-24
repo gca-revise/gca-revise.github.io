@@ -1213,6 +1213,12 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   // 24 Dec: fixes after an AI agent's play-test.
   check("quote tiles: a dash is never a tile of its own", QuoteTools.tileWords("together – for lower costs").join("|") === "together –|for|lower|costs" && QuoteTools.tileWords("– now go").join("|") === "– now|go");
   check("quote tiles: joined up they still mark as right", QuoteTools.checkEnding(QuoteTools.tileWords("together – for lower costs").join(" "), "together – for lower costs") === "right");
+  check("options: a verb borrows matching ones from the other texts when its own has too few", (() => {
+    const v = (id, text, w) => ({ id, text, quote: `They were ${w} it`, gap_word: w, gap_type: "verb", speaker: "A" });
+    const qs = [v("a", "one", "competing"), v("b", "one", "killed"), v("c", "one", "help"), v("d", "one", "refuse"), v("e", "two", "carving"), v("f", "two", "glittering"), v("g", "two", "thirsting")];
+    const opts = QuoteTools.optionsFor(QuoteTools.optionPool(qs, "one", "gap"))(QuoteTools.items(qs, "one", "gap")[0]);
+    return opts.length === 4 && opts.every((o) => /ing$/.test(o.word));
+  })());
   check("options: the same ending is preferred", (() => {
     const v = ["hoping", "running", "eating", "refuse", "strangled"].map((w) => ({ id: w, word: w, type: "verb" }));
     return Engine.makeChoices({ id: "c", word: "competing", type: "verb" }, v, [], 4).every((o) => /ing$/.test(o.word));

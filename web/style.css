@@ -2557,3 +2557,10 @@ a.ruby-news:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
 
 .new-look.theme-dark .wrong-box { background: #1E293B; color: var(--nl-ink); }
 .new-look.theme-dark .md-back { background: transparent; color: var(--nl-ink); }
+
+/* During a question the banner takes the place of the "ON FIRE" line, under the progress bar */
+body:has(.nl-bar) .celebrate-banner { top: 46px; }
+body:has(#celebrate) .nl-onfire { visibility: hidden; }
+.new-look .match-done.right .md-next { border-bottom-color: #0F5235; }
+.new-look .match-done.near .md-next { border-bottom-color: #141B45; }
+@media (min-width: 1024px) { .new-home.theme-dark .nh-league { background: var(--nl-tile); } }
