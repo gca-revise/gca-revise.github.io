@@ -112,7 +112,7 @@ Object.assign(Screens, {
         ? `<div class="nl-revising">Revising everything</div>`
         : `<div class="nl-track" role="img" aria-label="${learned} of ${total} ${run.review ? "answered" : "learned"}"><div class="nl-fill" style="width:${pct}%"></div></div>`;
       const fire = `<div class="nl-fire" aria-label="Streak: ${streak}">${nlFireIcon}<span>${streak}</span></div>`;
-      const onFire = streak >= 2 ? `<div class="nl-onfire">ON FIRE · ${streak} IN A ROW</div>` : "";
+      const onFire = streak >= 3 ? `<div class="nl-onfire">ON FIRE · ${streak} IN A ROW</div>` : "";
       return `<div class="nl-bar"><div class="nl-bar-inner">${close}${middle}${fire}</div>${onFire}</div>`;
     }
     const counts = run.review
