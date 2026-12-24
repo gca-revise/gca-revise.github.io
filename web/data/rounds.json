@@ -1066,9 +1066,9 @@
   "quote": "Stars hide your fires, let not light see my black and deep desires",
   "question": "Which is the strongest comment on Macbeth’s ambition?",
   "shape": "choose",
-  "explain": "It starts with a detail, explains the effect of “black”, and links to heaven, which mattered to a Jacobean audience.",
+  "explain": "It explains what the stars symbolise, uses the imperative to show what Macbeth wants, and links to sin, which mattered to a Jacobean audience.",
   "approved": false,
-  "answer": "Macbeth orders the stars to go dark because he knows that his ambition is wrong: “black” links it to evil, so he wants to hide it even from heaven.",
+  "answer": "The stars symbolise God, and the imperative “hide” shows Macbeth commanding them to go dark. He wants to hide his plan from God because he knows that his ambition is sinful.",
   "wrong": [
    {
     "text": "Macbeth says this just after Duncan names Malcolm as his heir. This is bad news for Macbeth, because Malcolm is now next in line to be king and Macbeth will have to act if he wants the crown.",
@@ -1094,9 +1094,9 @@
   "quote": "Vaulting ambition which overleaps itself and falls",
   "question": "Which is the strongest comment on Macbeth’s ambition?",
   "shape": "choose",
-  "explain": "It explains the picture behind the metaphor, says what Macbeth understands, and links to tragedy.",
+  "explain": "It explains the picture behind the personification, links it to the end of the play, and uses the idea of a tragic hero’s flaw.",
   "approved": false,
-  "answer": "Ambition is like a rider who jumps too far, so Macbeth can already see that it could bring him down. This is his hamartia, the flaw of a tragic hero.",
+  "answer": "Shakespeare personifies ambition as a rider who leaps too far and falls. This foreshadows Macbeth’s downfall and presents ambition as his hamartia, or fatal flaw.",
   "wrong": [
    {
     "text": "Macbeth says this while he is deciding whether to kill Duncan. By the end of the scene, Lady Macbeth has persuaded him to go through with it by calling him a coward and explaining her plan.",
@@ -1124,7 +1124,7 @@
   "shape": "choose",
   "explain": "It explains the size of the image, names the technique, and links to why killing a king was a sin.",
   "approved": false,
-  "answer": "A whole ocean can’t clean one hand. This hyperbole makes his guilt feel permanent, as if nothing can wash away the sin of killing a king.",
+  "answer": "The hyperbole of a whole ocean failing to clean one hand suggests that his guilt is permanent, because nothing can wash away the sin of killing a king.",
   "wrong": [
    {
     "text": "Macbeth has just killed Duncan and there is blood on his hands. He is so nervous that a knocking sound frightens him.",
@@ -1152,7 +1152,7 @@
   "shape": "choose",
   "explain": "It explains what scorpions suggest, then links the image to the bigger story of what the crown has cost him.",
   "approved": false,
-  "answer": "“Scorpions” makes his thoughts seem alive and poisonous. The crown he killed for has brought him constant pain and fear instead of peace.",
+  "answer": "The metaphor turns his mind into a nest of poisonous creatures, so his own thoughts sting and torment him. Guilt and fear are poisoning the power he killed for.",
   "wrong": [
    {
     "text": "Macbeth is talking to his wife about Banquo and Fleance, who are both still alive at this point in the play. He has already sent murderers to kill them.",
@@ -1180,7 +1180,7 @@
   "shape": "choose",
   "explain": "It explains the image and compares Macbeth with how he was before, which answers the question about change.",
   "approved": false,
-  "answer": "Blood is now a river that he is halfway across. Going on seems no harder than turning back, so the man who was horrified by one murder has become numb to killing.",
+  "answer": "The metaphor turns blood into a river that he is halfway across, so going on seems no harder than turning back. The man who was horrified by one murder is now desensitised.",
   "wrong": [
    {
     "text": "Macbeth says this after the feast, where Banquo’s ghost frightened him in front of all his guests. He is alone with his wife, and he has just decided to visit the witches again the next day.",
@@ -1290,9 +1290,9 @@
   "quote": "A little water clears us of this deed",
   "question": "Which is the strongest comment on how Lady Macbeth reacts to the murder?",
   "shape": "choose",
-  "explain": "It explains the effect of “a little” and links this moment to her sleepwalking, which shows knowledge of the whole play.",
+  "explain": "It explains the effect of “little” and links this moment to her sleepwalking, which shows knowledge of the whole play.",
   "approved": false,
-  "answer": "“A little water” makes murder sound like a stain that rinses off, so she seems calm. This becomes ironic later, when she can’t wash the imagined blood away.",
+  "answer": "The adjective “little” makes the murder sound like a small stain that can be rinsed away. This becomes ironic when she can’t wash off the imagined blood in Act 5.",
   "wrong": [
    {
     "text": "Lady Macbeth says this to her husband when they both have Duncan’s blood on their hands and somebody is knocking at the castle gate.",
@@ -1320,7 +1320,7 @@
   "shape": "choose",
   "explain": "It uses the imperative to compare the powerful Lady Macbeth of Acts 1 and 2 with the broken one of Act 5.",
   "approved": false,
-  "answer": "She orders the spot to go, just as she once ordered her husband, but it won’t obey. The imperative now shows that her guilt has taken away her control.",
+  "answer": "Her imperatives once gave orders to Macbeth and to evil spirits, but the stain won’t obey her. This suggests that guilt has taken away control of her own mind.",
   "wrong": [
    {
     "text": "Lady Macbeth is sleepwalking here. A doctor and a gentlewoman watch her as she rubs her hands together, as if she were washing them, and they are shocked by what she says.",
@@ -1344,11 +1344,11 @@
   "act": "1",
   "scene": "1",
   "quote": "Fair is foul and foul is fair",
-  "question": "Which is the strongest comment on how the witches introduce the play?",
+  "question": "Which is the strongest comment on how the witches are presented?",
   "shape": "choose",
-  "explain": "It explains the effect of the swap and shows how the first scene sets up the themes of the whole play.",
+  "explain": "It names the technique, explains how the words mirror each other, and says what this shows about the witches.",
   "approved": false,
-  "answer": "By swapping “fair” and “foul”, the witches blur good and evil. This prepares us for a world where friendly faces hide murder and the natural order is overturned.",
+  "answer": "In this chiasmus, “fair” and “foul” mirror each other, so good and evil are inverted. This suggests that the witches want to disrupt the natural moral order.",
   "wrong": [
    {
     "text": "The witches chant this together in the first scene, in thunder and lightning, after they have agreed to meet Macbeth when the battle is over.",
@@ -1360,7 +1360,7 @@
    },
    {
     "text": "It means that things which look good can be bad, and things which look bad can be good.",
-    "why": "This is a clear translation, but it doesn’t link the idea to the rest of the play."
+    "why": "This is a clear translation, but it doesn’t say what the line shows about the witches or how it is written."
    }
   ]
  },
@@ -1445,6 +1445,34 @@
    {
     "text": "“Dead” tells us that Macbeth has been killed, and “butcher” tells us that he murdered several people.",
     "why": "This explains the words in a simple way. It doesn’t ask whether Malcolm’s description is fair."
+   }
+  ]
+ },
+ {
+  "id": "mac-an-15",
+  "text": "macbeth",
+  "kind": "analysis",
+  "group": "Witches, kings and Scotland",
+  "act": "1",
+  "scene": "3",
+  "quote": "Instruments of darkness tell us truths to… betray us",
+  "question": "Which is the strongest comment on how the supernatural is presented?",
+  "shape": "choose",
+  "explain": "It explains two word choices and uses them to show what Banquo understands about evil.",
+  "approved": false,
+  "answer": "The metaphor “instruments” suggests that evil uses small truths as tools, and “darkness” connotes evil, so Banquo can see that the prophecy may be a trap.",
+  "wrong": [
+   {
+    "text": "Banquo says this to Macbeth after Ross tells them that Macbeth is the new Thane of Cawdor. The first part of the prophecy has come true.",
+    "why": "This explains why Banquo says it, but not how the line works."
+   },
+   {
+    "text": "“Instruments” is a metaphor, “darkness” is imagery, and there is a contrast between “truths” and “betray” in the same line.",
+    "why": "This finds good techniques but doesn’t explain any of them."
+   },
+   {
+    "text": "Banquo doesn’t trust the witches, even though what they said has turned out to be true.",
+    "why": "This idea is right, but it needs words from the quote to prove it."
    }
   ]
  }
