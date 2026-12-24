@@ -26,6 +26,13 @@ Object.assign(Screens, {
     return set.id === "all" ? "Techniques" : set.name;
   },
 
+  // The same name under a question, unless it has the answer in it (the word Power, in Power and Conflict).
+  questionContext(run, word) {
+    const name = Screens.contextName(run);
+    const has = QuoteTools.tokens(name).some((t) => Engine.isCorrect(t.text, word.word));
+    return has && run.textId !== "techniques" ? "Poetry anthology" : name;
+  },
+
   // The sentence box after an answer: an "In context" sentence for words, or the example and
   // effect for techniques.
   sentenceBox(run, word, sentenceHtml) {
@@ -166,7 +173,7 @@ Object.assign(Screens, {
             <section class="q-card">
               <div class="q-label">Which ${Screens.noun(run)}${/\s/.test(w.word) && run.textId !== "techniques" ? " or phrase" : ""} means</div>
               <div class="q-text">${esc(Screens.shownDefinition(run, w))}</div>
-              <div class="pill-row"><div class="text-pill"><span class="dot"></span>${esc(Screens.contextName(run))}</div>${Screens.tagPill(w, run.textId)}</div>
+              <div class="pill-row"><div class="text-pill"><span class="dot"></span>${esc(Screens.questionContext(run, w))}</div>${Screens.tagPill(w, run.textId)}</div>
             </section>
             <form id="answer-form" class="answer" autocomplete="off">
               <label for="answer">Type the ${Screens.noun(run)}</label>
@@ -236,7 +243,7 @@ Object.assign(Screens, {
               <section class="q-card">
                 <div class="q-label">Which ${Screens.noun(run)}${/\s/.test(w.word) && run.textId !== "techniques" ? " or phrase" : ""} means</div>
                 <div class="q-text">${esc(Screens.shownDefinition(run, w))}</div>
-                <div class="pill-row"><div class="text-pill"><span class="dot"></span>${esc(Screens.contextName(run))}</div>${Screens.tagPill(w, run.textId)}</div>
+                <div class="pill-row"><div class="text-pill"><span class="dot"></span>${esc(Screens.questionContext(run, w))}</div>${Screens.tagPill(w, run.textId)}</div>
               </section>
               <div class="nl-typed-pill ${right ? "is-right" : "is-wrong"}">
                 ${right ? esc(w.word) : `You wrote: ${esc(r.typed || "—")}`}
@@ -414,7 +421,7 @@ Object.assign(Screens, {
             <section class="q-card">
               <div class="q-label">Which ${Screens.noun(run)}${/\s/.test(w.word) && run.textId !== "techniques" ? " or phrase" : ""} means</div>
               <div class="q-text">${esc(Screens.shownDefinition(run, w))}</div>
-              <div class="pill-row"><div class="text-pill"><span class="dot"></span>${esc(Screens.contextName(run))}</div>${Screens.tagPill(w, run.textId)}</div>
+              <div class="pill-row"><div class="text-pill"><span class="dot"></span>${esc(Screens.questionContext(run, w))}</div>${Screens.tagPill(w, run.textId)}</div>
             </section>
             <div class="choices" role="group" aria-label="Choose the answer">${buttons}</div>
             <p class="hint kbd-hint">Tip for laptops: press 1, 2, 3 or 4 on the keyboard.</p>

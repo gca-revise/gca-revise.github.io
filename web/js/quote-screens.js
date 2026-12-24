@@ -54,7 +54,9 @@ Object.assign(Screens, {
     // The poem's name is left out when it is the answer, or when it has the missing word in it.
     const source = Screens.quoteSource(q);
     const hide = (run.game === "who" && run.textId === "power-conflict") || QuoteTools.labelGivesAway(q, source);
-    const text = hide ? Data.text(run.textId).name : source;
+    const name = Data.text(run.textId).name;
+    // "Who said it?": no play or novel name, as Macbeth and Jekyll are answers too.
+    const text = hide ? name : run.game === "who" ? source.replace(name + ", ", "") : source;
     return `<div class="text-pill"><span class="dot"></span>${esc(text)}</div>`;
   },
 

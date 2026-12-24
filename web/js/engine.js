@@ -632,6 +632,11 @@ const QuoteTools = {
     return capital && found.start !== first.start ? found.text : found.text.toLowerCase();
   },
 
+  // Does the quote itself name its poem ("My name is Ozymandias...")? Then "Which poem?" asks nothing.
+  namesPoem(q) {
+    return !!q.poem && Engine.normalise(q.quote).includes(Engine.normalise(q.poem));
+  },
+
   // Does the label under a question ("Ozymandias, Percy Bysshe Shelley") give away the missing word?
   labelGivesAway(q, label) {
     return !!(q.gap_word && QuoteTools.findGap(label, q.gap_word));
@@ -656,7 +661,9 @@ const QuoteTools = {
         }
       } else {
         const who = textId === "power-conflict" ? q.poem : q.speaker;
-        if (who && who.trim()) answer = { id: "who:" + QuoteTools.slug(who), word: who.trim() };
+        // (A quote with no gap word is kept, or it could not be asked about at all.)
+        const free = textId === "power-conflict" && q.gap_word && QuoteTools.namesPoem(q);
+        if (who && who.trim() && !free) answer = { id: "who:" + QuoteTools.slug(who), word: who.trim() };
       }
       if (!answer) continue;
       items.push({
@@ -906,13 +913,20 @@ const QuoteTools = {
     const gaps = QuoteTools.items(quotes, textId, "gap").filter((i) => quoteIds.has(i.id));
     if (textId !== "power-conflict") return gaps;
     const whos = QuoteTools.items(quotes, textId, "who").filter((i) => quoteIds.has(i.id));
+    const whoById = Object.fromEntries(whos.map((i) => [i.id, i]));
     const gapById = Object.fromEntries(gaps.map((i) => [i.id, i]));
-    return whos.map((who) => {
-      const gap = gapById[who.id];
-      const variants = { who: { word: who.word, answerId: who.answerId, type: "" } };
+    return quotes.filter((q) => q.text === textId && quoteIds.has(q.id) && (whoById[q.id] || gapById[q.id])).map((q) => {
+      let who = whoById[q.id], gap = gapById[q.id];
+      if (who && !gap && QuoteTools.namesPoem(q)) {
+        // The quote is the title itself (My Last Duchess): ask for its last word instead.
+        const last = QuoteTools.tokens(q.quote).pop().text;
+        gap = QuoteTools.items([{ ...q, gap_word: last, gap_type: "noun" }], textId, "gap")[0];
+        who = null;
+      }
+      const variants = {};
+      if (who) variants.who = { word: who.word, answerId: who.answerId, type: "" };
       if (gap) variants.gap = { word: gap.word, answerId: gap.answerId, type: gap.type };
-      if (gap && Engine.normalise(who.quote.quote).includes(Engine.normalise(who.word))) delete variants.who;
-      return { ...who, variants, variant: "who" };
+      return { ...(who || gap), variants, variant: who ? "who" : "gap" };
     });
   },
 

@@ -34,8 +34,9 @@ const Core = {
     if (!set) return "";
     const target = Mix.nextTarget(set);
     const done = target.type === "complete";
+    const n = Mix.doneCount(set);   // its own count: the map's "sets done" leaves Core knowledge out
     return `<a class="card core-card" href="#/text/${textId}/set/${set.id}" style="display:block;margin:12px 16px;text-decoration:none;color:inherit">
-      <div class="card-top"><h2>Start here: Core knowledge</h2><span class="count">${set.quotes.length} quotes${done ? " ✓" : ""}</span></div>
+      <div class="card-top"><h2>Start here: Core knowledge</h2><span class="count">${set.quotes.length} quotes · ${n.done} of ${n.total} activities done${done ? " ✓" : ""}</span></div>
       <p class="level-hint">${esc(set.blurb)}</p></a>`;
   },
 };

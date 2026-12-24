@@ -447,7 +447,7 @@ const Screens = {
       [whoName, `#/text/${id}/quotes-who`, who.finished],
     ]);
     const mastery = master.total
-      ? block("Master it", "Your core quotes. Do all three games to master a quote.", master.mastered, master.total, "quote", [
+      ? block("Master it", `Your core quotes. Do all three games to master a quote. Games finished: ${master.stepsDone} of ${master.stepsTotal}.`, master.mastered, master.total, "quote", [
         ["Type the gap", `#/text/${id}/master-gap`, master.games.mgap.total > 0 && master.games.mgap.done === master.games.mgap.total],
         ["Finish the quote", `#/text/${id}/master-finish`, master.games.mfinish.total > 0 && master.games.mfinish.done === master.games.mfinish.total],
         ["Spot the technique", `#/text/${id}/master-tech`, master.games.mtech.total > 0 && master.games.mtech.done === master.games.mtech.total],

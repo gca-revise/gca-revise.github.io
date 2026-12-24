@@ -1244,6 +1244,13 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   })());
   check("techniques: a contrast that is not in the quote is not asked for", QuoteTools.techniqueChoices(
     { id: "pc-lb-03", technique_primary: ["Juxtaposition", "Verb"] }, [{ name: "Juxtaposition", category: "a" }, { name: "Verb", category: "Word types" }]).join() === "Verb");
+  check("Which poem?: not asked when the quote names the poem, and a quote that is the title asks for a word instead", (() => {
+    const mk = (id, poem, quote, gap_word) => ({ id, text: "power-conflict", poem, quote, gap_word, gap_type: "noun" });
+    const qs = [mk("a", "Ozymandias", "My name is Ozymandias, King of Kings", "Ozymandias"), mk("b", "My Last Duchess", "My Last Duchess", ""), mk("c", "London", "Mind-forged manacles", "manacles")];
+    const items = QuoteTools.lessonQuoteItems(qs, "power-conflict", new Set(["a", "b", "c"]));
+    return QuoteTools.items(qs, "power-conflict", "who").map((i) => i.id).join() === "b,c"
+      && items.map((i) => Object.keys(i.variants).join("+")).join() === "gap,gap,who+gap" && items[1].variants.gap.word === "Duchess" && items[1].id === "b";
+  })());
   check("options: the same ending is preferred", (() => {
     const v = ["hoping", "running", "eating", "refuse", "strangled"].map((w) => ({ id: w, word: w, type: "verb" }));
     return Engine.makeChoices({ id: "c", word: "competing", type: "verb" }, v, [], 4).every((o) => /ing$/.test(o.word));

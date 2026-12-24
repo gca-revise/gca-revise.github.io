@@ -115,13 +115,20 @@ const Mix = {
     const lesson = { setId, key: "mix", flag: null, section: 0, sections: 1, revise: false, name: "Lesson " + n, next: null, nextName: "", nextSame: false };
     run = {
       textId, kind: "choose", session: null, phase: "question", last: null, sentence: "", lesson, earned: 0,
-      mix: { n, L, setId, queue: queue.slice(), index: 0, streak: 0, bestStreak: 0, right: 0, wrong: 0, rounds: 0, missed: [], retried: new Set(), done: false },
+      mix: { n, L, setId, queue: queue.slice(), planned: queue.length, shownPct: 0, index: 0, streak: 0, bestStreak: 0, right: 0, wrong: 0, rounds: 0, missed: [], retried: new Set(), done: false },
     };
     if (!queue.length) {
       this.finish();
       return;
     }
     this.show();
+  },
+
+  // "Question 3 of 6", then "Second try 1 of 2" for the questions that were missed.
+  countCard(m) {
+    const again = m.queue.length - m.planned;
+    if (m.index >= m.planned && again > 0) return { label: "Second try", count: `${Math.min(m.index - m.planned + 1, again)} of ${again}` };
+    return { label: `Question${again > 0 ? ` · ${again} to try again` : ""}`, count: `${Math.min(m.index + 1, m.planned)} of ${m.planned}` };
   },
 
   // Put the current question on the screen.
@@ -238,6 +245,17 @@ const Mix = {
 
   // ---- Screens ----
 
+  // How many of a set's activities are done: its lessons, then Build it, the paragraph and the essay plan.
+  doneCount(set) {
+    const { plan, parts } = this.info(set);
+    const flags = this.flags(set);
+    const extra = ["build", "model", "plan"].filter((key) => parts.some((p) => p.key === key));
+    return {
+      done: plan.lessons.filter((l) => flags["lm" + l.n]).length + extra.filter((key) => flags[key]).length,
+      total: plan.lessons.length + extra.length,
+    };
+  },
+
   // The card on the set page: the lessons, the next one to do, and the model paragraph.
   lessonCard(set) {
     const { plan, parts } = this.info(set);
@@ -288,8 +306,7 @@ const Mix = {
       ? `<a class="pill primary big" href="#/text/${set.text}/set/${set.id}/${first}/revise">Revise this set again</a>
          <p class="set-note">One quick pass through each step. Your progress is not changed.</p>`
       : `<a class="pill primary big" href="${this.href(set, target)}">${esc(label)}</a>`;
-    const total = plan.lessons.length + (model ? 1 : 0) + (build ? 1 : 0) + (essay ? 1 : 0);
-    const doneCount = lessonsDone + (model && flags.model ? 1 : 0) + (build && flags.build ? 1 : 0) + (essay && flags.plan ? 1 : 0);
+    const { done: doneCount, total } = this.doneCount(set);
     return `<section class="card">
           <div class="card-top"><h2>Your lessons</h2><span class="count">${doneCount} of ${total} done</span></div>
           <ol class="steps">${rows.join("")}</ol>
@@ -382,14 +399,20 @@ const Mix = {
     if (r.mix.done) return Mix.doneScreen(r);
     let html = otherRun(r);
     // The side card says which question of the lesson this is (not "learned x of 1").
-    const at = Math.min(r.mix.index + 1, r.mix.queue.length);
-    html = html.replace(/<div class="side-label">Learned<\/div><div class="side-big">[^<]*<\/div>/g, () => `<div class="side-label">Question</div><div class="side-big">${at} of ${r.mix.queue.length}</div>`);
+    // The total stays the same all lesson: questions asked again after a miss are counted separately.
+    const side = Mix.countCard(r.mix);
+    html = html.replace(/<div class="side-label">Learned<\/div><div class="side-big">[^<]*<\/div>/g, () => `<div class="side-label">${side.label}</div><div class="side-big">${side.count}</div>`);
+    // The multiple-choice card ("This quote: get it right to learn it", which the question already says)
+    // and the matching round show the same count.
+    html = html.replace(/<div class="side-label">This (?:word|quote|poem)<\/div>\s*<div class="side-need">[\s\S]*?<\/div>/, () => `<div class="side-label">${side.label}</div><div class="side-big">${side.count}</div>`);
+    if (r.kind === "match") html = html.replace(/<div class="side-two">/, (m) => `<div class="side-card"><div class="side-label">${side.label}</div><div class="side-big">${side.count}</div></div>${m}`);
     // A running chest boost: show it.
     const pill = Chest.boostPill();
     // The bar at the top shows how far through the lesson you are (it fills as each question is answered).
     const total = r.mix.queue.length;
     const answered = Math.min(total, r.mix.index + (r.phase === "question" ? 0 : 1));
-    const percent = total ? Math.round((answered / total) * 100) : 0;
+    // It never slides back when a missed question is added to the end.
+    const percent = r.mix.shownPct = Math.max(r.mix.shownPct || 0, total ? Math.round((answered / total) * 100) : 0);
     html = html.replace(/<div class="nl-track" role="img" aria-label="[^"]*"><div class="nl-fill" style="width:[^"]*">/,
       () => `<div class="nl-track" role="img" aria-label="${answered} of ${total} questions"><div class="nl-fill" style="width:${percent}%">`);
     if (pill) html = html.replace("<main", () => pill + "<main");
