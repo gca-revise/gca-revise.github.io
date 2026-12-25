@@ -1813,6 +1813,23 @@ showResults();
     check("phrases: a missed phrase comes back at the end", s.queue.join() === "0" && s.filled.join() === "1");
     tap(true); Phrases.next(s);
     check("phrases: finished once every phrase has been picked right", !s.queue.length && s.filled.length === 2 && Phrases.paragraph(s).includes("pride"));
+    // The same phrases as questions inside a lesson (model-rounds.js).
+    const quotes = Data.quotes, inLesson = { ...model, quotes: ["none"], gaps: [], decoys: [], tiles: ["x."] };
+    Data.quotes = [];
+    const short = ModelRounds.question(inLesson, "words"), long = ModelRounds.question(inLesson, "paragraph");
+    check("phrases in a lesson: the short one is a single sentence with a reason for each wrong phrase", short.shape === "choose" && short.stem === "He uses one to show" && short.wrong.every((w) => w.why));
+    const playLong = (slips) => {
+      Rounds.startOne(long, false);
+      for (let i = 0; i < 9 && !Rounds.state.done; i++) {
+        const right = slips-- <= 0;
+        Rounds.pickPhrase(Rounds.state.phrases.options.findIndex((o) => !!o.right === right));
+        Rounds.nextPhrase();
+      }
+      return Rounds.state;
+    };
+    check("phrases in a lesson: the long one ends when every phrase is in, and allows one slip, not two",
+      playLong(0).wasRight && playLong(1).wasRight && playLong(2).done && !playLong(2).wasRight);
+    Data.quotes = quotes; Rounds.state = null;
     Data.phrases = keep; Rounds.preview = wasPreview;
   }
 

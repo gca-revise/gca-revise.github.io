@@ -283,7 +283,7 @@ const Mixer = {
 
   // The kinds of question in a lesson, in plain words ("Choose, match, type"), for the set page.
   describe(questions) {
-    const word = { story: "What happens", context: "Context", analysis: "Best analysis", message: "Message", sentence: "Build a sentence", words: "Fill the gaps", whole: "Build the analysis", paragraph: "Complete the model", tech: "Technique", meaning: "Meaning", choose: "Choose", match: "Match", qmatch: "Match", type: "Type", typeword: "Type", finish: "Finish the quote" };
+    const word = { story: "What happens", context: "Context", analysis: "Best analysis", message: "Message", sentence: "Build a sentence", words: "Finish the sentence", whole: "Build the analysis", paragraph: "Complete the model", tech: "Technique", meaning: "Meaning", choose: "Choose", match: "Match", qmatch: "Match", type: "Type", typeword: "Type", finish: "Finish the quote" };
     const names = [];
     for (const q of questions.slice().sort((a, b) => Mixer.TIER[a.step] - Mixer.TIER[b.step])) {
       if (!names.includes(word[q.step])) names.push(word[q.step]);

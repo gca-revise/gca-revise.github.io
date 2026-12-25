@@ -2603,6 +2603,7 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
 .new-look.theme-dark .rounds-gap.is-next { border-bottom-color: #A5B4FC; background: #334155; }
 .new-look.theme-dark .rounds-gap.is-filled { border-bottom-color: #34D399; }
 .rounds .build-tray { margin-top: 12px; }
+.rounds .model-part + .plan-list { margin-top: 14px; }
 .rounds .build-bank { margin-top: 14px; }
 .rounds-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .rounds [data-round-next], .rounds [data-action="next"] { scroll-margin-bottom: 110px; }

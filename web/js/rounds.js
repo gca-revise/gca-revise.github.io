@@ -15,7 +15,7 @@ const Rounds = {
     message: { name: "The writer’s message", ao: "AO3" },
     // Made from the core models (model-rounds.js), from short to long.
     sentence: { name: "Build a sentence", ao: "AO2" },
-    words: { name: "Fill the gaps", ao: "AO2" },
+    words: { name: "Finish the sentence", ao: "AO2" },
     whole: { name: "Build the analysis", ao: "AO2" },
     paragraph: { name: "Complete the model", ao: "AO2" },
   },
@@ -38,7 +38,8 @@ const Rounds = {
   },
   // The right answer in one line, for the lists of what to look at again.
   answerText(q) {
-    if (q.shape !== "order") return q.answer;
+    if (q.shape === "phrases") return q.events.join(", ");
+    if (q.shape !== "order") return q.stem ? `${q.stem} ${q.answer}` : q.answer;
     return q.events.join(q.look === "phrases" ? " " : q.look === "gaps" ? ", " : " → ");
   },
   // The groups of a kind, in the order of the data: [{id, name, questions}].
@@ -67,6 +68,12 @@ const Rounds = {
     Object.assign(s, { picked: null, placed: 0, slips: [], slipCount: 0, done: false, msg: "" });
     if (!item) return;
     const q = item.q;
+    s.phrases = null;
+    if (q.shape === "phrases") {   // a whole model, one phrase at a time (phrases.js has the rules)
+      s.phrases = Phrases.start(q.model);
+      s.options = [];
+      return;
+    }
     s.options = Engine.shuffle(q.shape === "order"
       ? [...q.events.map((text, i) => ({ text, i })), ...(q.extras || []).map((text) => ({ text, i: Infinity }))]   // extras never fit
       : [{ text: q.answer, right: true }, ...q.wrong.map((w) => ({ text: w.text, why: w.why }))]);
@@ -90,6 +97,19 @@ const Rounds = {
       s.slipCount += 1;
       s.msg = item.q.look ? ModelRounds.slipText(item.q) : "Something else happens before that. Try again.";
     }
+  },
+  // The same two taps for a whole model: pick a phrase, then go on. It is done once every phrase is in.
+  pickPhrase(index) {
+    const s = this.state, p = s.phrases;
+    if (!p || s.done || p.picked !== null || !p.options[index]) return;
+    Phrases.pick(p, index);
+    if (!p.options[index].right) s.slipCount += 1;
+  },
+  nextPhrase() {
+    const s = this.state;
+    if (!s.phrases || s.done) return;
+    Phrases.next(s.phrases);
+    if (!s.phrases.queue.length) this.settle(s.slipCount <= (this.current().q.slipsAllowed || 0));
   },
   // A missed question comes back once, at the end of the round. Only first tries count in the result.
   settle(right) {
@@ -213,11 +233,13 @@ const Rounds = {
       ${q.quote || q.kind !== "context" ? `<p class="plan-src">${esc(this.where(q))}</p>` : ""}
       <h2 class="plan-h" tabindex="-1">${esc(q.question)}</h2>
       ${q.evidence ? `<p class="model-part">${esc(q.evidence)}</p>` : ""}
+      ${q.stem ? ModelRounds.stem(q, s.done) : ""}
+      ${s.phrases ? (s.done ? s.phrases.model.parts.map((p, i) => `<p class="model-part${i ? " phrase-text" : ""}">${i ? Phrases.paragraph(s.phrases) : esc(p.text)}</p>`).join("") : Phrases.body(s.phrases, "")) : ""}
       ${q.look ? ModelRounds.soFar(q, placed, s.done) : placed.length ? `<ol class="rounds-order">${placed.map((o) => `<li>${esc(o.text)}</li>`).join("")}</ol>` : ""}
       ${options ? `<div class="${q.look ? "build-bank" : "plan-list"}">${options}</div>` : ""}
       <div role="status">
         ${s.msg ? `<p class="model-result">${esc(s.msg)}</p>` : ""}
-        ${s.done ? `<p class="plan-shows plan-example"><b>${s.wasRight ? `Correct!${gain}` : q.look === "gaps" ? "Complete now." : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
+        ${s.done ? `<p class="plan-shows plan-example"><b>${s.wasRight ? `Correct!${gain}` : q.look === "gaps" || s.phrases ? "Complete now." : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
       </div>
       ${s.done ? `<div class="model-actions">${next}</div>` : ""}`;
   },
@@ -243,10 +265,10 @@ const Rounds = {
     const main = app.querySelector("main.rounds");
     if (!main) return;
     main.innerHTML = this.body();
-    const target = top ? main.querySelector("h2") : main.querySelector("[data-round-next], [data-action='next']") || main.querySelector("[data-round-tap]:not(:disabled)");
+    const target = top ? main.querySelector("h2") : main.querySelector("[data-round-next], [data-action='next'], [data-phrase-next]") || main.querySelector("[data-round-tap]:not(:disabled), [data-phrase-pick]:not(:disabled)");
     if (target) target.focus({ preventScroll: true });
     if (top) window.scrollTo(0, 0);
-    else if (this.state.done) target.scrollIntoView({ block: "nearest" });
+    else if (this.state.done || (this.state.phrases && this.state.phrases.picked !== null)) target.scrollIntoView({ block: "nearest" });
   },
 };
 
@@ -254,14 +276,18 @@ if (typeof app !== "undefined") {
   app.addEventListener("click", (event) => {
     if (!Rounds.state || !event.target.closest("main.rounds")) return;
     const tap = event.target.closest("[data-round-tap]");
-    if (tap) {
+    const pick = event.target.closest("[data-phrase-pick]"), nextPhrase = event.target.closest("[data-phrase-next]");
+    if (tap || pick || nextPhrase) {
       const before = Rounds.state.done;
-      Rounds.tap(Number(tap.dataset.roundTap));
+      if (tap) Rounds.tap(Number(tap.dataset.roundTap));
+      else if (pick) Rounds.pickPhrase(Number(pick.dataset.phrasePick));
+      else Rounds.nextPhrase();
       if (Rounds.inLesson() && Rounds.state.done && !before) {
         Rounds.scoreInLesson();
         drawRun(true);   // the streak and the bar at the top change too
       }
       Rounds.draw();
+      if (nextPhrase) app.querySelector(".phrase-text").scrollIntoView({ block: "start" });
     }
     else if (event.target.closest("[data-round-next]")) { Rounds.next(); Rounds.draw(true); }
     else if (event.target.closest("[data-round-again]")) { Rounds.start(Rounds.state.textId, Rounds.state.kind, Rounds.state.group); Rounds.draw(true); }

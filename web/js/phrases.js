@@ -101,7 +101,7 @@ const Phrases = {
       <div role="status">${answered ? `<p class="plan-shows plan-example"><b>${right ? "Correct!" : "Not quite."}</b> ${esc(right ? step.explain : s.options[s.picked].why)}${right ? "" : " You’ll get another go at the end."}</p>` : ""}</div>
       <div class="model-actions">${answered
         ? `<button type="button" class="check-btn" data-phrase-next>${last ? "See the whole paragraph" : "Continue"}</button>`
-        : `<a class="pill" href="${back}">Back to the set</a>`}</div>`;
+        : back ? `<a class="pill" href="${back}">Back to the set</a>` : ""}</div>`;
   },
 
   draw(top = false) {

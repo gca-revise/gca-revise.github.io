@@ -2,7 +2,7 @@
 // They are made from the teacher's approved core models (data/models.json) and played by rounds.js.
 // They grow over a set (teacher, 25 Dec: "build up from simpler to longer over course of a set"):
 //   sentence   tap the phrases of one sentence into order (nothing extra to catch you out)
-//   words      fill the gaps in one sentence
+//   words      finish one sentence: pick the phrase that fits (or tap single words, for a model with no phrases yet)
 //   whole      tap the whole analysis into order, with two phrases that do not belong
 //   paragraph  fill the gaps in the whole model
 // The Core knowledge set already ends with Build it and Complete it, so its lessons get only the short ones.
@@ -57,6 +57,16 @@ const ModelRounds = {
       return { ...q, look: "phrases", question: "Build the whole analysis. Two phrases do not belong.", events: m.tiles, extras: m.decoys, slipsAllowed: 1,
         explain: `How the technique works comes first, then what it shows. ${this.note()}` };
     }
+    // Whole phrases to pick from, each wrong one with its reason, where the model has them (phrases.js).
+    const steps = typeof Phrases === "undefined" ? [] : Phrases.stepsFor(m);
+    if (kind === "words" && steps.length) {
+      const { ask, lead, answer, wrong, explain } = steps[0];
+      return { ...q, shape: "choose", question: ask, stem: lead, answer, wrong, explain, events: [answer] };
+    }
+    if (kind === "paragraph" && steps.length) {
+      return { ...q, shape: "phrases", question: "Complete the model.", evidence: "", model: m, events: steps.map((x) => x.answer), slipsAllowed: 1,
+        explain: `Read the whole model through once more, out loud if you can. ${this.note()}` };
+    }
     if (kind === "words") {
       // The sentence with the most gaps (the later one if they tie). The model's other key words are the wrong choices.
       const pieces = this.sentences(m).reduce((best, s) => (this.gapsIn(s).length >= this.gapsIn(best).length ? s : best), []);
@@ -102,6 +112,11 @@ const ModelRounds = {
         ? `<b class="rounds-gap is-filled">${esc(p.gap)}</b>`
         : `<span class="rounds-gap${at === placed.length ? " is-next" : ""}" role="img" aria-label="${at === placed.length ? "the gap to fill now" : "gap"}"></span>`;
     }).join("")}</p>`).join("");
+  },
+  // A sentence with one phrase missing from its end.
+  stem(q, done) {
+    return `<p class="model-part phrase-text">${esc(q.stem)} ${done ? `<span class="phrase-in">${esc(q.answer)}</span>.`
+      : `<span class="phrase-gap is-now"><span aria-hidden="true">?</span><span class="g-sr">gap</span></span>`}</p>`;
   },
   slipText(q) {
     return q.look === "gaps" ? "That word does not fit the marked gap. Try another." : q.extras.length
