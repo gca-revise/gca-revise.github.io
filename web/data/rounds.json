@@ -6,6 +6,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-rise",
@@ -15,7 +16,7 @@
   "question": "Tap the events of Act 1 in the order they happen.",
   "shape": "order",
   "explain": "Act 1 takes Macbeth from loyal soldier to a man ready to kill his king.",
-  "approved": false,
+  "approved": true,
   "events": [
    "The witches plan to meet Macbeth",
    "The Captain describes Macbeth’s bravery in battle",
@@ -32,6 +33,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "2",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-rise",
@@ -40,7 +42,7 @@
   "question": "Why does Duncan give Macbeth the title Thane of Cawdor?",
   "shape": "choose",
   "explain": "The old Thane of Cawdor was a traitor whom Duncan had trusted. This hints at what the new one will do.",
-  "approved": false,
+  "approved": true,
   "answer": "The old thane betrayed Scotland",
   "wrong": [
    {
@@ -64,6 +66,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "3",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-witches",
@@ -73,7 +76,7 @@
   "question": "What do the witches promise Banquo?",
   "shape": "choose",
   "explain": "Banquo will never be king himself. This promise is why Macbeth later wants Banquo and his son dead.",
-  "approved": false,
+  "approved": true,
   "answer": "His descendants will be kings",
   "wrong": [
    {
@@ -97,6 +100,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "4",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-rise",
@@ -106,7 +110,7 @@
   "question": "Which news from Duncan worries Macbeth?",
   "shape": "choose",
   "explain": "Malcolm now stands between Macbeth and the crown, so Macbeth calls on the stars to hide his “black and deep desires”.",
-  "approved": false,
+  "approved": true,
   "answer": "Malcolm will be the next king",
   "wrong": [
    {
@@ -130,6 +134,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "7",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-rise",
@@ -140,7 +145,7 @@
   "question": "Why does Macbeth first decide not to kill Duncan?",
   "shape": "choose",
   "explain": "Macbeth knows the murder is wrong. Lady Macbeth changes his mind by calling him a coward and questioning his manhood.",
-  "approved": false,
+  "approved": true,
   "answer": "Duncan is his king, relative and guest",
   "wrong": [
    {
@@ -164,6 +169,7 @@
   "group": "Act 2",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-rise",
@@ -173,7 +179,7 @@
   "question": "Tap the events of Act 2 in the order they happen.",
   "shape": "order",
   "explain": "Almost all of Act 2 happens in one night, so the murder and its discovery feel fast and tense.",
-  "approved": false,
+  "approved": true,
   "events": [
    "Banquo says he dreamed about the witches",
    "Macbeth sees a dagger in the air",
@@ -190,6 +196,7 @@
   "group": "Act 2",
   "act": "2",
   "scene": "2",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-lady",
@@ -199,7 +206,7 @@
   "question": "Why does Lady Macbeth go to Duncan’s room after the murder?",
   "shape": "choose",
   "explain": "Macbeth is too horrified to return, so Lady Macbeth takes control: “Give me the daggers.”",
-  "approved": false,
+  "approved": true,
   "answer": "Macbeth won’t take the daggers back",
   "wrong": [
    {
@@ -223,6 +230,7 @@
   "group": "Act 2",
   "act": "2",
   "scene": "2",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-lady",
@@ -232,7 +240,7 @@
   "question": "Why doesn’t Lady Macbeth kill Duncan herself?",
   "shape": "choose",
   "explain": "This is an early sign that she is not as heartless as she pretends to be.",
-  "approved": false,
+  "approved": true,
   "answer": "He looks like her father as he sleeps",
   "wrong": [
    {
@@ -256,6 +264,7 @@
   "group": "Act 2",
   "act": "2",
   "scene": "3",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-rise",
@@ -264,7 +273,7 @@
   "question": "What reason does Macbeth give for killing the guards?",
   "shape": "choose",
   "explain": "It also means the guards can never say they are innocent. Macduff is the one who asks why he did it.",
-  "approved": false,
+  "approved": true,
   "answer": "He lost control out of love for Duncan",
   "wrong": [
    {
@@ -288,6 +297,7 @@
   "group": "Act 2",
   "act": "2",
   "scene": "3",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-scots",
@@ -297,7 +307,7 @@
   "question": "Where do Duncan’s sons go?",
   "shape": "choose",
   "explain": "They fear they will be killed next, but running away makes them look guilty.",
-  "approved": false,
+  "approved": true,
   "answer": "Malcolm to England, Donalbain to Ireland",
   "wrong": [
    {
@@ -321,6 +331,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-fall",
@@ -329,7 +340,7 @@
   "question": "Tap the events of Act 3 in the order they happen.",
   "shape": "order",
   "explain": "In Act 3 Macbeth has the crown but no peace, and other people begin to turn against him.",
-  "approved": false,
+  "approved": true,
   "events": [
    "Banquo suspects Macbeth of foul play",
    "Macbeth persuades the murderers to kill Banquo",
@@ -346,6 +357,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "1",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-fall",
@@ -354,7 +366,7 @@
   "question": "Why does Macbeth want Banquo dead?",
   "shape": "choose",
   "explain": "Macbeth calls his own crown “fruitless”, because it will not pass to a child of his. He also fears Banquo’s character.",
-  "approved": false,
+  "approved": true,
   "answer": "The witches said his descendants would rule",
   "wrong": [
    {
@@ -378,6 +390,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "3",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-witches",
@@ -386,7 +399,7 @@
   "question": "What happens to Banquo’s son, Fleance?",
   "shape": "choose",
   "explain": "Because Fleance lives, the witches’ promise to Banquo can still come true.",
-  "approved": false,
+  "approved": true,
   "answer": "He escapes",
   "wrong": [
    {
@@ -410,6 +423,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "4",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-fall",
@@ -418,7 +432,7 @@
   "question": "What is strange about Banquo’s ghost at the feast?",
   "shape": "choose",
   "explain": "The guests see their king shouting at an empty seat. The ghost could be real, or it could come from his guilty mind.",
-  "approved": false,
+  "approved": true,
   "answer": "Only Macbeth can see it",
   "wrong": [
    {
@@ -442,6 +456,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "4",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-lady",
@@ -450,7 +465,7 @@
   "question": "How does Lady Macbeth explain her husband’s behaviour at the feast?",
   "shape": "choose",
   "explain": "She protects him in public, but this is one of the last times that she is in control.",
-  "approved": false,
+  "approved": true,
   "answer": "He has been like this since he was young",
   "wrong": [
    {
@@ -474,6 +489,7 @@
   "group": "Act 4",
   "act": "4",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-scots",
@@ -483,7 +499,7 @@
   "question": "Tap the events of Act 4 in the order they happen.",
   "shape": "order",
   "explain": "Act 4 shows Macbeth at his cruellest and gives Macduff a personal reason to fight him.",
-  "approved": false,
+  "approved": true,
   "events": [
    "The witches show Macbeth the apparitions",
    "Macbeth hears that Macduff has gone to England",
@@ -499,6 +515,7 @@
   "group": "Act 4",
   "act": "4",
   "scene": "1",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-witches",
@@ -507,7 +524,7 @@
   "question": "What does the second apparition, a bloody child, tell Macbeth?",
   "shape": "choose",
   "explain": "Macbeth feels safe, but the promise hides a trick. He finds out too late how Macduff was born.",
-  "approved": false,
+  "approved": true,
   "answer": "No one born of a woman will harm him",
   "wrong": [
    {
@@ -531,6 +548,7 @@
   "group": "Act 4",
   "act": "4",
   "scene": "1",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-fall",
@@ -539,7 +557,7 @@
   "question": "Why does Macbeth order an attack on Macduff’s castle?",
   "shape": "choose",
   "explain": "Macduff is out of reach, so Macbeth kills his innocent family instead. He no longer stops to think first.",
-  "approved": false,
+  "approved": true,
   "answer": "Macduff has gone to England",
   "wrong": [
    {
@@ -563,6 +581,7 @@
   "group": "Act 4",
   "act": "4",
   "scene": "3",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-scots",
@@ -571,7 +590,7 @@
   "question": "Why does Malcolm pretend that he would be a terrible king?",
   "shape": "choose",
   "explain": "Malcolm fears that Macbeth has sent Macduff to trap him. Macduff’s despair for Scotland proves that he can be trusted.",
-  "approved": false,
+  "approved": true,
   "answer": "To test whether Macduff is loyal to Scotland",
   "wrong": [
    {
@@ -595,6 +614,7 @@
   "group": "Act 4",
   "act": "4",
   "scene": "3",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-scots",
@@ -603,7 +623,7 @@
   "question": "How does the King of England help Malcolm?",
   "shape": "choose",
   "explain": "Siward leads the English soldiers. With Macduff, they return to Scotland to remove Macbeth.",
-  "approved": false,
+  "approved": true,
   "answer": "He gives him an army of ten thousand men",
   "wrong": [
    {
@@ -627,6 +647,7 @@
   "group": "Act 5",
   "act": "5",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-fall",
@@ -635,7 +656,7 @@
   "question": "Tap the events of Act 5 in the order they happen.",
   "shape": "order",
   "explain": "The witches’ promises fail one after another, until Macbeth has nothing left to protect him.",
-  "approved": false,
+  "approved": true,
   "events": [
    "Lady Macbeth sleepwalks",
    "Malcolm tells his soldiers to cut down branches",
@@ -653,6 +674,7 @@
   "group": "Act 5",
   "act": "5",
   "scene": "1",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-lady",
@@ -662,7 +684,7 @@
   "question": "Who watches Lady Macbeth sleepwalking?",
   "shape": "choose",
   "explain": "They overhear her talking about the murders. Macbeth is away preparing for war: the couple who planned everything together are now apart.",
-  "approved": false,
+  "approved": true,
   "answer": "A doctor and a gentlewoman",
   "wrong": [
    {
@@ -686,6 +708,7 @@
   "group": "Act 5",
   "act": "5",
   "scene": "4",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-fall",
@@ -695,7 +718,7 @@
   "question": "How does Birnam Wood “move”?",
   "shape": "choose",
   "explain": "The witches’ promise sounded impossible, but it comes true in an ordinary way that Macbeth didn’t expect.",
-  "approved": false,
+  "approved": true,
   "answer": "Soldiers carry its branches as a disguise",
   "wrong": [
    {
@@ -719,6 +742,7 @@
   "group": "Act 5",
   "act": "5",
   "scene": "8",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-witches",
@@ -727,7 +751,7 @@
   "question": "Why is Macduff able to kill Macbeth?",
   "shape": "choose",
   "explain": "Macbeth thinks he can’t be killed by “one of woman born”. Macduff’s birth shows how the witches misled him.",
-  "approved": false,
+  "approved": true,
   "answer": "He was cut from his mother’s womb",
   "wrong": [
    {
@@ -751,6 +775,7 @@
   "group": "Act 5",
   "act": "5",
   "scene": "8",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-scots",
@@ -759,7 +784,7 @@
   "question": "What does Malcolm invite everyone to at the end?",
   "shape": "choose",
   "explain": "The rightful king returns and order is restored. Macbeth was crowned at Scone too, so the play comes full circle.",
-  "approved": false,
+  "approved": true,
   "answer": "His coronation at Scone",
   "wrong": [
    {
@@ -783,6 +808,7 @@
   "group": "Kings and God",
   "act": "4",
   "scene": "3",
+  "chapter": "",
   "quote": "Thy royal father was a most sainted king",
   "sets": [
    "mac-c-scots",
@@ -791,7 +817,7 @@
   "question": "Which belief about kings does “sainted” link to?",
   "shape": "choose",
   "explain": "This is the divine right of kings. Use it to explain why killing Duncan is a sin as well as a crime.",
-  "approved": false,
+  "approved": true,
   "answer": "God chose the king",
   "wrong": [
    {
@@ -815,6 +841,7 @@
   "group": "Kings and God",
   "act": "2",
   "scene": "3",
+  "chapter": "",
   "quote": "His gashed stabs looked like a breach in nature",
   "sets": [
    "mac-c-rise",
@@ -825,7 +852,7 @@
   "question": "Why might this description of Duncan’s body have shocked a Jacobean audience?",
   "shape": "choose",
   "explain": "Killing a king is called regicide. “Breach in nature” suggests that the murder has torn a hole in the world itself.",
-  "approved": false,
+  "approved": true,
   "answer": "Killing a king was seen as a crime against God",
   "wrong": [
    {
@@ -849,6 +876,7 @@
   "group": "Kings and God",
   "act": "2",
   "scene": "3",
+  "chapter": "",
   "quote": "The earth was feverous and did shake",
   "sets": [
    "mac-t-kingship"
@@ -856,7 +884,7 @@
   "question": "Why would the earth shake when a king is murdered?",
   "shape": "choose",
   "explain": "In the great chain of being, everything had its place below God. Removing the king throws the whole chain into disorder.",
-  "approved": false,
+  "approved": true,
   "answer": "People thought nature itself would react",
   "wrong": [
    {
@@ -880,6 +908,7 @@
   "group": "Kings and God",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-rise",
@@ -888,7 +917,7 @@
   "question": "Duncan is murdered while he is a guest in Macbeth’s castle. Why does this make the crime even worse?",
   "shape": "choose",
   "explain": "This is called the duty of hospitality. In Act 1 Scene 7, Macbeth admits that a host should keep a murderer out, not carry the knife himself.",
-  "approved": false,
+  "approved": true,
   "answer": "A host had a duty to protect his guests",
   "wrong": [
    {
@@ -912,6 +941,7 @@
   "group": "Kings and God",
   "act": "4",
   "scene": "3",
+  "chapter": "",
   "quote": "Bleed, bleed, poor country!",
   "sets": [
    "mac-c-scots",
@@ -920,7 +950,7 @@
   "question": "Which belief does this image of a bleeding country link to?",
   "shape": "choose",
   "explain": "This is called the body politic. If the king is a tyrant, the whole country suffers with him.",
-  "approved": false,
+  "approved": true,
   "answer": "A country is like a body, with the king as its head",
   "wrong": [
    {
@@ -944,6 +974,7 @@
   "group": "James I and the witches",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-t-ambition"
@@ -951,7 +982,7 @@
   "question": "Who was king when Macbeth was first performed, in about 1606?",
   "shape": "choose",
   "explain": "James became King of England in 1603. A play about Scotland, kings and witches matched his interests.",
-  "approved": false,
+  "approved": true,
   "answer": "James I, also King of Scotland",
   "wrong": [
    {
@@ -975,6 +1006,7 @@
   "group": "James I and the witches",
   "act": "3",
   "scene": "1",
+  "chapter": "",
   "quote": "Our fears in Banquo stick deep",
   "sets": [
    "mac-c-fall",
@@ -983,7 +1015,7 @@
   "question": "Banquo is shown as a man to respect and even fear. Why might this have pleased James I?",
   "shape": "choose",
   "explain": "The witches promise that Banquo’s descendants will be kings. James I saw himself as one of them, so an honourable Banquo flattered him.",
-  "approved": false,
+  "approved": true,
   "answer": "James believed that Banquo was his ancestor",
   "wrong": [
    {
@@ -1007,6 +1039,7 @@
   "group": "James I and the witches",
   "act": "4",
   "scene": "1",
+  "chapter": "",
   "quote": "By the pricking of my thumbs, something wicked this way comes",
   "sets": [
    "mac-c-witches",
@@ -1015,7 +1048,7 @@
   "question": "What was James I’s link to witchcraft?",
   "shape": "choose",
   "explain": "James believed that witches had raised storms to delay his bride’s ship. Many people thought that witches were real and dangerous, so these scenes could be truly frightening.",
-  "approved": false,
+  "approved": true,
   "answer": "He wrote a book about it, called Daemonologie",
   "wrong": [
    {
@@ -1039,6 +1072,7 @@
   "group": "James I and the witches",
   "act": "1",
   "scene": "3",
+  "chapter": "",
   "quote": "Instruments of darkness tell us truths to… betray us",
   "sets": [
    "mac-c-witches",
@@ -1047,7 +1081,7 @@
   "question": "What did many people at the time believe about witches?",
   "shape": "choose",
   "explain": "Banquo sees the danger: a true promise can still be a trap. Use this to compare him with Macbeth.",
-  "approved": false,
+  "approved": true,
   "answer": "They worked for the Devil",
   "wrong": [
    {
@@ -1071,6 +1105,7 @@
   "group": "James I and the witches",
   "act": "1",
   "scene": "1",
+  "chapter": "",
   "quote": "Fair is foul and foul is fair",
   "sets": [
    "mac-t-fate"
@@ -1078,7 +1113,7 @@
   "question": "Why might this chant have worried a Jacobean audience?",
   "shape": "choose",
   "explain": "People believed that God had given the world an order. The witches want the opposite, so they are a threat from their first scene.",
-  "approved": false,
+  "approved": true,
   "answer": "It turns right and wrong upside down",
   "wrong": [
    {
@@ -1102,6 +1137,7 @@
   "group": "Plots and half-truths",
   "act": "2",
   "scene": "3",
+  "chapter": "",
   "quote": "There's daggers in men's smiles",
   "sets": [
    "mac-t-appearance"
@@ -1109,7 +1145,7 @@
   "question": "Which event of 1605 made hidden traitors a very real fear?",
   "shape": "choose",
   "explain": "Catholic plotters tried to blow up James I and Parliament. A play about killing a king, written soon afterwards, would feel dangerous and topical.",
-  "approved": false,
+  "approved": true,
   "answer": "The Gunpowder Plot",
   "wrong": [
    {
@@ -1133,6 +1169,7 @@
   "group": "Plots and half-truths",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-t-appearance",
@@ -1141,7 +1178,7 @@
   "question": "After the Gunpowder Plot, people worried about “equivocation”. What does it mean?",
   "shape": "choose",
   "explain": "It came up at the trial of a priest linked to the plot, and the Porter jokes about it in Act 2. Use it for the witches’ half-truths.",
-  "approved": false,
+  "approved": true,
   "answer": "Using double meanings to mislead people",
   "wrong": [
    {
@@ -1165,6 +1202,7 @@
   "group": "Plots and half-truths",
   "act": "5",
   "scene": "8",
+  "chapter": "",
   "quote": "I bear a charmed life, which must not yield to one of woman born",
   "sets": [
    "mac-c-fall"
@@ -1172,7 +1210,7 @@
   "question": "How have the witches misled Macbeth here?",
   "shape": "choose",
   "explain": "This is equivocation. Macbeth thinks that no man can harm him, but Macduff was cut from his mother’s womb.",
-  "approved": false,
+  "approved": true,
   "answer": "Their words were true but had a hidden catch",
   "wrong": [
    {
@@ -1196,6 +1234,7 @@
   "group": "Men and women",
   "act": "1",
   "scene": "5",
+  "chapter": "",
   "quote": "Take my milk for gall",
   "sets": [
    "mac-c-lady",
@@ -1204,7 +1243,7 @@
   "question": "What were women in Shakespeare’s time expected to be?",
   "shape": "choose",
   "explain": "Lady Macbeth wants her motherly milk swapped for bitter gall, so that she can be cruel. Use the word “patriarchal” to describe this society.",
-  "approved": false,
+  "approved": true,
   "answer": "Gentle and obedient",
   "wrong": [
    {
@@ -1228,6 +1267,7 @@
   "group": "Men and women",
   "act": "1",
   "scene": "5",
+  "chapter": "",
   "quote": "Too full of the milk of human kindness",
   "sets": [
    "mac-c-rise",
@@ -1237,7 +1277,7 @@
   "question": "Lady Macbeth is complaining about her husband. What idea about men does this link to?",
   "shape": "choose",
   "explain": "Milk links kindness to mothers, so she makes Macbeth sound weak and womanly. The play often links manhood with violence.",
-  "approved": false,
+  "approved": true,
   "answer": "Kindness could be seen as unmanly",
   "wrong": [
    {
@@ -1261,6 +1301,7 @@
   "group": "Men and women",
   "act": "4",
   "scene": "3",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-scots",
@@ -1269,7 +1310,7 @@
   "question": "Macduff hears that his family is dead. How does he challenge ideas about manhood?",
   "shape": "choose",
   "explain": "Malcolm tells him to take it like a man. Macduff’s answer offers a different idea of manhood, which makes him a useful contrast to Macbeth.",
-  "approved": false,
+  "approved": true,
   "answer": "He says that men feel grief too",
   "wrong": [
    {
@@ -1293,6 +1334,7 @@
   "group": "Macbeth",
   "act": "1",
   "scene": "4",
+  "chapter": "",
   "quote": "Stars hide your fires, let not light see my black and deep desires",
   "sets": [
    "mac-c-rise",
@@ -1301,7 +1343,7 @@
   "question": "Which is the strongest comment on Macbeth’s ambition?",
   "shape": "choose",
   "explain": "It explains what the stars symbolise, uses the imperative to show what Macbeth wants, and links to sin, which mattered to a Jacobean audience.",
-  "approved": false,
+  "approved": true,
   "answer": "The stars symbolise God, and the imperative “hide” commands them to go dark. This suggests that Macbeth wants to hide his plan from God because he knows it is sinful.",
   "wrong": [
    {
@@ -1325,6 +1367,7 @@
   "group": "Macbeth",
   "act": "1",
   "scene": "7",
+  "chapter": "",
   "quote": "Vaulting ambition which overleaps itself and falls",
   "sets": [
    "mac-c-rise",
@@ -1333,7 +1376,7 @@
   "question": "Which is the strongest comment on Macbeth’s ambition?",
   "shape": "choose",
   "explain": "It explains the picture behind the personification, links it to the end of the play, and uses the idea of a tragic hero’s flaw.",
-  "approved": false,
+  "approved": true,
   "answer": "Shakespeare personifies ambition as a rider who leaps too far and falls. This foreshadows Macbeth’s downfall and presents ambition as his hamartia, or fatal flaw.",
   "wrong": [
    {
@@ -1357,6 +1400,7 @@
   "group": "Macbeth",
   "act": "2",
   "scene": "2",
+  "chapter": "",
   "quote": "Will all great Neptune's ocean wash this blood clean from my hand?",
   "sets": [
    "mac-c-rise",
@@ -1365,7 +1409,7 @@
   "question": "Which is the strongest comment on Macbeth’s guilt?",
   "shape": "choose",
   "explain": "It explains the size of the image, names the technique, and links to why killing a king was a sin. You could contrast this with Lady Macbeth, who suppresses her guilt.",
-  "approved": false,
+  "approved": true,
   "answer": "The hyperbole of a whole ocean failing to clean one hand suggests that he is consumed by guilt, because nothing can wash away the sin of killing a king.",
   "wrong": [
    {
@@ -1389,6 +1433,7 @@
   "group": "Macbeth",
   "act": "3",
   "scene": "2",
+  "chapter": "",
   "quote": "O full of scorpions is my mind dear wife",
   "sets": [
    "mac-c-fall",
@@ -1397,7 +1442,7 @@
   "question": "Which is the strongest comment on Macbeth’s state of mind?",
   "shape": "choose",
   "explain": "It explains what scorpions suggest, then links the image to the bigger story of what the crown has cost him.",
-  "approved": false,
+  "approved": true,
   "answer": "The metaphor turns his mind into a nest of poisonous creatures, so his own thoughts sting and torment him. Guilt and fear are poisoning the power he killed for.",
   "wrong": [
    {
@@ -1421,6 +1466,7 @@
   "group": "Macbeth",
   "act": "3",
   "scene": "4",
+  "chapter": "",
   "quote": "I am in blood stepped in so far that, should I wade no more",
   "sets": [
    "mac-c-fall",
@@ -1429,7 +1475,7 @@
   "question": "Which is the strongest comment on how Macbeth has changed?",
   "shape": "choose",
   "explain": "It explains the image and compares Macbeth with how he was before, which answers the question about change.",
-  "approved": false,
+  "approved": true,
   "answer": "The metaphor turns blood into a river that he is halfway across, so going on seems no harder than turning back. The man who was horrified by one murder is now trapped in a cycle of violence.",
   "wrong": [
    {
@@ -1453,6 +1499,7 @@
   "group": "Macbeth",
   "act": "5",
   "scene": "5",
+  "chapter": "",
   "quote": "Out, out, brief candle!",
   "sets": [
    "mac-c-fall"
@@ -1460,7 +1507,7 @@
   "question": "Which is the strongest comment on how Macbeth sees life?",
   "shape": "choose",
   "explain": "It explains how the metaphor works, then its effect, and uses precise vocabulary to sum up what Macbeth now believes.",
-  "approved": false,
+  "approved": true,
   "answer": "The metaphor compares life to a candle, a small flame that is soon blown out. This makes life seem short and fragile, and shows that Macbeth has become nihilistic.",
   "wrong": [
    {
@@ -1484,6 +1531,7 @@
   "group": "Lady Macbeth",
   "act": "1",
   "scene": "5",
+  "chapter": "",
   "quote": "Look like the innocent flower, but be the serpent under it",
   "sets": [
    "mac-c-lady",
@@ -1492,7 +1540,7 @@
   "question": "Which is the strongest comment on how Lady Macbeth plans to deceive Duncan?",
   "shape": "choose",
   "explain": "It explains both images, then links the serpent to a Bible story that a Jacobean audience knew well.",
-  "approved": false,
+  "approved": true,
   "answer": "The flower symbolises innocence and the serpent symbolises evil, like the Devil who tempted Eve. The contrast shows her hiding a sinful plan behind a façade of kindness.",
   "wrong": [
    {
@@ -1516,6 +1564,7 @@
   "group": "Lady Macbeth",
   "act": "1",
   "scene": "5",
+  "chapter": "",
   "quote": "Take my milk for gall",
   "sets": [
    "mac-c-lady",
@@ -1524,7 +1573,7 @@
   "question": "Which is the strongest comment on Lady Macbeth and gender?",
   "shape": "choose",
   "explain": "It explains both symbols and links them to what a patriarchal society expected of women.",
-  "approved": false,
+  "approved": true,
   "answer": "Milk symbolises a mother’s care and gall is a bitter poison. Swapping one for the other suggests that she wants to be ruthless, which subverts what society expected of women.",
   "wrong": [
    {
@@ -1548,6 +1597,7 @@
   "group": "Lady Macbeth",
   "act": "2",
   "scene": "2",
+  "chapter": "",
   "quote": "A little water clears us of this deed",
   "sets": [
    "mac-c-lady",
@@ -1556,7 +1606,7 @@
   "question": "Which is the strongest comment on how Lady Macbeth reacts to the murder?",
   "shape": "choose",
   "explain": "It explains the effect of “little” and links this moment to her sleepwalking, which shows knowledge of the whole play.",
-  "approved": false,
+  "approved": true,
   "answer": "The adjective “little” makes the murder sound like a small stain that can be rinsed away. This becomes ironic when she can’t wash off the imagined blood in Act 5.",
   "wrong": [
    {
@@ -1580,6 +1630,7 @@
   "group": "Lady Macbeth",
   "act": "5",
   "scene": "1",
+  "chapter": "",
   "quote": "Out, damned spot! out, I say!",
   "sets": [
    "mac-c-lady",
@@ -1588,7 +1639,7 @@
   "question": "Which is the strongest comment on how Lady Macbeth has changed?",
   "shape": "choose",
   "explain": "It uses the imperative to compare the powerful Lady Macbeth of Acts 1 and 2 with the broken one of Act 5.",
-  "approved": false,
+  "approved": true,
   "answer": "Her imperatives once gave orders to Macbeth and to evil spirits, but the stain won’t obey her. This suggests a psychological unravelling, because guilt now controls her mind.",
   "wrong": [
    {
@@ -1612,6 +1663,7 @@
   "group": "Witches, kings and Scotland",
   "act": "1",
   "scene": "1",
+  "chapter": "",
   "quote": "Fair is foul and foul is fair",
   "sets": [
    "mac-c-witches",
@@ -1621,7 +1673,7 @@
   "question": "Which is the strongest comment on how the witches are presented?",
   "shape": "choose",
   "explain": "It names the technique, explains how the words mirror each other, and says what this shows about the witches.",
-  "approved": false,
+  "approved": true,
   "answer": "In this chiasmus, “fair” and “foul” mirror each other, so good and evil are inverted. This suggests that the witches want to disrupt the natural moral order.",
   "wrong": [
    {
@@ -1645,6 +1697,7 @@
   "group": "Witches, kings and Scotland",
   "act": "2",
   "scene": "3",
+  "chapter": "",
   "quote": "His silver skin laced with his golden blood",
   "sets": [
    "mac-c-rise",
@@ -1653,7 +1706,7 @@
   "question": "Which is the strongest comment on how Duncan is presented as a king?",
   "shape": "choose",
   "explain": "It explains the precious metals and links them to the divine right of kings. It also answers the question that was asked.",
-  "approved": false,
+  "approved": true,
   "answer": "The imagery of “silver” and “golden” compares his body to precious metals. This makes Duncan seem holy, so his murder looks like a crime against a king chosen by God.",
   "wrong": [
    {
@@ -1677,6 +1730,7 @@
   "group": "Witches, kings and Scotland",
   "act": "4",
   "scene": "3",
+  "chapter": "",
   "quote": "Bleed, bleed, poor country!",
   "sets": [
    "mac-c-scots",
@@ -1685,7 +1739,7 @@
   "question": "Which is the strongest comment on how Macbeth’s rule affects Scotland?",
   "shape": "choose",
   "explain": "It names personification, explains the image, and links to a belief from the time.",
-  "approved": false,
+  "approved": true,
   "answer": "The personification turns Scotland into a wounded body that is losing blood. This suggests that Macbeth is killing the whole country, and links to the idea of the body politic.",
   "wrong": [
    {
@@ -1709,6 +1763,7 @@
   "group": "Witches, kings and Scotland",
   "act": "5",
   "scene": "8",
+  "chapter": "",
   "quote": "This dead butcher and his fiend-like queen",
   "sets": [
    "mac-c-scots",
@@ -1718,7 +1773,7 @@
   "question": "Which is the strongest comment on how Malcolm presents Macbeth?",
   "shape": "choose",
   "explain": "It explains the metaphor, then questions whether Malcolm’s view is fair, which is a high-level skill.",
-  "approved": false,
+  "approved": true,
   "answer": "The metaphor “butcher” compares Macbeth to a man who cuts up animals. This makes him seem to kill without feeling, although the audience has also seen his guilt.",
   "wrong": [
    {
@@ -1742,6 +1797,7 @@
   "group": "Witches, kings and Scotland",
   "act": "1",
   "scene": "3",
+  "chapter": "",
   "quote": "Instruments of darkness tell us truths to… betray us",
   "sets": [
    "mac-c-witches",
@@ -1751,7 +1807,7 @@
   "question": "Which is the strongest comment on how the supernatural is presented?",
   "shape": "choose",
   "explain": "It explains two word choices and uses them to show what Banquo understands about evil.",
-  "approved": false,
+  "approved": true,
   "answer": "The metaphor “instruments” suggests that evil uses small truths as tools, and “darkness” connotes evil, so Banquo can see that the prophecy may be a trap.",
   "wrong": [
    {
@@ -1775,6 +1831,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "4",
+  "chapter": "",
   "quote": "Stars hide your fires, let not light see my black and deep desires",
   "sets": [
    "mac-c-rise",
@@ -1783,7 +1840,7 @@
   "question": "What could Shakespeare be suggesting by having Macbeth ask for darkness?",
   "shape": "choose",
   "explain": "Macbeth wants his “black and deep desires” hidden because he knows they are sinful. Shakespeare shows a man who chooses evil with his eyes open.",
-  "approved": false,
+  "approved": true,
   "answer": "We often know when our ambition is wrong",
   "wrong": [
    {
@@ -1807,6 +1864,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "7",
+  "chapter": "",
   "quote": "Vaulting ambition which overleaps itself and falls",
   "sets": [
    "mac-c-rise",
@@ -1815,7 +1873,7 @@
   "question": "What warning could Shakespeare be giving with this image of a fall?",
   "shape": "choose",
   "explain": "Macbeth is trying to rise above his place in the Great Chain of Being. The verb “falls” warns us how that will end.",
-  "approved": false,
+  "approved": true,
   "answer": "Reaching too far can cost us everything",
   "wrong": [
    {
@@ -1839,6 +1897,7 @@
   "group": "Messages in the quotes",
   "act": "2",
   "scene": "2",
+  "chapter": "",
   "quote": "Macbeth does murder sleep",
   "sets": [
    "mac-c-rise",
@@ -1847,7 +1906,7 @@
   "question": "What could Shakespeare be teaching us through this line?",
   "shape": "choose",
   "explain": "Sleep represents innocence and healing. By killing Duncan, Macbeth also kills his own peace of mind.",
-  "approved": false,
+  "approved": true,
   "answer": "Doing wrong can destroy our own peace",
   "wrong": [
    {
@@ -1871,6 +1930,7 @@
   "group": "Messages in the quotes",
   "act": "3",
   "scene": "2",
+  "chapter": "",
   "quote": "Nought's had, all's spent where our desire is got without content",
   "sets": [
    "mac-c-lady",
@@ -1879,7 +1939,7 @@
   "question": "What could Shakespeare be warning us about through this line?",
   "shape": "choose",
   "explain": "Lady Macbeth is queen, but she isn’t content. Their ambition has cost them everything and given them nothing that lasts.",
-  "approved": false,
+  "approved": true,
   "answer": "Getting what we want may not make us happy",
   "wrong": [
    {
@@ -1903,6 +1963,7 @@
   "group": "Messages in the quotes",
   "act": "5",
   "scene": "1",
+  "chapter": "",
   "quote": "All the perfumes of Arabia will not sweeten this little hand",
   "sets": [
    "mac-c-lady",
@@ -1911,7 +1972,7 @@
   "question": "What could Shakespeare be teaching us through this line?",
   "shape": "choose",
   "explain": "Even a whole country’s perfume can’t cover the smell of blood. Her guilt is inside her mind, so nothing outside can fix it.",
-  "approved": false,
+  "approved": true,
   "answer": "Nothing we buy or own can remove our guilt",
   "wrong": [
    {
@@ -1935,6 +1996,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "7",
+  "chapter": "",
   "quote": "I would… have plucked my nipple from his boneless gums and dashed the brains out",
   "sets": [
    "mac-c-lady",
@@ -1943,7 +2005,7 @@
   "question": "What could Shakespeare be warning us about through this shocking image?",
   "shape": "choose",
   "explain": "Lady Macbeth says that she would kill her own baby rather than break a promise like Macbeth’s. The image is meant to horrify us, not to make us agree.",
-  "approved": false,
+  "approved": true,
   "answer": "The desire for power can drive out love and pity",
   "wrong": [
    {
@@ -1967,6 +2029,7 @@
   "group": "Messages in the quotes",
   "act": "3",
   "scene": "4",
+  "chapter": "",
   "quote": "Blood will have blood",
   "sets": [
    "mac-c-fall"
@@ -1974,7 +2037,7 @@
   "question": "What could Shakespeare be warning us about through this line?",
   "shape": "choose",
   "explain": "Macbeth is trapped in a cycle of violence. Each murder leads to another, until he becomes a victim of violence himself.",
-  "approved": false,
+  "approved": true,
   "answer": "Violence leads to more violence",
   "wrong": [
    {
@@ -1998,6 +2061,7 @@
   "group": "Messages in the quotes",
   "act": "5",
   "scene": "8",
+  "chapter": "",
   "quote": "I bear a charmed life, which must not yield to one of woman born",
   "sets": [
    "mac-c-fall"
@@ -2005,7 +2069,7 @@
   "question": "What could Shakespeare be warning us about here?",
   "shape": "choose",
   "explain": "This is hubris, which means too much pride. Macbeth trusts the prophecy so much that he doesn’t look for the trap in it.",
-  "approved": false,
+  "approved": true,
   "answer": "Too much confidence can blind us to danger",
   "wrong": [
    {
@@ -2029,6 +2093,7 @@
   "group": "Messages in the quotes",
   "act": "4",
   "scene": "1",
+  "chapter": "",
   "quote": "Give to the edge of the sword, his wife, his babes, and all unfortunate souls",
   "sets": [
    "mac-c-fall"
@@ -2036,7 +2101,7 @@
   "question": "What could Shakespeare be showing us about tyrants through this order?",
   "shape": "choose",
   "explain": "Macduff’s wife and children have done nothing wrong. Macbeth is now killing people who are no threat to him at all.",
-  "approved": false,
+  "approved": true,
   "answer": "Innocent people pay for a tyrant’s fears",
   "wrong": [
    {
@@ -2060,6 +2125,7 @@
   "group": "Messages in the quotes",
   "act": "2",
   "scene": "4",
+  "chapter": "",
   "quote": "Dark night strangles the travelling lamp",
   "sets": [
    "mac-c-scots",
@@ -2068,7 +2134,7 @@
   "question": "What could Shakespeare be suggesting by making the day turn dark?",
   "shape": "choose",
   "explain": "Killing the king breaks the natural order. The darkness “strangles” the light, just as Macbeth has destroyed a good king.",
-  "approved": false,
+  "approved": true,
   "answer": "One evil act can affect the whole world",
   "wrong": [
    {
@@ -2092,6 +2158,7 @@
   "group": "Messages in the quotes",
   "act": "4",
   "scene": "3",
+  "chapter": "",
   "quote": "Thy royal father was a most sainted king",
   "sets": [
    "mac-c-scots",
@@ -2100,7 +2167,7 @@
   "question": "What could Shakespeare be teaching us about good kings through Duncan?",
   "shape": "choose",
   "explain": "Shakespeare contrasts the “sainted” Duncan with Macbeth, who rules through fear. James I would have liked the idea of a holy king.",
-  "approved": false,
+  "approved": true,
   "answer": "A true king is respected for his goodness",
   "wrong": [
    {
@@ -2124,6 +2191,7 @@
   "group": "Messages in the quotes",
   "act": "4",
   "scene": "3",
+  "chapter": "",
   "quote": "Untitled tyrant",
   "sets": [
    "mac-c-scots",
@@ -2132,7 +2200,7 @@
   "question": "What could Shakespeare be teaching us about power through this insult?",
   "shape": "choose",
   "explain": "“Untitled” means that Macbeth has no right to the crown. He has the power of a king, but he hasn’t earned any loyalty.",
-  "approved": false,
+  "approved": true,
   "answer": "Taking the crown doesn’t make you a true king",
   "wrong": [
    {
@@ -2156,6 +2224,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "1",
+  "chapter": "",
   "quote": "Fair is foul and foul is fair",
   "sets": [
    "mac-c-witches",
@@ -2164,7 +2233,7 @@
   "question": "What could Shakespeare be warning us about with this line?",
   "shape": "choose",
   "explain": "The warning comes in the very first scene. Duncan then trusts the wrong people, and Macbeth trusts the wrong promises.",
-  "approved": false,
+  "approved": true,
   "answer": "We shouldn’t trust how things first appear",
   "wrong": [
    {
@@ -2188,6 +2257,7 @@
   "group": "Messages in the quotes",
   "act": "3",
   "scene": "4",
+  "chapter": "",
   "quote": "Hence, horrible shadow! Unreal mockery, hence!",
   "sets": [
    "mac-c-witches",
@@ -2196,7 +2266,7 @@
   "question": "What could Shakespeare be suggesting when Macbeth can’t get rid of the ghost?",
   "shape": "choose",
   "explain": "A shadow follows you everywhere, like guilt. Macbeth can order murders, but he can’t command his own mind.",
-  "approved": false,
+  "approved": true,
   "answer": "We can’t order our guilt to go away",
   "wrong": [
    {
@@ -2220,6 +2290,7 @@
   "group": "Messages in the quotes",
   "act": "4",
   "scene": "1",
+  "chapter": "",
   "quote": "By the pricking of my thumbs, something wicked this way comes",
   "sets": [
    "mac-c-witches",
@@ -2228,7 +2299,7 @@
   "question": "The “wicked” thing is Macbeth. What could Shakespeare be suggesting?",
   "shape": "choose",
   "explain": "At the start, Macbeth was a hero and the witches were the evil ones. Now even they call him “wicked”.",
-  "approved": false,
+  "approved": true,
   "answer": "A human can become as evil as any witch",
   "wrong": [
    {
@@ -2252,6 +2323,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "3",
+  "chapter": "",
   "quote": "Instruments of darkness tell us truths to… betray us",
   "sets": [
    "mac-t-appearance",
@@ -2260,7 +2332,7 @@
   "question": "What could Shakespeare be warning us about through Banquo?",
   "shape": "choose",
   "explain": "The witches’ first promise comes true, so Macbeth trusts the rest. Banquo sees that this could be how the trap works.",
-  "approved": false,
+  "approved": true,
   "answer": "A truth can be used to lead us into harm",
   "wrong": [
    {
@@ -2284,6 +2356,7 @@
   "group": "Messages in the quotes",
   "act": "2",
   "scene": "1",
+  "chapter": "",
   "quote": "Thou marshall'st me the way I was going",
   "sets": [
    "mac-t-fate"
@@ -2291,7 +2364,7 @@
   "question": "The dagger leads Macbeth where he was already going. What could Shakespeare be suggesting?",
   "shape": "choose",
   "explain": "The dagger doesn’t give Macbeth a new idea. It symbolises his own ambition, so he can’t put all the blame on fate.",
-  "approved": false,
+  "approved": true,
   "answer": "Temptation works on desires that we already have",
   "wrong": [
    {
@@ -2315,6 +2388,7 @@
   "group": "Messages in the quotes",
   "act": "2",
   "scene": "3",
+  "chapter": "",
   "quote": "There's daggers in men's smiles",
   "sets": [
    "mac-t-appearance"
@@ -2322,7 +2396,7 @@
   "question": "What could Shakespeare be warning us about through this line?",
   "shape": "choose",
   "explain": "Donalbain realises that his father’s killer may be one of the friendly faces around him. Macbeth’s welcome was a façade.",
-  "approved": false,
+  "approved": true,
   "answer": "The people close to us may be a danger to us",
   "wrong": [
    {
@@ -2346,6 +2420,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "5",
+  "chapter": "",
   "quote": "Too full of the milk of human kindness",
   "sets": [
    "mac-t-gender"
@@ -2353,7 +2428,7 @@
   "question": "What could Shakespeare be showing us about people who want power?",
   "shape": "choose",
   "explain": "Lady Macbeth treats kindness as a fault, but the play shows us what happens when it is lost.",
-  "approved": false,
+  "approved": true,
   "answer": "They may see kindness as a weakness",
   "wrong": [
    {
@@ -2377,6 +2452,7 @@
   "group": "Messages in the quotes",
   "act": "5",
   "scene": "8",
+  "chapter": "",
   "quote": "This dead butcher and his fiend-like queen",
   "sets": [
    "mac-t-gender"
@@ -2384,7 +2460,7 @@
   "question": "Think about how Malcolm describes Lady Macbeth. What could Shakespeare be showing us?",
   "shape": "choose",
   "explain": "“Fiend-like” makes her sound like a demon. But we have seen her guilt, so we may ask if this description is fair.",
-  "approved": false,
+  "approved": true,
   "answer": "Powerful women may be seen as monsters",
   "wrong": [
    {
@@ -2408,6 +2484,7 @@
   "group": "Shakespeare’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-rise"
@@ -2415,7 +2492,7 @@
   "question": "What could Shakespeare be warning us about through Macbeth’s rise?",
   "shape": "choose",
   "explain": "Macbeth starts the play as a hero. His fall is frightening because he isn’t a monster at the beginning.",
-  "approved": false,
+  "approved": true,
   "answer": "Ambition can corrupt even a brave and loyal man",
   "wrong": [
    {
@@ -2439,6 +2516,7 @@
   "group": "Shakespeare’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-fall"
@@ -2446,7 +2524,7 @@
   "question": "What could Shakespeare be teaching us through Macbeth’s downfall?",
   "shape": "choose",
   "explain": "Each murder is meant to make Macbeth safe, but it leaves him more alone and more afraid.",
-  "approved": false,
+  "approved": true,
   "answer": "Power taken by murder brings fear, not peace",
   "wrong": [
    {
@@ -2470,6 +2548,7 @@
   "group": "Shakespeare’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-lady"
@@ -2477,7 +2556,7 @@
   "question": "What could Shakespeare be warning us about through Lady Macbeth?",
   "shape": "choose",
   "explain": "Nobody puts Lady Macbeth on trial. Her guilt destroys her instead, after she broke the natural order.",
-  "approved": false,
+  "approved": true,
   "answer": "People who do evil may be punished by their own minds",
   "wrong": [
    {
@@ -2501,6 +2580,7 @@
   "group": "Shakespeare’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-scots"
@@ -2508,7 +2588,7 @@
   "question": "What could Shakespeare be teaching us through Malcolm and Macduff?",
   "shape": "choose",
   "explain": "Both men grieve for Scotland. This contrasts with Macbeth, who uses the country to protect himself.",
-  "approved": false,
+  "approved": true,
   "answer": "Good leaders care about their country before themselves",
   "wrong": [
    {
@@ -2532,6 +2612,7 @@
   "group": "Shakespeare’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-c-witches"
@@ -2539,7 +2620,7 @@
   "question": "What could Shakespeare be teaching us through the witches and Banquo?",
   "shape": "choose",
   "explain": "The witches tell the truth, but not all of it. Banquo sees the danger, while Macbeth hears what he wants to hear.",
-  "approved": false,
+  "approved": true,
   "answer": "A half-truth can be more dangerous than a lie",
   "wrong": [
    {
@@ -2563,6 +2644,7 @@
   "group": "Shakespeare’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-t-ambition"
@@ -2570,7 +2652,7 @@
   "question": "What could Shakespeare be warning us about ambition?",
   "shape": "choose",
   "explain": "Ambition is Macbeth’s hamartia, or fatal flaw. It causes his own downfall, and it makes the whole of Scotland suffer too.",
-  "approved": false,
+  "approved": true,
   "answer": "Unchecked ambition can destroy a person and a country",
   "wrong": [
    {
@@ -2594,6 +2676,7 @@
   "group": "Shakespeare’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-t-guilt"
@@ -2601,7 +2684,7 @@
   "question": "What could Shakespeare be teaching us about guilt?",
   "shape": "choose",
   "explain": "Blood that won’t wash off and sleep that won’t come show guilt returning, however hard the couple try to hide it.",
-  "approved": false,
+  "approved": true,
   "answer": "Guilt can’t be washed away or hidden for ever",
   "wrong": [
    {
@@ -2625,6 +2708,7 @@
   "group": "Shakespeare’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-t-appearance"
@@ -2632,7 +2716,7 @@
   "question": "What could Shakespeare be warning us about appearances?",
   "shape": "choose",
   "explain": "Duncan trusts the Macbeths and is murdered in their home. The play asks us to look beneath the surface.",
-  "approved": false,
+  "approved": true,
   "answer": "Evil can hide behind a friendly face",
   "wrong": [
    {
@@ -2656,6 +2740,7 @@
   "group": "Shakespeare’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-t-gender"
@@ -2663,7 +2748,7 @@
   "question": "What could Shakespeare be suggesting about gender and power?",
   "shape": "choose",
   "explain": "Lady Macbeth says that killing would make Macbeth a man. Macduff, who grieves for his family, shows another way.",
-  "approved": false,
+  "approved": true,
   "answer": "Linking manhood with violence leads to cruelty",
   "wrong": [
    {
@@ -2687,6 +2772,7 @@
   "group": "Shakespeare’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-t-kingship"
@@ -2694,7 +2780,7 @@
   "question": "What could Shakespeare be teaching us about kings?",
   "shape": "choose",
   "explain": "Scotland weeps and bleeds under Macbeth, and only the rightful king can heal it. This would have pleased James I.",
-  "approved": false,
+  "approved": true,
   "answer": "A country suffers when its king has no right to rule",
   "wrong": [
    {
@@ -2718,6 +2804,7 @@
   "group": "Shakespeare’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "mac-t-fate"
@@ -2725,7 +2812,7 @@
   "question": "What could Shakespeare be teaching us about fate and choice?",
   "shape": "choose",
   "explain": "Banquo hears a promise too, but he doesn’t kill for it. Macbeth chooses to, which makes it a self-fulfilling prophecy.",
-  "approved": false,
+  "approved": true,
   "answer": "We may be tempted, but we are responsible for our choices",
   "wrong": [
    {
@@ -2749,6 +2836,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-birling",
@@ -2757,7 +2845,7 @@
   "question": "Tap the events of Act 1 in the order they happen.",
   "shape": "order",
   "explain": "Act 1 moves from a happy family party to an investigation, and the family starts to break apart.",
-  "approved": false,
+  "approved": true,
   "events": [
    "The Birlings celebrate the engagement",
    "Mr Birling gives Gerald and Eric advice",
@@ -2774,6 +2862,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-young",
@@ -2782,7 +2871,7 @@
   "question": "Why is the family celebrating when the play begins?",
   "shape": "choose",
   "explain": "The happy mood makes the Inspector’s news more shocking when it comes.",
-  "approved": false,
+  "approved": true,
   "answer": "Sheila and Gerald are engaged",
   "wrong": [
    {
@@ -2806,6 +2895,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-birling",
@@ -2814,7 +2904,7 @@
   "question": "What honour is Mr Birling hoping to receive?",
   "shape": "choose",
   "explain": "He cares about his reputation, so his biggest fear is a public scandal.",
-  "approved": false,
+  "approved": true,
   "answer": "A knighthood",
   "wrong": [
    {
@@ -2838,6 +2928,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-inspector",
@@ -2847,7 +2938,7 @@
   "question": "What interrupts Mr Birling while he is telling Gerald and Eric to look after themselves?",
   "shape": "choose",
   "explain": "The timing is no accident. The Inspector arrives just as Mr Birling says that people should only care about themselves.",
-  "approved": false,
+  "approved": true,
   "answer": "The doorbell rings",
   "wrong": [
    {
@@ -2871,6 +2962,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-eva",
@@ -2879,7 +2971,7 @@
   "question": "What news does the Inspector bring?",
   "shape": "choose",
   "explain": "Eva Smith has taken her own life. The Inspector wants to know who helped to cause it.",
-  "approved": false,
+  "approved": true,
   "answer": "A young woman has died in the Infirmary",
   "wrong": [
    {
@@ -2903,6 +2995,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-birling",
@@ -2912,7 +3005,7 @@
   "question": "Why did Mr Birling sack Eva Smith?",
   "shape": "choose",
   "explain": "The workers asked for a small pay rise and he refused. He still thinks that he was right.",
-  "approved": false,
+  "approved": true,
   "answer": "She helped to lead a strike for better pay",
   "wrong": [
    {
@@ -2936,6 +3029,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-young",
@@ -2946,7 +3040,7 @@
   "question": "Why did Sheila have Eva sacked from Milwards?",
   "shape": "choose",
   "explain": "Eva suited a dress that looked wrong on Sheila. Sheila used her power as a rich customer to punish her.",
-  "approved": false,
+  "approved": true,
   "answer": "She was jealous and thought Eva was laughing at her",
   "wrong": [
    {
@@ -2970,6 +3064,7 @@
   "group": "Act 1",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-inspector",
@@ -2978,7 +3073,7 @@
   "question": "How does the Inspector show the photograph?",
   "shape": "choose",
   "explain": "This keeps him in control. Later, the family wonder if they were all shown the same picture.",
-  "approved": false,
+  "approved": true,
   "answer": "To one person at a time",
   "wrong": [
    {
@@ -3002,6 +3097,7 @@
   "group": "Act 2",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-mrs",
@@ -3010,7 +3106,7 @@
   "question": "Tap the events of Act 2 in the order they happen.",
   "shape": "order",
   "explain": "Mrs Birling walks into a trap. She demands that the father is punished before she knows that he is her own son.",
-  "approved": false,
+  "approved": true,
   "events": [
    "Gerald admits his affair with Daisy",
    "Sheila gives Gerald his ring back",
@@ -3026,6 +3122,7 @@
   "group": "Act 2",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-mrs",
@@ -3035,7 +3132,7 @@
   "question": "How did Gerald’s relationship with Daisy end?",
   "shape": "choose",
   "explain": "Gerald had given her a home and money, then ended it when it suited him. She had no power to change his mind.",
-  "approved": false,
+  "approved": true,
   "answer": "Gerald broke it off",
   "wrong": [
    {
@@ -3059,6 +3156,7 @@
   "group": "Act 2",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-young",
@@ -3067,7 +3165,7 @@
   "question": "What does Sheila do after Gerald’s confession?",
   "shape": "choose",
   "explain": "She respects his honesty, but she knows that they aren’t the same people who sat down to dinner.",
-  "approved": false,
+  "approved": true,
   "answer": "She gives him back his ring",
   "wrong": [
    {
@@ -3091,6 +3189,7 @@
   "group": "Act 2",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-mrs",
@@ -3099,7 +3198,7 @@
   "question": "Eva asked Mrs Birling’s charity for help. What offended Mrs Birling first?",
   "shape": "choose",
   "explain": "Mrs Birling thought that Eva was being rude. She decided against her from the start.",
-  "approved": false,
+  "approved": true,
   "answer": "Eva called herself “Mrs Birling”",
   "wrong": [
    {
@@ -3123,6 +3222,7 @@
   "group": "Act 2",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-mrs",
@@ -3132,7 +3232,7 @@
   "question": "Who does Mrs Birling say should take the blame for Eva’s death?",
   "shape": "choose",
   "explain": "She doesn’t know that the father is Eric. The audience may guess before she does, which is dramatic irony.",
-  "approved": false,
+  "approved": true,
   "answer": "The father of Eva’s baby",
   "wrong": [
    {
@@ -3156,6 +3256,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-inspector",
@@ -3165,7 +3266,7 @@
   "question": "Tap the events of Act 3 in the order they happen.",
   "shape": "order",
   "explain": "The family seem to be safe, then the last telephone call takes that safety away.",
-  "approved": false,
+  "approved": true,
   "events": [
    "Eric admits what he did to Eva",
    "The Inspector gives his final speech and leaves",
@@ -3181,6 +3282,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-t-women"
@@ -3188,7 +3290,7 @@
   "question": "What does Eric admit about the night he met Eva?",
   "shape": "choose",
   "explain": "Eva didn’t want to let him in. Eric used his power over her, and this is exploitation, not romance.",
-  "approved": false,
+  "approved": true,
   "answer": "He was drunk and threatened to make a scene unless she let him in",
   "wrong": [
    {
@@ -3212,6 +3314,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-young"
@@ -3219,7 +3322,7 @@
   "question": "How did Eric get money for Eva?",
   "shape": "choose",
   "explain": "Eric couldn’t ask his father for help. This shows how weak their relationship is.",
-  "approved": false,
+  "approved": true,
   "answer": "He stole it from his father’s office",
   "wrong": [
    {
@@ -3243,6 +3346,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-eva",
@@ -3251,7 +3355,7 @@
   "question": "Why did Eva stop taking money from Eric?",
   "shape": "choose",
   "explain": "Eva is poor and pregnant, but she is more honest than the rich people who judge her.",
-  "approved": false,
+  "approved": true,
   "answer": "She found out that it was stolen",
   "wrong": [
    {
@@ -3275,6 +3379,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-mrs",
@@ -3283,7 +3388,7 @@
   "question": "What does Gerald find out after the Inspector leaves?",
   "shape": "choose",
   "explain": "We never learn who he really was. This keeps us thinking about his message.",
-  "approved": false,
+  "approved": true,
   "answer": "No Inspector Goole works for the local police",
   "wrong": [
    {
@@ -3307,6 +3412,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-birling",
@@ -3315,7 +3421,7 @@
   "question": "How do Mr and Mrs Birling react when they think it was all a hoax?",
   "shape": "choose",
   "explain": "They only cared about being found out. If nobody knows, they think that nothing matters.",
-  "approved": false,
+  "approved": true,
   "answer": "They are relieved and want to forget it",
   "wrong": [
    {
@@ -3339,6 +3445,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-young",
@@ -3348,7 +3455,7 @@
   "question": "How do Sheila and Eric feel when the others say it was a hoax?",
   "shape": "choose",
   "explain": "They understand that what they did was wrong, whether or not the Inspector was real.",
-  "approved": false,
+  "approved": true,
   "answer": "They still feel guilty for what they did",
   "wrong": [
    {
@@ -3372,6 +3479,7 @@
   "group": "Act 3",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-t-stagecraft"
@@ -3379,7 +3487,7 @@
   "question": "What does the final telephone call say?",
   "shape": "choose",
   "explain": "The family is about to face it all again. The ones who refused to learn don’t escape.",
-  "approved": false,
+  "approved": true,
   "answer": "A girl has died and an inspector is on his way",
   "wrong": [
    {
@@ -3403,6 +3511,7 @@
   "group": "Eva’s story",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-eva",
@@ -3411,7 +3520,7 @@
   "question": "Tap the events of Eva’s story in the order they happen.",
   "shape": "order",
   "explain": "Each person might think that they did one small thing. Together, they left Eva with nowhere to turn.",
-  "approved": false,
+  "approved": true,
   "events": [
    "Mr Birling sacks her",
    "Sheila gets her sacked from a shop",
@@ -3427,6 +3536,7 @@
   "group": "1912 and 1945",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-birling",
@@ -3436,7 +3546,7 @@
   "question": "When is the play set, and when did Priestley write it?",
   "shape": "choose",
   "explain": "The first audiences had lived through two world wars. They knew what was coming, but the Birlings don’t.",
-  "approved": false,
+  "approved": true,
   "answer": "Set in 1912, written in 1945",
   "wrong": [
    {
@@ -3460,6 +3570,7 @@
   "group": "1912 and 1945",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "Unsinkable, absolutely unsinkable",
   "sets": [
    "aic-c-birling",
@@ -3468,7 +3579,7 @@
   "question": "Why would this have sounded foolish to a 1945 audience?",
   "shape": "choose",
   "explain": "This is dramatic irony. If he is wrong about this, the audience may not trust him about anything else.",
-  "approved": false,
+  "approved": true,
   "answer": "They knew that the Titanic had sunk",
   "wrong": [
    {
@@ -3492,6 +3603,7 @@
   "group": "1912 and 1945",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "If men will not learn that lesson, then they will be taught it in fire and blood and anguish",
   "sets": [
    "aic-c-inspector",
@@ -3501,7 +3613,7 @@
   "question": "What would a 1945 audience think of when they heard this warning?",
   "shape": "choose",
   "explain": "In 1912 it sounds like a prediction. In 1945 it sounds like a fact, because people hadn’t learned the lesson.",
-  "approved": false,
+  "approved": true,
   "answer": "The two world wars",
   "wrong": [
    {
@@ -3525,6 +3637,7 @@
   "group": "1912 and 1945",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-t-responsibility",
@@ -3533,7 +3646,7 @@
   "question": "What did many people in Britain want by 1945?",
   "shape": "choose",
   "explain": "Many people wanted the government to look after everyone. The National Health Service began in 1948.",
-  "approved": false,
+  "approved": true,
   "answer": "A fairer country after the war",
   "wrong": [
    {
@@ -3557,6 +3670,7 @@
   "group": "1912 and 1945",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-inspector",
@@ -3565,7 +3679,7 @@
   "question": "What did Priestley believe about society?",
   "shape": "choose",
   "explain": "Priestley was a socialist. The Inspector is often called his mouthpiece, because he speaks for Priestley’s ideas.",
-  "approved": false,
+  "approved": true,
   "answer": "People should share responsibility for each other",
   "wrong": [
    {
@@ -3589,6 +3703,7 @@
   "group": "Work and class",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "We may look forward to the time when Crofts and Birlings are no longer competing but are working together – for lower costs and higher prices",
   "sets": [
    "aic-c-birling",
@@ -3597,7 +3712,7 @@
   "question": "Mr Birling is a capitalist. What does this mean?",
   "shape": "choose",
   "explain": "He is talking about his daughter’s engagement, but he sounds as if he is making a business deal.",
-  "approved": false,
+  "approved": true,
   "answer": "He believes in business run for private profit",
   "wrong": [
    {
@@ -3621,6 +3736,7 @@
   "group": "Work and class",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "Well, it’s my duty to keep labour costs down",
   "sets": [
    "aic-c-birling",
@@ -3629,7 +3745,7 @@
   "question": "Why could a boss sack workers who went on strike in 1912?",
   "shape": "choose",
   "explain": "Bosses had most of the power. Eva lost her job because she asked for a fair wage.",
-  "approved": false,
+  "approved": true,
   "answer": "Workers had little protection from the law",
   "wrong": [
    {
@@ -3653,6 +3769,7 @@
   "group": "Work and class",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "Her husband’s social superior",
   "sets": [
    "aic-c-mrs",
@@ -3661,7 +3778,7 @@
   "question": "What does this show about how people thought in 1912?",
   "shape": "choose",
   "explain": "Mrs Birling was born into a higher class than her husband. Money alone couldn’t buy him the same status.",
-  "approved": false,
+  "approved": true,
   "answer": "Some families were seen as better by birth",
   "wrong": [
    {
@@ -3685,6 +3802,7 @@
   "group": "Work and class",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "No relatives to help her, few friends, lonely, half-starved, she was feeling desperate",
   "sets": [
    "aic-c-eva",
@@ -3694,7 +3812,7 @@
   "question": "Why was it so hard for Eva when she lost her job?",
   "shape": "choose",
   "explain": "There was no welfare state like today’s. Without family or savings, losing a job could mean going hungry.",
-  "approved": false,
+  "approved": true,
   "answer": "There was very little help from the government",
   "wrong": [
    {
@@ -3718,6 +3836,7 @@
   "group": "Work and class",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-mrs",
@@ -3726,7 +3845,7 @@
   "question": "Why did people like Eva have to depend on charities in 1912?",
   "shape": "choose",
   "explain": "This gave people like Mrs Birling great power. She could turn Eva away because she didn’t like her.",
-  "approved": false,
+  "approved": true,
   "answer": "Rich people decided who “deserved” help",
   "wrong": [
    {
@@ -3750,6 +3869,7 @@
   "group": "Women in 1912",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-t-women"
@@ -3757,7 +3877,7 @@
   "question": "What could women in Britain not do in 1912?",
   "shape": "choose",
   "explain": "Some women could vote from 1918, and women had the same voting rights as men from 1928.",
-  "approved": false,
+  "approved": true,
   "answer": "Vote in a general election",
   "wrong": [
    {
@@ -3781,6 +3901,7 @@
   "group": "Women in 1912",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-mrs",
@@ -3789,7 +3910,7 @@
   "question": "How would many people in 1912 have judged Gerald’s affair with Daisy?",
   "shape": "choose",
   "explain": "This is a double standard, which means one rule for men and a harsher rule for women.",
-  "approved": false,
+  "approved": true,
   "answer": "They would have blamed her more than him",
   "wrong": [
    {
@@ -3813,6 +3934,7 @@
   "group": "Women in 1912",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "You killed her – and the child she’d have had too – my child",
   "sets": [
    "aic-t-women",
@@ -3821,7 +3943,7 @@
   "question": "Eva was pregnant and not married. How would many people in 1912 have treated her?",
   "shape": "choose",
   "explain": "She would have found it very hard to get work or help. Eric could hide what he had done, but Eva couldn’t.",
-  "approved": false,
+  "approved": true,
   "answer": "As someone who should be ashamed",
   "wrong": [
    {
@@ -3845,6 +3967,7 @@
   "group": "Women in 1912",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "Nothing to do with you, Sheila. Run along",
   "sets": [
    "aic-t-generations",
@@ -3853,7 +3976,7 @@
   "question": "What does this show about families in 1912?",
   "shape": "choose",
   "explain": "Mr Birling treats his adult daughter like a child. Later, she learns to challenge him.",
-  "approved": false,
+  "approved": true,
   "answer": "Fathers expected to be obeyed",
   "wrong": [
    {
@@ -3877,6 +4000,7 @@
   "group": "The older generation",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "Unsinkable, absolutely unsinkable",
   "sets": [
    "aic-c-birling",
@@ -3885,7 +4009,7 @@
   "question": "Which is the strongest comment on how Mr Birling is presented?",
   "shape": "choose",
   "explain": "It explains the effect of the repetition, then uses what the audience knows to show how Priestley judges him.",
-  "approved": false,
+  "approved": true,
   "answer": "The repetition of “unsinkable” shows his arrogant certainty. This is dramatic irony, because the 1945 audience knows that the Titanic sank, so his confidence looks foolish.",
   "wrong": [
    {
@@ -3909,6 +4033,7 @@
   "group": "The older generation",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "Like bees in a hive – community and all that nonsense",
   "sets": [
    "aic-c-birling",
@@ -3917,7 +4042,7 @@
   "question": "Which is the strongest comment on Mr Birling’s attitude to other people?",
   "shape": "choose",
   "explain": "It explains what the bees suggest, then picks out a second word that shows his attitude.",
-  "approved": false,
+  "approved": true,
   "answer": "The simile compares people who help each other to insects, which makes community seem mindless. The noun “nonsense” shows how quickly he dismisses the idea of caring for others.",
   "wrong": [
    {
@@ -3941,6 +4066,7 @@
   "group": "The older generation",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "A man has to mind his own business and look after himself and his own",
   "sets": [
    "aic-t-responsibility"
@@ -3948,7 +4074,7 @@
   "question": "Which is the strongest comment on how Mr Birling sees responsibility?",
   "shape": "choose",
   "explain": "It explains the effect of two word choices and answers the question about responsibility.",
-  "approved": false,
+  "approved": true,
   "answer": "The modal phrase “has to” makes selfishness sound like a duty, and the repetition of “his own” shuts everybody else out. He sees no responsibility for people outside his family.",
   "wrong": [
    {
@@ -3972,6 +4098,7 @@
   "group": "The older generation",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "As if a girl of that sort would ever refuse money!",
   "sets": [
    "aic-c-mrs"
@@ -3979,7 +4106,7 @@
   "question": "Which is the strongest comment on how Mrs Birling is presented?",
   "shape": "choose",
   "explain": "It explains what “that sort” suggests, then links it to the way she judges a whole class.",
-  "approved": false,
+  "approved": true,
   "answer": "The phrase “that sort” treats poor people as one type, and the exclamation shows her contempt. She seems prejudiced, because she assumes that Eva must be greedy.",
   "wrong": [
    {
@@ -4003,6 +4130,7 @@
   "group": "The older generation",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "A rather cold woman",
   "sets": [
    "aic-c-mrs"
@@ -4010,7 +4138,7 @@
   "question": "Which is the strongest comment on how Mrs Birling is introduced?",
   "shape": "choose",
   "explain": "It explains the connotations of “cold” and links the first description to what she does later.",
-  "approved": false,
+  "approved": true,
   "answer": "The adjective “cold” suggests that she lacks warmth and feeling. This stage direction foreshadows the way she later refuses to help Eva without any sympathy.",
   "wrong": [
    {
@@ -4034,6 +4162,7 @@
   "group": "The younger generation",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "But these girls aren’t cheap labour – they’re people",
   "sets": [
    "aic-c-young",
@@ -4042,7 +4171,7 @@
   "question": "Which is the strongest comment on how Sheila challenges her father?",
   "shape": "choose",
   "explain": "It explains both sides of the contrast and uses it to show how Sheila differs from her father.",
-  "approved": false,
+  "approved": true,
   "answer": "The contrast between “cheap labour” and “people” sets a business term against a human one. Sheila rejects her father’s view that workers are only a cost.",
   "wrong": [
    {
@@ -4066,6 +4195,7 @@
   "group": "The younger generation",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "(with sharp sarcasm) You were the wonderful fairy prince",
   "sets": [
    "aic-c-young",
@@ -4074,7 +4204,7 @@
   "question": "Which is the strongest comment on how Sheila has changed?",
   "shape": "choose",
   "explain": "It explains the metaphor and the stage direction, then compares Sheila with the excited girl from the start.",
-  "approved": false,
+  "approved": true,
   "answer": "The metaphor “fairy prince” mocks the idea of Gerald as a hero, and her “sharp sarcasm” shows new confidence. She now sees through the romantic picture that she once believed.",
   "wrong": [
    {
@@ -4098,6 +4228,7 @@
   "group": "The younger generation",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "We often do on the young ones. They’re more impressionable.",
   "sets": [
    "aic-t-generations"
@@ -4105,7 +4236,7 @@
   "question": "Which is the strongest comment on how the young are presented?",
   "shape": "choose",
   "explain": "It explains what the word suggests, then links it to Priestley’s hope for the future.",
-  "approved": false,
+  "approved": true,
   "answer": "The adjective “impressionable” suggests that the young can still be shaped by new ideas. This gives the audience hope that they will build a fairer future.",
   "wrong": [
    {
@@ -4129,6 +4260,7 @@
   "group": "Eva Smith",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "Just used her for the end of a stupid drunken evening, as if she was an animal, a thing, not a person",
   "sets": [
    "aic-c-eva",
@@ -4138,7 +4270,7 @@
   "question": "Which is the strongest comment on how Eva was treated?",
   "shape": "choose",
   "explain": "It explains how the list works, step by step, and links it to class and gender.",
-  "approved": false,
+  "approved": true,
   "answer": "The list moves from “animal” to “thing”, so each noun takes away more of her humanity. This shows how wealthy men could exploit working-class women.",
   "wrong": [
    {
@@ -4162,6 +4294,7 @@
   "group": "Eva Smith",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "No relatives to help her, few friends, lonely, half-starved, she was feeling desperate",
   "sets": [
    "aic-c-eva",
@@ -4170,7 +4303,7 @@
   "question": "Which is the strongest comment on how Eva’s life is presented?",
   "shape": "choose",
   "explain": "It explains how the list makes the audience feel her problems building, then links this to society.",
-  "approved": false,
+  "approved": true,
   "answer": "The list piles up her problems one after another, as if she can’t escape them. The adjective “desperate” at the end shows what happens when a society offers no help.",
   "wrong": [
    {
@@ -4194,6 +4327,7 @@
   "group": "The Inspector’s message",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "We are members of one body",
   "sets": [
    "aic-c-inspector",
@@ -4202,7 +4336,7 @@
   "question": "Which is the strongest comment on how responsibility is presented?",
   "shape": "choose",
   "explain": "It explains the pronoun and the metaphor, then links both to responsibility.",
-  "approved": false,
+  "approved": true,
   "answer": "The pronoun “we” includes everyone, and the metaphor of “one body” suggests that if one part is hurt, the whole suffers. This presents caring for others as a duty.",
   "wrong": [
    {
@@ -4226,6 +4360,7 @@
   "group": "The Inspector’s message",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "If men will not learn that lesson, then they will be taught it in fire and blood and anguish",
   "sets": [
    "aic-c-inspector"
@@ -4233,7 +4368,7 @@
   "question": "Which is the strongest comment on the Inspector’s warning?",
   "shape": "choose",
   "explain": "It explains the metaphor and the list, then links them to what the first audiences knew.",
-  "approved": false,
+  "approved": true,
   "answer": "The metaphor of a “lesson” presents war as a punishment for selfishness. The repeated “and” piles up the horrors, which the 1945 audience had just lived through.",
   "wrong": [
    {
@@ -4257,6 +4392,7 @@
   "group": "The Inspector’s message",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "It’s better to ask for the earth than to take it",
   "sets": [
    "aic-c-inspector",
@@ -4265,7 +4401,7 @@
   "question": "Which is the strongest comment on how the Inspector challenges Mr Birling?",
   "shape": "choose",
   "explain": "It explains the contrast between the two verbs and what it says about power and greed.",
-  "approved": false,
+  "approved": true,
   "answer": "He turns Mr Birling’s own phrase against him, and the contrast between “ask” and “take” suggests that the rich are the greedy ones, not the workers.",
   "wrong": [
    {
@@ -4289,6 +4425,7 @@
   "group": "Stagecraft",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "Lighting should be pink and intimate… brighter and harder",
   "sets": [
    "aic-t-stagecraft"
@@ -4296,7 +4433,7 @@
   "question": "Which is the strongest comment on the lighting?",
   "shape": "choose",
   "explain": "It explains what each kind of light symbolises, then links the change to the Inspector’s role.",
-  "approved": false,
+  "approved": true,
   "answer": "The “pink” light suggests that the family see life through rose-tinted glasses. When it becomes “harder”, the Inspector seems to expose the truth, like a light in an interrogation.",
   "wrong": [
    {
@@ -4320,6 +4457,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "A man has to mind his own business and look after himself and his own",
   "sets": [
    "aic-c-birling",
@@ -4328,7 +4466,7 @@
   "question": "What is Priestley warning us about through this line?",
   "shape": "choose",
   "explain": "Mr Birling follows this rule when he sacks Eva. The rest of the play shows the damage it does.",
-  "approved": false,
+  "approved": true,
   "answer": "Caring only about ourselves can harm others",
   "wrong": [
    {
@@ -4352,6 +4490,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "Unsinkable, absolutely unsinkable",
   "sets": [
    "aic-c-birling",
@@ -4360,7 +4499,7 @@
   "question": "What could Priestley be teaching us through this mistake?",
   "shape": "choose",
   "explain": "Mr Birling sounds certain, so his guests listen. Priestley asks us to question people like him.",
-  "approved": false,
+  "approved": true,
   "answer": "Powerful people can be sure of themselves and wrong",
   "wrong": [
    {
@@ -4384,6 +4523,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "Well, it’s my duty to keep labour costs down",
   "sets": [
    "aic-c-birling",
@@ -4392,7 +4532,7 @@
   "question": "What could Priestley be criticising here?",
   "shape": "choose",
   "explain": "Mr Birling uses the word “duty” about money. Priestley thinks that our real duty is to each other.",
-  "approved": false,
+  "approved": true,
   "answer": "Putting profit before people",
   "wrong": [
    {
@@ -4416,6 +4556,7 @@
   "group": "Messages in the quotes",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "You seem to have made a great impression on this child, Inspector.",
   "sets": [
    "aic-c-mrs",
@@ -4424,7 +4565,7 @@
   "question": "What could Priestley be suggesting through Mrs Birling’s attitude to Sheila?",
   "shape": "choose",
   "explain": "Mrs Birling calls her grown-up daughter a “child”, but Sheila understands more than she does.",
-  "approved": false,
+  "approved": true,
   "answer": "Some older people refuse to learn from the young",
   "wrong": [
    {
@@ -4448,6 +4589,7 @@
   "group": "Messages in the quotes",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "As if a girl of that sort would ever refuse money!",
   "sets": [
    "aic-c-mrs",
@@ -4456,7 +4598,7 @@
   "question": "What could Priestley be teaching us about prejudice?",
   "shape": "choose",
   "explain": "Eva did refuse the money, because it was stolen. Mrs Birling is too prejudiced to believe it.",
-  "approved": false,
+  "approved": true,
   "answer": "It stops us seeing people as they really are",
   "wrong": [
    {
@@ -4480,6 +4622,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "very much the well-bred young man-about-town",
   "sets": [
    "aic-c-mrs",
@@ -4488,7 +4631,7 @@
   "question": "Think about what we later learn about Gerald. What could Priestley be warning us about?",
   "shape": "choose",
   "explain": "Gerald seems like the perfect gentleman, but he used Daisy when it suited him and then left her.",
-  "approved": false,
+  "approved": true,
   "answer": "Good manners can hide selfish behaviour",
   "wrong": [
    {
@@ -4512,6 +4655,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "But these girls aren’t cheap labour – they’re people",
   "sets": [
    "aic-c-young",
@@ -4520,7 +4664,7 @@
   "question": "What could Priestley be teaching us through Sheila’s words?",
   "shape": "choose",
   "explain": "Sheila says what her father can’t see. This could be Priestley’s view of all workers, not only Eva.",
-  "approved": false,
+  "approved": true,
   "answer": "Workers deserve to be treated as human beings",
   "wrong": [
    {
@@ -4544,6 +4688,7 @@
   "group": "Messages in the quotes",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "I know I’m to blame – and I’m desperately sorry",
   "sets": [
    "aic-c-young",
@@ -4552,7 +4697,7 @@
   "question": "What could Priestley be teaching us through Sheila here?",
   "shape": "choose",
   "explain": "Sheila doesn’t make excuses. Her parents do, so they don’t change.",
-  "approved": false,
+  "approved": true,
   "answer": "Admitting our mistakes is the first step to change",
   "wrong": [
    {
@@ -4576,6 +4721,7 @@
   "group": "Messages in the quotes",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "We often do on the young ones. They’re more impressionable.",
   "sets": [
    "aic-c-young",
@@ -4584,7 +4730,7 @@
   "question": "What could Priestley be suggesting about the future?",
   "shape": "choose",
   "explain": "In 1945, Priestley wanted a new generation to build a fairer country than the one in 1912.",
-  "approved": false,
+  "approved": true,
   "answer": "Young people can give us hope for change",
   "wrong": [
    {
@@ -4608,6 +4754,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "It would do us all a bit of good if sometimes we tried to put ourselves in the place of these young women counting their pennies, in their dingy little back bedrooms",
   "sets": [
    "aic-c-inspector",
@@ -4616,7 +4763,7 @@
   "question": "What does the Inspector want the family, and us, to do?",
   "shape": "choose",
   "explain": "This is empathy. If the Birlings had thought about Eva’s life, they might have treated her differently.",
-  "approved": false,
+  "approved": true,
   "answer": "Imagine what life is like for other people",
   "wrong": [
    {
@@ -4640,6 +4787,7 @@
   "group": "Messages in the quotes",
   "act": "2",
   "scene": "",
+  "chapter": "",
   "quote": "Public men, Mr Birling, have responsibilities as well as privileges",
   "sets": [
    "aic-c-inspector",
@@ -4648,7 +4796,7 @@
   "question": "What could Priestley be teaching us about power?",
   "shape": "choose",
   "explain": "Mr Birling enjoys the “privileges” of his position but forgets the “responsibilities”.",
-  "approved": false,
+  "approved": true,
   "answer": "People with power have a duty to help others",
   "wrong": [
    {
@@ -4672,6 +4820,7 @@
   "group": "Messages in the quotes",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "If men will not learn that lesson, then they will be taught it in fire and blood and anguish",
   "sets": [
    "aic-c-inspector",
@@ -4680,7 +4829,7 @@
   "question": "What could Priestley be warning us about in this line?",
   "shape": "choose",
   "explain": "In 1945 this was a warning not to go back to the world of 1912.",
-  "approved": false,
+  "approved": true,
   "answer": "If we don’t learn to care, everyone will suffer",
   "wrong": [
    {
@@ -4704,6 +4853,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "A chain of events",
   "sets": [
    "aic-c-eva",
@@ -4712,7 +4862,7 @@
   "question": "What could Priestley be teaching us with the image of a chain?",
   "shape": "choose",
   "explain": "Nobody in the family thinks that they did much wrong. Together, they destroyed a life.",
-  "approved": false,
+  "approved": true,
   "answer": "Our actions can join together to cause great harm",
   "wrong": [
    {
@@ -4736,6 +4886,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "Eva Smith",
   "sets": [
    "aic-c-eva"
@@ -4743,7 +4894,7 @@
   "question": "“Smith” is a very common surname. What could Priestley be suggesting?",
   "shape": "choose",
   "explain": "Eva stands for all working-class people. Helping one Eva Smith isn’t enough.",
-  "approved": false,
+  "approved": true,
   "answer": "Many other people are treated like Eva",
   "wrong": [
    {
@@ -4767,6 +4918,7 @@
   "group": "Messages in the quotes",
   "act": "3",
   "scene": "",
+  "chapter": "",
   "quote": "Just used her for the end of a stupid drunken evening, as if she was an animal, a thing, not a person",
   "sets": [
    "aic-t-women"
@@ -4774,7 +4926,7 @@
   "question": "What could Priestley be teaching us through this line?",
   "shape": "choose",
   "explain": "Eric used Eva, and so did other people in the play. Priestley criticises all of them.",
-  "approved": false,
+  "approved": true,
   "answer": "Nobody should be treated as an object to use",
   "wrong": [
    {
@@ -4798,6 +4950,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "So you used the power you had… to punish the girl?",
   "sets": [
    "aic-t-women"
@@ -4805,7 +4958,7 @@
   "question": "What could Priestley be warning us about here?",
   "shape": "choose",
   "explain": "Sheila had little power in her own home, but she used what she had against someone with even less.",
-  "approved": false,
+  "approved": true,
   "answer": "We should be careful how we use our power",
   "wrong": [
    {
@@ -4829,6 +4982,7 @@
   "group": "Messages in the quotes",
   "act": "1",
   "scene": "",
+  "chapter": "",
   "quote": "Lighting should be pink and intimate… brighter and harder",
   "sets": [
    "aic-t-stagecraft"
@@ -4836,7 +4990,7 @@
   "question": "What could Priestley be suggesting by changing the light?",
   "shape": "choose",
   "explain": "The Birlings’ home looks perfect in the soft light. The Inspector makes everyone look more closely.",
-  "approved": false,
+  "approved": true,
   "answer": "A comfortable life can hide ugly truths",
   "wrong": [
    {
@@ -4860,6 +5014,7 @@
   "group": "Priestley’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-birling"
@@ -4867,7 +5022,7 @@
   "question": "What is Priestley’s overall message through Mr Birling?",
   "shape": "choose",
   "explain": "Mr Birling has power over many lives, but he only thinks about profit and his own reputation.",
-  "approved": false,
+  "approved": true,
   "answer": "Selfish leaders put all of society at risk",
   "wrong": [
    {
@@ -4891,6 +5046,7 @@
   "group": "Priestley’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-mrs"
@@ -4898,7 +5054,7 @@
   "question": "What is Priestley’s overall message through Mrs Birling and Gerald?",
   "shape": "choose",
   "explain": "They both have high status. Neither of them lives up to it in the way they treat Eva.",
-  "approved": false,
+  "approved": true,
   "answer": "Being respectable isn’t the same as being good",
   "wrong": [
    {
@@ -4922,6 +5078,7 @@
   "group": "Priestley’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-young"
@@ -4929,7 +5086,7 @@
   "question": "What is Priestley’s overall message through Sheila and Eric?",
   "shape": "choose",
   "explain": "They both did serious harm. The difference is that they face it, and their parents don’t.",
-  "approved": false,
+  "approved": true,
   "answer": "People can change if they accept responsibility",
   "wrong": [
    {
@@ -4953,6 +5110,7 @@
   "group": "Priestley’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-inspector"
@@ -4960,7 +5118,7 @@
   "question": "What is Priestley’s overall message through the Inspector?",
   "shape": "choose",
   "explain": "Most of what the Birlings did wasn’t against the law. The Inspector judges them by a moral standard instead.",
-  "approved": false,
+  "approved": true,
   "answer": "We must all answer for how we treat others",
   "wrong": [
    {
@@ -4984,6 +5142,7 @@
   "group": "Priestley’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-c-eva"
@@ -4991,7 +5150,7 @@
   "question": "What is Priestley’s overall message through Eva Smith?",
   "shape": "choose",
   "explain": "Eva worked hard and was honest. She still had nowhere to turn, because nobody with power would help her.",
-  "approved": false,
+  "approved": true,
   "answer": "Society fails when it leaves its poorest without help",
   "wrong": [
    {
@@ -5015,6 +5174,7 @@
   "group": "Priestley’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-t-responsibility"
@@ -5022,7 +5182,7 @@
   "question": "What is Priestley’s overall message about responsibility?",
   "shape": "choose",
   "explain": "This is the opposite of Mr Birling’s advice at the start of the play.",
-  "approved": false,
+  "approved": true,
   "answer": "A fair society depends on us caring for one another",
   "wrong": [
    {
@@ -5046,6 +5206,7 @@
   "group": "Priestley’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-t-class"
@@ -5053,7 +5214,7 @@
   "question": "What is Priestley’s overall message about class?",
   "shape": "choose",
   "explain": "Eva has the least money and power, but she refuses to take stolen money. The rich characters don’t match her honesty.",
-  "approved": false,
+  "approved": true,
   "answer": "Our class doesn’t decide what we are worth",
   "wrong": [
    {
@@ -5077,6 +5238,7 @@
   "group": "Priestley’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-t-women"
@@ -5084,7 +5246,7 @@
   "question": "What is Priestley’s overall message about the treatment of women?",
   "shape": "choose",
   "explain": "Eva is mistreated by men and by other women. Being poor as well makes her even easier to exploit.",
-  "approved": false,
+  "approved": true,
   "answer": "Women are in danger when they have little power",
   "wrong": [
    {
@@ -5108,6 +5270,7 @@
   "group": "Priestley’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-t-generations"
@@ -5115,7 +5278,7 @@
   "question": "What is Priestley’s overall message about the two generations?",
   "shape": "choose",
   "explain": "Priestley leaves the future open. Sheila and Eric could be different, if they remember what they learned.",
-  "approved": false,
+  "approved": true,
   "answer": "The young must not repeat the mistakes of the old",
   "wrong": [
    {
@@ -5139,6 +5302,7 @@
   "group": "Priestley’s message",
   "act": "",
   "scene": "",
+  "chapter": "",
   "quote": "",
   "sets": [
    "aic-t-stagecraft"
@@ -5146,7 +5310,7 @@
   "question": "Why might Priestley end the play with another telephone call?",
   "shape": "choose",
   "explain": "The play goes back to where it started. In 1945, the audience had a second chance to learn as well.",
-  "approved": false,
+  "approved": true,
   "answer": "To warn us that we can’t escape what we have done",
   "wrong": [
    {
@@ -5159,6 +5323,2678 @@
    },
    {
     "text": "To make sure that the family have a happy ending",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-01",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "The whole story",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-c-hyde",
+   "jh-c-utterson",
+   "jh-t-duality"
+  ],
+  "question": "Tap the events of the novel in the order we read about them.",
+  "shape": "order",
+  "explain": "The truth comes last. Until then we know only as much as Utterson does.",
+  "approved": true,
+  "events": [
+   "Enfield describes Hyde trampling a girl",
+   "Utterson meets Hyde at the door",
+   "Hyde murders Sir Danvers Carew",
+   "Dr Lanyon falls ill and dies",
+   "Utterson and Poole break into the cabinet",
+   "Utterson reads Jekyll’s full statement"
+  ]
+ },
+ {
+  "id": "jh-st-02",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 1",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "",
+  "sets": [
+   "jh-c-hyde",
+   "jh-t-reputation",
+   "jh-t-fear"
+  ],
+  "question": "Why does Hyde pay money to the girl’s family?",
+  "shape": "choose",
+  "explain": "They threaten him with scandal. Hyde pays calmly, with a cheque signed by a respectable man.",
+  "approved": true,
+  "answer": "Enfield and the crowd threaten to ruin his name",
+  "wrong": [
+   {
+    "text": "A judge orders him to pay for her care",
+    "why": ""
+   },
+   {
+    "text": "He feels sorry for what he has done",
+    "why": ""
+   },
+   {
+    "text": "Dr Jekyll tells him to pay before he leaves",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-03",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 1",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-reputation"
+  ],
+  "question": "Why does Enfield find the cheque so strange?",
+  "shape": "choose",
+  "explain": "Enfield suspects blackmail. He can’t see why a respected man would pay Hyde’s debts.",
+  "approved": true,
+  "answer": "It is signed by someone well known and respected",
+  "wrong": [
+   {
+    "text": "It is signed by the injured girl’s father",
+    "why": ""
+   },
+   {
+    "text": "It is for far less than Hyde had promised",
+    "why": ""
+   },
+   {
+    "text": "It is made out to Utterson the lawyer",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-04",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 1",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "",
+  "sets": [
+   "jh-c-utterson",
+   "jh-t-reputation",
+   "jh-t-gothic"
+  ],
+  "question": "What do Utterson and Enfield agree at the end of Chapter 1?",
+  "shape": "choose",
+  "explain": "Gentlemen avoid gossip. Their silence helps Jekyll’s secret to stay hidden.",
+  "approved": true,
+  "answer": "Never to talk about the matter again",
+  "wrong": [
+   {
+    "text": "To tell the police about the strange door",
+    "why": ""
+   },
+   {
+    "text": "To visit Dr Jekyll that same evening",
+    "why": ""
+   },
+   {
+    "text": "To search all of London for Hyde",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-05",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 2",
+  "act": "",
+  "scene": "",
+  "chapter": "2",
+  "quote": "",
+  "sets": [
+   "jh-c-utterson",
+   "jh-c-jekyll"
+  ],
+  "question": "Why is Utterson worried by Dr Jekyll’s will?",
+  "shape": "choose",
+  "explain": "Utterson fears that Hyde has some hold over Jekyll, and may even harm him for the money.",
+  "approved": true,
+  "answer": "It leaves everything to Hyde, even if Jekyll disappears",
+  "wrong": [
+   {
+    "text": "It leaves everything to Dr Lanyon and nothing to Hyde",
+    "why": ""
+   },
+   {
+    "text": "It says Jekyll has only three months to live",
+    "why": ""
+   },
+   {
+    "text": "It has been signed by Hyde instead of Jekyll",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-06",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 2",
+  "act": "",
+  "scene": "",
+  "chapter": "2",
+  "quote": "",
+  "sets": [
+   "jh-c-lanyon",
+   "jh-t-science"
+  ],
+  "question": "Why have Lanyon and Jekyll grown apart?",
+  "shape": "choose",
+  "explain": "Lanyon believes in ordinary science. He thinks Jekyll’s ideas are nonsense.",
+  "approved": true,
+  "answer": "They disagree about science",
+  "wrong": [
+   {
+    "text": "They both want to be Utterson’s best friend",
+    "why": ""
+   },
+   {
+    "text": "Lanyon owes Jekyll a great deal of money",
+    "why": ""
+   },
+   {
+    "text": "Jekyll has told lies about Lanyon’s patients",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-07",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 2",
+  "act": "",
+  "scene": "",
+  "chapter": "2",
+  "quote": "",
+  "sets": [
+   "jh-c-utterson",
+   "jh-t-fear"
+  ],
+  "question": "How does Utterson get to see Hyde’s face?",
+  "shape": "choose",
+  "explain": "Utterson can’t rest until he sees Hyde. When he does, he feels disgust and fear.",
+  "approved": true,
+  "answer": "He waits near the door until Hyde comes",
+  "wrong": [
+   {
+    "text": "He invites Hyde to dinner at his house",
+    "why": ""
+   },
+   {
+    "text": "He follows Hyde home from the theatre",
+    "why": ""
+   },
+   {
+    "text": "He finds a portrait in Jekyll’s hall",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-08",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 2",
+  "act": "",
+  "scene": "",
+  "chapter": "2",
+  "quote": "",
+  "sets": [
+   "jh-c-lanyon",
+   "jh-t-gothic"
+  ],
+  "question": "What does Utterson learn from Poole, Jekyll’s butler?",
+  "shape": "choose",
+  "explain": "Hyde has his own key and can come and go as he likes. Utterson becomes even more worried.",
+  "approved": true,
+  "answer": "The servants have orders to obey Hyde",
+  "wrong": [
+   {
+    "text": "The servants have never heard of Hyde",
+    "why": ""
+   },
+   {
+    "text": "Hyde has stolen the key to the house",
+    "why": ""
+   },
+   {
+    "text": "Hyde is asleep in Dr Jekyll’s bedroom",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-09",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 3",
+  "act": "",
+  "scene": "",
+  "chapter": "3",
+  "quote": "",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-duality"
+  ],
+  "question": "What does Jekyll ask Utterson to promise?",
+  "shape": "choose",
+  "explain": "Jekyll seems relaxed, but he won’t explain why he cares so much about Hyde.",
+  "approved": true,
+  "answer": "To help Hyde if Jekyll is no longer there",
+  "wrong": [
+   {
+    "text": "To destroy the will and write a new one",
+    "why": ""
+   },
+   {
+    "text": "To keep Hyde away from Dr Lanyon",
+    "why": ""
+   },
+   {
+    "text": "To tell the police if Hyde returns",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-10",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 4",
+  "act": "",
+  "scene": "",
+  "chapter": "4",
+  "quote": "",
+  "sets": [
+   "jh-c-hyde",
+   "jh-t-fear",
+   "jh-t-gothic"
+  ],
+  "question": "Who sees Hyde murder Sir Danvers Carew?",
+  "shape": "choose",
+  "explain": "It is a calm, moonlit night. This makes the sudden violence more shocking.",
+  "approved": true,
+  "answer": "A maid looking out of her window",
+  "wrong": [
+   {
+    "text": "Mr Enfield walking home at night",
+    "why": ""
+   },
+   {
+    "text": "A police officer on his evening round",
+    "why": ""
+   },
+   {
+    "text": "Mr Utterson waiting beside the door",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-11",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 4",
+  "act": "",
+  "scene": "",
+  "chapter": "4",
+  "quote": "",
+  "sets": [
+   "jh-c-utterson",
+   "jh-c-jekyll"
+  ],
+  "question": "How does Utterson know the murder weapon?",
+  "shape": "choose",
+  "explain": "The broken stick links Jekyll to the murder, but Utterson doesn’t yet understand how.",
+  "approved": true,
+  "answer": "He gave the stick to Jekyll years before",
+  "wrong": [
+   {
+    "text": "He saw Hyde buy the stick that morning",
+    "why": ""
+   },
+   {
+    "text": "It has Hyde’s full name carved into it",
+    "why": ""
+   },
+   {
+    "text": "It was stolen from his house by Enfield",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-12",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 4",
+  "act": "",
+  "scene": "",
+  "chapter": "4",
+  "quote": "",
+  "sets": [
+   "jh-c-hyde",
+   "jh-t-gothic"
+  ],
+  "question": "What is surprising about Hyde’s rooms in Soho?",
+  "shape": "choose",
+  "explain": "The rooms have been searched in a hurry, and papers have been burned. Hyde has gone.",
+  "approved": true,
+  "answer": "They are comfortable and tastefully furnished",
+  "wrong": [
+   {
+    "text": "They are full of books about religion",
+    "why": ""
+   },
+   {
+    "text": "They are empty, and nobody ever lived there",
+    "why": ""
+   },
+   {
+    "text": "They are joined to Jekyll’s own house",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-13",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 5",
+  "act": "",
+  "scene": "",
+  "chapter": "5",
+  "quote": "",
+  "sets": [
+   "jh-c-utterson",
+   "jh-c-jekyll"
+  ],
+  "question": "What does Mr Guest notice about the letter from Hyde?",
+  "shape": "choose",
+  "explain": "Utterson thinks Jekyll has forged the letter to protect a murderer. He guesses wrong.",
+  "approved": true,
+  "answer": "The writing is very like Dr Jekyll’s",
+  "wrong": [
+   {
+    "text": "The writing is very like Dr Lanyon’s",
+    "why": ""
+   },
+   {
+    "text": "The letter is dated after Hyde’s death",
+    "why": ""
+   },
+   {
+    "text": "The letter has been signed by Poole",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-14",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 6",
+  "act": "",
+  "scene": "",
+  "chapter": "6",
+  "quote": "",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-duality",
+   "jh-c-confession"
+  ],
+  "question": "How does Jekyll change just after Hyde disappears?",
+  "shape": "choose",
+  "explain": "It lasts for about two months. Then he suddenly shuts himself away again.",
+  "approved": true,
+  "answer": "He sees his friends again and does good",
+  "wrong": [
+   {
+    "text": "He leaves London and closes his house",
+    "why": ""
+   },
+   {
+    "text": "He becomes violent towards his servants",
+    "why": ""
+   },
+   {
+    "text": "He tells Utterson the whole truth",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-15",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 6",
+  "act": "",
+  "scene": "",
+  "chapter": "6",
+  "quote": "",
+  "sets": [
+   "jh-c-lanyon",
+   "jh-t-fear"
+  ],
+  "question": "What happens to Dr Lanyon after his great shock?",
+  "shape": "choose",
+  "explain": "He leaves Utterson a sealed letter. It must not be opened until Jekyll dies or disappears.",
+  "approved": true,
+  "answer": "He falls ill and dies within weeks",
+  "wrong": [
+   {
+    "text": "He moves away to live in the country",
+    "why": ""
+   },
+   {
+    "text": "He begins to repeat Jekyll’s experiments",
+    "why": ""
+   },
+   {
+    "text": "He goes to the police about Jekyll",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-16",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 7",
+  "act": "",
+  "scene": "",
+  "chapter": "7",
+  "quote": "",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-gothic",
+   "jh-t-fear"
+  ],
+  "question": "What do Utterson and Enfield see at Jekyll’s window?",
+  "shape": "choose",
+  "explain": "Jekyll shuts the window at once. The two men walk away in silence.",
+  "approved": true,
+  "answer": "A sudden look of terror on his face",
+  "wrong": [
+   {
+    "text": "Hyde laughing at them from behind the glass",
+    "why": ""
+   },
+   {
+    "text": "Dr Lanyon mixing a potion at the table",
+    "why": ""
+   },
+   {
+    "text": "Poole hiding the doctor’s letters",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-17",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 8",
+  "act": "",
+  "scene": "",
+  "chapter": "8",
+  "quote": "",
+  "sets": [
+   "jh-c-lanyon",
+   "jh-t-gothic",
+   "jh-c-utterson"
+  ],
+  "question": "Why does Poole come to Utterson for help?",
+  "shape": "choose",
+  "explain": "Poole is sure that the voice behind the cabinet door isn’t Jekyll’s.",
+  "approved": true,
+  "answer": "He thinks his master has been murdered",
+  "wrong": [
+   {
+    "text": "He has lost his job as Jekyll’s butler",
+    "why": ""
+   },
+   {
+    "text": "He has found out what the potion does",
+    "why": ""
+   },
+   {
+    "text": "He wants advice about his own will",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-18",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 8",
+  "act": "",
+  "scene": "",
+  "chapter": "8",
+  "quote": "",
+  "sets": [
+   "jh-c-hyde",
+   "jh-c-lanyon",
+   "jh-c-confession"
+  ],
+  "question": "What do Utterson and Poole find in the cabinet?",
+  "shape": "choose",
+  "explain": "Hyde has poisoned himself. There is no sign of Jekyll’s body, which adds to the mystery.",
+  "approved": true,
+  "answer": "Hyde dying, in clothes too big for him",
+  "wrong": [
+   {
+    "text": "Jekyll dead, with Hyde standing over him",
+    "why": ""
+   },
+   {
+    "text": "An empty room with the window broken",
+    "why": ""
+   },
+   {
+    "text": "Lanyon hiding beside the fire",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-19",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 9",
+  "act": "",
+  "scene": "",
+  "chapter": "9",
+  "quote": "",
+  "sets": [
+   "jh-c-lanyon",
+   "jh-t-science"
+  ],
+  "question": "Tap the events of Dr Lanyon’s letter in order.",
+  "shape": "order",
+  "explain": "Lanyon is offered the chance not to look. His curiosity leads to his death.",
+  "approved": true,
+  "events": [
+   "Jekyll writes to beg Lanyon for help",
+   "Lanyon collects a drawer from Jekyll’s cabinet",
+   "A strange small man arrives at midnight",
+   "The man mixes a potion and drinks it",
+   "Hyde turns into Jekyll"
+  ]
+ },
+ {
+  "id": "jh-st-20",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 10",
+  "act": "",
+  "scene": "",
+  "chapter": "10",
+  "quote": "",
+  "sets": [
+   "jh-c-confession",
+   "jh-t-science",
+   "jh-t-duality"
+  ],
+  "question": "Why does Jekyll first make the potion?",
+  "shape": "choose",
+  "explain": "He hopes that his good side and his bad side can each live without troubling the other.",
+  "approved": true,
+  "answer": "To separate the two sides of himself",
+  "wrong": [
+   {
+    "text": "To cure an illness that runs in his family",
+    "why": ""
+   },
+   {
+    "text": "To make himself famous around the world",
+    "why": ""
+   },
+   {
+    "text": "To help Dr Lanyon with his own work",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-21",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 10",
+  "act": "",
+  "scene": "",
+  "chapter": "10",
+  "quote": "",
+  "sets": [
+   "jh-c-confession",
+   "jh-t-science",
+   "jh-t-duality"
+  ],
+  "question": "What frightens Jekyll when he wakes up one morning?",
+  "shape": "choose",
+  "explain": "He sees Hyde’s hand on the bed. He starts to lose control over which man he is.",
+  "approved": true,
+  "answer": "He has become Hyde without the potion",
+  "wrong": [
+   {
+    "text": "The police are waiting outside his door",
+    "why": ""
+   },
+   {
+    "text": "His servants have all left the house",
+    "why": ""
+   },
+   {
+    "text": "He has forgotten how to make the potion",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-st-22",
+  "text": "jekyll-hyde",
+  "kind": "story",
+  "group": "Chapter 10",
+  "act": "",
+  "scene": "",
+  "chapter": "10",
+  "quote": "",
+  "sets": [
+   "jh-c-confession",
+   "jh-t-science"
+  ],
+  "question": "Why can’t Jekyll make the potion work at the end?",
+  "shape": "choose",
+  "explain": "He thinks the first salt was impure, and that this made it work. His success was partly an accident.",
+  "approved": true,
+  "answer": "The new salt isn’t the same as the first",
+  "wrong": [
+   {
+    "text": "Hyde has destroyed all of his notes",
+    "why": ""
+   },
+   {
+    "text": "Lanyon has refused to give him the drawer",
+    "why": ""
+   },
+   {
+    "text": "Poole has locked him out of the cabinet",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-01",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Victorian London",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-c-hyde",
+   "jh-t-duality"
+  ],
+  "question": "When was Jekyll and Hyde first published?",
+  "shape": "choose",
+  "explain": "The first readers were Victorians. Many of them would have known Jekyll’s world of doctors and lawyers.",
+  "approved": true,
+  "answer": "1886, when Victoria was queen",
+  "wrong": [
+   {
+    "text": "1818, when George III was king",
+    "why": ""
+   },
+   {
+    "text": "1912, just before the First World War",
+    "why": ""
+   },
+   {
+    "text": "1605, when James I was king",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-02",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Reputation",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "Though he enjoyed the theatre, had not crossed the doors of one for twenty years",
+  "sets": [
+   "jh-c-utterson",
+   "jh-t-reputation"
+  ],
+  "question": "Why might a Victorian gentleman hold himself back like this?",
+  "shape": "choose",
+  "explain": "A gentleman was expected to control his desires, or at least to hide them.",
+  "approved": true,
+  "answer": "He was expected to show self-control",
+  "wrong": [
+   {
+    "text": "He was not allowed inside a theatre",
+    "why": ""
+   },
+   {
+    "text": "He could not afford to buy a ticket",
+    "why": ""
+   },
+   {
+    "text": "He was too old to enjoy a play",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-03",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Reputation",
+  "act": "",
+  "scene": "",
+  "chapter": "3",
+  "quote": "This is a private matter, and I beg of you to let it sleep",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-reputation"
+  ],
+  "question": "Why would Jekyll be so afraid of a scandal?",
+  "shape": "choose",
+  "explain": "Work, friends and respect all depended on a man’s good name.",
+  "approved": true,
+  "answer": "Losing his good name could ruin his life",
+  "wrong": [
+   {
+    "text": "Scandals were always punished with prison",
+    "why": ""
+   },
+   {
+    "text": "Only poor people were ever forgiven",
+    "why": ""
+   },
+   {
+    "text": "Doctors were not allowed to have friends",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-04",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Reputation",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-c-utterson",
+   "jh-t-reputation",
+   "jh-c-jekyll"
+  ],
+  "question": "What was a Victorian gentleman expected to be?",
+  "shape": "choose",
+  "explain": "Stevenson shows how hard it is to live up to this all the time.",
+  "approved": true,
+  "answer": "Polite, moral and respectable",
+  "wrong": [
+   {
+    "text": "Brave, loud and quick to fight",
+    "why": ""
+   },
+   {
+    "text": "Poor, humble and hard-working",
+    "why": ""
+   },
+   {
+    "text": "Young, fashionable and carefree",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-05",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Reputation",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-c-confession",
+   "jh-t-reputation"
+  ],
+  "question": "What does Stevenson tell us about Jekyll’s secret pleasures?",
+  "shape": "choose",
+  "explain": "In an essay, don’t state a guess as a fact. The mystery lets readers imagine the worst.",
+  "approved": true,
+  "answer": "He never says exactly what they are",
+  "wrong": [
+   {
+    "text": "He says that Jekyll drinks too much",
+    "why": ""
+   },
+   {
+    "text": "He says that Jekyll gambles every night",
+    "why": ""
+   },
+   {
+    "text": "He says that Jekyll steals from shops",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-06",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Science",
+  "act": "",
+  "scene": "",
+  "chapter": "2",
+  "quote": "The man seems hardly human! Something troglodytic",
+  "sets": [
+   "jh-c-hyde",
+   "jh-t-fear",
+   "jh-c-utterson"
+  ],
+  "question": "Why might the word “troglodytic” have worried Victorian readers?",
+  "shape": "choose",
+  "explain": "Darwin’s ideas about evolution were still new. Some Victorians feared that people could go backwards.",
+  "approved": true,
+  "answer": "It suggests humans could slip back to a primitive state",
+  "wrong": [
+   {
+    "text": "It suggests humans were better before cities were built",
+    "why": ""
+   },
+   {
+    "text": "It suggests that Hyde has come from another country",
+    "why": ""
+   },
+   {
+    "text": "It suggests that Hyde is a very religious man",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-07",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Science",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-t-science",
+   "jh-t-fear",
+   "jh-c-hyde"
+  ],
+  "question": "What did Charles Darwin argue in 1859?",
+  "shape": "choose",
+  "explain": "His theory of evolution made some people ask how close humans are to animals.",
+  "approved": true,
+  "answer": "Living things change slowly over many generations",
+  "wrong": [
+   {
+    "text": "Living things have always stayed exactly the same",
+    "why": ""
+   },
+   {
+    "text": "Humans can turn into apes if they do wrong",
+    "why": ""
+   },
+   {
+    "text": "Every person has a good twin and an evil twin",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-08",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Science",
+  "act": "",
+  "scene": "",
+  "chapter": "2",
+  "quote": "Unscientific balderdash",
+  "sets": [
+   "jh-c-lanyon",
+   "jh-t-science"
+  ],
+  "question": "What kind of science does Dr Lanyon trust?",
+  "shape": "choose",
+  "explain": "Jekyll’s work goes beyond this, into the mind and the spirit. Lanyon thinks it is nonsense.",
+  "approved": true,
+  "answer": "Science based on what can be seen and tested",
+  "wrong": [
+   {
+    "text": "Science based on magic and old legends",
+    "why": ""
+   },
+   {
+    "text": "Science that mixes medicine with religion",
+    "why": ""
+   },
+   {
+    "text": "Science that tries to divide the human soul",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-09",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Religion",
+  "act": "",
+  "scene": "",
+  "chapter": "6",
+  "quote": "If I am the chief of sinners, I am the chief of sufferers also",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-reputation",
+   "jh-t-duality"
+  ],
+  "question": "Why would the word “sinners” have been powerful for Victorian readers?",
+  "shape": "choose",
+  "explain": "Christianity shaped how many Victorians thought about right and wrong.",
+  "approved": true,
+  "answer": "Many of them believed that God punished sin",
+  "wrong": [
+   {
+    "text": "Most of them had never been inside a church",
+    "why": ""
+   },
+   {
+    "text": "It was a rude word that was banned from books",
+    "why": ""
+   },
+   {
+    "text": "It was a medical word for people who were ill",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-10",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Religion",
+  "act": "",
+  "scene": "",
+  "chapter": "8",
+  "quote": "A copy of a pious work, annotated… with startling blasphemies",
+  "sets": [
+   "jh-t-reputation",
+   "jh-c-lanyon",
+   "jh-t-gothic"
+  ],
+  "question": "Why would these blasphemies have shocked Victorian readers?",
+  "shape": "choose",
+  "explain": "Blasphemy means insulting God. Jekyll once respected this book, but Hyde has spoiled it.",
+  "approved": true,
+  "answer": "They insult God, in a holy book",
+  "wrong": [
+   {
+    "text": "They reveal the recipe for the potion",
+    "why": ""
+   },
+   {
+    "text": "They were written by a servant",
+    "why": ""
+   },
+   {
+    "text": "They prove that Jekyll can’t read",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-11",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Religion",
+  "act": "",
+  "scene": "",
+  "chapter": "10",
+  "quote": "It was the curse of mankind that these polar twins should be continuously struggling",
+  "sets": [
+   "jh-t-science",
+   "jh-c-confession"
+  ],
+  "question": "Why might some Victorians say that Jekyll was “playing God”?",
+  "shape": "choose",
+  "explain": "They believed that only God should create or change human life.",
+  "approved": true,
+  "answer": "He tries to change what a human being is",
+  "wrong": [
+   {
+    "text": "He goes to church more than other doctors",
+    "why": ""
+   },
+   {
+    "text": "He gives his money away to the poor",
+    "why": ""
+   },
+   {
+    "text": "He asks his friends to worship him",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-12",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "London",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "Sinister block of building",
+  "sets": [
+   "jh-t-gothic",
+   "jh-t-duality"
+  ],
+  "question": "What does the back of Jekyll’s house suggest about Victorian London?",
+  "shape": "choose",
+  "explain": "The front looks wealthy and the back looks neglected. Both belong to the same man.",
+  "approved": true,
+  "answer": "Poor and respectable areas could be very close",
+  "wrong": [
+   {
+    "text": "Rich people never lived near anybody poor",
+    "why": ""
+   },
+   {
+    "text": "All of the buildings were new and clean",
+    "why": ""
+   },
+   {
+    "text": "Doctors were made to work in the poorest streets",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-13",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "London",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-t-gothic",
+   "jh-c-hyde"
+  ],
+  "question": "What was Soho known for when Stevenson was writing?",
+  "shape": "choose",
+  "explain": "A respectable gentleman would not expect his friend’s heir to live there.",
+  "approved": true,
+  "answer": "Poverty and crime, close to wealthy streets",
+  "wrong": [
+   {
+    "text": "Large parks and expensive family houses",
+    "why": ""
+   },
+   {
+    "text": "Quiet farms at the edge of the city",
+    "why": ""
+   },
+   {
+    "text": "New hospitals built for Queen Victoria",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-14",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Gothic",
+  "act": "",
+  "scene": "",
+  "chapter": "4",
+  "quote": "Mournful reinvasion of darkness",
+  "sets": [
+   "jh-t-gothic",
+   "jh-t-fear"
+  ],
+  "question": "Which is a common feature of Gothic writing?",
+  "shape": "choose",
+  "explain": "Older Gothic stories often used castles. Stevenson brings the fear into modern London.",
+  "approved": true,
+  "answer": "Dark, mysterious places that create fear",
+  "wrong": [
+   {
+    "text": "Funny misunderstandings between friends",
+    "why": ""
+   },
+   {
+    "text": "Happy endings with a wedding",
+    "why": ""
+   },
+   {
+    "text": "Lists of facts about real history",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-cx-15",
+  "text": "jekyll-hyde",
+  "kind": "context",
+  "group": "Appearance",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "He gives a strong feeling of deformity",
+  "sets": [
+   "jh-c-hyde",
+   "jh-t-fear"
+  ],
+  "question": "Many Victorians thought that a person’s face showed their character. What should we say about this today?",
+  "shape": "choose",
+  "explain": "Hyde’s looks fit this old belief, but Jekyll’s kind face hides his secrets. Looks can’t tell us who is good.",
+  "approved": true,
+  "answer": "It was a common belief, but it is not true",
+  "wrong": [
+   {
+    "text": "It is true, and science has now proved it",
+    "why": ""
+   },
+   {
+    "text": "It was an idea that only Stevenson had",
+    "why": ""
+   },
+   {
+    "text": "It was true for criminals but nobody else",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-an-01",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Hyde",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "It wasn’t like a man; it was like some damned juggernaut",
+  "sets": [
+   "jh-c-hyde",
+   "jh-t-fear"
+  ],
+  "question": "Which is the strongest comment on how Enfield describes Hyde?",
+  "shape": "choose",
+  "explain": "It picks out exact words, explains the picture they create, and says what this does to Hyde.",
+  "approved": true,
+  "answer": "The simile “like some damned juggernaut” turns Hyde into a huge, crushing force that nothing can stop. Calling him “it” takes away his humanity.",
+  "wrong": [
+   {
+    "text": "Enfield says this in Chapter 1, when he is telling Utterson about the night that he saw Hyde knock a girl over in the street and then keep walking.",
+    "why": "This retells the moment. It doesn’t look at the words."
+   },
+   {
+    "text": "Stevenson uses the word “juggernaut”, which is a powerful word that helps the reader to picture Hyde.",
+    "why": "“Helps the reader to picture” is too general. What do they picture?"
+   },
+   {
+    "text": "Hyde is cruel, because he has hurt a child and he doesn’t care.",
+    "why": "This is right, but it doesn’t explain how the language shows it."
+   }
+  ]
+ },
+ {
+  "id": "jh-an-02",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Hyde",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "He gives a strong feeling of deformity",
+  "sets": [
+   "jh-c-hyde",
+   "jh-t-fear"
+  ],
+  "question": "Which is the strongest comment on Hyde’s appearance?",
+  "shape": "choose",
+  "explain": "It notices the small word “feeling”, and links it to the mystery around Hyde.",
+  "approved": true,
+  "answer": "The noun “deformity” is unsettling because Enfield only has a “feeling” of it. He can’t explain what is wrong, so Hyde seems mysterious as well as disturbing.",
+  "wrong": [
+   {
+    "text": "The noun “deformity” proves that Hyde must be evil, because an ugly face always shows an evil person.",
+    "why": "Some Victorians believed this, but it isn’t true. Write about the belief, not as if it were a fact."
+   },
+   {
+    "text": "Enfield is describing what Hyde looks like to Utterson. He says that he can’t describe him properly, and that he has never disliked a man so much.",
+    "why": "This tells us what Enfield says, but not how the words work."
+   },
+   {
+    "text": "“Strong feeling” is a phrase with an adjective and a noun, which adds detail to the sentence.",
+    "why": "This names the words, but not what they suggest."
+   }
+  ]
+ },
+ {
+  "id": "jh-an-03",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Hyde",
+  "act": "",
+  "scene": "",
+  "chapter": "2",
+  "quote": "The man seems hardly human! Something troglodytic",
+  "sets": [
+   "jh-c-hyde",
+   "jh-c-utterson",
+   "jh-t-fear"
+  ],
+  "question": "Which is the strongest comment on Utterson’s view of Hyde?",
+  "shape": "choose",
+  "explain": "It explains the word, then links it to a real fear of the time.",
+  "approved": true,
+  "answer": "The adjective “troglodytic” compares Hyde to a cave-dweller, as if he belongs to an earlier time. This plays on Victorian fears that humans could slip back into animals.",
+  "wrong": [
+   {
+    "text": "Utterson has just met Hyde for the first time and he doesn’t like him, so he uses some insulting words about him as he walks home and thinks about his friend.",
+    "why": "This explains why he says it, but not what the words suggest."
+   },
+   {
+    "text": "“Troglodytic” is a difficult word, which shows that Utterson is clever and has read many books.",
+    "why": "This tells us about Utterson. The question is about how he sees Hyde."
+   },
+   {
+    "text": "The exclamation mark makes the sentence more dramatic and exciting to read.",
+    "why": "“Dramatic and exciting” could be said about any quote."
+   }
+  ]
+ },
+ {
+  "id": "jh-an-04",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Hyde",
+  "act": "",
+  "scene": "",
+  "chapter": "4",
+  "quote": "Mr Hyde broke out of all bounds and clubbed him to the earth",
+  "sets": [
+   "jh-c-hyde",
+   "jh-t-fear"
+  ],
+  "question": "Which is the strongest comment on the violence of the murder?",
+  "shape": "choose",
+  "explain": "It explores two phrases, and links the murder to the idea of a hidden side breaking free.",
+  "approved": true,
+  "answer": "The verb “clubbed” sounds primitive, like an attack with a rough weapon. “Broke out of all bounds” suggests Hyde has been held back, and has now escaped every limit.",
+  "wrong": [
+   {
+    "text": "The verb “clubbed” shows that Hyde hits him with a stick. He knocks him down and he keeps on hitting him, and the maid who is watching from the window faints because it is so horrible.",
+    "why": "This explains what happens, but not what the word choice suggests."
+   },
+   {
+    "text": "Stevenson uses violent verbs to make the reader want to read on and find out what happens next.",
+    "why": "This could be said about any exciting scene."
+   },
+   {
+    "text": "The verb “broke” shows that Hyde’s stick breaks while he is hitting Sir Danvers.",
+    "why": "The stick does break, but here “broke out” is about Hyde losing control."
+   }
+  ]
+ },
+ {
+  "id": "jh-an-05",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Setting",
+  "act": "",
+  "scene": "",
+  "chapter": "4",
+  "quote": "Mournful reinvasion of darkness",
+  "sets": [
+   "jh-t-gothic"
+  ],
+  "question": "Which is the strongest comment on the fog in Soho?",
+  "shape": "choose",
+  "explain": "It explains the picture in “reinvasion”, then links “mournful” to what has just happened.",
+  "approved": true,
+  "answer": "The noun “reinvasion” makes the darkness sound like an enemy army that has come back. “Mournful” adds sadness, as if the city is grieving for Carew.",
+  "wrong": [
+   {
+    "text": "The fog makes London dark and gloomy, which creates a scary atmosphere for the reader.",
+    "why": "This is true, but it is general. Which words make it scary, and how?"
+   },
+   {
+    "text": "Utterson is travelling through Soho with a police officer to find Hyde’s house, and it is a very foggy morning, so they can’t see much from the cab.",
+    "why": "This describes the scene, but not the language."
+   },
+   {
+    "text": "This is alliteration, because the sounds in the words are repeated to make them stand out.",
+    "why": "The words don’t start with the same sound, so this isn’t alliteration."
+   }
+  ]
+ },
+ {
+  "id": "jh-an-06",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Setting",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "Sinister block of building",
+  "sets": [
+   "jh-t-gothic"
+  ],
+  "question": "Which is the strongest comment on the building with the door?",
+  "shape": "choose",
+  "explain": "It takes two words in turn, and shows how each one hints at a secret.",
+  "approved": true,
+  "answer": "The adjective “sinister” makes the building seem to threaten people, before we know who uses it. “Block” sounds heavy and blank, as if it is hiding something.",
+  "wrong": [
+   {
+    "text": "The building is the back of Dr Jekyll’s house, and Hyde uses the door to go in and out. Utterson and Enfield walk past it on a Sunday and Enfield tells his story.",
+    "why": "This explains what the building is, not how it is described."
+   },
+   {
+    "text": "“Sinister” is an adjective. Adjectives describe nouns, and this one describes the building.",
+    "why": "This explains what an adjective is, but not what this one suggests."
+   },
+   {
+    "text": "Stevenson describes the building so that the reader can imagine it clearly in their mind.",
+    "why": "Every description does this. What is special about this one?"
+   }
+  ]
+ },
+ {
+  "id": "jh-an-07",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Setting",
+  "act": "",
+  "scene": "",
+  "chapter": "5",
+  "quote": "Windows barred with iron",
+  "sets": [
+   "jh-t-gothic"
+  ],
+  "question": "Which is the strongest comment on the windows of Jekyll’s cabinet?",
+  "shape": "choose",
+  "explain": "It moves from the words, to the picture of a prison, to Jekyll’s situation.",
+  "approved": true,
+  "answer": "“Barred with iron” makes the room sound like a prison cell. It hints that Jekyll is trapped by his own secret.",
+  "wrong": [
+   {
+    "text": "“Barred with iron” shows that Jekyll was worried about thieves, because he kept expensive equipment and chemicals in his cabinet and didn’t want anyone to break in and steal them.",
+    "why": "This is a practical reason. What could the bars suggest about Jekyll’s life?"
+   },
+   {
+    "text": "The windows are described with the noun “iron”, which is a type of metal.",
+    "why": "This is a fact about the word. What does it suggest?"
+   },
+   {
+    "text": "This is a good description, and it makes the reader feel tension.",
+    "why": "“Good” and “tension” are too general without a reason."
+   }
+  ]
+ },
+ {
+  "id": "jh-an-08",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Lanyon",
+  "act": "",
+  "scene": "",
+  "chapter": "6",
+  "quote": "The rosy man had grown pale; his flesh had fallen away",
+  "sets": [
+   "jh-c-lanyon",
+   "jh-t-fear"
+  ],
+  "question": "Which is the strongest comment on how Dr Lanyon has changed?",
+  "shape": "choose",
+  "explain": "It names the contrast, explains both sides of it, and links it to the shock he has had.",
+  "approved": true,
+  "answer": "The contrast between “rosy” and “pale” shows the life draining out of him. “Fallen away” makes the change sound sudden and beyond his control.",
+  "wrong": [
+   {
+    "text": "Lanyon has had a shock and he is very ill. Utterson visits him and sees that he looks much older, and Lanyon says that he will never get better.",
+    "why": "This tells the story, but it doesn’t look at how the words show the change."
+   },
+   {
+    "text": "“Rosy” is a colour word and it makes us think of roses, which are romantic flowers.",
+    "why": "“Rosy” here is about healthy red cheeks, not romance."
+   },
+   {
+    "text": "Stevenson uses contrast in this quote to show that two things are different.",
+    "why": "This says what contrast is. What does it show about Lanyon?"
+   }
+  ]
+ },
+ {
+  "id": "jh-an-09",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Lanyon",
+  "act": "",
+  "scene": "",
+  "chapter": "9",
+  "quote": "His face became suddenly black and the features seemed to melt",
+  "sets": [
+   "jh-c-lanyon",
+   "jh-t-science",
+   "jh-t-fear"
+  ],
+  "question": "Which is the strongest comment on the transformation?",
+  "shape": "choose",
+  "explain": "It explores the picture in one verb, and explains why it frightens us.",
+  "approved": true,
+  "answer": "The verb “melt” makes a human face seem soft and unstable, like wax. It turns something we trust to stay the same into something horrifying.",
+  "wrong": [
+   {
+    "text": "Hyde drinks the potion in front of Dr Lanyon, and then he changes into Dr Jekyll. Lanyon is so shocked by what he sees that he screams, and he never recovers from it.",
+    "why": "This explains what happens, but not how the words make it horrifying."
+   },
+   {
+    "text": "The word “black” is a colour, and it shows that it was dark in the room at midnight.",
+    "why": "“Black” describes his face, not the light in the room."
+   },
+   {
+    "text": "The word “suddenly” is an adverb, and it makes the reader feel shocked.",
+    "why": "This is a start, but it doesn’t say what the change looks like or why it is frightening."
+   }
+  ]
+ },
+ {
+  "id": "jh-an-10",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Lanyon",
+  "act": "",
+  "scene": "",
+  "chapter": "9",
+  "quote": "The deadliest terror sits by me at all hours",
+  "sets": [
+   "jh-c-lanyon",
+   "jh-t-fear"
+  ],
+  "question": "Which is the strongest comment on Dr Lanyon’s fear?",
+  "shape": "choose",
+  "explain": "It names the technique, explains the picture, and shows what Lanyon’s life has become.",
+  "approved": true,
+  "answer": "The personification of terror, which “sits by” him, makes fear seem like a visitor who will never leave. “At all hours” suggests he can’t rest, even at night.",
+  "wrong": [
+   {
+    "text": "Lanyon is terrified because he has seen Hyde turn into Jekyll. He writes this at the end of his letter to Utterson, and he knows that he is going to die soon.",
+    "why": "This gives the reason for his fear, but it doesn’t explore the language."
+   },
+   {
+    "text": "“Deadliest” is a superlative, which means that it is the most of something. Writers use superlatives to exaggerate.",
+    "why": "This explains the term, but not its effect here."
+   },
+   {
+    "text": "The quote shows that Lanyon is sitting down because he is too weak to stand up.",
+    "why": "It is terror that “sits” here, not Lanyon."
+   }
+  ]
+ },
+ {
+  "id": "jh-an-11",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Jekyll",
+  "act": "",
+  "scene": "",
+  "chapter": "3",
+  "quote": "The moment I choose, I can be rid of Mr Hyde",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-duality"
+  ],
+  "question": "Which is the strongest comment on Jekyll’s attitude?",
+  "shape": "choose",
+  "explain": "It picks out his confident words, then links them to the rest of the novel.",
+  "approved": true,
+  "answer": "“The moment I choose” makes Jekyll sound completely in control. Later this becomes ironic, because Hyde starts to appear without his choice.",
+  "wrong": [
+   {
+    "text": "Jekyll is telling Utterson not to worry about him and Hyde. They are talking after a dinner party, and Utterson has asked him about his will again.",
+    "why": "This gives the background, but it doesn’t look at Jekyll’s words."
+   },
+   {
+    "text": "Jekyll is telling the truth, because he does manage to get rid of Hyde for ever.",
+    "why": "He can’t. He is wrong about this, which is what makes the line important."
+   },
+   {
+    "text": "The pronoun “I” is used twice, which shows that Jekyll is talking about himself.",
+    "why": "This is right, but what does it suggest about him?"
+   }
+  ]
+ },
+ {
+  "id": "jh-an-12",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Jekyll",
+  "act": "",
+  "scene": "",
+  "chapter": "6",
+  "quote": "If I am the chief of sinners, I am the chief of sufferers also",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-duality",
+   "jh-t-reputation"
+  ],
+  "question": "Which is the strongest comment on how Jekyll sees himself?",
+  "shape": "choose",
+  "explain": "It explains the balance in the sentence, and sees both sides of Jekyll.",
+  "approved": true,
+  "answer": "The repetition of “chief of” balances “sinners” and “sufferers”, so his guilt and his pain seem equal. He admits that he has done wrong, but he also asks for pity.",
+  "wrong": [
+   {
+    "text": "Jekyll writes this in a letter to Utterson, to explain why he can’t see his friends any more. He says that he must be left alone, and Utterson is confused by it.",
+    "why": "This tells us when he writes it, but not how the words work."
+   },
+   {
+    "text": "The two words “sinners” and “sufferers” both begin with the letter “s”, so they stand out.",
+    "why": "This spots the sound. What does it help to show?"
+   },
+   {
+    "text": "Jekyll is a very bad man, and the word “sinners” proves that he is not sorry at all.",
+    "why": "The second half of the quote shows how much he is suffering."
+   }
+  ]
+ },
+ {
+  "id": "jh-an-13",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Jekyll",
+  "act": "",
+  "scene": "",
+  "chapter": "10",
+  "quote": "It was the curse of mankind that these polar twins should be continuously struggling",
+  "sets": [
+   "jh-c-confession",
+   "jh-t-duality",
+   "jh-t-science"
+  ],
+  "question": "Which is the strongest comment on Jekyll’s idea of human nature?",
+  "shape": "choose",
+  "explain": "It explains both halves of the metaphor, then what they suggest about people.",
+  "approved": true,
+  "answer": "The metaphor “polar twins” is a contradiction: twins are close, but poles are as far apart as possible. This suggests good and evil are opposites that can’t escape each other.",
+  "wrong": [
+   {
+    "text": "Jekyll thinks that everyone has a good side and a bad side. He believes that they are always fighting, and he wants to use science to help people with this problem.",
+    "why": "This explains his idea, but not how the metaphor shows it."
+   },
+   {
+    "text": "The metaphor “polar twins” shows that Jekyll had a twin brother who was the opposite of him.",
+    "why": "The twins are the two sides of one person, not two real people."
+   },
+   {
+    "text": "“Continuously struggling” is a verb phrase that shows a lot of action in the sentence.",
+    "why": "This names the words, but what do they suggest about people?"
+   }
+  ]
+ },
+ {
+  "id": "jh-an-14",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Jekyll",
+  "act": "",
+  "scene": "",
+  "chapter": "10",
+  "quote": "My new power tempted me until I fell in slavery",
+  "sets": [
+   "jh-c-confession",
+   "jh-t-duality",
+   "jh-t-science"
+  ],
+  "question": "Which is the strongest comment on Jekyll’s loss of control?",
+  "shape": "choose",
+  "explain": "It connects two words, “power” and “slavery”, to show how his plan goes wrong.",
+  "approved": true,
+  "answer": "The noun “slavery” is ironic, because he wanted “power” and he ends up controlled by it. “Fell” also hints at a fall from goodness into sin.",
+  "wrong": [
+   {
+    "text": "Jekyll likes being Hyde at first, but then he can’t stop taking the potion. In the end he is changing into Hyde all the time and he runs out of the salt.",
+    "why": "This tells the story, but it doesn’t explore the words."
+   },
+   {
+    "text": "“Slavery” is a strong word, and it makes the reader feel sorry for Jekyll.",
+    "why": "This is a start, but why does this word make us feel sorry for him?"
+   },
+   {
+    "text": "“Power” shows that Jekyll has become a powerful leader whom other people must obey.",
+    "why": "The power is the potion. It lets him become Hyde."
+   }
+  ]
+ },
+ {
+  "id": "jh-an-15",
+  "text": "jekyll-hyde",
+  "kind": "analysis",
+  "group": "Utterson",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "The last good influence in the lives of down-going men",
+  "sets": [
+   "jh-c-utterson",
+   "jh-t-reputation"
+  ],
+  "question": "Which is the strongest comment on Mr Utterson?",
+  "shape": "choose",
+  "explain": "It takes one small word and links it to his part in the story.",
+  "approved": true,
+  "answer": "The adjective “last” suggests that everyone else has given up on these men. It shows Utterson’s loyalty, which helps us to trust him when we follow his search.",
+  "wrong": [
+   {
+    "text": "Utterson is a lawyer who is quiet and serious, but he has many friends. He goes for a walk with Enfield every Sunday, and he worries about Dr Jekyll.",
+    "why": "This is about Utterson, but it isn’t about this quote."
+   },
+   {
+    "text": "“Down-going” is a phrase that means going down, like walking down a hill.",
+    "why": "Here it means that their lives are getting worse."
+   },
+   {
+    "text": "Stevenson describes Utterson in a positive way, so the reader knows that he is good.",
+    "why": "This is right, but which word shows it, and how?"
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-01",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "Though he enjoyed the theatre, had not crossed the doors of one for twenty years",
+  "sets": [
+   "jh-c-utterson",
+   "jh-t-reputation"
+  ],
+  "question": "What could Stevenson be suggesting about respectable people here?",
+  "shape": "choose",
+  "explain": "Utterson enjoys the theatre but won’t let himself go. Even good people hold something back.",
+  "approved": true,
+  "answer": "They may have desires that they hide",
+  "wrong": [
+   {
+    "text": "They have no interest at all in having fun",
+    "why": ""
+   },
+   {
+    "text": "They are always happier than other people",
+    "why": ""
+   },
+   {
+    "text": "They should spend more time at the theatre",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-02",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "The last good influence in the lives of down-going men",
+  "sets": [
+   "jh-c-utterson",
+   "jh-t-reputation"
+  ],
+  "question": "What could Stevenson be teaching us through Utterson here?",
+  "shape": "choose",
+  "explain": "Utterson doesn’t judge people harshly. He stays loyal when others turn away.",
+  "approved": true,
+  "answer": "We can be kind to people who have done wrong",
+  "wrong": [
+   {
+    "text": "We should stay away from anyone who makes a mistake",
+    "why": ""
+   },
+   {
+    "text": "We should report our friends as soon as they do wrong",
+    "why": ""
+   },
+   {
+    "text": "We can only help people who are already good",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-03",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "Shop fronts stood with an air of invitation",
+  "sets": [
+   "jh-t-gothic"
+  ],
+  "question": "What could Stevenson be warning us about here?",
+  "shape": "choose",
+  "explain": "The sinister door is on this same cheerful street.",
+  "approved": true,
+  "answer": "A pleasant surface can hide something darker",
+  "wrong": [
+   {
+    "text": "Shops will always try to steal from their customers",
+    "why": ""
+   },
+   {
+    "text": "London is safe as long as you stay outside",
+    "why": ""
+   },
+   {
+    "text": "Rich streets are always better than poor ones",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-04",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "I was coming home from some place at the end of the world",
+  "sets": [
+   "jh-c-utterson",
+   "jh-t-gothic"
+  ],
+  "question": "What could Stevenson be suggesting here?",
+  "shape": "choose",
+  "explain": "Enfield never explains where he had been. Even the gentleman telling the story leaves something out.",
+  "approved": true,
+  "answer": "Respectable men may have secrets of their own",
+  "wrong": [
+   {
+    "text": "Travelling a long way makes people wiser and kinder",
+    "why": ""
+   },
+   {
+    "text": "Only criminals go out late at night",
+    "why": ""
+   },
+   {
+    "text": "Young men should live nearer to their work",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-05",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "1",
+  "quote": "The man trampled calmly over the child’s body",
+  "sets": [
+   "jh-c-hyde",
+   "jh-t-fear"
+  ],
+  "question": "What could Stevenson be suggesting here?",
+  "shape": "choose",
+  "explain": "Hyde isn’t angry. He simply doesn’t see the girl as someone who matters.",
+  "approved": true,
+  "answer": "Evil is most frightening when it feels nothing",
+  "wrong": [
+   {
+    "text": "Accidents can happen to anybody who walks at night",
+    "why": ""
+   },
+   {
+    "text": "Children should not be out in the street",
+    "why": ""
+   },
+   {
+    "text": "Anger is the cause of all cruelty",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-06",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "2",
+  "quote": "Unscientific balderdash",
+  "sets": [
+   "jh-c-lanyon",
+   "jh-t-science"
+  ],
+  "question": "What could Stevenson be showing us through Lanyon here?",
+  "shape": "choose",
+  "explain": "Lanyon rejects Jekyll’s ideas completely. Later he sees that they were real, and it destroys him.",
+  "approved": true,
+  "answer": "People can fear ideas that challenge what they believe",
+  "wrong": [
+   {
+    "text": "Scientists always agree with each other in the end",
+    "why": ""
+   },
+   {
+    "text": "New ideas are always better than old ones",
+    "why": ""
+   },
+   {
+    "text": "Friends should never talk about their work",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-07",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "2",
+  "quote": "He was humbled to the dust by the many ill things he had done",
+  "sets": [
+   "jh-c-utterson",
+   "jh-t-reputation"
+  ],
+  "question": "What could Stevenson be teaching us through Utterson here?",
+  "shape": "choose",
+  "explain": "Utterson looks at his own past. Unlike Jekyll, he faces his faults honestly.",
+  "approved": true,
+  "answer": "Nobody is completely free from guilt",
+  "wrong": [
+   {
+    "text": "Good people never do anything they regret",
+    "why": ""
+   },
+   {
+    "text": "Lawyers are worse than other people",
+    "why": ""
+   },
+   {
+    "text": "It is best to forget our past mistakes",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-08",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "3",
+  "quote": "The moment I choose, I can be rid of Mr Hyde",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-duality"
+  ],
+  "question": "What could Stevenson be warning us about here?",
+  "shape": "choose",
+  "explain": "Jekyll thinks that he can stop at any time. By the end, he can’t.",
+  "approved": true,
+  "answer": "Thinking we can control evil is dangerous",
+  "wrong": [
+   {
+    "text": "Friends will always let us down",
+    "why": ""
+   },
+   {
+    "text": "Evil people are easy to get rid of",
+    "why": ""
+   },
+   {
+    "text": "Choosing for ourselves is always wrong",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-09",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "3",
+  "quote": "This is a private matter, and I beg of you to let it sleep",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-reputation",
+   "jh-t-science"
+  ],
+  "question": "What could Stevenson be criticising here?",
+  "shape": "choose",
+  "explain": "Jekyll is afraid of what people will think, so nobody can help him.",
+  "approved": true,
+  "answer": "A society where people hide the truth",
+  "wrong": [
+   {
+    "text": "Friends who care too much about each other",
+    "why": ""
+   },
+   {
+    "text": "Doctors who ask for a second opinion",
+    "why": ""
+   },
+   {
+    "text": "Lawyers who work late into the night",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-10",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "4",
+  "quote": "With ape-like fury, he was… hailing down a storm of blows",
+  "sets": [
+   "jh-c-hyde",
+   "jh-t-fear"
+  ],
+  "question": "What could Stevenson be suggesting here?",
+  "shape": "choose",
+  "explain": "Hyde comes from inside a respectable doctor. The animal side was there all along.",
+  "approved": true,
+  "answer": "Humans may still have a violent, animal side",
+  "wrong": [
+   {
+    "text": "Animals will always be more dangerous than humans",
+    "why": ""
+   },
+   {
+    "text": "Weapons should be kept away from cities",
+    "why": ""
+   },
+   {
+    "text": "Only men from poor areas become violent",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-11",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "4",
+  "quote": "An aged beautiful gentleman with white hair… and old-world kindness",
+  "sets": [
+   "jh-c-hyde"
+  ],
+  "question": "Why might Stevenson make Hyde’s victim so kind and gentle?",
+  "shape": "choose",
+  "explain": "Carew has done nothing to Hyde. This makes the murder seem even more evil.",
+  "approved": true,
+  "answer": "To show that evil can attack goodness for no reason",
+  "wrong": [
+   {
+    "text": "To show that old people should stay at home at night",
+    "why": ""
+   },
+   {
+    "text": "To show that Hyde is afraid of powerful men",
+    "why": ""
+   },
+   {
+    "text": "To show that Carew had deserved his punishment",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-12",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "4",
+  "quote": "Furnished with luxury and good taste",
+  "sets": [
+   "jh-t-gothic"
+  ],
+  "question": "What could Stevenson be suggesting with Hyde’s well-furnished rooms?",
+  "shape": "choose",
+  "explain": "Jekyll’s money has paid for this. Respectability and evil share the same home.",
+  "approved": true,
+  "answer": "Evil can hide behind wealth and good taste",
+  "wrong": [
+   {
+    "text": "People with good taste are kind to others",
+    "why": ""
+   },
+   {
+    "text": "Poor people can’t recognise good furniture",
+    "why": ""
+   },
+   {
+    "text": "Hyde has worked hard to earn his money",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-13",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "5",
+  "quote": "I swear to God I will never set eyes on him again",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-reputation"
+  ],
+  "question": "What could Stevenson be showing us through Jekyll here?",
+  "shape": "choose",
+  "explain": "Jekyll may mean it when he says it. But Hyde is part of him, so he can’t keep the promise.",
+  "approved": true,
+  "answer": "It is easy to promise to change, but hard to do it",
+  "wrong": [
+   {
+    "text": "Swearing an oath always makes people better",
+    "why": ""
+   },
+   {
+    "text": "Religion has no place in people’s lives",
+    "why": ""
+   },
+   {
+    "text": "A promise only matters if a friend hears it",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-14",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "5",
+  "quote": "There’s a rather singular resemblance",
+  "sets": [
+   "jh-c-utterson"
+  ],
+  "question": "What could Stevenson be suggesting here?",
+  "shape": "choose",
+  "explain": "The clue is there, but nobody understands it. They can’t imagine that one man could be both.",
+  "approved": true,
+  "answer": "Jekyll and Hyde are closer than people think",
+  "wrong": [
+   {
+    "text": "Everyone’s handwriting looks the same in the end",
+    "why": ""
+   },
+   {
+    "text": "Clerks should not read private letters",
+    "why": ""
+   },
+   {
+    "text": "Hyde has been to a very good school",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-15",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "6",
+  "quote": "A look in the eye… that seemed to testify to some deep-seated terror",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-fear"
+  ],
+  "question": "What could Stevenson be warning us about through Lanyon?",
+  "shape": "choose",
+  "explain": "Lanyon chose to watch. What he saw broke everything that he believed.",
+  "approved": true,
+  "answer": "Some knowledge can destroy the person who finds it",
+  "wrong": [
+   {
+    "text": "Doctors should never treat their own friends",
+    "why": ""
+   },
+   {
+    "text": "Curiosity always leads to great discoveries",
+    "why": ""
+   },
+   {
+    "text": "Fear is only felt by people who are weak",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-16",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "6",
+  "quote": "You must suffer me to go my own dark way",
+  "sets": [
+   "jh-c-jekyll",
+   "jh-t-reputation",
+   "jh-t-science"
+  ],
+  "question": "What could Stevenson be showing us about secrets here?",
+  "shape": "choose",
+  "explain": "Jekyll pushes Utterson away. He faces his problem alone, and it gets worse.",
+  "approved": true,
+  "answer": "Keeping them can cut us off from people who care",
+  "wrong": [
+   {
+    "text": "Keeping them makes a friendship stronger",
+    "why": ""
+   },
+   {
+    "text": "Everyone should keep at least one",
+    "why": ""
+   },
+   {
+    "text": "They stop hurting us if we ignore them",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-17",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "8",
+  "quote": "That thing in the mask",
+  "sets": [
+   "jh-c-lanyon"
+  ],
+  "question": "What could Stevenson be suggesting through Poole’s words?",
+  "shape": "choose",
+  "explain": "Poole calls him a “thing”. The mask is also a reminder that Hyde is Jekyll’s disguise.",
+  "approved": true,
+  "answer": "Jekyll’s evil side has made him less than human",
+  "wrong": [
+   {
+    "text": "Servants should not criticise their masters",
+    "why": ""
+   },
+   {
+    "text": "People who cover their faces are always criminals",
+    "why": ""
+   },
+   {
+    "text": "Jekyll has been replaced by a real animal",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-18",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "8",
+  "quote": "Red baize door",
+  "sets": [
+   "jh-t-gothic"
+  ],
+  "question": "What could Stevenson be suggesting with the door to Jekyll’s cabinet?",
+  "shape": "choose",
+  "explain": "Behind the door is the truth about Jekyll. Red can suggest danger, blood or hell.",
+  "approved": true,
+  "answer": "People close off the parts of life they are ashamed of",
+  "wrong": [
+   {
+    "text": "Doctors need bright colours to help them work",
+    "why": ""
+   },
+   {
+    "text": "Doors should be locked to keep out thieves",
+    "why": ""
+   },
+   {
+    "text": "Red was the most popular colour in London",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-19",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "10",
+  "quote": "Man is not truly one, but truly two",
+  "sets": [
+   "jh-c-confession",
+   "jh-t-duality"
+  ],
+  "question": "What could Stevenson be suggesting here?",
+  "shape": "choose",
+  "explain": "Jekyll says “man”, not “I”. He is talking about all of us.",
+  "approved": true,
+  "answer": "Everyone has both good and evil inside them",
+  "wrong": [
+   {
+    "text": "Some people are born good and others are born evil",
+    "why": ""
+   },
+   {
+    "text": "Everyone has a twin somewhere in the world",
+    "why": ""
+   },
+   {
+    "text": "People can’t tell the truth about themselves",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-20",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "10",
+  "quote": "The body of Edward Hyde had grown in stature",
+  "sets": [
+   "jh-c-hyde",
+   "jh-c-confession",
+   "jh-t-duality"
+  ],
+  "question": "What could Stevenson be warning us about here?",
+  "shape": "choose",
+  "explain": "Hyde was small at first, because Jekyll had kept that side of himself down.",
+  "approved": true,
+  "answer": "Evil grows stronger each time we give in to it",
+  "wrong": [
+   {
+    "text": "Growing up makes everybody a little more selfish",
+    "why": ""
+   },
+   {
+    "text": "Exercise can make a bad person stronger",
+    "why": ""
+   },
+   {
+    "text": "Evil fades away if we leave it to grow",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-21",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "10",
+  "quote": "My new power tempted me until I fell in slavery",
+  "sets": [
+   "jh-c-confession",
+   "jh-t-science",
+   "jh-t-duality"
+  ],
+  "question": "What could Stevenson be suggesting here?",
+  "shape": "choose",
+  "explain": "Jekyll thought that the potion would set him free. It did the opposite.",
+  "approved": true,
+  "answer": "Temptation can take away our freedom",
+  "wrong": [
+   {
+    "text": "Power makes people kind to others",
+    "why": ""
+   },
+   {
+    "text": "Only weak people are ever tempted by anything",
+    "why": ""
+   },
+   {
+    "text": "Scientists should be given more power",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-22",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "",
+  "scene": "",
+  "chapter": "10",
+  "quote": "My devil had been long caged, he came out roaring",
+  "sets": [
+   "jh-c-confession",
+   "jh-t-duality"
+  ],
+  "question": "What could Stevenson be warning us about here?",
+  "shape": "choose",
+  "explain": "Jekyll tried to stop being Hyde for two months. Then Hyde came back worse than ever.",
+  "approved": true,
+  "answer": "Hiding our desires can make them stronger",
+  "wrong": [
+   {
+    "text": "Animals should never be kept in cages",
+    "why": ""
+   },
+   {
+    "text": "Good people have no dark desires",
+    "why": ""
+   },
+   {
+    "text": "Evil disappears if we lock it away",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-23",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Stevenson’s message",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-t-duality",
+   "jh-c-confession"
+  ],
+  "question": "What is Stevenson’s overall message about human nature?",
+  "shape": "choose",
+  "explain": "Jekyll tries to separate his two sides. That is what destroys him.",
+  "approved": true,
+  "answer": "We must face our dark side, not pretend it isn’t there",
+  "wrong": [
+   {
+    "text": "We are all born evil, and nothing that we do can change that",
+    "why": ""
+   },
+   {
+    "text": "We can remove our dark side if we are clever enough",
+    "why": ""
+   },
+   {
+    "text": "We should always do whatever our desires tell us",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-24",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Stevenson’s message",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-t-reputation",
+   "jh-c-jekyll"
+  ],
+  "question": "What is Stevenson’s overall message about reputation?",
+  "shape": "choose",
+  "explain": "Jekyll’s fear of being judged leads him to create Hyde, and then to hide him.",
+  "approved": true,
+  "answer": "Caring too much about how we look can lead to harm",
+  "wrong": [
+   {
+    "text": "A good reputation always proves that a person is good",
+    "why": ""
+   },
+   {
+    "text": "A gentleman should protect his friends’ secrets at any cost",
+    "why": ""
+   },
+   {
+    "text": "Nobody in Victorian London cared about their reputation",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-25",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Stevenson’s message",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-t-science",
+   "jh-c-lanyon"
+  ],
+  "question": "What is Stevenson’s overall message about science?",
+  "shape": "choose",
+  "explain": "Jekyll asks whether he can do it. He doesn’t ask early enough whether he should.",
+  "approved": true,
+  "answer": "Knowledge is dangerous without a sense of right and wrong",
+  "wrong": [
+   {
+    "text": "Science is evil, and it should be stopped",
+    "why": ""
+   },
+   {
+    "text": "Scientists should share all of their secrets with the police",
+    "why": ""
+   },
+   {
+    "text": "Science can answer every question about the human soul",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-26",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Stevenson’s message",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-t-gothic"
+  ],
+  "question": "What is Stevenson’s overall message through the setting?",
+  "shape": "choose",
+  "explain": "Jekyll’s house has a grand front and a neglected back, just like the man who owns it.",
+  "approved": true,
+  "answer": "Respectable places and people can have a hidden side",
+  "wrong": [
+   {
+    "text": "The countryside is always a safer place than the city",
+    "why": ""
+   },
+   {
+    "text": "Old buildings should be knocked down",
+    "why": ""
+   },
+   {
+    "text": "Bad weather makes people do bad things",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-27",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Stevenson’s message",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-c-hyde",
+   "jh-t-fear"
+  ],
+  "question": "What is Stevenson’s overall message through Hyde?",
+  "shape": "choose",
+  "explain": "Hyde isn’t a stranger. He is a part of Jekyll that was always there.",
+  "approved": true,
+  "answer": "Evil comes from within us, not from outside",
+  "wrong": [
+   {
+    "text": "Evil only comes from people who are poor",
+    "why": ""
+   },
+   {
+    "text": "Evil people can always be spotted straight away",
+    "why": ""
+   },
+   {
+    "text": "Evil is caused by living in a big city",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-28",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Stevenson’s message",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-c-utterson"
+  ],
+  "question": "What is Stevenson’s overall message through Utterson?",
+  "shape": "choose",
+  "explain": "Utterson wants to protect Jekyll’s name. He keeps his worries to himself for too long.",
+  "approved": true,
+  "answer": "Loyalty is good, but silence can protect wrongdoing",
+  "wrong": [
+   {
+    "text": "Loyalty is a mistake, so we should trust nobody",
+    "why": ""
+   },
+   {
+    "text": "A good friend never asks difficult questions",
+    "why": ""
+   },
+   {
+    "text": "Lawyers can always work out the truth",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "jh-ms-29",
+  "text": "jekyll-hyde",
+  "kind": "message",
+  "group": "Stevenson’s message",
+  "act": "",
+  "scene": "",
+  "chapter": "",
+  "quote": "",
+  "sets": [
+   "jh-c-lanyon"
+  ],
+  "question": "What is Stevenson’s overall message through Dr Lanyon?",
+  "shape": "choose",
+  "explain": "Hyde gave him the choice to look away. He stayed, and it killed him.",
+  "approved": true,
+  "answer": "Curiosity can come at a terrible price",
+  "wrong": [
+   {
+    "text": "Old friends should always forgive each other quickly",
+    "why": ""
+   },
+   {
+    "text": "People who like good food live longer",
+    "why": ""
+   },
+   {
+    "text": "It is wrong to read a friend’s letters",
     "why": ""
    }
   ]

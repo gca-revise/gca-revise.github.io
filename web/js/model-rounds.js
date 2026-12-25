@@ -7,13 +7,13 @@
 //   paragraph  fill the gaps in the whole model
 // The Core knowledge set already ends with Build it and Complete it, so its lessons get only the short ones.
 const ModelRounds = {
-  // Not yet approved for students: only ?extras=on shows these questions. Change to true once the teacher says yes.
-  APPROVED: false,
-  TEXTS: ["macbeth", "inspector"],
+  // On for students since 25 Dec 2026. false hides them again, except with ?extras=on (Rounds.LIVE turns off all the new kinds).
+  APPROVED: true,
+  TEXTS: ["macbeth", "inspector", "jekyll-hyde"],
   KINDS: ["sentence", "words", "whole", "paragraph"],
 
   on() {
-    return this.APPROVED || Rounds.preview();
+    return (this.APPROVED && Rounds.LIVE) || Rounds.preview();
   },
   modelsFor(textId) {
     if (!this.TEXTS.includes(textId) || !this.on()) return [];
@@ -47,7 +47,7 @@ const ModelRounds = {
   question(m, kind) {
     const evidence = m.parts[0];
     const quote = Data.quotes.find((q) => q.id === m.quotes[0]) || {};
-    const q = { id: `${kind}:${m.id}`, text: m.text, kind, group: "Core quotes", act: quote.act, scene: quote.scene,
+    const q = { id: `${kind}:${m.id}`, text: m.text, kind, group: "Core quotes", act: quote.act, scene: quote.scene, chapter: quote.chapter,
       shape: "order", evidence: evidence.text, approved: this.APPROVED, extras: [], slipsAllowed: 0 };
     if (kind === "sentence") {
       return { ...q, look: "phrases", question: "Tap the phrases in order to build the sentence.", events: this.firstSentence(m),

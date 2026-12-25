@@ -8,6 +8,9 @@
 // Students see only questions the teacher has approved. ?extras=on shows the others on that device as well,
 // for checking (?extras=off stops that).
 const Rounds = {
+  // The master switch. false hides every one of these questions from students at once, and the analysis activities
+  // in lessons too (model-rounds.js). Nothing is lost: progress stays, and true brings them back.
+  LIVE: true,
   KINDS: {
     story: { name: "What happens", ao: "AO1" },
     context: { name: "Context", ao: "AO3" },
@@ -28,7 +31,7 @@ const Rounds = {
   },
   questionsFor(textId, kind) {
     if (ModelRounds.KINDS.includes(kind)) return ModelRounds.questionsFor(textId, kind);
-    return Data.rounds.filter((q) => q.text === textId && q.kind === kind && (q.approved || this.preview()));
+    return Data.rounds.filter((q) => q.text === textId && q.kind === kind && ((q.approved && this.LIVE) || this.preview()));
   },
   // The questions of a kind that belong in a set, as lesson items (see Data.lessonSteps).
   itemsFor(set, kind) {
@@ -204,6 +207,7 @@ const Rounds = {
   },
 
   where(q) {
+    if (q.chapter) return `Chapter ${q.chapter}`;
     return q.act ? `Act ${q.act}${q.scene ? `, Scene ${q.scene}` : ""}` : "";
   },
 

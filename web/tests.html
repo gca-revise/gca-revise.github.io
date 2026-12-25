@@ -1619,6 +1619,9 @@ showResults();
     Rounds.next();
     check("rounds: the round ends with a result", !Rounds.current() && Rounds.doneBody().includes("0 of 2"));
     check("rounds: every kind says which assessment objective it practises", Object.values(Rounds.KINDS).every((k) => Rounds.AO[k.ao]));
+    Rounds.LIVE = false;
+    check("rounds: the master switch hides everything from students", Rounds.preview() || (Rounds.questionsFor("macbeth", "analysis").length === 0 && ModelRounds.modelsFor("macbeth").length === 0));
+    Rounds.LIVE = true;
     // Scattered through a set's lessons.
     const set = { id: "zz", text: "macbeth" };
     const make = (kind, n, approved = true) => Array.from({ length: n }, (_, i) => ({ ...choose, id: kind + i, kind, sets: ["zz"], approved }));

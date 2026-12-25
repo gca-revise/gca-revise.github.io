@@ -44,7 +44,7 @@ const Data = {
     if (!m) return [];
     const set = this.setById(setId);
     const order = (x) => { const i = set ? set.quotes.indexOf(x.quotes[0]) : 0; return i < 0 ? 99 : i; };
-    return this.models.filter((x) => x.core && x.text === m[1]).sort((a, b) => order(a) - order(b));
+    return this.models.filter((x) => x.core && x.text === m[1] && order(x) < 99).sort((a, b) => order(a) - order(b));
   },
 
   // The teacher's model paragraphs that use a quote (usually none).
