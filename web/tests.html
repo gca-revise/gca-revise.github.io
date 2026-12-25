@@ -30,6 +30,7 @@
 <script src="js/mixer.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/classes.js"></script>
+<script src="js/report.js"></script>
 <script src="js/avatar-art.js"></script>
 <script src="js/object-art.js"></script>
 <script src="js/avatar-objects.js"></script>
@@ -1744,6 +1745,27 @@ showResults();
       const words = allQuotes.find((q) => q.id === f.quote).quote.split(/\s+/).map((w) => Planner.bare(w));
       return f.keys.every((k) => words.includes(Planner.bare(k)));
     })));
+  }
+  // ---- Report a mistake, with a pretend database ----
+  {
+    const keep = { client: Account.client, user: Account.user };
+    const q = { id: "mac-1-01", answerId: "gap:foul", word: "foul", quote: { id: "mac-1-01" } };
+    const asked = (extra) => ({ kind: "choose", session: { current: q }, last: { correct: false, chosenId: "gap:it's dark" }, ...extra });
+    const d = Report.details(asked());
+    check("report: says which question, which game and which option", d.item === "mac-1-01" && d.game === "gap" && d.picked === "gap:it-s-dark");
+    check("report: a typed answer is never sent", Report.details(asked({ kind: "type", game: "mgap", last: { correct: false, typed: "my name" } })).picked === "");
+    check("report: \"My answer is right too\" only after a wrong choice", Report.panelHtml(d).includes('"mine"') && !Report.panelHtml({ ...d, picked: "" }).includes('"mine"'));
+    Account.user = null;
+    check("report: no link when signed out", Report.link() === "");
+    // This page has a stand-in for esc() that changes nothing, so use one that works like the site's.
+    const plainEsc = window.esc;
+    window.esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const list = Report.listHtml([{ id: 1, item: "<img>", game: "gap", reason: "mine", picked: "gap:<b>", times: 2, sorted: false }]);
+    window.esc = plainEsc;
+    check("report: the teacher's list never draws what was sent as page code", !list.includes("<img>") && !list.includes("<b><b>") && list.includes("2 reports"));
+    const ids = Data.texts.flatMap((x) => Data.setsFor(x.id)).flatMap((s) => Data.lessonSteps(s)).filter((p) => !p.items[0].model && !p.items[0].plan).flatMap((p) => p.items.map((i) => i.id));
+    check("report: every question's id is one the database accepts", ids.concat(Data.techniqueItems().map((x) => x.id)).every((id) => /^[a-z0-9:-]{1,60}$/.test(id)));
+    Account.client = keep.client; Account.user = keep.user;
   }
   // ---- Saving to the account, with a pretend database ----
   {

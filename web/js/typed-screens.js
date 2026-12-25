@@ -96,7 +96,10 @@ Object.assign(Screens, {
           <div class="nl-tray-head" id="fb-result">${esc(headline)}</div>
           ${body ? `<div class="nl-tray-body">${body}</div>` : ""}
           <button type="button" class="nl-tray-btn" data-action="next" aria-describedby="fb-result">${esc(btnLabel)}</button>
-          ${backHref ? `<a class="nl-tray-stop" href="${backHref}">Stop for now</a>` : ""}
+          <div class="nl-tray-links">
+            ${backHref ? `<a class="nl-tray-stop" href="${backHref}">Stop for now</a>` : ""}
+            ${typeof Report !== "undefined" ? Report.link() : ""}
+          </div>
         </div>
       </div>`;
   },

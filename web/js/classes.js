@@ -569,7 +569,7 @@ const Classes = {
   },
 
   // ---------- Teacher: Class results ----------
-  // view: 0 = this week's points, 1 = last week's, "book" = the markbook.
+  // view: 0 = this week's points, 1 = last week's, "book" = the markbook, "reports" = reported mistakes (report.js).
   // The class comes first: everything below shows only the chosen class.
   teacherView: 0,
   teacherClass: null,
@@ -591,7 +591,7 @@ const Classes = {
           return;
         }
       }
-      if (view === "book") this.fillMarkbook(); else this.fillTeacher(view);
+      if (view === "book") this.fillMarkbook(); else if (view === "reports") Report.fill(); else this.fillTeacher(view);
     }, 0);
     const tab = (v, label) => `<button type="button" class="pill${view === v ? " primary" : ""}" aria-pressed="${view === v}" data-teacher-week="${v}">${label}</button>`;
     const classPills = classes.map((c) => `<button type="button" class="pill${c === this.teacherClass ? " primary" : ""}" aria-pressed="${c === this.teacherClass}" data-teacher-class="${esc(c)}">${esc(c)}</button>`).join("");
@@ -600,7 +600,7 @@ const Classes = {
         ${classes.length ? `<div class="teacher-classes"><h2 class="label">Class</h2><div class="pills" role="group" aria-label="Which class">${classPills}</div></div>` : ""}
         ${this.leagueSwitch()}
         <div class="pills" role="group" aria-label="What to show">
-          ${tab(0, "This week")}${tab(1, "Last week")}${tab("book", "Markbook")}
+          ${tab(0, "This week")}${tab(1, "Last week")}${tab("book", "Markbook")}${tab("reports", "Reported mistakes")}
         </div>
         <section class="card results-card" data-results><p class="lb-note">Loading...</p></section>
       </main>`;
@@ -852,7 +852,7 @@ document.addEventListener("click", (event) => {
   const week = event.target.closest("[data-teacher-week]");
   if (week) {
     const v = week.dataset.teacherWeek;
-    document.getElementById("app").innerHTML = Classes.teacherScreen(v === "book" ? "book" : Number(v));
+    document.getElementById("app").innerHTML = Classes.teacherScreen(["book", "reports"].includes(v) ? v : Number(v));
     return;
   }
   const cls = event.target.closest("[data-teacher-class]");
