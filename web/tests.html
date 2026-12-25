@@ -41,6 +41,7 @@
 <script src="js/games.js"></script>
 <script src="js/planner.js"></script>
 <script src="js/rounds.js"></script>
+<script src="js/phrases.js"></script>
 <script src="js/model-rounds.js"></script>
 <script>
 const results = [];
@@ -1792,6 +1793,27 @@ showResults();
     clearTimeout(Account.pushTimer);
     Account.client = keep.client; Account.user = keep.user; Account.syncedFor = keep.synced; Account.message = ""; Account.leaveAnyway = false;
     Store.save(keep.saved, true); Account.setOwner(keep.owner);
+  }
+
+  // ---- The gap fill with whole phrases (phrases.js) ----
+  {
+    const keep = Data.phrases, wasPreview = Rounds.preview;
+    const wrong = (n) => [{ text: "x" + n, why: "because" }, { text: "y" + n, why: "because" }];
+    const model = { id: "m", title: "", parts: [{ text: "Evidence." }, { text: "He uses one to show pride. This presents him as vain." }] };
+    Data.phrases = [{ id: "a", model: "m", answer: "pride", wrong: wrong(1), approved: false }, { id: "b", model: "m", answer: "vain", wrong: wrong(2), approved: false }];
+    Rounds.preview = () => false;
+    check("phrases: students do not see them until they are approved", Phrases.stepsFor(model).length === 0);
+    Rounds.preview = () => true;
+    check("phrases: each gap knows its own sentence", Phrases.stepsFor(model).map((x) => x.lead).join("|") === "He uses one to show|This presents him as");
+    const s = Phrases.start(model);
+    const tap = (right) => { Phrases.pick(s, s.options.findIndex((o) => !!o.right === right)); };
+    check("phrases: three to choose from, and nothing after the gap is given away", s.options.length === 3 && !Phrases.paragraph(s).includes("vain") && !Phrases.paragraph(s).includes("presents"));
+    tap(false); Phrases.next(s);
+    tap(true); Phrases.next(s);
+    check("phrases: a missed phrase comes back at the end", s.queue.join() === "0" && s.filled.join() === "1");
+    tap(true); Phrases.next(s);
+    check("phrases: finished once every phrase has been picked right", !s.queue.length && s.filled.length === 2 && Phrases.paragraph(s).includes("pride"));
+    Data.phrases = keep; Rounds.preview = wasPreview;
   }
 
   // ---- Dark mode ----

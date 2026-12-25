@@ -329,6 +329,7 @@ Object.assign(Screens, {
   Screens.run = (run) => {
     if (!run.lesson) return otherScreens(run);
     if (run.phase === "complete") return Screens.lessonStepDone(run);
+    if (run.kind === "model" && Phrases.stepsFor(run.model).length) return Phrases.screen(run);
     if (run.kind === "model") return Screens.modelGaps(run.textId, run.model.id, run.lesson);
     if (run.kind === "build") return Screens.buildScreen(run);
     if (run.kind === "plan") return Planner.stepScreen(run);

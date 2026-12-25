@@ -1,0 +1,272 @@
+[
+ {
+  "id": "aic-core-1-p1",
+  "model": "aic-core-1",
+  "ask": "What does the repetition show?",
+  "answer": "Birling’s arrogant certainty",
+  "wrong": [
+   {
+    "text": "Birling’s nervous doubt",
+    "why": "Repeating a word can sound nervous, but “absolutely” shows he has no doubt at all."
+   },
+   {
+    "text": "Birling’s pride in his workers",
+    "why": "He is praising the ship, not the people who built it."
+   }
+  ],
+  "explain": "Saying “unsinkable” twice, with “absolutely”, makes Birling sound completely sure of himself.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-1-p2",
+  "model": "aic-core-1",
+  "ask": "Why does this make him look foolish?",
+  "answer": "the 1945 audience knows the Titanic sank",
+  "wrong": [
+   {
+    "text": "the 1912 audience knows the Titanic sank",
+    "why": "1912 is when the play is set. The audience came later, from 1945."
+   },
+   {
+    "text": "the other characters know the Titanic sank",
+    "why": "Nobody on stage knows. That gap between characters and audience is the irony."
+   }
+  ],
+  "explain": "The audience knows something Birling does not.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-1-p3",
+  "model": "aic-core-1",
+  "ask": "What is Priestley’s message?",
+  "answer": "his capitalist confidence as misplaced",
+  "wrong": [
+   {
+    "text": "his socialist views as dangerous",
+    "why": "Birling is a capitalist. The Inspector is the one who speaks for socialism."
+   },
+   {
+    "text": "his faith in progress as wise",
+    "why": "He is wrong about the Titanic, so the audience stops trusting his judgement."
+   }
+  ],
+  "explain": "If Birling is wrong about the Titanic, the audience doubts his other opinions too, including his ideas about business.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-2-p1",
+  "model": "aic-core-2",
+  "ask": "What does the contrast do?",
+  "answer": "setting an economic term against a human one",
+  "wrong": [
+   {
+    "text": "setting a rich character against a poor one",
+    "why": "The contrast is between two ways of describing the same workers, not between two characters."
+   },
+   {
+    "text": "setting the past against the present",
+    "why": "Both phrases are about the workers now. Nothing in the quote is about time."
+   }
+  ],
+  "explain": "“Cheap labour” is how a business counts workers. “People” is how Sheila sees them.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-2-p2",
+  "model": "aic-core-2",
+  "ask": "What effect does this have?",
+  "answer": "the workers are humanised",
+  "wrong": [
+   {
+    "text": "the workers are blamed",
+    "why": "Sheila is defending the workers, not blaming them."
+   },
+   {
+    "text": "the workers sound powerful",
+    "why": "“People” gives them dignity, but “cheap labour” shows how little power they have."
+   }
+  ],
+  "explain": "Calling them “people” makes the audience see human beings, not a cost.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-2-p3",
+  "model": "aic-core-2",
+  "ask": "What does this show about Sheila?",
+  "answer": "rejecting his capitalist logic",
+  "wrong": [
+   {
+    "text": "rejecting his socialist logic",
+    "why": "Mr Birling is a capitalist: he puts profit before his workers."
+   },
+   {
+    "text": "accepting his business advice",
+    "why": "“But” shows that she is disagreeing with him."
+   }
+  ],
+  "explain": "She will not judge workers by what they cost, which is how her father thinks.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-3-p1",
+  "model": "aic-core-3",
+  "ask": "What does her language show?",
+  "answer": "contempt for the working class",
+  "wrong": [
+   {
+    "text": "concern for Eva’s reputation",
+    "why": "“That sort” treats Eva as a type, not a person. Mrs Birling is judging her, not worrying about her."
+   },
+   {
+    "text": "surprise at Eva’s honesty",
+    "why": "She does not believe Eva was honest. “As if” shows she thinks the story is untrue."
+   }
+  ],
+  "explain": "“That sort” lumps Eva in with a whole class of people, and the exclamation mark makes it sound scornful.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-3-p2",
+  "model": "aic-core-3",
+  "ask": "What is Mrs Birling assuming?",
+  "answer": "poor people are greedy",
+  "wrong": [
+   {
+    "text": "poor people are lazy",
+    "why": "The quote is about refusing money, not about refusing work."
+   },
+   {
+    "text": "poor people are proud",
+    "why": "If she thought Eva was proud, she would believe that Eva had refused the money."
+   }
+  ],
+  "explain": "She cannot imagine a poor girl turning money down.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-3-p3",
+  "model": "aic-core-3",
+  "ask": "What is Priestley’s message?",
+  "answer": "the upper class’s lack of compassion",
+  "wrong": [
+   {
+    "text": "the working class’s lack of gratitude",
+    "why": "That is what Mrs Birling might say. Priestley is criticising her, not Eva."
+   },
+   {
+    "text": "young people’s lack of respect",
+    "why": "Mrs Birling is one of the older characters. Priestley shows more hope in the young."
+   }
+  ],
+  "explain": "Mrs Birling helps to run a charity but feels no sympathy. Priestley uses her to criticise powerful people who do not care.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-4-p1",
+  "model": "aic-core-4",
+  "ask": "What does the list show?",
+  "answer": "how Eva was dehumanised",
+  "wrong": [
+   {
+    "text": "how Eva was frightened",
+    "why": "She may have been, but the list is about how Eric treated her, not how she felt."
+   },
+   {
+    "text": "how Eric was provoked",
+    "why": "Nothing here blames Eva. The list is about what Eric did to her."
+   }
+  ],
+  "explain": "Eva was treated first like an animal, then like an object.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-4-p2",
+  "model": "aic-core-4",
+  "ask": "How does the list work?",
+  "answer": "each noun strips away more of her humanity",
+  "wrong": [
+   {
+    "text": "each noun makes her sound more dangerous",
+    "why": "“Animal” might suggest danger, but “a thing” is lifeless and harmless."
+   },
+   {
+    "text": "each noun shows more of her personality",
+    "why": "The nouns take her identity away. They tell us nothing about who she was."
+   }
+  ],
+  "explain": "An “animal” is at least alive. A “thing” is not.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-4-p3",
+  "model": "aic-core-4",
+  "ask": "How is the Inspector presented?",
+  "answer": "the Inspector as condemning this abuse of power",
+  "wrong": [
+   {
+    "text": "the Inspector as excusing this abuse of power",
+    "why": "“Just used her” is an accusation. He wants Eric to face what he did."
+   },
+   {
+    "text": "the Inspector as sharing the blame for this",
+    "why": "The blame is aimed at Eric and men like him. The Inspector is the one accusing them."
+   }
+  ],
+  "explain": "The Inspector reminds Eric that Eva was a person. Priestley makes him the voice against this treatment.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-5-p1",
+  "model": "aic-core-5",
+  "ask": "What does the metaphor suggest?",
+  "answer": "everyone in society is connected",
+  "wrong": [
+   {
+    "text": "everyone in society is already equal",
+    "why": "The parts of a body are joined, but the play shows that people are not treated equally."
+   },
+   {
+    "text": "everyone in society is religious",
+    "why": "The image comes from the Bible, but the Inspector uses it to talk about society, not faith."
+   }
+  ],
+  "explain": "If one part of a body is hurt, the whole body feels it.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-5-p2",
+  "model": "aic-core-5",
+  "ask": "What follows from this?",
+  "answer": "all are responsible for one another",
+  "wrong": [
+   {
+    "text": "the rich are only responsible for themselves",
+    "why": "That is Mr Birling’s view: people should look after themselves and their own families."
+   },
+   {
+    "text": "the poor are responsible for their own problems",
+    "why": "Eva’s problems were made worse by other people’s choices."
+   }
+  ],
+  "explain": "“We” includes the Birlings, the Inspector and the audience.",
+  "approved": false
+ },
+ {
+  "id": "aic-core-5-p3",
+  "model": "aic-core-5",
+  "ask": "What is Priestley’s message?",
+  "answer": "the upper class cannot ignore the poor",
+  "wrong": [
+   {
+    "text": "the working class must look after themselves",
+    "why": "Socialism is about people looking after each other, not being left alone."
+   },
+   {
+    "text": "business owners know what is best",
+    "why": "That is Mr Birling’s view. Priestley’s socialist message challenges it."
+   }
+  ],
+  "explain": "If all are one body, people with money and power cannot say that the poor are not their concern.",
+  "approved": false
+ }
+]

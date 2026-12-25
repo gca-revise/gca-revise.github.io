@@ -2451,6 +2451,8 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-look.theme-dark .plan-card { background: #0F172A; border-color: #475569; }
 .new-look.theme-dark .plan-card.on { background: #312E81; border-color: #A5B4FC; }
 .new-look.theme-dark .plan-box .check-btn { color: #fff; }
+/* Inside a text's own colours (a lesson) the button is bright amber, pink or cyan, so its words must be dark. */
+.new-look.theme-dark [data-text] .plan-box .check-btn { color: #0F172A; }
 .new-look.theme-dark .plan-src { color: var(--nl-muted); }
 .new-look.theme-dark .plan-word { background: #334155; border-color: #A5B4FC; }
 .new-look.theme-dark .plan-card.ok { background: #064E3B; border-color: #34D399; color: #D1FAE5; }
@@ -2631,3 +2633,10 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
 .new-look.theme-dark .g-answer-row .check-btn,
 .new-look.theme-dark .g-paused-box .check-btn { color: #fff; }
 .new-look.theme-dark .g-screen .tag-pill { color: #C7D2FE; }
+
+/* The gap fill with whole phrases (phrases.js) */
+.phrase-text { line-height: 1.7; scroll-margin-top: 16px; }
+.phrase-in { background: var(--nl-right-bg, #D1FAE5); color: var(--nl-right-ink, #065F46); border-radius: 6px; padding: 1px 6px; font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.phrase-gap { padding: 1px 22px; border-bottom: 3px dashed var(--nl-muted, var(--muted)); border-radius: 6px 6px 0 0; font-weight: 800; }
+.phrase-gap.is-now { background: var(--tint); border-color: var(--jewel, var(--accent)); }
+.phrase-box .phrase-ask { margin-top: 18px; }
