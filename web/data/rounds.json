@@ -2741,5 +2741,2426 @@
     "why": ""
    }
   ]
+ },
+ {
+  "id": "aic-st-01",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 1",
+  "act": "1",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-stagecraft"
+  ],
+  "question": "Tap the events of Act 1 in the order they happen.",
+  "shape": "order",
+  "explain": "Act 1 moves from a happy family party to an investigation, and the family starts to break apart.",
+  "approved": false,
+  "events": [
+   "The Birlings celebrate the engagement",
+   "Mr Birling gives Gerald and Eric advice",
+   "Inspector Goole arrives",
+   "Mr Birling admits that he sacked Eva",
+   "Sheila admits that she got Eva sacked",
+   "Gerald is shocked by the name Daisy Renton"
+  ]
+ },
+ {
+  "id": "aic-st-02",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 1",
+  "act": "1",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-young",
+   "aic-t-stagecraft"
+  ],
+  "question": "Why is the family celebrating when the play begins?",
+  "shape": "choose",
+  "explain": "The happy mood makes the Inspector’s news more shocking when it comes.",
+  "approved": false,
+  "answer": "Sheila and Gerald are engaged",
+  "wrong": [
+   {
+    "text": "Eric has come home from university",
+    "why": ""
+   },
+   {
+    "text": "Mr Birling has opened a new factory",
+    "why": ""
+   },
+   {
+    "text": "Mrs Birling has won a charity award",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-03",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 1",
+  "act": "1",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-class"
+  ],
+  "question": "What honour is Mr Birling hoping to receive?",
+  "shape": "choose",
+  "explain": "He cares about his reputation, so his biggest fear is a public scandal.",
+  "approved": false,
+  "answer": "A knighthood",
+  "wrong": [
+   {
+    "text": "A place in Parliament",
+    "why": ""
+   },
+   {
+    "text": "A medal for bravery",
+    "why": ""
+   },
+   {
+    "text": "A job as chief constable",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-04",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 1",
+  "act": "1",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-inspector",
+   "aic-t-responsibility",
+   "aic-t-stagecraft"
+  ],
+  "question": "What interrupts Mr Birling while he is telling Gerald and Eric to look after themselves?",
+  "shape": "choose",
+  "explain": "The timing is no accident. The Inspector arrives just as Mr Birling says that people should only care about themselves.",
+  "approved": false,
+  "answer": "The doorbell rings",
+  "wrong": [
+   {
+    "text": "The telephone rings",
+    "why": ""
+   },
+   {
+    "text": "Eric walks out",
+    "why": ""
+   },
+   {
+    "text": "Sheila starts to cry",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-05",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 1",
+  "act": "1",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-eva",
+   "aic-c-inspector"
+  ],
+  "question": "What news does the Inspector bring?",
+  "shape": "choose",
+  "explain": "Eva Smith has taken her own life. The Inspector wants to know who helped to cause it.",
+  "approved": false,
+  "answer": "A young woman has died in the Infirmary",
+  "wrong": [
+   {
+    "text": "A worker has been hurt in the factory",
+    "why": ""
+   },
+   {
+    "text": "A thief has broken into the office",
+    "why": ""
+   },
+   {
+    "text": "A strike has started in the city",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-06",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 1",
+  "act": "1",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-class",
+   "aic-c-eva"
+  ],
+  "question": "Why did Mr Birling sack Eva Smith?",
+  "shape": "choose",
+  "explain": "The workers asked for a small pay rise and he refused. He still thinks that he was right.",
+  "approved": false,
+  "answer": "She helped to lead a strike for better pay",
+  "wrong": [
+   {
+    "text": "She was caught stealing from the factory",
+    "why": ""
+   },
+   {
+    "text": "She was often late for work",
+    "why": ""
+   },
+   {
+    "text": "She had an argument with Sheila",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-07",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 1",
+  "act": "1",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-young",
+   "aic-c-eva",
+   "aic-t-class",
+   "aic-t-women"
+  ],
+  "question": "Why did Sheila have Eva sacked from Milwards?",
+  "shape": "choose",
+  "explain": "Eva suited a dress that looked wrong on Sheila. Sheila used her power as a rich customer to punish her.",
+  "approved": false,
+  "answer": "She was jealous and thought Eva was laughing at her",
+  "wrong": [
+   {
+    "text": "She saw Eva taking money from another customer",
+    "why": ""
+   },
+   {
+    "text": "She knew that Eva had worked for her father",
+    "why": ""
+   },
+   {
+    "text": "She found out about Eva and Gerald",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-08",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 1",
+  "act": "1",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-inspector",
+   "aic-t-stagecraft"
+  ],
+  "question": "How does the Inspector show the photograph?",
+  "shape": "choose",
+  "explain": "This keeps him in control. Later, the family wonder if they were all shown the same picture.",
+  "approved": false,
+  "answer": "To one person at a time",
+  "wrong": [
+   {
+    "text": "To the whole family at once",
+    "why": ""
+   },
+   {
+    "text": "Only to Mr and Mrs Birling",
+    "why": ""
+   },
+   {
+    "text": "He leaves it on the table",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-09",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 2",
+  "act": "2",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-mrs",
+   "aic-t-generations"
+  ],
+  "question": "Tap the events of Act 2 in the order they happen.",
+  "shape": "order",
+  "explain": "Mrs Birling walks into a trap. She demands that the father is punished before she knows that he is her own son.",
+  "approved": false,
+  "events": [
+   "Gerald admits his affair with Daisy",
+   "Sheila gives Gerald his ring back",
+   "Mrs Birling admits that she refused to help Eva",
+   "Mrs Birling blames the baby’s father",
+   "The family realise that the father is Eric"
+  ]
+ },
+ {
+  "id": "aic-st-10",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 2",
+  "act": "2",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-mrs",
+   "aic-c-eva",
+   "aic-t-women"
+  ],
+  "question": "How did Gerald’s relationship with Daisy end?",
+  "shape": "choose",
+  "explain": "Gerald had given her a home and money, then ended it when it suited him. She had no power to change his mind.",
+  "approved": false,
+  "answer": "Gerald broke it off",
+  "wrong": [
+   {
+    "text": "Daisy met Eric and left him",
+    "why": ""
+   },
+   {
+    "text": "Sheila found out and stopped it",
+    "why": ""
+   },
+   {
+    "text": "Mr Birling sent her away",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-11",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 2",
+  "act": "2",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-young",
+   "aic-t-women"
+  ],
+  "question": "What does Sheila do after Gerald’s confession?",
+  "shape": "choose",
+  "explain": "She respects his honesty, but she knows that they aren’t the same people who sat down to dinner.",
+  "approved": false,
+  "answer": "She gives him back his ring",
+  "wrong": [
+   {
+    "text": "She asks him to leave for ever",
+    "why": ""
+   },
+   {
+    "text": "She tells him that she forgives him",
+    "why": ""
+   },
+   {
+    "text": "She refuses to believe him",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-12",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 2",
+  "act": "2",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-mrs",
+   "aic-t-class"
+  ],
+  "question": "Eva asked Mrs Birling’s charity for help. What offended Mrs Birling first?",
+  "shape": "choose",
+  "explain": "Mrs Birling thought that Eva was being rude. She decided against her from the start.",
+  "approved": false,
+  "answer": "Eva called herself “Mrs Birling”",
+  "wrong": [
+   {
+    "text": "Eva asked for a job in her house",
+    "why": ""
+   },
+   {
+    "text": "Eva said that Eric was the father",
+    "why": ""
+   },
+   {
+    "text": "Eva arrived without an appointment",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-13",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 2",
+  "act": "2",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-mrs",
+   "aic-t-responsibility",
+   "aic-t-stagecraft"
+  ],
+  "question": "Who does Mrs Birling say should take the blame for Eva’s death?",
+  "shape": "choose",
+  "explain": "She doesn’t know that the father is Eric. The audience may guess before she does, which is dramatic irony.",
+  "approved": false,
+  "answer": "The father of Eva’s baby",
+  "wrong": [
+   {
+    "text": "The other women at the charity",
+    "why": ""
+   },
+   {
+    "text": "Eva’s own parents",
+    "why": ""
+   },
+   {
+    "text": "The manager at Milwards",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-14",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 3",
+  "act": "3",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-inspector",
+   "aic-t-stagecraft",
+   "aic-t-responsibility"
+  ],
+  "question": "Tap the events of Act 3 in the order they happen.",
+  "shape": "order",
+  "explain": "The family seem to be safe, then the last telephone call takes that safety away.",
+  "approved": false,
+  "events": [
+   "Eric admits what he did to Eva",
+   "The Inspector gives his final speech and leaves",
+   "Gerald says that Goole isn’t a real police officer",
+   "The family find out that no girl has died that day",
+   "The telephone rings with more news"
+  ]
+ },
+ {
+  "id": "aic-st-15",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 3",
+  "act": "3",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-t-women"
+  ],
+  "question": "What does Eric admit about the night he met Eva?",
+  "shape": "choose",
+  "explain": "Eva didn’t want to let him in. Eric used his power over her, and this is exploitation, not romance.",
+  "approved": false,
+  "answer": "He was drunk and threatened to make a scene unless she let him in",
+  "wrong": [
+   {
+    "text": "He had never seen her before and she asked him for his help",
+    "why": ""
+   },
+   {
+    "text": "He followed her home because he knew that she had worked for his father",
+    "why": ""
+   },
+   {
+    "text": "He offered to marry her but she said no",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-16",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 3",
+  "act": "3",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-young"
+  ],
+  "question": "How did Eric get money for Eva?",
+  "shape": "choose",
+  "explain": "Eric couldn’t ask his father for help. This shows how weak their relationship is.",
+  "approved": false,
+  "answer": "He stole it from his father’s office",
+  "wrong": [
+   {
+    "text": "He borrowed it from Gerald",
+    "why": ""
+   },
+   {
+    "text": "He sold his watch",
+    "why": ""
+   },
+   {
+    "text": "He asked his mother for it",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-17",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 3",
+  "act": "3",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-eva",
+   "aic-t-class"
+  ],
+  "question": "Why did Eva stop taking money from Eric?",
+  "shape": "choose",
+  "explain": "Eva is poor and pregnant, but she is more honest than the rich people who judge her.",
+  "approved": false,
+  "answer": "She found out that it was stolen",
+  "wrong": [
+   {
+    "text": "She had found a better job",
+    "why": ""
+   },
+   {
+    "text": "She wanted a lot more money",
+    "why": ""
+   },
+   {
+    "text": "She was afraid of his father",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-18",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 3",
+  "act": "3",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-mrs",
+   "aic-c-inspector"
+  ],
+  "question": "What does Gerald find out after the Inspector leaves?",
+  "shape": "choose",
+  "explain": "We never learn who he really was. This keeps us thinking about his message.",
+  "approved": false,
+  "answer": "No Inspector Goole works for the local police",
+  "wrong": [
+   {
+    "text": "The Inspector is a friend of Eric’s",
+    "why": ""
+   },
+   {
+    "text": "The Inspector was sacked last year",
+    "why": ""
+   },
+   {
+    "text": "The Inspector used to know Eva Smith",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-19",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 3",
+  "act": "3",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-generations"
+  ],
+  "question": "How do Mr and Mrs Birling react when they think it was all a hoax?",
+  "shape": "choose",
+  "explain": "They only cared about being found out. If nobody knows, they think that nothing matters.",
+  "approved": false,
+  "answer": "They are relieved and want to forget it",
+  "wrong": [
+   {
+    "text": "They feel guilty and want to help the poor",
+    "why": ""
+   },
+   {
+    "text": "They are sad and decide to leave the city",
+    "why": ""
+   },
+   {
+    "text": "They are angry with Gerald for checking",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-20",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 3",
+  "act": "3",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-young",
+   "aic-t-generations",
+   "aic-t-responsibility"
+  ],
+  "question": "How do Sheila and Eric feel when the others say it was a hoax?",
+  "shape": "choose",
+  "explain": "They understand that what they did was wrong, whether or not the Inspector was real.",
+  "approved": false,
+  "answer": "They still feel guilty for what they did",
+  "wrong": [
+   {
+    "text": "They are happy that they can forget about it",
+    "why": ""
+   },
+   {
+    "text": "They blame Gerald for everything",
+    "why": ""
+   },
+   {
+    "text": "They want the engagement to go ahead at once",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-21",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Act 3",
+  "act": "3",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-t-stagecraft"
+  ],
+  "question": "What does the final telephone call say?",
+  "shape": "choose",
+  "explain": "The family is about to face it all again. The ones who refused to learn don’t escape.",
+  "approved": false,
+  "answer": "A girl has died and an inspector is on his way",
+  "wrong": [
+   {
+    "text": "The Inspector is coming back to say sorry",
+    "why": ""
+   },
+   {
+    "text": "Mr Birling will not get his knighthood",
+    "why": ""
+   },
+   {
+    "text": "The girl in the photograph is alive",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-st-22",
+  "text": "inspector",
+  "kind": "story",
+  "group": "Eva’s story",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-eva",
+   "aic-t-responsibility"
+  ],
+  "question": "Tap the events of Eva’s story in the order they happen.",
+  "shape": "order",
+  "explain": "Each person might think that they did one small thing. Together, they left Eva with nowhere to turn.",
+  "approved": false,
+  "events": [
+   "Mr Birling sacks her",
+   "Sheila gets her sacked from a shop",
+   "Gerald keeps her as his mistress, then leaves her",
+   "Eric makes her pregnant",
+   "Mrs Birling refuses to help her"
+  ]
+ },
+ {
+  "id": "aic-cx-01",
+  "text": "inspector",
+  "kind": "context",
+  "group": "1912 and 1945",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-stagecraft",
+   "aic-t-generations"
+  ],
+  "question": "When is the play set, and when did Priestley write it?",
+  "shape": "choose",
+  "explain": "The first audiences had lived through two world wars. They knew what was coming, but the Birlings don’t.",
+  "approved": false,
+  "answer": "Set in 1912, written in 1945",
+  "wrong": [
+   {
+    "text": "Set in 1945, written in 1912",
+    "why": ""
+   },
+   {
+    "text": "Set in 1918, written in 1939",
+    "why": ""
+   },
+   {
+    "text": "Set in 1901, written in 1912",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-02",
+  "text": "inspector",
+  "kind": "context",
+  "group": "1912 and 1945",
+  "act": "1",
+  "scene": "",
+  "quote": "Unsinkable, absolutely unsinkable",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-stagecraft"
+  ],
+  "question": "Why would this have sounded foolish to a 1945 audience?",
+  "shape": "choose",
+  "explain": "This is dramatic irony. If he is wrong about this, the audience may not trust him about anything else.",
+  "approved": false,
+  "answer": "They knew that the Titanic had sunk",
+  "wrong": [
+   {
+    "text": "They knew that the Titanic was never finished",
+    "why": ""
+   },
+   {
+    "text": "They had all travelled on safer ships",
+    "why": ""
+   },
+   {
+    "text": "They thought that ships were old-fashioned",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-03",
+  "text": "inspector",
+  "kind": "context",
+  "group": "1912 and 1945",
+  "act": "3",
+  "scene": "",
+  "quote": "If men will not learn that lesson, then they will be taught it in fire and blood and anguish",
+  "sets": [
+   "aic-c-inspector",
+   "aic-t-responsibility",
+   "aic-t-stagecraft"
+  ],
+  "question": "What would a 1945 audience think of when they heard this warning?",
+  "shape": "choose",
+  "explain": "In 1912 it sounds like a prediction. In 1945 it sounds like a fact, because people hadn’t learned the lesson.",
+  "approved": false,
+  "answer": "The two world wars",
+  "wrong": [
+   {
+    "text": "The Great Fire of London",
+    "why": ""
+   },
+   {
+    "text": "The sinking of the Titanic",
+    "why": ""
+   },
+   {
+    "text": "The Gunpowder Plot",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-04",
+  "text": "inspector",
+  "kind": "context",
+  "group": "1912 and 1945",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-t-responsibility",
+   "aic-t-generations"
+  ],
+  "question": "What did many people in Britain want by 1945?",
+  "shape": "choose",
+  "explain": "Many people wanted the government to look after everyone. The National Health Service began in 1948.",
+  "approved": false,
+  "answer": "A fairer country after the war",
+  "wrong": [
+   {
+    "text": "A return to life as it was in 1912",
+    "why": ""
+   },
+   {
+    "text": "A country with no government at all",
+    "why": ""
+   },
+   {
+    "text": "A new war to win back money",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-05",
+  "text": "inspector",
+  "kind": "context",
+  "group": "1912 and 1945",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-inspector",
+   "aic-t-responsibility"
+  ],
+  "question": "What did Priestley believe about society?",
+  "shape": "choose",
+  "explain": "Priestley was a socialist. The Inspector is often called his mouthpiece, because he speaks for Priestley’s ideas.",
+  "approved": false,
+  "answer": "People should share responsibility for each other",
+  "wrong": [
+   {
+    "text": "Rich people should be left alone to make money",
+    "why": ""
+   },
+   {
+    "text": "Everybody should live and work by themselves",
+    "why": ""
+   },
+   {
+    "text": "Only charities should have to help poor people",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-06",
+  "text": "inspector",
+  "kind": "context",
+  "group": "Work and class",
+  "act": "1",
+  "scene": "",
+  "quote": "We may look forward to the time when Crofts and Birlings are no longer competing but are working together – for lower costs and higher prices",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-class"
+  ],
+  "question": "Mr Birling is a capitalist. What does this mean?",
+  "shape": "choose",
+  "explain": "He is talking about his daughter’s engagement, but he sounds as if he is making a business deal.",
+  "approved": false,
+  "answer": "He believes in business run for private profit",
+  "wrong": [
+   {
+    "text": "He believes that workers should own the factory",
+    "why": ""
+   },
+   {
+    "text": "He lives in the capital city of the country",
+    "why": ""
+   },
+   {
+    "text": "He thinks that all people should earn the same",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-07",
+  "text": "inspector",
+  "kind": "context",
+  "group": "Work and class",
+  "act": "1",
+  "scene": "",
+  "quote": "Well, it’s my duty to keep labour costs down",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-class"
+  ],
+  "question": "Why could a boss sack workers who went on strike in 1912?",
+  "shape": "choose",
+  "explain": "Bosses had most of the power. Eva lost her job because she asked for a fair wage.",
+  "approved": false,
+  "answer": "Workers had little protection from the law",
+  "wrong": [
+   {
+    "text": "Workers had to choose a new job every year",
+    "why": ""
+   },
+   {
+    "text": "The government paid the wages of all workers",
+    "why": ""
+   },
+   {
+    "text": "Women were not allowed to work in factories",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-08",
+  "text": "inspector",
+  "kind": "context",
+  "group": "Work and class",
+  "act": "1",
+  "scene": "",
+  "quote": "Her husband’s social superior",
+  "sets": [
+   "aic-c-mrs",
+   "aic-t-class"
+  ],
+  "question": "What does this show about how people thought in 1912?",
+  "shape": "choose",
+  "explain": "Mrs Birling was born into a higher class than her husband. Money alone couldn’t buy him the same status.",
+  "approved": false,
+  "answer": "Some families were seen as better by birth",
+  "wrong": [
+   {
+    "text": "Wives always earned more than husbands",
+    "why": ""
+   },
+   {
+    "text": "Everyone in a rich family was treated as equal",
+    "why": ""
+   },
+   {
+    "text": "Rich people had to marry somebody poorer",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-09",
+  "text": "inspector",
+  "kind": "context",
+  "group": "Work and class",
+  "act": "1",
+  "scene": "",
+  "quote": "No relatives to help her, few friends, lonely, half-starved, she was feeling desperate",
+  "sets": [
+   "aic-c-eva",
+   "aic-t-responsibility",
+   "aic-t-women"
+  ],
+  "question": "Why was it so hard for Eva when she lost her job?",
+  "shape": "choose",
+  "explain": "There was no welfare state like today’s. Without family or savings, losing a job could mean going hungry.",
+  "approved": false,
+  "answer": "There was very little help from the government",
+  "wrong": [
+   {
+    "text": "She wasn’t allowed to look for another job",
+    "why": ""
+   },
+   {
+    "text": "She had to pay the factory all of her wages back",
+    "why": ""
+   },
+   {
+    "text": "People without a job were sent to prison",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-10",
+  "text": "inspector",
+  "kind": "context",
+  "group": "Work and class",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-mrs",
+   "aic-c-eva"
+  ],
+  "question": "Why did people like Eva have to depend on charities in 1912?",
+  "shape": "choose",
+  "explain": "This gave people like Mrs Birling great power. She could turn Eva away because she didn’t like her.",
+  "approved": false,
+  "answer": "Rich people decided who “deserved” help",
+  "wrong": [
+   {
+    "text": "The law said that charities must help everybody",
+    "why": ""
+   },
+   {
+    "text": "Charities were run by people with no money",
+    "why": ""
+   },
+   {
+    "text": "Factories gave their profits to charity",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-11",
+  "text": "inspector",
+  "kind": "context",
+  "group": "Women in 1912",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-t-women"
+  ],
+  "question": "What could women in Britain not do in 1912?",
+  "shape": "choose",
+  "explain": "Some women could vote from 1918, and women had the same voting rights as men from 1928.",
+  "approved": false,
+  "answer": "Vote in a general election",
+  "wrong": [
+   {
+    "text": "Work in a shop",
+    "why": ""
+   },
+   {
+    "text": "Own any clothes",
+    "why": ""
+   },
+   {
+    "text": "Get married",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-12",
+  "text": "inspector",
+  "kind": "context",
+  "group": "Women in 1912",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-mrs",
+   "aic-t-women"
+  ],
+  "question": "How would many people in 1912 have judged Gerald’s affair with Daisy?",
+  "shape": "choose",
+  "explain": "This is a double standard, which means one rule for men and a harsher rule for women.",
+  "approved": false,
+  "answer": "They would have blamed her more than him",
+  "wrong": [
+   {
+    "text": "They would have blamed them both equally",
+    "why": ""
+   },
+   {
+    "text": "They would have expected him to go to prison",
+    "why": ""
+   },
+   {
+    "text": "They would have thought that he was very unusual",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-13",
+  "text": "inspector",
+  "kind": "context",
+  "group": "Women in 1912",
+  "act": "3",
+  "scene": "",
+  "quote": "You killed her – and the child she’d have had too – my child",
+  "sets": [
+   "aic-t-women",
+   "aic-c-young"
+  ],
+  "question": "Eva was pregnant and not married. How would many people in 1912 have treated her?",
+  "shape": "choose",
+  "explain": "She would have found it very hard to get work or help. Eric could hide what he had done, but Eva couldn’t.",
+  "approved": false,
+  "answer": "As someone who should be ashamed",
+  "wrong": [
+   {
+    "text": "As someone who should be given a home",
+    "why": ""
+   },
+   {
+    "text": "As someone who was very lucky",
+    "why": ""
+   },
+   {
+    "text": "As someone who had broken the law",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-cx-14",
+  "text": "inspector",
+  "kind": "context",
+  "group": "Women in 1912",
+  "act": "1",
+  "scene": "",
+  "quote": "Nothing to do with you, Sheila. Run along",
+  "sets": [
+   "aic-t-generations",
+   "aic-c-young"
+  ],
+  "question": "What does this show about families in 1912?",
+  "shape": "choose",
+  "explain": "Mr Birling treats his adult daughter like a child. Later, she learns to challenge him.",
+  "approved": false,
+  "answer": "Fathers expected to be obeyed",
+  "wrong": [
+   {
+    "text": "Children were in charge of the house",
+    "why": ""
+   },
+   {
+    "text": "Daughters ran the family business",
+    "why": ""
+   },
+   {
+    "text": "Parents shared all their worries",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-an-01",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "The older generation",
+  "act": "1",
+  "scene": "",
+  "quote": "Unsinkable, absolutely unsinkable",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-stagecraft"
+  ],
+  "question": "Which is the strongest comment on how Mr Birling is presented?",
+  "shape": "choose",
+  "explain": "It explains the effect of the repetition, then uses what the audience knows to show how Priestley judges him.",
+  "approved": false,
+  "answer": "The repetition of “unsinkable” shows his arrogant certainty. This is dramatic irony, because the 1945 audience knows that the Titanic sank, so his confidence looks foolish.",
+  "wrong": [
+   {
+    "text": "Mr Birling says this at the dinner table while he gives Gerald and Eric his views on the future, just before the Inspector comes to the house. He also tells them that there will not be a war.",
+    "why": "This says when the line comes, but not what it shows about him."
+   },
+   {
+    "text": "This is repetition and the word “absolutely” is an adverb, so Priestley uses more than one technique to make the line stand out to the audience.",
+    "why": "This names techniques. What do they show about Mr Birling?"
+   },
+   {
+    "text": "“Unsinkable” shows that he thinks the ship is very safe and well made.",
+    "why": "This explains the word, but it misses that he is wrong and that the audience knows it."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-02",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "The older generation",
+  "act": "1",
+  "scene": "",
+  "quote": "Like bees in a hive – community and all that nonsense",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-responsibility"
+  ],
+  "question": "Which is the strongest comment on Mr Birling’s attitude to other people?",
+  "shape": "choose",
+  "explain": "It explains what the bees suggest, then picks out a second word that shows his attitude.",
+  "approved": false,
+  "answer": "The simile compares people who help each other to insects, which makes community seem mindless. The noun “nonsense” shows how quickly he dismisses the idea of caring for others.",
+  "wrong": [
+   {
+    "text": "Mr Birling says this to Gerald and Eric after dinner. He is telling them how a man should live, and he is interrupted soon afterwards when the doorbell rings and Inspector Goole comes in.",
+    "why": "This describes the moment but doesn’t look at his words."
+   },
+   {
+    "text": "“Like bees in a hive” is a simile, because it uses the word “like” to compare two things. Similes help the audience to imagine something more clearly.",
+    "why": "This explains what a simile is, not what this one shows."
+   },
+   {
+    "text": "Mr Birling doesn’t believe in community, and he thinks that people should look after themselves instead of thinking about anybody else at all.",
+    "why": "This idea is right, but it needs to explain how his words show it."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-03",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "The older generation",
+  "act": "1",
+  "scene": "",
+  "quote": "A man has to mind his own business and look after himself and his own",
+  "sets": [
+   "aic-t-responsibility"
+  ],
+  "question": "Which is the strongest comment on how Mr Birling sees responsibility?",
+  "shape": "choose",
+  "explain": "It explains the effect of two word choices and answers the question about responsibility.",
+  "approved": false,
+  "answer": "The modal phrase “has to” makes selfishness sound like a duty, and the repetition of “his own” shuts everybody else out. He sees no responsibility for people outside his family.",
+  "wrong": [
+   {
+    "text": "Mr Birling says this to the two young men just before the doorbell rings. The Inspector then spends the rest of the play proving that he is wrong, by showing the family what each of them did.",
+    "why": "This is a good point about structure, but it doesn’t explain his words."
+   },
+   {
+    "text": "“His own” is repeated and “has to” is a modal phrase, so the line sounds powerful and will stick in the audience’s minds for a long time.",
+    "why": "“Sounds powerful” is too general. What does the repetition show?"
+   },
+   {
+    "text": "He is saying that people should look after themselves and their families.",
+    "why": "This is a clear translation, but it doesn’t explain how the line works."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-04",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "The older generation",
+  "act": "2",
+  "scene": "",
+  "quote": "As if a girl of that sort would ever refuse money!",
+  "sets": [
+   "aic-c-mrs"
+  ],
+  "question": "Which is the strongest comment on how Mrs Birling is presented?",
+  "shape": "choose",
+  "explain": "It explains what “that sort” suggests, then links it to the way she judges a whole class.",
+  "approved": false,
+  "answer": "The phrase “that sort” treats poor people as one type, and the exclamation shows her contempt. She seems prejudiced, because she assumes that Eva must be greedy.",
+  "wrong": [
+   {
+    "text": "Mrs Birling says this when she is telling the Inspector why she didn’t believe Eva. She was the head of the charity committee that turned Eva away.",
+    "why": "This explains the situation but not her words."
+   },
+   {
+    "text": "The exclamation mark shows strong emotion and “girl” is a noun. Priestley uses these to make the line sound dramatic on the stage.",
+    "why": "“Dramatic” is too general. What emotion does she show, and about whom?"
+   },
+   {
+    "text": "Mrs Birling is unkind and she is wrong, because Eva really did refuse the money when she found out that it had been stolen from Mr Birling’s office. It is Eric who took it.",
+    "why": "This is a good point about the irony, but it doesn’t explain how her words show prejudice."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-05",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "The older generation",
+  "act": "1",
+  "scene": "",
+  "quote": "A rather cold woman",
+  "sets": [
+   "aic-c-mrs"
+  ],
+  "question": "Which is the strongest comment on how Mrs Birling is introduced?",
+  "shape": "choose",
+  "explain": "It explains the connotations of “cold” and links the first description to what she does later.",
+  "approved": false,
+  "answer": "The adjective “cold” suggests that she lacks warmth and feeling. This stage direction foreshadows the way she later refuses to help Eva without any sympathy.",
+  "wrong": [
+   {
+    "text": "This is from the start of the play, before anybody has spoken. Priestley describes each member of the family as they sit at the table after dinner, so that the actors know how to play them.",
+    "why": "This says where the line comes, but not what it suggests."
+   },
+   {
+    "text": "“Cold” is an adjective and “woman” is a noun. Priestley chose these simple words so that an actor could understand them easily.",
+    "why": "This labels the words but doesn’t explain their effect."
+   },
+   {
+    "text": "Mrs Birling isn’t a very friendly person, and she might not be a loving mother or wife.",
+    "why": "This is a sensible idea, but it doesn’t look at how it links to the rest of the play."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-06",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "The younger generation",
+  "act": "1",
+  "scene": "",
+  "quote": "But these girls aren’t cheap labour – they’re people",
+  "sets": [
+   "aic-c-young",
+   "aic-t-class"
+  ],
+  "question": "Which is the strongest comment on how Sheila challenges her father?",
+  "shape": "choose",
+  "explain": "It explains both sides of the contrast and uses it to show how Sheila differs from her father.",
+  "approved": false,
+  "answer": "The contrast between “cheap labour” and “people” sets a business term against a human one. Sheila rejects her father’s view that workers are only a cost.",
+  "wrong": [
+   {
+    "text": "Sheila says this in Act 1 when she hears how her father sacked Eva after the strike. She has only just come back into the room, and Gerald and Eric are there too.",
+    "why": "This gives the background but doesn’t explain her words."
+   },
+   {
+    "text": "Priestley uses a contrast and a dash in this line. The dash makes the actor pause, and pauses are often used in plays to create tension.",
+    "why": "This finds techniques, but what is being contrasted, and why?"
+   },
+   {
+    "text": "Sheila feels sorry for the workers and thinks that her father should have been kinder to them.",
+    "why": "This is right, but it doesn’t explain how the line shows it."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-07",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "The younger generation",
+  "act": "2",
+  "scene": "",
+  "quote": "(with sharp sarcasm) You were the wonderful fairy prince",
+  "sets": [
+   "aic-c-young",
+   "aic-t-generations"
+  ],
+  "question": "Which is the strongest comment on how Sheila has changed?",
+  "shape": "choose",
+  "explain": "It explains the metaphor and the stage direction, then compares Sheila with the excited girl from the start.",
+  "approved": false,
+  "answer": "The metaphor “fairy prince” mocks the idea of Gerald as a hero, and her “sharp sarcasm” shows new confidence. She now sees through the romantic picture that she once believed.",
+  "wrong": [
+   {
+    "text": "Sheila says this in Act 2 while Gerald is telling the Inspector about Daisy Renton. She has just found out why he was so busy last summer, and she decides to stay and hear the whole story.",
+    "why": "This explains the situation but not how she has changed."
+   },
+   {
+    "text": "“Fairy prince” is a metaphor and there is also a stage direction, which tells the actor to say the line in a sarcastic voice.",
+    "why": "These points are right, but what do they show about Sheila?"
+   },
+   {
+    "text": "Sheila is angry and upset with Gerald, because he has lied to her and spent time with another woman when he should have been with her.",
+    "why": "This understands her feelings, but it doesn’t explain the image or how she has changed."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-08",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "The younger generation",
+  "act": "2",
+  "scene": "",
+  "quote": "We often do on the young ones. They’re more impressionable.",
+  "sets": [
+   "aic-t-generations"
+  ],
+  "question": "Which is the strongest comment on how the young are presented?",
+  "shape": "choose",
+  "explain": "It explains what the word suggests, then links it to Priestley’s hope for the future.",
+  "approved": false,
+  "answer": "The adjective “impressionable” suggests that the young can still be shaped by new ideas. This gives the audience hope that they will build a fairer future.",
+  "wrong": [
+   {
+    "text": "The Inspector says this to Mrs Birling at the start of Act 2, after she notices how upset Sheila is about the death of Eva Smith.",
+    "why": "This describes the moment but not how the young are presented."
+   },
+   {
+    "text": "“Impressionable” is an adjective and “young ones” is a noun phrase, so the Inspector uses two kinds of descriptive language here.",
+    "why": "This labels the words but doesn’t say what they suggest."
+   },
+   {
+    "text": "The Inspector thinks that young people listen to him more than older people do.",
+    "why": "This is right, but it doesn’t explain why this matters in the play."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-09",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "Eva Smith",
+  "act": "3",
+  "scene": "",
+  "quote": "Just used her for the end of a stupid drunken evening, as if she was an animal, a thing, not a person",
+  "sets": [
+   "aic-c-eva",
+   "aic-t-class",
+   "aic-t-women"
+  ],
+  "question": "Which is the strongest comment on how Eva was treated?",
+  "shape": "choose",
+  "explain": "It explains how the list works, step by step, and links it to class and gender.",
+  "approved": false,
+  "answer": "The list moves from “animal” to “thing”, so each noun takes away more of her humanity. This shows how wealthy men could exploit working-class women.",
+  "wrong": [
+   {
+    "text": "The Inspector says this to Eric in Act 3, after Eric has admitted what he did. The rest of the family are there to hear it, and it is almost time for the Inspector to leave.",
+    "why": "This tells us when the line is said, but not how Eva was treated."
+   },
+   {
+    "text": "This is a list of three. Lists of three are a persuasive technique, and they make a speech easier for people in the audience to remember.",
+    "why": "This could be said about any list of three. What is this one listing?"
+   },
+   {
+    "text": "Eric treated Eva very badly, and the Inspector is angry with him because she deserved much better than that.",
+    "why": "This idea is right, but it doesn’t look at the words in the list."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-10",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "Eva Smith",
+  "act": "1",
+  "scene": "",
+  "quote": "No relatives to help her, few friends, lonely, half-starved, she was feeling desperate",
+  "sets": [
+   "aic-c-eva",
+   "aic-t-women"
+  ],
+  "question": "Which is the strongest comment on how Eva’s life is presented?",
+  "shape": "choose",
+  "explain": "It explains how the list makes the audience feel her problems building, then links this to society.",
+  "approved": false,
+  "answer": "The list piles up her problems one after another, as if she can’t escape them. The adjective “desperate” at the end shows what happens when a society offers no help.",
+  "wrong": [
+   {
+    "text": "The Inspector tells the family this after Mr Birling has explained why he sacked her. It was some time before she found another job.",
+    "why": "This gives the background but doesn’t explain the line."
+   },
+   {
+    "text": "There are several adjectives here, such as “lonely” and “half-starved”, and they are separated by commas to make a list.",
+    "why": "This spots the list but doesn’t say what effect it has."
+   },
+   {
+    "text": "Eva had a hard life with no family, no money and not enough food to eat.",
+    "why": "This repeats the quote in other words. What does the way it is written show?"
+   }
+  ]
+ },
+ {
+  "id": "aic-an-11",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "The Inspector’s message",
+  "act": "3",
+  "scene": "",
+  "quote": "We are members of one body",
+  "sets": [
+   "aic-c-inspector",
+   "aic-t-responsibility"
+  ],
+  "question": "Which is the strongest comment on how responsibility is presented?",
+  "shape": "choose",
+  "explain": "It explains the pronoun and the metaphor, then links both to responsibility.",
+  "approved": false,
+  "answer": "The pronoun “we” includes everyone, and the metaphor of “one body” suggests that if one part is hurt, the whole suffers. This presents caring for others as a duty.",
+  "wrong": [
+   {
+    "text": "The Inspector says this in his final speech in Act 3, just before he walks out and leaves the family to think about what they have done. Gerald isn’t in the room at this point.",
+    "why": "This says when the line comes, but not what it suggests."
+   },
+   {
+    "text": "“We” is a pronoun and “one body” is a metaphor, so Priestley fits two persuasive techniques into a very short sentence.",
+    "why": "This counts the techniques but doesn’t explain them."
+   },
+   {
+    "text": "The Inspector is telling the family that people should help each other.",
+    "why": "This is the right idea, but it needs to explain how his words show it."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-12",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "The Inspector’s message",
+  "act": "3",
+  "scene": "",
+  "quote": "If men will not learn that lesson, then they will be taught it in fire and blood and anguish",
+  "sets": [
+   "aic-c-inspector"
+  ],
+  "question": "Which is the strongest comment on the Inspector’s warning?",
+  "shape": "choose",
+  "explain": "It explains the metaphor and the list, then links them to what the first audiences knew.",
+  "approved": false,
+  "answer": "The metaphor of a “lesson” presents war as a punishment for selfishness. The repeated “and” piles up the horrors, which the 1945 audience had just lived through.",
+  "wrong": [
+   {
+    "text": "The Inspector says this at the end of his final speech, then he leaves the house. The family are shocked and start to argue.",
+    "why": "This describes what happens next, but not how the warning works."
+   },
+   {
+    "text": "“Fire and blood and anguish” is a list of three nouns, and “lesson” is a metaphor. Both of these are techniques that make a speech more powerful.",
+    "why": "“More powerful” is too general. What do they suggest?"
+   },
+   {
+    "text": "The Inspector is warning them that something bad will happen if they don’t change the way they behave.",
+    "why": "This is right, but it doesn’t explain his words or why they mattered in 1945."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-13",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "The Inspector’s message",
+  "act": "1",
+  "scene": "",
+  "quote": "It’s better to ask for the earth than to take it",
+  "sets": [
+   "aic-c-inspector",
+   "aic-t-class"
+  ],
+  "question": "Which is the strongest comment on how the Inspector challenges Mr Birling?",
+  "shape": "choose",
+  "explain": "It explains the contrast between the two verbs and what it says about power and greed.",
+  "approved": false,
+  "answer": "He turns Mr Birling’s own phrase against him, and the contrast between “ask” and “take” suggests that the rich are the greedy ones, not the workers.",
+  "wrong": [
+   {
+    "text": "The Inspector says this in Act 1 after Mr Birling complains that his workers wanted too much money. Mr Birling is annoyed by the reply.",
+    "why": "This describes the conversation but not how the line works."
+   },
+   {
+    "text": "“Ask” and “take” are both verbs, and “the earth” is an exaggeration, so this line has several techniques in it for us to write about.",
+    "why": "This lists techniques but doesn’t explain any of them."
+   },
+   {
+    "text": "The Inspector disagrees with Mr Birling and thinks that he should have paid the workers more.",
+    "why": "This is right, but it doesn’t explain what the contrast suggests about the rich."
+   }
+  ]
+ },
+ {
+  "id": "aic-an-14",
+  "text": "inspector",
+  "kind": "analysis",
+  "group": "Stagecraft",
+  "act": "1",
+  "scene": "",
+  "quote": "Lighting should be pink and intimate… brighter and harder",
+  "sets": [
+   "aic-t-stagecraft"
+  ],
+  "question": "Which is the strongest comment on the lighting?",
+  "shape": "choose",
+  "explain": "It explains what each kind of light symbolises, then links the change to the Inspector’s role.",
+  "approved": false,
+  "answer": "The “pink” light suggests that the family see life through rose-tinted glasses. When it becomes “harder”, the Inspector seems to expose the truth, like a light in an interrogation.",
+  "wrong": [
+   {
+    "text": "This stage direction is at the start of the play. The light changes when the Inspector arrives at the house, while the family are still celebrating the engagement of Sheila and Gerald.",
+    "why": "This says when the light changes but not what it suggests."
+   },
+   {
+    "text": "“Pink”, “intimate”, “brighter” and “harder” are all adjectives. Priestley uses many adjectives in his stage directions to give clear instructions.",
+    "why": "This labels the words but doesn’t explain the effect of the change."
+   },
+   {
+    "text": "The lighting is soft at first and then it gets brighter, so the audience can see the actors more clearly.",
+    "why": "This describes the change literally. What could it symbolise?"
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-01",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "",
+  "quote": "A man has to mind his own business and look after himself and his own",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-responsibility"
+  ],
+  "question": "What is Priestley warning us about through this line?",
+  "shape": "choose",
+  "explain": "Mr Birling follows this rule when he sacks Eva. The rest of the play shows the damage it does.",
+  "approved": false,
+  "answer": "Caring only about ourselves can harm others",
+  "wrong": [
+   {
+    "text": "We should never give advice to young people",
+    "why": ""
+   },
+   {
+    "text": "Families are not worth caring about when we are busy",
+    "why": ""
+   },
+   {
+    "text": "It is wrong to work hard for our money",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-02",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "",
+  "quote": "Unsinkable, absolutely unsinkable",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-stagecraft"
+  ],
+  "question": "What could Priestley be teaching us through this mistake?",
+  "shape": "choose",
+  "explain": "Mr Birling sounds certain, so his guests listen. Priestley asks us to question people like him.",
+  "approved": false,
+  "answer": "Powerful people can be sure of themselves and wrong",
+  "wrong": [
+   {
+    "text": "Nobody should ever travel by sea",
+    "why": ""
+   },
+   {
+    "text": "New inventions always end in disaster for somebody",
+    "why": ""
+   },
+   {
+    "text": "Business owners are usually right",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-03",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "",
+  "quote": "Well, it’s my duty to keep labour costs down",
+  "sets": [
+   "aic-c-birling",
+   "aic-t-class"
+  ],
+  "question": "What could Priestley be criticising here?",
+  "shape": "choose",
+  "explain": "Mr Birling uses the word “duty” about money. Priestley thinks that our real duty is to each other.",
+  "approved": false,
+  "answer": "Putting profit before people",
+  "wrong": [
+   {
+    "text": "Paying workers too much money",
+    "why": ""
+   },
+   {
+    "text": "Asking rich people for charity",
+    "why": ""
+   },
+   {
+    "text": "Giving women jobs in factories",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-04",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "2",
+  "scene": "",
+  "quote": "You seem to have made a great impression on this child, Inspector.",
+  "sets": [
+   "aic-c-mrs",
+   "aic-t-generations"
+  ],
+  "question": "What could Priestley be suggesting through Mrs Birling’s attitude to Sheila?",
+  "shape": "choose",
+  "explain": "Mrs Birling calls her grown-up daughter a “child”, but Sheila understands more than she does.",
+  "approved": false,
+  "answer": "Some older people refuse to learn from the young",
+  "wrong": [
+   {
+    "text": "Children should always obey their parents",
+    "why": ""
+   },
+   {
+    "text": "Young people never understand serious problems",
+    "why": ""
+   },
+   {
+    "text": "Parents should protect children from bad news",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-05",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "2",
+  "scene": "",
+  "quote": "As if a girl of that sort would ever refuse money!",
+  "sets": [
+   "aic-c-mrs",
+   "aic-t-class"
+  ],
+  "question": "What could Priestley be teaching us about prejudice?",
+  "shape": "choose",
+  "explain": "Eva did refuse the money, because it was stolen. Mrs Birling is too prejudiced to believe it.",
+  "approved": false,
+  "answer": "It stops us seeing people as they really are",
+  "wrong": [
+   {
+    "text": "It helps us to make good decisions quickly and easily",
+    "why": ""
+   },
+   {
+    "text": "It only affects people who are poor",
+    "why": ""
+   },
+   {
+    "text": "It goes away as we get older",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-06",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "",
+  "quote": "very much the well-bred young man-about-town",
+  "sets": [
+   "aic-c-mrs",
+   "aic-t-women"
+  ],
+  "question": "Think about what we later learn about Gerald. What could Priestley be warning us about?",
+  "shape": "choose",
+  "explain": "Gerald seems like the perfect gentleman, but he used Daisy when it suited him and then left her.",
+  "approved": false,
+  "answer": "Good manners can hide selfish behaviour",
+  "wrong": [
+   {
+    "text": "Rich young men are always unhappy",
+    "why": ""
+   },
+   {
+    "text": "Polite people never tell the truth",
+    "why": ""
+   },
+   {
+    "text": "People should marry someone from their own class",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-07",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "",
+  "quote": "But these girls aren’t cheap labour – they’re people",
+  "sets": [
+   "aic-c-young",
+   "aic-t-class"
+  ],
+  "question": "What could Priestley be teaching us through Sheila’s words?",
+  "shape": "choose",
+  "explain": "Sheila says what her father can’t see. This could be Priestley’s view of all workers, not only Eva.",
+  "approved": false,
+  "answer": "Workers deserve to be treated as human beings",
+  "wrong": [
+   {
+    "text": "Workers should do as they are told",
+    "why": ""
+   },
+   {
+    "text": "Girls should not have to work at all",
+    "why": ""
+   },
+   {
+    "text": "Rich people should do their own work",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-08",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "2",
+  "scene": "",
+  "quote": "I know I’m to blame – and I’m desperately sorry",
+  "sets": [
+   "aic-c-young",
+   "aic-t-generations"
+  ],
+  "question": "What could Priestley be teaching us through Sheila here?",
+  "shape": "choose",
+  "explain": "Sheila doesn’t make excuses. Her parents do, so they don’t change.",
+  "approved": false,
+  "answer": "Admitting our mistakes is the first step to change",
+  "wrong": [
+   {
+    "text": "Saying sorry means that we can forget what we did",
+    "why": ""
+   },
+   {
+    "text": "It is best to take the blame for what other people did",
+    "why": ""
+   },
+   {
+    "text": "People who feel guilty should stay silent",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-09",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "2",
+  "scene": "",
+  "quote": "We often do on the young ones. They’re more impressionable.",
+  "sets": [
+   "aic-c-young",
+   "aic-t-generations"
+  ],
+  "question": "What could Priestley be suggesting about the future?",
+  "shape": "choose",
+  "explain": "In 1945, Priestley wanted a new generation to build a fairer country than the one in 1912.",
+  "approved": false,
+  "answer": "Young people can give us hope for change",
+  "wrong": [
+   {
+    "text": "Older people should make all the decisions",
+    "why": ""
+   },
+   {
+    "text": "Young people are too easily upset to lead",
+    "why": ""
+   },
+   {
+    "text": "The future will be the same as the past",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-10",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "",
+  "quote": "It would do us all a bit of good if sometimes we tried to put ourselves in the place of these young women counting their pennies, in their dingy little back bedrooms",
+  "sets": [
+   "aic-c-inspector",
+   "aic-c-eva"
+  ],
+  "question": "What does the Inspector want the family, and us, to do?",
+  "shape": "choose",
+  "explain": "This is empathy. If the Birlings had thought about Eva’s life, they might have treated her differently.",
+  "approved": false,
+  "answer": "Imagine what life is like for other people",
+  "wrong": [
+   {
+    "text": "Give up everything that we own",
+    "why": ""
+   },
+   {
+    "text": "Visit the bedrooms of our workers",
+    "why": ""
+   },
+   {
+    "text": "Save as many pennies as we can",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-11",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "2",
+  "scene": "",
+  "quote": "Public men, Mr Birling, have responsibilities as well as privileges",
+  "sets": [
+   "aic-c-inspector",
+   "aic-t-class"
+  ],
+  "question": "What could Priestley be teaching us about power?",
+  "shape": "choose",
+  "explain": "Mr Birling enjoys the “privileges” of his position but forgets the “responsibilities”.",
+  "approved": false,
+  "answer": "People with power have a duty to help others",
+  "wrong": [
+   {
+    "text": "People with power should never be questioned",
+    "why": ""
+   },
+   {
+    "text": "People with power have earned the right to relax",
+    "why": ""
+   },
+   {
+    "text": "People with power are always kind",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-12",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "3",
+  "scene": "",
+  "quote": "If men will not learn that lesson, then they will be taught it in fire and blood and anguish",
+  "sets": [
+   "aic-c-inspector",
+   "aic-t-responsibility"
+  ],
+  "question": "What could Priestley be warning us about in this line?",
+  "shape": "choose",
+  "explain": "In 1945 this was a warning not to go back to the world of 1912.",
+  "approved": false,
+  "answer": "If we don’t learn to care, everyone will suffer",
+  "wrong": [
+   {
+    "text": "If we don’t study hard, we will be punished",
+    "why": ""
+   },
+   {
+    "text": "If we help the poor, there will be a war",
+    "why": ""
+   },
+   {
+    "text": "If we break the law, we will be caught",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-13",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "",
+  "quote": "A chain of events",
+  "sets": [
+   "aic-c-eva",
+   "aic-t-responsibility"
+  ],
+  "question": "What could Priestley be teaching us with the image of a chain?",
+  "shape": "choose",
+  "explain": "Nobody in the family thinks that they did much wrong. Together, they destroyed a life.",
+  "approved": false,
+  "answer": "Our actions can join together to cause great harm",
+  "wrong": [
+   {
+    "text": "Bad things only ever happen to people who are unlucky",
+    "why": ""
+   },
+   {
+    "text": "One person is always to blame for a tragedy",
+    "why": ""
+   },
+   {
+    "text": "We can’t change what happens to other people",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-14",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "",
+  "quote": "Eva Smith",
+  "sets": [
+   "aic-c-eva"
+  ],
+  "question": "“Smith” is a very common surname. What could Priestley be suggesting?",
+  "shape": "choose",
+  "explain": "Eva stands for all working-class people. Helping one Eva Smith isn’t enough.",
+  "approved": false,
+  "answer": "Many other people are treated like Eva",
+  "wrong": [
+   {
+    "text": "Eva was hiding her real name from everyone",
+    "why": ""
+   },
+   {
+    "text": "Only people called Smith were poor in 1912",
+    "why": ""
+   },
+   {
+    "text": "Names don’t matter in a play",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-15",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "3",
+  "scene": "",
+  "quote": "Just used her for the end of a stupid drunken evening, as if she was an animal, a thing, not a person",
+  "sets": [
+   "aic-t-women"
+  ],
+  "question": "What could Priestley be teaching us through this line?",
+  "shape": "choose",
+  "explain": "Eric used Eva, and so did other people in the play. Priestley criticises all of them.",
+  "approved": false,
+  "answer": "Nobody should be treated as an object to use",
+  "wrong": [
+   {
+    "text": "Nobody should ever drink on a weeknight",
+    "why": ""
+   },
+   {
+    "text": "Animals should be treated as well as people",
+    "why": ""
+   },
+   {
+    "text": "Men should not go out in the evening",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-16",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "",
+  "quote": "So you used the power you had… to punish the girl?",
+  "sets": [
+   "aic-t-women"
+  ],
+  "question": "What could Priestley be warning us about here?",
+  "shape": "choose",
+  "explain": "Sheila had little power in her own home, but she used what she had against someone with even less.",
+  "approved": false,
+  "answer": "We should be careful how we use our power",
+  "wrong": [
+   {
+    "text": "We should never complain about bad service",
+    "why": ""
+   },
+   {
+    "text": "Only men can have any real power",
+    "why": ""
+   },
+   {
+    "text": "Punishing people makes them work harder",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-17",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Messages in the quotes",
+  "act": "1",
+  "scene": "",
+  "quote": "Lighting should be pink and intimate… brighter and harder",
+  "sets": [
+   "aic-t-stagecraft"
+  ],
+  "question": "What could Priestley be suggesting by changing the light?",
+  "shape": "choose",
+  "explain": "The Birlings’ home looks perfect in the soft light. The Inspector makes everyone look more closely.",
+  "approved": false,
+  "answer": "A comfortable life can hide ugly truths",
+  "wrong": [
+   {
+    "text": "Rich families can’t afford bright lights",
+    "why": ""
+   },
+   {
+    "text": "The truth is always pleasant to look at",
+    "why": ""
+   },
+   {
+    "text": "Nothing changes when a stranger arrives",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-18",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Priestley’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-birling"
+  ],
+  "question": "What is Priestley’s overall message through Mr Birling?",
+  "shape": "choose",
+  "explain": "Mr Birling has power over many lives, but he only thinks about profit and his own reputation.",
+  "approved": false,
+  "answer": "Selfish leaders put all of society at risk",
+  "wrong": [
+   {
+    "text": "Business owners always know what is best for us",
+    "why": ""
+   },
+   {
+    "text": "Nobody should ever try to become rich",
+    "why": ""
+   },
+   {
+    "text": "People can’t help the way they were born",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-19",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Priestley’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-mrs"
+  ],
+  "question": "What is Priestley’s overall message through Mrs Birling and Gerald?",
+  "shape": "choose",
+  "explain": "They both have high status. Neither of them lives up to it in the way they treat Eva.",
+  "approved": false,
+  "answer": "Being respectable isn’t the same as being good",
+  "wrong": [
+   {
+    "text": "Upper-class people should never have to work",
+    "why": ""
+   },
+   {
+    "text": "Good manners matter more than being honest",
+    "why": ""
+   },
+   {
+    "text": "Charities should be closed down for ever",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-20",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Priestley’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-young"
+  ],
+  "question": "What is Priestley’s overall message through Sheila and Eric?",
+  "shape": "choose",
+  "explain": "They both did serious harm. The difference is that they face it, and their parents don’t.",
+  "approved": false,
+  "answer": "People can change if they accept responsibility",
+  "wrong": [
+   {
+    "text": "People are born good or bad and stay that way",
+    "why": ""
+   },
+   {
+    "text": "Young people never make any really serious mistakes",
+    "why": ""
+   },
+   {
+    "text": "Guilt is best forgotten as quickly as possible",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-21",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Priestley’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-inspector"
+  ],
+  "question": "What is Priestley’s overall message through the Inspector?",
+  "shape": "choose",
+  "explain": "Most of what the Birlings did wasn’t against the law. The Inspector judges them by a moral standard instead.",
+  "approved": false,
+  "answer": "We must all answer for how we treat others",
+  "wrong": [
+   {
+    "text": "The police should have more power over families",
+    "why": ""
+   },
+   {
+    "text": "A crime only matters if it breaks the law",
+    "why": ""
+   },
+   {
+    "text": "We should be polite to all of our guests",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-22",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Priestley’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-c-eva"
+  ],
+  "question": "What is Priestley’s overall message through Eva Smith?",
+  "shape": "choose",
+  "explain": "Eva worked hard and was honest. She still had nowhere to turn, because nobody with power would help her.",
+  "approved": false,
+  "answer": "Society fails when it leaves its poorest without help",
+  "wrong": [
+   {
+    "text": "Poor people should not ask for higher wages",
+    "why": ""
+   },
+   {
+    "text": "People who work hard will always do well",
+    "why": ""
+   },
+   {
+    "text": "Everyone is responsible only for themselves",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-23",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Priestley’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-t-responsibility"
+  ],
+  "question": "What is Priestley’s overall message about responsibility?",
+  "shape": "choose",
+  "explain": "This is the opposite of Mr Birling’s advice at the start of the play.",
+  "approved": false,
+  "answer": "A fair society depends on us caring for one another",
+  "wrong": [
+   {
+    "text": "A fair society needs strict rules and harsh punishments",
+    "why": ""
+   },
+   {
+    "text": "A fair society lets everybody look after themselves",
+    "why": ""
+   },
+   {
+    "text": "A fair society is run by successful business owners",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-24",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Priestley’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-t-class"
+  ],
+  "question": "What is Priestley’s overall message about class?",
+  "shape": "choose",
+  "explain": "Eva has the least money and power, but she refuses to take stolen money. The rich characters don’t match her honesty.",
+  "approved": false,
+  "answer": "Our class doesn’t decide what we are worth",
+  "wrong": [
+   {
+    "text": "The upper class should have more respect",
+    "why": ""
+   },
+   {
+    "text": "Poor people are always better than rich people",
+    "why": ""
+   },
+   {
+    "text": "Everybody should stay in the class that they were born into",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-25",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Priestley’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-t-women"
+  ],
+  "question": "What is Priestley’s overall message about the treatment of women?",
+  "shape": "choose",
+  "explain": "Eva is mistreated by men and by other women. Being poor as well makes her even easier to exploit.",
+  "approved": false,
+  "answer": "Women are in danger when they have little power",
+  "wrong": [
+   {
+    "text": "Women should be protected from working",
+    "why": ""
+   },
+   {
+    "text": "Women are always kinder than men are",
+    "why": ""
+   },
+   {
+    "text": "Women should only trust other women",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-26",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Priestley’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-t-generations"
+  ],
+  "question": "What is Priestley’s overall message about the two generations?",
+  "shape": "choose",
+  "explain": "Priestley leaves the future open. Sheila and Eric could be different, if they remember what they learned.",
+  "approved": false,
+  "answer": "The young must not repeat the mistakes of the old",
+  "wrong": [
+   {
+    "text": "The young should always do what they are told",
+    "why": ""
+   },
+   {
+    "text": "Old people are too weak to do any harm",
+    "why": ""
+   },
+   {
+    "text": "Every generation makes exactly the same choices",
+    "why": ""
+   }
+  ]
+ },
+ {
+  "id": "aic-ms-27",
+  "text": "inspector",
+  "kind": "message",
+  "group": "Priestley’s message",
+  "act": "",
+  "scene": "",
+  "quote": "",
+  "sets": [
+   "aic-t-stagecraft"
+  ],
+  "question": "Why might Priestley end the play with another telephone call?",
+  "shape": "choose",
+  "explain": "The play goes back to where it started. In 1945, the audience had a second chance to learn as well.",
+  "approved": false,
+  "answer": "To warn us that we can’t escape what we have done",
+  "wrong": [
+   {
+    "text": "To show us that the police are always slow",
+    "why": ""
+   },
+   {
+    "text": "To prove to us that Eva Smith never existed",
+    "why": ""
+   },
+   {
+    "text": "To make sure that the family have a happy ending",
+    "why": ""
+   }
+  ]
  }
 ]
