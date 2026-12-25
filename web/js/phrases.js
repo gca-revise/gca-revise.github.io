@@ -4,9 +4,12 @@
 // The phrases come from phrases.csv (built into data/phrases.json). Students see only approved ones; ?extras=on
 // shows the others on that device (the same switch as rounds.js). A paragraph with none keeps the typed gaps.
 const Phrases = {
+  // The off switch: change to false (and publish) and every paragraph goes back to typed gaps.
+  ON: true,
+
   // A paragraph's gaps, in order. `lead` is the gap's own sentence up to the gap (for a one-sentence question).
   stepsFor(model) {
-    if (!model || !model.parts.length) return [];
+    if (!this.ON || !model || !model.parts.length) return [];
     const text = model.parts[model.parts.length - 1].text;
     return Data.phrases.filter((p) => p.model === model.id && (p.approved || Rounds.preview())).map((p) => {
       const at = text.indexOf(p.answer);

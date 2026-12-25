@@ -15,7 +15,7 @@
    }
   ],
   "explain": "Saying “unsinkable” twice, with “absolutely”, makes Birling sound completely sure of himself.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-1-p2",
@@ -33,7 +33,7 @@
    }
   ],
   "explain": "The audience knows something Birling does not.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-1-p3",
@@ -51,7 +51,7 @@
    }
   ],
   "explain": "If Birling is wrong about the Titanic, the audience doubts his other opinions too, including his ideas about business.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-2-p1",
@@ -69,7 +69,7 @@
    }
   ],
   "explain": "“Cheap labour” is how a business counts workers. “People” is how Sheila sees them.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-2-p2",
@@ -87,7 +87,7 @@
    }
   ],
   "explain": "Calling them “people” makes the audience see human beings, not a cost.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-2-p3",
@@ -105,7 +105,7 @@
    }
   ],
   "explain": "She will not judge workers by what they cost, which is how her father thinks.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-3-p1",
@@ -123,7 +123,7 @@
    }
   ],
   "explain": "“That sort” lumps Eva in with a whole class of people, and the exclamation mark makes it sound scornful.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-3-p2",
@@ -141,7 +141,7 @@
    }
   ],
   "explain": "She cannot imagine a poor girl turning money down.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-3-p3",
@@ -159,7 +159,7 @@
    }
   ],
   "explain": "Mrs Birling helps to run a charity but feels no sympathy. Priestley uses her to criticise powerful people who do not care.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-4-p1",
@@ -168,8 +168,8 @@
   "answer": "how Eva was dehumanised",
   "wrong": [
    {
-    "text": "how Eva was frightened",
-    "why": "She may have been, but the list is about how Eric treated her, not how she felt."
+    "text": "how Eva was admired",
+    "why": "Eric says he liked her, but the list shows him treating her as less than a person."
    },
    {
     "text": "how Eric was provoked",
@@ -177,7 +177,7 @@
    }
   ],
   "explain": "Eva was treated first like an animal, then like an object.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-4-p2",
@@ -195,7 +195,7 @@
    }
   ],
   "explain": "An “animal” is at least alive. A “thing” is not.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-4-p3",
@@ -205,15 +205,15 @@
   "wrong": [
    {
     "text": "the Inspector as excusing this abuse of power",
-    "why": "“Just used her” is an accusation. He wants Eric to face what he did."
+    "why": "“As if she was an animal” attacks what Eric did. It does not excuse it."
    },
    {
-    "text": "the Inspector as sharing the blame for this",
-    "why": "The blame is aimed at Eric and men like him. The Inspector is the one accusing them."
+    "text": "the Inspector as unsure who is to blame",
+    "why": "“Just used her” is a direct accusation. He is certain what Eric did."
    }
   ],
   "explain": "The Inspector reminds Eric that Eva was a person. Priestley makes him the voice against this treatment.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-5-p1",
@@ -222,8 +222,8 @@
   "answer": "everyone in society is connected",
   "wrong": [
    {
-    "text": "everyone in society is already equal",
-    "why": "The parts of a body are joined, but the play shows that people are not treated equally."
+    "text": "everyone in society is in competition",
+    "why": "That is closer to Mr Birling’s view. The parts of one body work together."
    },
    {
     "text": "everyone in society is religious",
@@ -231,7 +231,7 @@
    }
   ],
   "explain": "If one part of a body is hurt, the whole body feels it.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-5-p2",
@@ -249,7 +249,7 @@
    }
   ],
   "explain": "“We” includes the Birlings, the Inspector and the audience.",
-  "approved": false
+  "approved": true
  },
  {
   "id": "aic-core-5-p3",
@@ -267,6 +267,510 @@
    }
   ],
   "explain": "If all are one body, people with money and power cannot say that the poor are not their concern.",
-  "approved": false
+  "approved": true
+ },
+ {
+  "id": "mac-core-1-p1",
+  "model": "mac-core-1",
+  "ask": "How does the chiasmus work here?",
+  "answer": "\"fair\" and \"foul\" mirror each other",
+  "wrong": [
+   {
+    "text": "\"fair\" is said more often than \"foul\"",
+    "why": "Each word is said twice. The order flips the second time."
+   },
+   {
+    "text": "\"fair\" and \"foul\" rhyme with each other",
+    "why": "They start with the same letter, but they do not rhyme."
+   }
+  ],
+  "explain": "The words swap places in the second half: fair, foul, foul, fair.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-1-p2",
+  "model": "mac-core-1",
+  "ask": "What effect does this have?",
+  "answer": "good and evil are inverted",
+  "wrong": [
+   {
+    "text": "good and evil are kept apart",
+    "why": "“Is” joins the two words, so the line mixes good and evil up."
+   },
+   {
+    "text": "good defeats evil",
+    "why": "Neither side wins in this line. Each one turns into the other."
+   }
+  ],
+  "explain": "If fair is foul, nothing in the play can be trusted to be what it seems.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-1-p3",
+  "model": "mac-core-1",
+  "ask": "What do the witches want?",
+  "answer": "disrupt the natural moral order",
+  "wrong": [
+   {
+    "text": "protect the natural moral order",
+    "why": "Calling good things foul turns the moral order upside down. It does not protect it."
+   },
+   {
+    "text": "explain the natural moral order",
+    "why": "The witches are not teaching anyone. Their chant makes right and wrong harder to tell apart."
+   }
+  ],
+  "explain": "Many Jacobeans believed that God gave everything its place. Swapping good and evil attacks that order.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-2-p1",
+  "model": "mac-core-2",
+  "ask": "Why does he want the stars hidden?",
+  "answer": "he cannot be seen",
+  "wrong": [
+   {
+    "text": "he can see more clearly",
+    "why": "Hiding the stars makes it darker, so he would see less, not more."
+   },
+   {
+    "text": "Duncan cannot be seen",
+    "why": "“My black and deep desires” are what he wants hidden, and they are his own."
+   }
+  ],
+  "explain": "Darkness would hide his thoughts from God.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-2-p2",
+  "model": "mac-core-2",
+  "ask": "Which pattern of images is this part of?",
+  "answer": "light and dark imagery",
+  "wrong": [
+   {
+    "text": "blood and water imagery",
+    "why": "That pattern comes later, with the murder and Lady Macbeth’s guilt."
+   },
+   {
+    "text": "animal and bird imagery",
+    "why": "The play uses that too, but there are no animals or birds in this line."
+   }
+  ],
+  "explain": "In the play, light often stands for goodness, and darkness hides evil.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-2-p3",
+  "model": "mac-core-2",
+  "ask": "What does this show about Macbeth?",
+  "answer": "Macbeth knows his ambition is wrong",
+  "wrong": [
+   {
+    "text": "Macbeth is proud of his ambition",
+    "why": "People show off what they are proud of. He wants this hidden."
+   },
+   {
+    "text": "Macbeth has given up his ambition",
+    "why": "He still has the “desires”. He only wants them hidden."
+   }
+  ],
+  "explain": "He calls his own desires “black”, so part of him already knows they are evil.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-3-p1",
+  "model": "mac-core-3",
+  "ask": "What picture does this create?",
+  "answer": "a rider who vaults too far and falls",
+  "wrong": [
+   {
+    "text": "a soldier who fights bravely and wins",
+    "why": "“Falls” shows that this ends badly. There is no victory in the line."
+   },
+   {
+    "text": "a king who climbs slowly to the throne",
+    "why": "“Vaulting” is a sudden leap, not a slow climb."
+   }
+  ],
+  "explain": "The rider leaps for the saddle, goes too far and lands on the other side.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-3-p2",
+  "model": "mac-core-3",
+  "ask": "What does this hint at?",
+  "answer": "Macbeth’s downfall",
+  "wrong": [
+   {
+    "text": "Macbeth’s escape",
+    "why": "“Falls” points to defeat, not escape."
+   },
+   {
+    "text": "Macbeth’s peaceful reign",
+    "why": "“Falls” warns that he will not keep what he grabs."
+   }
+  ],
+  "explain": "Like the rider, Macbeth will reach too far and lose everything.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-3-p3",
+  "model": "mac-core-3",
+  "ask": "How is ambition presented?",
+  "answer": "his hamartia, or fatal flaw",
+  "wrong": [
+   {
+    "text": "his greatest strength",
+    "why": "It drives him on, but the image ends in a fall."
+   },
+   {
+    "text": "his duty to Scotland",
+    "why": "Killing Duncan would betray his king and country."
+   }
+  ],
+  "explain": "A hamartia is the flaw in a tragic hero that leads to their ruin.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-4-p1",
+  "model": "mac-core-4",
+  "ask": "What is his mind compared to?",
+  "answer": "a nest of poisonous creatures",
+  "wrong": [
+   {
+    "text": "a pack of loyal animals",
+    "why": "Scorpions sting. They are not loyal or friendly."
+   },
+   {
+    "text": "an army of brave soldiers",
+    "why": "There is nothing brave here. The scorpions are attacking him from inside."
+   }
+  ],
+  "explain": "“Full of” makes it sound as if his mind has room for nothing else.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-4-p2",
+  "model": "mac-core-4",
+  "ask": "What effect does this have?",
+  "answer": "his thoughts sting and torment him",
+  "wrong": [
+   {
+    "text": "his thoughts make him feel powerful",
+    "why": "He is king, but the scorpions are hurting him. He does not sound in control."
+   },
+   {
+    "text": "his thoughts are calm and organised",
+    "why": "A mind “full of scorpions” is anything but calm."
+   }
+  ],
+  "explain": "He has the crown, but his own mind hurts him and he cannot escape it.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-4-p3",
+  "model": "mac-core-4",
+  "ask": "What does this show about his power?",
+  "answer": "guilt and fear are poisoning his power",
+  "wrong": [
+   {
+    "text": "guilt and fear are protecting his power",
+    "why": "Fear pushes him to more murders, and they turn people against him."
+   },
+   {
+    "text": "love and loyalty are strengthening his power",
+    "why": "He says “dear wife”, but the line is about his suffering."
+   }
+  ],
+  "explain": "Being king should make him strong, but he cannot enjoy a crown he is afraid of losing.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-5-p1",
+  "model": "mac-core-5",
+  "ask": "What do these commands contrast with?",
+  "answer": "her earlier commands to Macbeth and evil spirits",
+  "wrong": [
+   {
+    "text": "her earlier kindness to Duncan and his men",
+    "why": "That kindness was an act. The contrast is between the orders she gave then and the orders she gives now."
+   },
+   {
+    "text": "her earlier fear of the three witches",
+    "why": "She never meets the witches, and she called on evil spirits without fear."
+   }
+  ],
+  "explain": "Earlier she gave orders and got what she wanted. Now she orders a spot to go, and it will not.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-5-p2",
+  "model": "mac-core-5",
+  "ask": "What has changed?",
+  "answer": "she cannot even control her own mind",
+  "wrong": [
+   {
+    "text": "she has more power than ever before",
+    "why": "She is giving orders to a spot that is not there."
+   },
+   {
+    "text": "she no longer cares about the murder",
+    "why": "She keeps trying to wash the blood away, so it still troubles her."
+   }
+  ],
+  "explain": "She is asleep, and seeing blood that is not there.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-5-p3",
+  "model": "mac-core-5",
+  "ask": "How is her guilt presented?",
+  "answer": "a stain that cannot be washed clean",
+  "wrong": [
+   {
+    "text": "a stain that is fading with time",
+    "why": "Time has passed since the murder, but she still sees the “spot”."
+   },
+   {
+    "text": "a stain that everyone can see",
+    "why": "Nobody else sees it. The “spot” is in her mind."
+   }
+  ],
+  "explain": "Water can wash off blood, but it cannot wash away what she has done.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-1-p1",
+  "model": "jh-core-1",
+  "ask": "What does “calmly” tell us?",
+  "answer": "without anger or hurry",
+  "wrong": [
+   {
+    "text": "in a sudden rage",
+    "why": "That fits the Carew murder later. Here, “calmly” shows no temper at all."
+   },
+   {
+    "text": "by complete accident",
+    "why": "After an accident, most people would stop to help. Hyde calmly carries on."
+   }
+  ],
+  "explain": "Most people would be horrified. Hyde is not even bothered.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-1-p2",
+  "model": "jh-core-1",
+  "ask": "How is Hyde presented?",
+  "answer": "cold and inhuman",
+  "wrong": [
+   {
+    "text": "nervous and ashamed",
+    "why": "“Calmly” shows that he feels nothing about what he has done."
+   },
+   {
+    "text": "wild and excited",
+    "why": "“Trampled” is violent, but “calmly” takes away any excitement."
+   }
+  ],
+  "explain": "Hurting a child without any feeling makes him seem less than human.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-2-p1",
+  "model": "jh-core-2",
+  "ask": "What is Hyde’s face compared to?",
+  "answer": "a document signed by the Devil",
+  "wrong": [
+   {
+    "text": "a letter written by Dr Jekyll",
+    "why": "Utterson is worried about Jekyll, but the signature in this image is Satan’s."
+   },
+   {
+    "text": "a painting of a holy saint",
+    "why": "Satan is the opposite of a saint."
+   }
+  ],
+  "explain": "A signature can show who something belongs to, so Hyde seems to belong to the Devil.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-2-p2",
+  "model": "jh-core-2",
+  "ask": "What effect does this have?",
+  "answer": "his evil seems stamped on his body",
+  "wrong": [
+   {
+    "text": "his evil seems well hidden",
+    "why": "Utterson can “read” it on his face, so it is not hidden."
+   },
+   {
+    "text": "his evil seems easy to forgive",
+    "why": "“Satan” is one of the strongest words for evil that Utterson could choose."
+   }
+  ],
+  "explain": "Utterson can “read” the evil just by looking at him.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-2-p3",
+  "model": "jh-core-2",
+  "ask": "What did many Victorians fear?",
+  "answer": "sin corrupts the soul",
+  "wrong": [
+   {
+    "text": "religion corrupts the soul",
+    "why": "Religion was meant to save the soul. “Satan” links Hyde to sin."
+   },
+   {
+    "text": "sin is always forgiven",
+    "why": "That would be a comfort, not a fear. Satan’s mark makes Hyde seem already damned."
+   }
+  ],
+  "explain": "Many Victorians believed that a sinful life damaged the soul.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-3-p1",
+  "model": "jh-core-3",
+  "ask": "What does the simile suggest?",
+  "answer": "he has lost all human restraint",
+  "wrong": [
+   {
+    "text": "he is copying another person",
+    "why": "“To ape” can mean to copy, but here his “fury” is compared to an animal’s."
+   },
+   {
+    "text": "he has planned every blow",
+    "why": "“Fury” and “storm” show him out of control, not following a plan."
+   }
+  ],
+  "explain": "“Fury” and “a storm of blows” show that nothing is holding him back.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-3-p2",
+  "model": "jh-core-3",
+  "ask": "What effect does this have?",
+  "answer": "his violence seems instinctive",
+  "wrong": [
+   {
+    "text": "his violence seems justified",
+    "why": "Sir Danvers Carew did nothing to deserve this."
+   },
+   {
+    "text": "his violence seems reluctant",
+    "why": "“Hailing down” shows blow after blow, with no holding back."
+   }
+  ],
+  "explain": "He attacks the way an animal would, without stopping to think.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-3-p3",
+  "model": "jh-core-3",
+  "ask": "Which Victorian fear is this?",
+  "answer": "a regression to a primitive state",
+  "wrong": [
+   {
+    "text": "a revolution by the poor",
+    "why": "Some Victorians did worry about that, but “ape-like” points to evolution, not politics."
+   },
+   {
+    "text": "an invasion by another country",
+    "why": "“Ape-like” points to evolution, not to war."
+   }
+  ],
+  "explain": "Darwin’s ideas made some people afraid that humans could slip back towards animals.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-4-p1",
+  "model": "jh-core-4",
+  "ask": "What does the repetition do?",
+  "answer": "Jekyll sounds certain and scientific",
+  "wrong": [
+   {
+    "text": "Jekyll sounds doubtful and confused",
+    "why": "“Truly” is a word for something you are sure of."
+   },
+   {
+    "text": "Jekyll sounds angry and bitter",
+    "why": "There are no angry words here. He is stating what he sees as a fact."
+   }
+  ],
+  "explain": "Saying “truly” twice makes it sound like something he has proved.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-4-p2",
+  "model": "jh-core-4",
+  "ask": "How is duality presented?",
+  "answer": "a fact of human nature",
+  "wrong": [
+   {
+    "text": "a problem only Jekyll has",
+    "why": "“Man” means all people, not just Jekyll."
+   },
+   {
+    "text": "a trick played by Hyde",
+    "why": "This is Jekyll’s own theory, and he believed it before Hyde existed."
+   }
+  ],
+  "explain": "“Man” means all human beings, so Jekyll is making a claim about everyone.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-4-p3",
+  "model": "jh-core-4",
+  "ask": "What does his confidence show?",
+  "answer": "Jekyll’s hubris",
+  "wrong": [
+   {
+    "text": "Jekyll’s modesty",
+    "why": "A modest person would not claim to speak for all of “man”."
+   },
+   {
+    "text": "Jekyll’s loyalty",
+    "why": "The line is about his theory, not about his friends."
+   }
+  ],
+  "explain": "Hubris is dangerous pride. He is sure that he understands human nature, and it helps to destroy him.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-5-p1",
+  "model": "jh-core-5",
+  "ask": "What is Hyde compared to?",
+  "answer": "a wild animal locked up for too long",
+  "wrong": [
+   {
+    "text": "a prisoner who has learned his lesson",
+    "why": "He comes out “roaring”, so being locked up has not made him any better."
+   },
+   {
+    "text": "a pet that has been well looked after",
+    "why": "“Devil” and “caged” show something dangerous, not something cared for."
+   }
+  ],
+  "explain": "“Long caged” helps to explain why he is so violent when he gets out.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-5-p2",
+  "model": "jh-core-5",
+  "ask": "Why is repression dangerous?",
+  "answer": "hidden desires grow stronger",
+  "wrong": [
+   {
+    "text": "hidden desires fade away",
+    "why": "If they faded, Hyde would come out weaker. He comes out “roaring”."
+   },
+   {
+    "text": "hidden desires are easy to control",
+    "why": "Jekyll held his “devil” back for two months, then lost control of it."
+   }
+  ],
+  "explain": "Locking Hyde away made him worse, not better.",
+  "approved": true
  }
 ]

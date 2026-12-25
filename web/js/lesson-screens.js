@@ -11,7 +11,7 @@ const STEP_HELP = {
   tech: "Pick the technique each core quote uses.",
   meaning: "Pick what each core quote shows.",
   build: "Tap the phrases into order to build the analysis of each core quote.",
-  model: "Read a model paragraph and type the missing words. Get every gap right to finish.",
+  model: "Fill the gaps in a model paragraph. Get every gap right to finish.",
   extra: "What happens, the context, the strongest analysis and the writer’s message.",
   plan: "Pick three quotes for an exam question, write a point for each and build a plan.",
 };

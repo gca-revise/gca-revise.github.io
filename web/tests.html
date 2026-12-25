@@ -1852,6 +1852,9 @@ showResults();
     check("phrases in a lesson: the long one ends when every phrase is in, and allows one slip, not two",
       playLong(0).wasRight && playLong(1).wasRight && playLong(2).done && !playLong(2).wasRight);
     Data.quotes = quotes; Rounds.state = null;
+    Phrases.ON = false;
+    check("phrases: the off switch brings the typed gaps back", Phrases.stepsFor(model).length === 0);
+    Phrases.ON = true;
     Data.phrases = keep; Rounds.preview = wasPreview;
   }
 
