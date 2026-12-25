@@ -166,7 +166,7 @@ const Data = {
 
   // The sections a lesson is shown as (each holds one or more parts, played one after the other).
   SECTION_NAMES: { choose: "Choose it", qmatch: "Match the quote", type: "Type the gap", typeit: "Type it", model: "Complete the paragraph", tech: "Spot the technique", meaning: "What it shows", build: "Build it", plan: "Plan an essay", extra: "What happens and why" },
-  PART_SECTION: { choose: "choose", match: "choose", qmatch: "qmatch", type: "type", finish: "typeit", typeword: "typeit", model: "model", tech: "tech", meaning: "meaning", build: "build", plan: "plan", story: "extra", context: "extra", analysis: "extra", message: "extra" },
+  PART_SECTION: { choose: "choose", match: "choose", qmatch: "qmatch", type: "type", finish: "typeit", typeword: "typeit", model: "model", tech: "tech", meaning: "meaning", build: "build", plan: "plan", story: "extra", context: "extra", analysis: "extra", message: "extra", sentence: "extra", words: "extra", whole: "extra", paragraph: "extra" },
 
   // The labels a quote can be matched to: who said it, and where it is from.
   quoteWho(q) {
@@ -208,8 +208,9 @@ const Data = {
     return this.quoteMatchItems(quotes, true).some((i) => i.kind === "where" && !i.quote.poem && !i.quote.master);
   },
 
-  // Questions on what happens, context, analysis and message (rounds.js). Only the mixed lessons can play them.
-  EXTRA_KINDS: ["story", "context", "analysis", "message"],
+  // Questions on what happens, context, analysis and message (rounds.js), and short versions of the two
+  // analysis activities (model-rounds.js). Only the mixed lessons can play them.
+  EXTRA_KINDS: ["story", "context", "sentence", "words", "analysis", "message", "whole", "paragraph"],
   extraParts(set) {
     if (typeof Rounds === "undefined" || typeof Mix === "undefined" || !Mix.enabled()) return [];
     return this.EXTRA_KINDS.map((key) => ({ key, items: Rounds.itemsFor(set, key), extra: true }));

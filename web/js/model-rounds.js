@@ -1,0 +1,110 @@
+// The two analysis activities, "Build it" and the gap fill, as questions inside the mixed lessons.
+// They are made from the teacher's approved core models (data/models.json) and played by rounds.js.
+// They grow over a set (teacher, 25 Dec: "build up from simpler to longer over course of a set"):
+//   sentence   tap the phrases of one sentence into order (nothing extra to catch you out)
+//   words      fill the gaps in one sentence
+//   whole      tap the whole analysis into order, with two phrases that do not belong
+//   paragraph  fill the gaps in the whole model
+// The Core knowledge set already ends with Build it and Complete it, so its lessons get only the short ones.
+const ModelRounds = {
+  // Not yet approved for students: only ?extras=on shows these questions. Change to true once the teacher says yes.
+  APPROVED: false,
+  TEXTS: ["macbeth", "inspector"],
+  KINDS: ["sentence", "words", "whole", "paragraph"],
+
+  on() {
+    return this.APPROVED || Rounds.preview();
+  },
+  modelsFor(textId) {
+    if (!this.TEXTS.includes(textId) || !this.on()) return [];
+    return Data.models.filter((m) => m.text === textId && m.core && (m.tiles || []).length);
+  },
+
+  // The phrases of the first sentence of the analysis.
+  firstSentence(m) {
+    return m.tiles.slice(0, m.tiles.findIndex((t) => /\.$/.test(t)) + 1);
+  },
+  // The analysis cut into sentences, each a list of {text} and {gap} pieces.
+  sentences(m) {
+    const out = [[]];
+    for (const piece of m.parts[m.parts.length - 1].pieces) {
+      if ("gap" in piece) { out[out.length - 1].push(piece); continue; }
+      piece.text.split(/(\. )/).forEach((bit) => {
+        if (bit === ". ") { out[out.length - 1].push({ text: "." }); out.push([]); }
+        else if (bit) out[out.length - 1].push({ text: bit });
+      });
+    }
+    return out.filter((s) => s.length);
+  },
+  note() {
+    return typeof Screens === "undefined" ? "" : Screens.CORE_NOTE;
+  },
+  gapsIn(pieces) {
+    return pieces.filter((p) => "gap" in p).map((p) => p.gap);
+  },
+
+  // One question, in the shape rounds.js plays ("order": tap things in turn; `extras` do not belong).
+  question(m, kind) {
+    const evidence = m.parts[0];
+    const quote = Data.quotes.find((q) => q.id === m.quotes[0]) || {};
+    const q = { id: `${kind}:${m.id}`, text: m.text, kind, group: "Core quotes", act: quote.act, scene: quote.scene,
+      shape: "order", evidence: evidence.text, approved: this.APPROVED, extras: [], slipsAllowed: 0 };
+    if (kind === "sentence") {
+      return { ...q, look: "phrases", question: "Tap the phrases in order to build the sentence.", events: this.firstSentence(m),
+        explain: "The technique comes first, then how it works." };
+    }
+    if (kind === "whole") {
+      return { ...q, look: "phrases", question: "Build the whole analysis. Two phrases do not belong.", events: m.tiles, extras: m.decoys, slipsAllowed: 1,
+        explain: `How the technique works comes first, then what it shows. ${this.note()}` };
+    }
+    if (kind === "words") {
+      // The sentence with the most gaps (the later one if they tie). The model's other key words are the wrong choices.
+      const pieces = this.sentences(m).reduce((best, s) => (this.gapsIn(s).length >= this.gapsIn(best).length ? s : best), []);
+      const events = this.gapsIn(pieces);
+      return { ...q, look: "gaps", question: `Tap the word${events.length === 1 ? "" : "s"} to complete the sentence.`, pieces: [pieces], events,
+        extras: m.gaps.filter((g) => !events.includes(g)), explain: "Read the whole sentence through once more." };
+    }
+    const pieces = m.parts.map((p) => p.pieces);
+    return { ...q, look: "gaps", question: "Tap the words in order to complete the model.", evidence: "", pieces, events: pieces.flatMap((p) => this.gapsIn(p)), slipsAllowed: 1,
+      explain: `Read the whole model through once more, out loud if you can. ${this.note()}` };
+  },
+  questionsFor(textId, kind) {
+    return this.modelsFor(textId).map((m) => this.question(m, kind)).filter((q) => q.events.length);
+  },
+
+  // The questions of a kind for one set: the core models of the quotes it holds.
+  questionsForSet(set, kind) {
+    const mine = this.questionsFor(set.text, kind).filter((q) => set.quotes.includes(this.quoteOf(q)));
+    if (set.kind === "core") return kind === "sentence" || kind === "words" ? mine : [];
+    const long = Data.models.some((m) => m.set === set.id);   // the set already ends with a full paragraph to complete
+    if (kind === "paragraph") return long ? [] : mine.slice(-1);
+    // The last quote is met as the whole paragraph instead (unless it is the set's only one).
+    if (kind === "whole" && !long && mine.length > 1) return mine.slice(0, -1);
+    return mine;
+  },
+  quoteOf(q) {
+    return Data.models.find((m) => m.id === q.id.split(":")[1]).quotes[0];
+  },
+
+  // ---- What rounds.js draws for these questions ----
+
+  // What the student has built so far: the phrases in the tray, or the text with its gaps.
+  soFar(q, placed, done) {
+    if (q.look === "phrases") {
+      const tiles = placed.map((o) => `<span class="build-tile placed${done ? " ok" : ""}">${esc(o.text)}</span>`).join("");
+      return `<div class="build-tray${done ? " is-right" : ""}" aria-label="Your sentence so far">${tiles || `<span class="build-empty">Tap a phrase below to start</span>`}</div>`;
+    }
+    let n = 0;
+    return q.pieces.map((pieces) => `<p class="model-part">${pieces.map((p) => {
+      if (!("gap" in p)) return esc(p.text);
+      const at = n++;
+      return at < placed.length
+        ? `<b class="rounds-gap is-filled">${esc(p.gap)}</b>`
+        : `<span class="rounds-gap${at === placed.length ? " is-next" : ""}" role="img" aria-label="${at === placed.length ? "the gap to fill now" : "gap"}"></span>`;
+    }).join("")}</p>`).join("");
+  },
+  slipText(q) {
+    return q.look === "gaps" ? "That word does not fit the marked gap. Try another." : q.extras.length
+      ? "That phrase does not come next, or does not belong. Try another." : "That phrase does not come next. Try another.";
+  },
+};

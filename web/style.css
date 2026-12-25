@@ -2594,6 +2594,14 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
 .rounds-order, .rounds-missed { margin: 0 0 14px; padding-left: 26px; line-height: 1.45; }
 .rounds-order li, .rounds-missed li { padding: 5px 0; }
 .rounds-order li::marker { font-weight: 800; }
+.rounds-gap { display: inline-block; min-width: 90px; border-bottom: 3px solid var(--line, #c9ccd8); }
+.rounds-gap.is-next { border-bottom-color: var(--accent); background: var(--tint); border-radius: 6px 6px 0 0; height: 1.3em; vertical-align: bottom; }
+.rounds-gap.is-filled { min-width: 0; border-bottom-color: #17724B; }
+.new-look.theme-dark .rounds-gap { border-bottom-color: #64748B; }
+.new-look.theme-dark .rounds-gap.is-next { border-bottom-color: #A5B4FC; background: #334155; }
+.new-look.theme-dark .rounds-gap.is-filled { border-bottom-color: #34D399; }
+.rounds .build-tray { margin-top: 12px; }
+.rounds .build-bank { margin-top: 14px; }
 .rounds-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .rounds [data-round-next], .rounds [data-action="next"] { scroll-margin-bottom: 110px; }
 

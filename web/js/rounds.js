@@ -13,6 +13,11 @@ const Rounds = {
     context: { name: "Context", ao: "AO3" },
     analysis: { name: "Best analysis", ao: "AO2" },
     message: { name: "The writer’s message", ao: "AO3" },
+    // Made from the core models (model-rounds.js), from short to long.
+    sentence: { name: "Build a sentence", ao: "AO2" },
+    words: { name: "Fill the gaps", ao: "AO2" },
+    whole: { name: "Build the analysis", ao: "AO2" },
+    paragraph: { name: "Complete the model", ao: "AO2" },
   },
   // The assessment objective (what the exam marks are for) that a question practises, in students' words.
   AO: { AO1: "Knowing the text", AO2: "How it is written", AO3: "Message and context" },
@@ -22,13 +27,19 @@ const Rounds = {
     return typeof Look !== "undefined" && Look.remember("extras", "gca-extras") === "on";
   },
   questionsFor(textId, kind) {
+    if (ModelRounds.KINDS.includes(kind)) return ModelRounds.questionsFor(textId, kind);
     return Data.rounds.filter((q) => q.text === textId && q.kind === kind && (q.approved || this.preview()));
   },
   // The questions of a kind that belong in a set, as lesson items (see Data.lessonSteps).
   itemsFor(set, kind) {
-    return this.questionsFor(set.text, kind).filter((q) => q.sets.includes(set.id)).map((q) => ({
-      id: "rd:" + q.id, round: q, word: q.question, definition: q.shape === "order" ? q.events.join(" → ") : q.answer,
-    }));
+    const mine = ModelRounds.KINDS.includes(kind) ? ModelRounds.questionsForSet(set, kind)
+      : this.questionsFor(set.text, kind).filter((q) => q.sets.includes(set.id));
+    return mine.map((q) => ({ id: "rd:" + q.id, round: q, word: q.question, definition: this.answerText(q) }));
+  },
+  // The right answer in one line, for the lists of what to look at again.
+  answerText(q) {
+    if (q.shape !== "order") return q.answer;
+    return q.events.join(q.look === "phrases" ? " " : q.look === "gaps" ? ", " : " → ");
   },
   // The groups of a kind, in the order of the data: [{id, name, questions}].
   groupsFor(textId, kind) {
@@ -53,11 +64,11 @@ const Rounds = {
   },
   open() {
     const s = this.state, item = this.current();
-    Object.assign(s, { picked: null, placed: 0, slips: [], done: false, msg: "" });
+    Object.assign(s, { picked: null, placed: 0, slips: [], slipCount: 0, done: false, msg: "" });
     if (!item) return;
     const q = item.q;
     s.options = Engine.shuffle(q.shape === "order"
-      ? q.events.map((text, i) => ({ text, i }))
+      ? [...q.events.map((text, i) => ({ text, i })), ...(q.extras || []).map((text) => ({ text, i: Infinity }))]   // extras never fit
       : [{ text: q.answer, right: true }, ...q.wrong.map((w) => ({ text: w.text, why: w.why }))]);
     // Events must not start out already in order.
     if (q.shape === "order" && s.options.every((o, i) => o.i === i)) s.options.push(s.options.shift());
@@ -73,11 +84,11 @@ const Rounds = {
       s.placed += 1;
       s.slips = [];
       s.msg = "";
-      if (s.placed === s.options.length) this.settle(!s.slipped);
+      if (s.placed === item.q.events.length) this.settle(s.slipCount <= (item.q.slipsAllowed || 0));
     } else if (option.i > s.placed && !s.slips.includes(index)) {
       s.slips.push(index);
-      s.slipped = true;
-      s.msg = "Something else happens before that. Try again.";
+      s.slipCount += 1;
+      s.msg = item.q.look ? ModelRounds.slipText(item.q) : "Something else happens before that. Try again.";
     }
   },
   // A missed question comes back once, at the end of the round. Only first tries count in the result.
@@ -85,7 +96,6 @@ const Rounds = {
     const s = this.state, item = this.current();
     s.done = true;
     s.wasRight = right;
-    s.slipped = false;
     if (item.again) return;
     if (right) s.right += 1;
     else {
@@ -181,12 +191,12 @@ const Rounds = {
     const s = this.state, item = this.current(), q = item.q, order = q.shape === "order";
     const placed = order ? s.options.filter((o) => o.i < s.placed).sort((a, b) => a.i - b.i) : [];
     const options = s.options.map((o, i) => {
-      if (order && o.i < s.placed) return "";
+      if (order && (o.i < s.placed || s.done)) return "";
       const cls = order ? (s.slips.includes(i) ? " bad" : "") : s.done ? (o.right ? " ok" : i === s.picked ? " bad" : "") : "";
       // After an answer, the reason a weaker answer is weaker is shown on the one picked, or on all of them for "best analysis".
       const why = s.done && !order && o.why && (i === s.picked || q.kind === "analysis") ? `<span class="plan-why">${esc(o.why)}</span>` : "";
       const mark = cls === " ok" ? `<span class="plan-why">✓ ${q.kind === "analysis" ? "Strongest" : "Right answer"}</span>` : cls === " bad" && !order ? `<span class="plan-why">✗ Your answer</span>` : "";
-      return `<button type="button" class="plan-card${cls}" data-round-tap="${i}"${s.done || (order && s.slips.includes(i)) ? " disabled" : ""}>${esc(o.text)}${mark}${why}</button>`;
+      return `<button type="button" class="${q.look ? "build-tile" : "plan-card"}${cls}" data-round-tap="${i}"${s.done || (order && s.slips.includes(i)) ? " disabled" : ""}>${esc(o.text)}${mark}${why}</button>`;
     }).join("");
     const lesson = this.inLesson();
     const last = s.at + 1 >= s.queue.length;
@@ -202,11 +212,12 @@ const Rounds = {
       ${q.quote ? `<p class="plan-big">“${esc(q.quote)}”</p>` : ""}
       ${q.quote || q.kind !== "context" ? `<p class="plan-src">${esc(this.where(q))}</p>` : ""}
       <h2 class="plan-h" tabindex="-1">${esc(q.question)}</h2>
-      ${placed.length ? `<ol class="rounds-order">${placed.map((o) => `<li>${esc(o.text)}</li>`).join("")}</ol>` : ""}
-      ${options ? `<div class="plan-list">${options}</div>` : ""}
+      ${q.evidence ? `<p class="model-part">${esc(q.evidence)}</p>` : ""}
+      ${q.look ? ModelRounds.soFar(q, placed, s.done) : placed.length ? `<ol class="rounds-order">${placed.map((o) => `<li>${esc(o.text)}</li>`).join("")}</ol>` : ""}
+      ${options ? `<div class="${q.look ? "build-bank" : "plan-list"}">${options}</div>` : ""}
       <div role="status">
         ${s.msg ? `<p class="model-result">${esc(s.msg)}</p>` : ""}
-        ${s.done ? `<p class="plan-shows plan-example"><b>${s.wasRight ? `Correct!${gain}` : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
+        ${s.done ? `<p class="plan-shows plan-example"><b>${s.wasRight ? `Correct!${gain}` : q.look === "gaps" ? "Complete now." : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
       </div>
       ${s.done ? `<div class="model-actions">${next}</div>` : ""}`;
   },
@@ -219,7 +230,7 @@ const Rounds = {
       <h2 class="plan-h" tabindex="-1">Round finished</h2>
       <p class="plan-shows">You got <b>${s.right} of ${total}</b> right first time.</p>
       ${s.missed.length ? `<p class="model-title">To look at again</p>
-        <ul class="rounds-missed">${s.missed.map((q) => `<li><b>${esc(q.question)}</b><br>${esc(q.shape === "order" ? q.events.join(" → ") : q.answer)}</li>`).join("")}</ul>` : ""}
+        <ul class="rounds-missed">${s.missed.map((q) => `<li><b>${esc(q.question)}</b><br>${esc(this.answerText(q))}</li>`).join("")}</ul>` : ""}
       <div class="model-actions">
         ${next ? `<a class="check-btn rounds-link" href="#/text/${s.textId}/${s.kind}/${next.id}">Next: ${esc(next.name)}</a>` : ""}
         <button type="button" class="pill" data-round-again>Play this round again</button>

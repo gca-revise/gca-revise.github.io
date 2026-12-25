@@ -7,12 +7,13 @@
 // the lessons: easy kinds (choose, match) early, typed kinds later, so each lesson is a little harder.
 const Mixer = {
   // How hard each kind of question is, 0 (easiest) to 4 (hardest).
-  TIER: { story: 0, context: 0.5, analysis: 4, message: 4.5, choose: 0, match: 0.8, qmatch: 0.8, tech: 1.3, meaning: 1.8, type: 2.2, typeword: 3, finish: 4 },
+  TIER: { story: 0, context: 0.5, sentence: 2, words: 2.6, analysis: 4, message: 4.5, whole: 4.6, paragraph: 4.8, choose: 0, match: 0.8, qmatch: 0.8, tech: 1.3, meaning: 1.8, type: 2.2, typeword: 3, finish: 4 },
   // How long each takes, roughly (a match pair is quick; typing takes longer).
-  WEIGHT: { story: 1, context: 1, analysis: 1.5, message: 1, choose: 1, match: 0.4, qmatch: 0.4, tech: 1, meaning: 1.2, type: 1.2, typeword: 1.2, finish: 1.2 },
+  WEIGHT: { story: 1, context: 1, sentence: 1, words: 1, analysis: 1.5, message: 1, whole: 1.5, paragraph: 1.5, choose: 1, match: 0.4, qmatch: 0.4, tech: 1, meaning: 1.2, type: 1.2, typeword: 1.2, finish: 1.2 },
   // A set goes from what happens, to context, to analysis, to the writer's message (teacher, 24 Dec).
+  // The analysis activities grow from one sentence to the whole model (teacher, 25 Dec).
   // These kinds keep to their own part of the set: [start, end], from 0 (first lesson) to 1 (last).
-  SPAN: { story: [0, 0.3], context: [0.15, 0.5], analysis: [0.7, 0.98], message: [0.4, 1] },
+  SPAN: { story: [0, 0.3], context: [0.15, 0.5], sentence: [0.3, 0.6], words: [0.5, 0.78], analysis: [0.7, 0.98], message: [0.4, 1], whole: [0.75, 1], paragraph: [1, 1] },
   TARGET: 9,        // about this much "weight" in a lesson (roughly 8 to 10 questions)
   MAX_LESSONS: 8,
   RAMP: 0.4,        // how much the kind of question (rather than the word) decides which lesson it goes in
@@ -124,8 +125,8 @@ const Mixer = {
       list.forEach((q, i) => {
         // Evenly spaced through the lesson, nudged a little by the question itself and by how hard it is.
         const at = (i + 0.5) / list.length + (Mixer.hash("x" + q.id) - 0.5) * 0.12 + Mixer.TIER[step] * 0.03
-          // What happens and context open a lesson; analysis and message close it.
-          + (step === "story" ? -2 : step === "context" ? -1 : step === "analysis" ? 1 : step === "message" ? 2 : 0);
+          // What happens and context open a lesson; analysis, message and the longer model work close it.
+          + ({ story: -2, context: -1, analysis: 1, message: 2, whole: 3, paragraph: 4 }[step] || 0);
         placed.push({ q, at });
       });
     }
@@ -246,7 +247,7 @@ const Mixer = {
     const spanAt = new Map();
     for (const [step, [from, to]] of Object.entries(Mixer.SPAN)) {
       const mine = units.filter((u) => u.step === step);
-      mine.forEach((u, i) => spanAt.set(u, mine.length > 1 ? from + (to - from) * (i / (mine.length - 1)) : step === "message" ? to : from));
+      mine.forEach((u, i) => spanAt.set(u, mine.length > 1 ? from + (to - from) * (i / (mine.length - 1)) : ["message", "whole"].includes(step) ? to : from));
     }
     const where = (u) => spanAt.has(u) ? spanAt.get(u) : ramp * (Mixer.TIER[u.step] / maxTier) + (1 - ramp) * (pos[u.entity] || 0);
     const sorted = units.slice().sort((a, b) =>
@@ -282,7 +283,7 @@ const Mixer = {
 
   // The kinds of question in a lesson, in plain words ("Choose, match, type"), for the set page.
   describe(questions) {
-    const word = { story: "What happens", context: "Context", analysis: "Best analysis", message: "Message", tech: "Technique", meaning: "Meaning", choose: "Choose", match: "Match", qmatch: "Match", type: "Type", typeword: "Type", finish: "Finish the quote" };
+    const word = { story: "What happens", context: "Context", analysis: "Best analysis", message: "Message", sentence: "Build a sentence", words: "Fill the gaps", whole: "Build the analysis", paragraph: "Complete the model", tech: "Technique", meaning: "Meaning", choose: "Choose", match: "Match", qmatch: "Match", type: "Type", typeword: "Type", finish: "Finish the quote" };
     const names = [];
     for (const q of questions.slice().sort((a, b) => Mixer.TIER[a.step] - Mixer.TIER[b.step])) {
       if (!names.includes(word[q.step])) names.push(word[q.step]);

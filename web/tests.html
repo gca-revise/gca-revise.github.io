@@ -41,6 +41,7 @@
 <script src="js/games.js"></script>
 <script src="js/planner.js"></script>
 <script src="js/rounds.js"></script>
+<script src="js/model-rounds.js"></script>
 <script>
 const results = [];
 function check(name, condition) { results.push({ name, ok: !!condition }); }
@@ -1631,6 +1632,36 @@ showResults();
       first("story") === 0 && last2("story") < first("analysis") && last2("context") < first("analysis") && first("message") === asked.length - 1 && last2("analysis") < first("message"));
     const line = (id, master) => ({ id, text: "macbeth", quote: "Quote " + id, speaker: "S" + id, act: "1", scene: id, master });
     const where = Data.quoteMatchItems([line("1", ""), line("2", "yes"), line("3", ""), line("4", "yes")]).filter((i) => i.kind === "where").map((i) => i.quote.id);
+    // The analysis activities inside lessons, from one sentence to the whole model (model-rounds.js).
+    {
+      const was = { models: Data.models, quotes: Data.quotes, approved: ModelRounds.APPROVED };
+      const model = (n) => ({ id: "mm" + n, text: "macbeth", core: true, quotes: ["qq" + n], gaps: ["aa", "bb", "cc"], decoys: ["not this,", "nor this."],
+        tiles: ["The aa is", "here.", "This shows bb", "and cc."],
+        parts: [{ label: "Evidence", text: "He says it.", pieces: [{ text: "He says it." }] },
+          { label: "Analysis", text: "The aa is here. This shows bb and cc.", pieces: [{ text: "The " }, { gap: "aa" }, { text: " is here. This shows " }, { gap: "bb" }, { text: " and " }, { gap: "cc" }, { text: "." }] }] });
+      Data.models = [model(1), model(2)];
+      Data.quotes = [1, 2].map((n) => ({ id: "qq" + n, text: "macbeth", quote: "Q", act: "1", scene: "1" }));
+      const two = { id: "zz", text: "macbeth", quotes: ["qq1", "qq2"] };
+      const count = (s) => ModelRounds.KINDS.map((k) => Rounds.itemsFor(s, k).length).join();
+      ModelRounds.APPROVED = false;
+      check("analysis in lessons: hidden from students until approved", Rounds.preview() || count(two) === "0,0,0,0");
+      ModelRounds.APPROVED = true;
+      check("analysis in lessons: every core quote gets the short ones, and the last is met as the whole model", count(two) === "2,2,1,1");
+      check("analysis in lessons: only for quotes the set holds", count({ ...two, quotes: ["qq2"] }) === "1,1,1,1" && count({ ...two, quotes: [] }) === "0,0,0,0");
+      check("analysis in lessons: Core knowledge gets only the short ones", count({ ...two, kind: "core" }) === "2,2,0,0");
+      const parts = ModelRounds.KINDS.map((key) => ({ key, items: Rounds.itemsFor(two, key), extra: true }));
+      const steps = Mixer.plan([{ key: "choose", items: words }, { key: "typeword", items: words }, ...parts]).lessons.flatMap((l) => l.questions.map((q) => q.step)).filter((k) => ModelRounds.KINDS.includes(k));
+      check("analysis in lessons: a set goes from a sentence to the whole model", steps[0] === "sentence" && steps.slice(-2).join() === "whole,paragraph" && steps.lastIndexOf("sentence") < steps.indexOf("whole"));
+      const by = (k) => ModelRounds.question(Data.models[0], k);
+      check("analysis in lessons: the short pieces are one sentence", by("sentence").events.join() === "The aa is,here." && by("words").events.join() === "bb,cc" && by("words").extras.join() === "aa" && by("whole").events.length === 4 && by("paragraph").events.length === 3);
+      const play = (q, taps) => { Rounds.startOne(q, false); taps.forEach((t) => Rounds.tap(Rounds.state.options.findIndex((o) => o.text === t))); return Rounds.state; };
+      check("analysis in lessons: a word that does not belong is a miss", !play(by("words"), ["aa", "bb", "cc"]).wasRight && play(by("words"), ["bb", "cc"]).wasRight);
+      check("analysis in lessons: the whole analysis allows one slip, not two",
+        play(by("whole"), ["not this,", ...by("whole").events]).wasRight && !play(by("whole"), ["not this,", "nor this.", ...by("whole").events]).wasRight);
+      check("analysis in lessons: the answer is not given away before it is done", !(Rounds.startOne(by("words"), false), Rounds.questionBody().includes("is-filled")));
+      Object.assign(Data, { models: was.models, quotes: was.quotes });
+      Object.assign(ModelRounds, { APPROVED: was.approved });
+    }
     check("matching: only core quotes are matched to their scene", where.every((id) => id === "2" || id === "4"));
     Data.rounds = keep;
     Rounds.state = null;
