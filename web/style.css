@@ -229,7 +229,7 @@ button.pill { border: 0; font-family: inherit; cursor: pointer; }
 .later strong { color: var(--navy); font-size: 15px; }
 
 .tech-list { display: flex; flex-direction: column; gap: 8px; }
-.tech-row { display: flex; gap: 12px; background: #fff; border-radius: 14px; padding: 10px 14px; }
+.tech-row { display: flex; gap: 12px; background: var(--nl-tile, #fff); border-radius: 14px; padding: 10px 14px; }
 .tech-word { width: 104px; flex: none; font-weight: 700; }
 .tech-def { font-size: 14px; color: var(--muted); }
 
@@ -399,7 +399,7 @@ button.pill { border: 0; font-family: inherit; cursor: pointer; }
 .fb-small { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A2A35; }
 .fb-word {
   font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 32px;
-  background: #fff; border-radius: 20px; padding: 14px 28px; overflow-wrap: anywhere;
+  background: var(--nl-tile, #fff); border-radius: 20px; padding: 14px 28px; overflow-wrap: anywhere;
 }
 .fb-sentence {
   background: rgba(255, 255, 255, 0.7); border-radius: 16px; padding: 12px 16px;
@@ -902,7 +902,7 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
 .set-grid { display: flex; flex-direction: column; gap: 10px; }
 .set-card {
   display: flex; flex-direction: column; gap: 8px;
-  background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px;
+  background: var(--nl-tile, #fff); border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px;
 }
 .set-card:hover { border-color: var(--accent); }
 .set-card.is-complete { border-color: #17724B; }
@@ -1083,7 +1083,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .g-bar-name span { font-size: 13px; font-weight: 600; color: var(--muted); }
 .g-stat {
   flex: none; min-width: 64px; padding: 6px 10px;
-  background: #fff; border: 2px solid var(--line); border-radius: 14px;
+  background: var(--nl-tile, #fff); border: 2px solid var(--line); border-radius: 14px;
   display: flex; flex-direction: column; align-items: center; line-height: 1.1;
 }
 .g-stat[hidden] { display: none; }
@@ -1112,7 +1112,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 /* Paused */
 .g-paused { position: fixed; inset: 0; background: rgba(27, 35, 64, 0.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
 .g-paused[hidden] { display: none; }
-.g-paused-box { background: #fff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; align-items: center; min-width: 240px; }
+.g-paused-box { background: var(--nl-tile, #fff); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; align-items: center; min-width: 240px; }
 .g-paused-box h2 { color: var(--navy); font-size: 28px; }
 
 /* Word Rain */
@@ -1122,7 +1122,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .g-rain {
   position: relative; overflow: hidden;
   height: min(55vh, 480px); min-height: 260px;
-  background: #fff; border: 2px solid var(--line); border-bottom: 6px solid var(--navy);
+  background: var(--nl-tile, #fff); border: 2px solid var(--line); border-bottom: 6px solid var(--navy);
   border-radius: 20px;
   touch-action: manipulation;
 }
@@ -1138,7 +1138,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .g-drop.g-caught { background: #17724B; }
 .g-drop.g-landed { background: #FDE006; color: var(--navy); }
 .g-drop.g-gone { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
-.g-meaning { background: #fff; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 0 var(--line); }
+.g-meaning { background: var(--nl-tile, #fff); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 0 var(--line); }
 .g-meaning p { font-size: 19px; font-weight: 700; }
 
 /* Connect the chain */
@@ -2313,6 +2313,9 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   --line: #334155;
   --tint: #26324A;
 }
+/* Every page writes its own pale --tint on its main part, which beat the dark one above: this is why
+   dark mode kept breaking on new screens (25 Dec). */
+.new-look.theme-dark [style*="--tint"] { --tint: #26324A !important; }
 .new-look.theme-dark .step-row,
 .new-look.theme-dark .set-word-item { background: #1E293B; border-color: #334155; color: var(--nl-ink); }
 .new-look.theme-dark .step-row.is-next,
@@ -2374,6 +2377,12 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .build-tile.bad { border-color: #B42A47; background: #FDECEF; }
 .build-tile:disabled { cursor: default; opacity: 1; }
 @media (min-width: 760px) { .build-tile { font-size: 18px; } }
+.new-look.theme-dark .build-tray { background: #0F172A; border-color: #64748B; }
+.new-look.theme-dark .build-tray.is-right { border-color: #34D399; }
+.new-look.theme-dark .build-empty { color: var(--nl-muted); }
+.new-look.theme-dark .build-tile { background: #334155; border-color: #64748B; color: #F1F5F9; }
+.new-look.theme-dark .build-tile.ok { background: #064E3B; border-color: #34D399; color: #D1FAE5; }
+.new-look.theme-dark .build-tile.bad { background: #4C0519; border-color: #FB7185; color: #FFE4E6; }
 
 /* "All matched!" / "Round complete" screen in dark mode (11 Dec): the heading and sentence were dark
    brown/green on a dark page, and the answer rows were white cards with near-white words. */
@@ -2417,7 +2426,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 }
 
 /* Essay planner (planner.js). */
-.plan-box { max-width: 760px; margin: 16px 0; background: #fff; }
+.plan-box { max-width: 760px; margin: 16px 0; background: var(--nl-tile, #fff); }
 .plan-h { font-size: 22px; line-height: 1.25; margin: 4px 0 12px; }
 .plan-list, .plan-rows { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .plan-card {
@@ -2444,9 +2453,8 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-look.theme-dark .plan-box .check-btn { color: #fff; }
 .new-look.theme-dark .plan-src { color: var(--nl-muted); }
 .new-look.theme-dark .plan-word { background: #334155; border-color: #A5B4FC; }
-.new-look.theme-dark .plan-box .build-tile { background: #334155; border-color: #475569; color: #F1F5F9; }
-.new-look.theme-dark .plan-card.ok, .new-look.theme-dark .plan-box .build-tile.ok { background: #064E3B; border-color: #34D399; color: #D1FAE5; }
-.new-look.theme-dark .plan-card.bad, .new-look.theme-dark .plan-word.bad, .new-look.theme-dark .plan-box .build-tile.bad { background: #4C0519; border-color: #FB7185; color: #FFE4E6; }
+.new-look.theme-dark .plan-card.ok { background: #064E3B; border-color: #34D399; color: #D1FAE5; }
+.new-look.theme-dark .plan-card.bad, .new-look.theme-dark .plan-word.bad { background: #4C0519; border-color: #FB7185; color: #FFE4E6; }
 .new-look.theme-dark .plan-card.ok .plan-src { color: #D1FAE5; }
 .new-look.theme-dark .plan-card.bad .plan-src { color: #FFE4E6; }
 /* Card headings under a text's trail were dark on dark in light mode ("Model paragraphs", "Key vocab"). */
@@ -2588,3 +2596,30 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
 .rounds-order li::marker { font-weight: 800; }
 .rounds-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .rounds [data-round-next], .rounds [data-action="next"] { scroll-margin-bottom: 110px; }
+
+/* The games at #/play in dark mode (25 Dec): they still had the pale page, white boxes and navy words. */
+.new-look.theme-dark .g-screen { background: var(--nl-page); color: var(--nl-ink); }
+.new-look.theme-dark .g-bar-name strong,
+.new-look.theme-dark .g-stat-num,
+.new-look.theme-dark .g-paused-box h2,
+.new-look.theme-dark .g-question { color: var(--nl-ink); }
+.new-look.theme-dark .g-pause-btn,
+.new-look.theme-dark .g-option,
+.new-look.theme-dark .g-answer-row input,
+.new-look.theme-dark .chip { background: var(--nl-tile); border-color: #64748B; color: var(--nl-ink); }
+.new-look.theme-dark .g-gap,
+.new-look.theme-dark .g-key { background: #334155; color: var(--nl-ink); }
+.new-look.theme-dark .g-mult { background: #4A3410; border-color: #FBBF24; color: #FEF3C7; }
+.new-look.theme-dark .g-link { background: #334155; color: #CBD5E1; }
+.new-look.theme-dark .g-link.now { background: var(--nl-tile); color: var(--nl-ink); outline-color: #A5B4FC; }
+.new-look.theme-dark .g-link.ok,
+.new-look.theme-dark .g-option.g-right { background: var(--nl-right-bg); border-color: var(--nl-right-edge); color: var(--nl-right-ink); }
+.new-look.theme-dark .g-link.no,
+.new-look.theme-dark .g-option.g-wrong { background: var(--nl-wrong-bg); border-color: var(--nl-wrong-edge); color: var(--nl-wrong-ink); }
+.new-look.theme-dark .g-drop:not(.g-wrong):not(.g-caught):not(.g-landed) { background: #4F46E5; }
+.new-look.theme-dark .g-msg.g-ok { color: #6EE7B7; }
+.new-look.theme-dark .g-msg.g-no,
+.new-look.theme-dark .g-lives { color: #FB7185; }
+.new-look.theme-dark .g-answer-row .check-btn,
+.new-look.theme-dark .g-paused-box .check-btn { color: #fff; }
+.new-look.theme-dark .g-screen .tag-pill { color: #C7D2FE; }

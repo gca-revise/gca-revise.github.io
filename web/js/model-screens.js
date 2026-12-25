@@ -133,8 +133,15 @@ app.addEventListener("submit", (event) => {
     : `${right} of ${inputs.length} right. Fill any empty gaps and fix the red and orange ones (orange means almost: check the spelling), then check again.`;
   if (firstBad) firstBad.focus();
   // In a lesson, getting every gap right finishes the step.
+  if (right !== inputs.length) return;
+  // Nothing left to check or reveal, so those buttons go and the one useful next step comes first.
+  form.querySelector(".check-btn:not([data-model-continue])").hidden = true;
+  form.querySelector("[data-model-show]").hidden = true;
+  const back = form.querySelector(".model-actions .pill:not([data-model-show])");
   const cont = form.querySelector("[data-model-continue]");
-  if (cont && right === inputs.length && !form.dataset.shown) cont.hidden = false;
+  if (cont) cont.hidden = false;
+  else back.classList.add("primary");
+  (cont || back).focus({ preventScroll: true });
 });
 
 const lessonNote = (form) => form.hasAttribute("data-lesson");

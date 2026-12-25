@@ -1762,6 +1762,44 @@ showResults();
     Account.client = keep.client; Account.user = keep.user; Account.syncedFor = keep.synced; Account.message = ""; Account.leaveAnyway = false;
     Store.save(keep.saved, true); Account.setOwner(keep.owner);
   }
+
+  // ---- Dark mode ----
+  // A pale box needs its own text colour or a dark version, or its words vanish in dark mode (near-white on cream).
+  // This reads style.css and lists every pale background that has neither. To pass: use var(--nl-tile, #fff) for the
+  // background, or add a .theme-dark rule for the same thing (not just for that thing inside one screen).
+  {
+    // Not a problem: a knob and a glow with no words on them, and the old look's answer screens (dark mode needs the new look).
+    const fine = [".switch span", ".promo-light", ".fb-sentence", ".mc-fb.right .run-bar", ".mc-fb.wrong .run-bar", ".right .mc-banner", ".wrong .mc-banner"];
+    const missingDark = (css) => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(css);
+      const rules = [];
+      const collect = (list) => { for (const r of list) { if (r.selectorText) rules.push(r); else if (r.cssRules) collect(r.cssRules); } };
+      collect(sheet.cssRules);
+      const root = [".new-look", ".new-home", ".theme-dark"];
+      const names = (sel) => (sel.match(/\.[\w-]+/g) || []).filter((c) => !root.includes(c));
+      const each = (fn) => { for (const r of rules) for (const sel of r.selectorText.split(",")) fn(sel.trim(), r.style.background || r.style.backgroundColor, r.style.color); };
+      const pale = (bg) => {
+        const m = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(bg);
+        return !!m && (m[4] === undefined || Number(m[4]) >= 0.5) && (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) / 255 > 0.75;
+      };
+      const dark = [];
+      each((sel, bg) => { if (bg && !pale(bg) && (sel.includes(".theme-dark") || (sel.startsWith(".new-") && bg.includes("var(--nl")))) dark.push(names(sel)); });
+      const bad = [];
+      each((sel, bg, colour) => {
+        if (!bg || colour || !pale(bg) || sel.includes(".theme-dark") || fine.includes(sel)) return;
+        if (!dark.some((d) => d.length && d.every((c) => names(sel).includes(c)))) bad.push(sel);
+      });
+      return bad;
+    };
+    check("dark mode: the check spots a pale box with no dark version, even if one screen fixes it",
+      missingDark(".a { background: #fff; } .theme-dark .screen .a { background: #111; }").join() === ".a"
+      && !missingDark(".a { background: #fff; } .theme-dark .a { background: #111; } .c { background: #fff; color: #111; }").length);
+    const css = await (await fetch("style.css", { cache: "no-store" })).text();
+    const bad = missingDark(css);
+    check("dark mode: every pale box has a dark version" + (bad.length ? " (missing: " + bad.join(", ") + ")" : ""), !bad.length);
+    check("dark mode: the dark --tint beats the pale one each page writes on itself", /\.theme-dark \[style\*="--tint"\] \{ --tint: [^;]+ !important/.test(css));
+  }
   showResults();
 })().catch((err) => {
   check("async checks ran without error: " + (err && err.message), false);
