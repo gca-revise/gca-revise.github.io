@@ -245,7 +245,7 @@ const Rounds = {
         ${s.msg ? `<p class="model-result">${esc(s.msg)}</p>` : ""}
         ${s.done ? `<p class="plan-shows plan-example"><b>${s.wasRight ? `Correct!${gain}` : q.look === "gaps" || s.phrases ? "Complete now." : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
       </div>
-      ${s.done ? `<div class="model-actions">${next}</div>` : ""}`;
+      ${s.done ? `<div class="report-spot"><div class="model-actions">${next}${lesson && typeof Report !== "undefined" ? Report.link() : ""}</div></div>` : ""}`;
   },
 
   doneBody() {

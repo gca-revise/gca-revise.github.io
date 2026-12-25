@@ -23,6 +23,7 @@ const Report = {
 
   // Which question was asked. The same quote is used in several games, so its id alone does not say.
   gameOf(r) {
+    if (r.kind === "round") return "word";   // rounds.js: the id already says which question it is (describe, below)
     const item = r.session.current;
     if (r.kind === "type") return r.game === "mfinish" ? "finish" : item.quote ? "typegap" : "typeword";
     const kind = String(item.answerId || "").split(":")[0];
@@ -46,7 +47,7 @@ const Report = {
 
   // The link in the answer tray ("" when it should not show).
   link() {
-    if (!this.available() || typeof run === "undefined" || !run || !run.last || !run.session.current) return "";
+    if (!this.available() || typeof run === "undefined" || !run || !(run.last || run.kind === "round") || !run.session.current) return "";
     if (this.sent.has(this.key(this.details(run)))) return `<span class="nl-tray-reported">Reported. Thank you.</span>`;
     return `<button type="button" class="nl-tray-report" data-report-open>Report a mistake</button>`;
   },
@@ -64,14 +65,15 @@ const Report = {
 
   // The reasons take the place of the tray's contents, which come back afterwards.
   open() {
-    const inner = document.querySelector(".nl-tray-inner");
+    const inner = document.querySelector(".nl-tray-inner, .report-spot");
     if (!inner || !run) return;
     const panel = document.createElement("div");
-    panel.className = "nl-tray-inner report-panel";
+    panel.className = `${inner.classList.contains("report-spot") ? "report-spot" : "nl-tray-inner"} report-panel`;
     panel.innerHTML = this.panelHtml(this.details(run));
     inner.hidden = true;
     inner.after(panel);
     panel.querySelector("[data-report-reason]").focus({ preventScroll: true });
+    if (inner.classList.contains("report-spot")) panel.scrollIntoView({ block: "end" });   // it is at the foot of a long page
   },
 
   close() {
@@ -83,7 +85,7 @@ const Report = {
     const link = inner.querySelector("[data-report-open]");
     const done = link && this.sent.has(this.key(this.details(run)));
     if (done) link.outerHTML = `<span class="nl-tray-reported" role="status">Reported. Thank you.</span>`;
-    (done || !link ? inner.querySelector(".nl-tray-btn") : link).focus({ preventScroll: true });
+    (done || !link ? inner.querySelector(".nl-tray-btn, .check-btn") : link).focus({ preventScroll: true });
   },
 
   async send(reason) {
@@ -113,6 +115,7 @@ const Report = {
   // The question in words, from its id.
   describe(row) {
     const bare = String(row.item).replace(/^(mg|mf|mt|mn|qm|tv):/, "");
+    if (bare.startsWith("rd:")) return this.describeRound(bare.slice(3));
     const entry = Data.entryFor(row.item);
     if (entry && entry.quote) {
       const t = Data.text(entry.quote.text);
@@ -121,6 +124,15 @@ const Report = {
     if (entry) return { title: entry.word.word, where: "Key vocab" };
     const tech = Data.techniqueItems().find((t) => t.id === bare);
     return tech ? { title: tech.word, where: "Techniques" } : { title: bare, where: "No longer on the site" };
+  },
+
+  // A question on what happens, context, analysis or message, or one of the analysis activities in a lesson.
+  describeRound(id) {
+    const [kind, modelId] = id.split(":");
+    const model = modelId && Data.models.find((m) => m.id === modelId);
+    const q = model ? { kind, text: model.text, question: model.parts[0].text } : Data.rounds.find((x) => x.id === id);
+    if (!q || !Rounds.KINDS[q.kind]) return { title: id, where: "No longer on the site" };
+    return { title: q.question, where: (Data.text(q.text) || {}).name || "", game: `${Rounds.KINDS[q.kind].name} (${id})` };
   },
 
   // The option a student said was right too, in words.
@@ -156,7 +168,7 @@ const Report = {
         <li class="report-row">
           <div class="report-what">
             <b>${esc(d.title)}</b>
-            <span class="results-email">${esc(d.where)} · ${esc(this.GAMES[r.game] || r.game)}</span>
+            <span class="results-email">${esc(d.where)} · ${esc(d.game || this.GAMES[r.game] || r.game)}</span>
             <span>${esc(reason)}${r.picked ? `: <b>${esc(this.pickedText(r.picked))}</b>` : ""} · ${Number(r.times) || 0} ${Number(r.times) === 1 ? "report" : "reports"}</span>
           </div>
           <button type="button" class="pill" data-report-sorted="${esc(r.id)}" data-to="${r.sorted ? "off" : "on"}">${r.sorted ? "Put back" : "Sorted"}</button>

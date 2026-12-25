@@ -1763,6 +1763,12 @@ showResults();
     // This page has a stand-in for esc() that changes nothing, so use one that works like the site's.
     const plainEsc = window.esc;
     window.esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const wasRounds = Data.rounds;
+    Data.rounds = [{ id: "zz-1", text: "none", kind: "message", question: "What is the message?" }];
+    const round = { kind: "round", last: null, session: { current: { id: "rd:zz-1" } } };
+    check("report: a question on the message can be reported, and the teacher sees it in words",
+      Report.details(round).item === "rd:zz-1" && Report.details(round).picked === "" && Report.describe({ item: "rd:zz-1" }).title === "What is the message?" && Report.describe({ item: "rd:gone" }).where === "No longer on the site");
+    Data.rounds = wasRounds;
     const list = Report.listHtml([{ id: 1, item: "<img>", game: "gap", reason: "mine", picked: "gap:<b>", times: 2, sorted: false }]);
     window.esc = plainEsc;
     check("report: the teacher's list never draws what was sent as page code", !list.includes("<img>") && !list.includes("<b><b>") && list.includes("2 reports"));

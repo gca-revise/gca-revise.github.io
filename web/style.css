@@ -1515,6 +1515,8 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   cursor: pointer;
 }
 .new-look .report-reason:disabled { opacity: .5; }
+.report-spot.report-panel { margin-top: 14px; }
+.new-look .report-spot .report-reason { border: 2px solid var(--nl-edge, #D8DCEB); }
 .report-list { list-style: none; margin: 12px 0 0; padding: 0; }
 .report-row { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--nl-edge, #D8DCEB); }
 .report-what { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
