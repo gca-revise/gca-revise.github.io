@@ -150,6 +150,7 @@ function useReviewItem() {
   if (!item) return;
   const r = item.review;
   Object.assign(run, { textId: r.textId, kind: r.kind, subject: r.subject, game: r.game, level: r.level, setId: undefined });
+  if (r.kind === "round") Rounds.startOne(item.round, true);
 }
 
 // The model paragraph step is finished (every gap typed right): save it, then show the "Step done" screen.

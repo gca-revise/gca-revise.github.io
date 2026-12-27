@@ -327,6 +327,7 @@ Object.assign(Screens, {
 (function () {
   const otherScreens = Screens.run;
   Screens.run = (run) => {
+    if (run.review && run.kind === "round") return Rounds.lessonScreen(run);
     if (!run.lesson) return otherScreens(run);
     if (run.phase === "complete") return Screens.lessonStepDone(run);
     if (run.kind === "model" && Phrases.stepsFor(run.model).length) return Phrases.screen(run);

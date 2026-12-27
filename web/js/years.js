@@ -73,7 +73,8 @@ const Years = {
   itemLocked(id) {
     if (!this.year()) return false;
     const e = Data.entryFor(id);
-    const texts = e ? (e.quote ? [e.quote.text] : e.word.texts || []) : [];
+    const round = String(id).startsWith("rd:") && Data.rounds.find((q) => "rd:" + q.id === id);
+    const texts = round ? [round.text] : e ? (e.quote ? [e.quote.text] : e.word.texts || []) : [];
     return texts.length > 0 && texts.every((t) => this.isLocked(t));
   },
 

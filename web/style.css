@@ -2488,6 +2488,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .plan-card:disabled { cursor: default; color: inherit; }
 .plan-src { font-size: 14px; font-weight: 400; color: var(--muted); }
 .plan-why { font-size: 15px; font-weight: 600; }
+.plan-rung { font-weight: 800; }
 .plan-big { font-size: 22px; font-weight: 700; line-height: 1.7; margin: 0; }
 .plan-word { font: inherit; color: inherit; padding: 0 6px; min-height: 40px; border: 0; border-bottom: 3px solid var(--accent); border-radius: 8px 8px 0 0; background: var(--tint); cursor: pointer; }
 .plan-word.bad { border-color: #B42A47; background: #FDECEF; cursor: default; text-decoration: line-through; }

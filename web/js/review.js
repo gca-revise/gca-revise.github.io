@@ -10,6 +10,9 @@ const Review = {
   STEPS: [1, 3, 7, 21, 60],
   // The most questions in one day's review.
   DAILY_CAP: 10,
+  // Do questions on what happens, context, analysis and message (rounds.js) come back too? false keeps them out;
+  // the ones already saved stay saved. The activities made from model paragraphs never come back here.
+  ROUNDS: true,
 
   // ---- Small functions that never touch the save (so they can be tested on their own) ----
 
@@ -74,9 +77,22 @@ const Review = {
     return Store.load().review || {};
   },
 
+  isRound(id) {
+    return String(id).startsWith("rd:");
+  },
+  roundsOn() {
+    return this.ROUNDS && typeof Rounds !== "undefined" && Rounds.LIVE;
+  },
+  // The question behind a "rd:" id, if it may be reviewed.
+  roundFor(id) {
+    if (!this.roundsOn()) return null;
+    return Data.rounds.find((q) => "rd:" + q.id === id && (q.approved || Rounds.preview())) || null;
+  },
+
   // The saved items without those from a text locked for this student's year (years.js). They stay saved.
   open() {
-    const all = this.read();
+    let all = this.read();
+    if (!this.roundsOn()) all = Object.fromEntries(Object.entries(all).filter(([id]) => !this.isRound(id)));
     if (typeof Years === "undefined") return all;
     return Object.fromEntries(Object.entries(all).filter(([id]) => !Years.itemLocked(id)));
   },
@@ -90,7 +106,7 @@ const Review = {
   // caller is about to save itself (as Store.recordAnswer does); otherwise this saves on its own.
   // An item that already has a review date keeps it.
   onLearned(id, state) {
-    if (String(id).startsWith("rd:")) return;   // story, context, analysis and message questions are not reviewed (yet)
+    if (this.isRound(id) && !this.roundFor(id)) return;
     const target = state || Store.load();
     target.review = target.review || {};
     if (!target.review[id]) target.review[id] = Review.learnedEntry(Review.today());
@@ -133,11 +149,16 @@ const Review = {
   // ---- Turning an id back into a question (the same game it was learned in) ----
 
   // The question for an item id, or null if its data cannot be found. The item carries `review`:
-  // {textId, kind ("type" or "choose"), subject, game, level, optionsFor}.
+  // {textId, kind ("type", "choose" or "round"), subject, game, level, optionsFor}.
   //   key words (and tv: typed words), techniques: Type it
   //   quote ids (mac-2-02): Fill the gap (or "Who said it?" / "Which poem?" if the quote has no gap word)
   //   mg: / mf: / mt: : the matching Master it game
+  //   rd: (what happens, context, analysis, message): the same question again, played by rounds.js
   buildItem(id) {
+    if (this.isRound(id)) {
+      const q = this.roundFor(id);
+      return q ? { ...Rounds.item(q), review: { textId: q.text, kind: "round", level: "know" } } : null;
+    }
     const master = /^(mg|mf|mt):(.+)$/.exec(id);
     if (master) {
       const game = { mg: "mgap", mf: "mfinish", mt: "mtech" }[master[1]];

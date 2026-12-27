@@ -1594,19 +1594,32 @@ showResults();
   {
     const keep = Data.rounds;
     const choose = { id: "r1", text: "macbeth", kind: "analysis", group: "Act 1", quote: "Q", question: "Which?", shape: "choose", explain: "E", approved: false,
-      answer: "best", wrong: ["a", "b", "c"].map((text) => ({ text, why: "thin " + text })) };
+      answer: "best", wrong: ["a", "b", "c"].map((text) => ({ text, why: "thin " + text, rung: { a: "plot", b: "technique", c: "misread" }[text] })) };
     const order = { id: "r2", text: "macbeth", kind: "analysis", group: "Act 1", quote: "", question: "Order", shape: "order", explain: "E", approved: true, events: ["one", "two", "three"] };
     Data.rounds = [choose, order];
     check("rounds: a question the teacher has not approved is hidden, and shown once approved",
       Rounds.questionsFor("macbeth", "analysis").length === 1 && (choose.approved = true) && Rounds.questionsFor("macbeth", "analysis").length === 2 && Rounds.questionsFor("inspector", "analysis").length === 0);
     const s = Rounds.start("macbeth", "analysis", Rounds.groupsFor("macbeth", "analysis")[0]);
     const tapText = (text) => Rounds.tap(s.options.findIndex((o) => o.text === text));
-    check("rounds: nothing shows which answer is right before one is chosen", !/ ok"|thin|Strongest/.test(Rounds.questionBody()));
+    check("rounds: nothing shows which answer is right before one is chosen", !/ ok"|thin|Strongest|Step \d/.test(Rounds.questionBody()));
     Rounds.next();
     check("rounds: a question cannot be skipped", s.at === 0);
     tapText("a"); tapText("best");
     check("rounds: only the first choice counts, and a miss comes back once at the end", s.right === 0 && s.missed.length === 1 && s.queue.length === 3 && s.queue[2].again);
     check("rounds: best analysis explains every weaker answer", ["thin a", "thin b", "thin c", "Strongest"].every((x) => Rounds.questionBody().includes(x)));
+    check("rounds: best analysis shows each comment's step on the ladder, and one switch hides them",
+      ["Step 1 of 4: Retells", "Step 2 of 4", "Step 4 of 4: HOW", "Misreads the quote"].every((x) => Rounds.questionBody().includes(x))
+      && ((Rounds.SHOW_LADDER = false), !/Step \d|Misreads/.test(Rounds.questionBody())) && (Rounds.SHOW_LADDER = true));
+    const saved = { review: {} };
+    Review.onLearned("rd:r1", saved); Review.onLearned("rd:words:some-model", saved);
+    check("review: a learned question comes back in Due today, but a model paragraph activity does not", Object.keys(saved.review).join() === "rd:r1");
+    const back = Review.buildItem("rd:r1");
+    check("review: it is played as the same question", back.review.kind === "round" && back.review.textId === "macbeth" && back.round === choose);
+    const realRead = Review.read;
+    Review.read = () => saved.review;
+    check("review: the switch keeps these questions out of Due today without dropping them", Review.hasAny()
+      && ((Review.ROUNDS = false), !Review.hasAny()) && Review.buildItem("rd:r1") === null && !!saved.review["rd:r1"] && (Review.ROUNDS = true));
+    Review.read = realRead;
     Rounds.next();
     check("rounds: events never start in the right order", s.options.some((o, i) => o.i !== i));
     tapText("two");

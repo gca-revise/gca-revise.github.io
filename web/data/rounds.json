@@ -1348,15 +1348,18 @@
   "wrong": [
    {
     "text": "Macbeth says this just after Duncan names Malcolm as his heir. This is bad news for Macbeth, because Malcolm is now next in line to be king and Macbeth will have to act if he wants the crown.",
-    "why": "This retells the plot. It doesn’t say anything about the words."
+    "why": "This retells the plot. It doesn’t say anything about the words.",
+    "rung": "plot"
    },
    {
-    "text": "There is a contrast between “light” and “black”, and “hide” is an imperative verb, so Shakespeare uses at least two techniques in this one line.",
-    "why": "This spots techniques but doesn’t say what they show about Macbeth."
+    "text": "There is a contrast between “light” and “black”, and “hide” is an imperative verb, so Shakespeare uses at least two techniques in this one line. They work together to make the line stand out.",
+    "why": "This spots techniques but doesn’t say what they show about Macbeth.",
+    "rung": "technique"
    },
    {
     "text": "“Desires” shows that Macbeth wants something very much, and “deep” shows that this feeling is strong.",
-    "why": "This picks out good words, but it misses that Macbeth is ashamed of what he wants."
+    "why": "This picks out good words, but it misses that Macbeth is ashamed of what he wants.",
+    "rung": "thin"
    }
   ]
  },
@@ -1381,15 +1384,18 @@
   "wrong": [
    {
     "text": "Macbeth says this while he is deciding whether to kill Duncan. By the end of the scene, Lady Macbeth has persuaded him to go through with it by calling him a coward and explaining her plan.",
-    "why": "This retells the scene. It could be written without looking at the quote."
+    "why": "This retells the scene. It could be written without looking at the quote.",
+    "rung": "plot"
    },
    {
     "text": "“Vaulting ambition” is a metaphor and it is also personification, which makes the line more vivid and more interesting for the audience.",
-    "why": "“More vivid” could be said about any quote. What does this image show?"
+    "why": "“More vivid” could be said about any quote. What does this image show?",
+    "rung": "technique"
    },
    {
     "text": "“Ambition” tells us that Macbeth is ambitious, which is one of the most important themes in the whole play.",
-    "why": "This names the theme but doesn’t explain what Shakespeare says about it."
+    "why": "This names the theme but doesn’t explain what Shakespeare says about it.",
+    "rung": "thin"
    }
   ]
  },
@@ -1414,15 +1420,18 @@
   "wrong": [
    {
     "text": "Macbeth has just killed Duncan and there is blood on his hands. He is so nervous that a knocking sound frightens him.",
-    "why": "This is accurate, but it describes the scene instead of the quote."
+    "why": "This is accurate, but it describes the scene instead of the quote.",
+    "rung": "plot"
    },
    {
     "text": "This is a rhetorical question, and Neptune is the Roman god of the sea, so Shakespeare also uses a classical allusion here, as writers often did in Jacobean times.",
-    "why": "This knows a lot about the line but never says what it shows about guilt."
+    "why": "This knows a lot about the line but never says what it shows about guilt.",
+    "rung": "technique"
    },
    {
-    "text": "“Blood” is a symbol of guilt, so this quote shows that Macbeth feels guilty about what he has done to Duncan.",
-    "why": "This is a good start, but it doesn’t explain how great the guilt is, or why he needs an ocean."
+    "text": "“Blood” is a symbol of guilt, so this quote shows that Macbeth feels guilty about what he has done to Duncan. He wishes that he had never done it, and he is upset for the rest of the scene.",
+    "why": "This is a good start, but it doesn’t explain how great the guilt is, or why he needs an ocean.",
+    "rung": "thin"
    }
   ]
  },
@@ -1447,15 +1456,18 @@
   "wrong": [
    {
     "text": "Macbeth is talking to his wife about Banquo and Fleance, who are both still alive at this point in the play. He has already sent murderers to kill them.",
-    "why": "This explains the situation but not how Macbeth’s mind is presented."
+    "why": "This explains the situation but not how Macbeth’s mind is presented.",
+    "rung": "plot"
    },
    {
-    "text": "This is a metaphor, because Macbeth’s mind is not really full of scorpions. He is comparing his thoughts to them.",
-    "why": "This explains what a metaphor is, not what this one shows."
+    "text": "This is a metaphor, because Macbeth’s mind is not really full of scorpions. He is comparing his thoughts to them. Metaphors like this one are used a lot in Shakespeare’s plays.",
+    "why": "This explains what a metaphor is, not what this one shows.",
+    "rung": "technique"
    },
    {
-    "text": "The line shows that Macbeth is worried and stressed, and that being king has not made him happy.",
-    "why": "This idea is right, but it isn’t linked to any word in the quote."
+    "text": "The line shows that Macbeth is worried and stressed, and that being king has not made him happy. He can’t enjoy the crown that he wanted so much, because he doesn’t feel safe.",
+    "why": "This idea is right, but it isn’t linked to any word in the quote.",
+    "rung": "thin"
    }
   ]
  },
@@ -1480,15 +1492,18 @@
   "wrong": [
    {
     "text": "Macbeth says this after the feast, where Banquo’s ghost frightened him in front of all his guests. He is alone with his wife, and he has just decided to visit the witches again the next day.",
-    "why": "This says where the line comes in the play, but not what it shows about Macbeth."
+    "why": "This says where the line comes in the play, but not what it shows about Macbeth.",
+    "rung": "plot"
    },
    {
     "text": "The metaphor of blood and the verb “wade” create strong imagery, which helps the audience to picture the scene clearly in their heads.",
-    "why": "This names techniques, but “helps the audience to picture it” fits almost any image."
+    "why": "This names techniques, but “helps the audience to picture it” fits almost any image.",
+    "rung": "technique"
    },
    {
     "text": "“Blood” shows that there is a lot of violence in the play and that Macbeth is responsible for more than one death by now.",
-    "why": "This is true, but it doesn’t explain the image of wading or how he has changed."
+    "why": "This is true, but it doesn’t explain the image of wading or how he has changed.",
+    "rung": "thin"
    }
   ]
  },
@@ -1512,15 +1527,18 @@
   "wrong": [
    {
     "text": "Macbeth says this just after he hears that his wife is dead, while an army is on its way to attack him in his castle. Soon a messenger will tell him that Birnam Wood is moving.",
-    "why": "This is useful background, but it doesn’t look at the words."
+    "why": "This is useful background, but it doesn’t look at the words.",
+    "rung": "plot"
    },
    {
-    "text": "Shakespeare repeats “out” and uses the metaphor of a candle, so he has fitted two different techniques into one very short line.",
-    "why": "This counts the techniques but doesn’t explain them."
+    "text": "Shakespeare repeats “out” and uses the metaphor of a candle, so he has fitted two different techniques into one very short line. Both of them make the line more powerful and easier to remember.",
+    "why": "This counts the techniques but doesn’t explain them.",
+    "rung": "technique"
    },
    {
     "text": "“Brief” means short, so Macbeth is saying that his wife’s life was over quickly.",
-    "why": "This explains one word well. What does the candle suggest, and what does Macbeth now believe about life?"
+    "why": "This explains one word well. What does the candle suggest, and what does Macbeth now believe about life?",
+    "rung": "thin"
    }
   ]
  },
@@ -1545,15 +1563,18 @@
   "wrong": [
    {
     "text": "Lady Macbeth says this to her husband before Duncan arrives at their castle. She tells Macbeth to leave the rest of the plan to her, because she has already decided what must happen.",
-    "why": "This describes the moment in the play but not the image she uses."
+    "why": "This describes the moment in the play but not the image she uses.",
+    "rung": "plot"
    },
    {
-    "text": "“Like the innocent flower” is a simile and “be the serpent” is a metaphor, and the two images contrast with each other.",
-    "why": "These techniques are right, but what does the contrast show about her plan?"
+    "text": "“Like the innocent flower” is a simile and “be the serpent” is a metaphor, and the two images contrast with each other. Writers often use contrasts like this to make an idea stand out to the audience.",
+    "why": "These techniques are right, but what does the contrast show about her plan?",
+    "rung": "technique"
    },
    {
-    "text": "Lady Macbeth is being deceptive here, because she tells Macbeth to pretend to be something that he is not.",
-    "why": "This idea is right, but it doesn’t use any of the words in the quote."
+    "text": "Lady Macbeth is being deceptive here, because she tells Macbeth to pretend to be something that he is not. He must look friendly and welcoming, so that nobody will guess what they are planning.",
+    "why": "This idea is right, but it doesn’t use any of the words in the quote.",
+    "rung": "thin"
    }
   ]
  },
@@ -1578,15 +1599,18 @@
   "wrong": [
    {
     "text": "Lady Macbeth calls on evil spirits here. She has just read her husband’s letter and heard that Duncan is coming to stay that very night, so there isn’t much time to prepare for his arrival.",
-    "why": "This is accurate, but it only tells us when she says it."
+    "why": "This is accurate, but it only tells us when she says it.",
+    "rung": "plot"
    },
    {
-    "text": "“Take” is an imperative verb, and “milk” and “gall” are both symbols, which shows how carefully Shakespeare chose his words.",
-    "why": "This names the techniques but doesn’t say what they symbolise."
+    "text": "“Take” is an imperative verb, and “milk” and “gall” are both symbols, which shows how carefully Shakespeare chose his words. Each word has been picked to have a big effect on the audience.",
+    "why": "This names the techniques but doesn’t say what they symbolise.",
+    "rung": "technique"
    },
    {
     "text": "“Gall” is a bitter poison, so she wants something unpleasant to replace something pleasant.",
-    "why": "This explains the word well, but it doesn’t say why she wants this, or link it to gender."
+    "why": "This explains the word well, but it doesn’t say why she wants this, or link it to gender.",
+    "rung": "thin"
    }
   ]
  },
@@ -1611,15 +1635,18 @@
   "wrong": [
    {
     "text": "Lady Macbeth says this to her husband when they both have Duncan’s blood on their hands and somebody is knocking at the castle gate.",
-    "why": "This sets the scene clearly but doesn’t comment on her words."
+    "why": "This sets the scene clearly but doesn’t comment on her words.",
+    "rung": "plot"
    },
    {
     "text": "“Little” is an adjective and “clears” is a verb. These are simple, everyday words that an audience would find easy to understand.",
-    "why": "This labels the words, but not what they show about her."
+    "why": "This labels the words, but not what they show about her.",
+    "rung": "technique"
    },
    {
-    "text": "She is being practical, because washing their hands is the quickest way to hide what they have done.",
-    "why": "This is a fair point about her, but it stays on the surface and misses the link to Act 5."
+    "text": "She is being practical, because washing their hands is the quickest way to hide what they have done. It also shows that she is calmer than her husband, who is too shocked to think clearly.",
+    "why": "This is a fair point about her, but it stays on the surface and misses the link to Act 5.",
+    "rung": "thin"
    }
   ]
  },
@@ -1644,15 +1671,18 @@
   "wrong": [
    {
     "text": "Lady Macbeth is sleepwalking here. A doctor and a gentlewoman watch her as she rubs her hands together, as if she were washing them, and they are shocked by what she says.",
-    "why": "This describes what happens on stage but not how she has changed."
+    "why": "This describes what happens on stage but not how she has changed.",
+    "rung": "plot"
    },
    {
     "text": "Shakespeare repeats “out” and uses exclamation marks, which makes the line sound dramatic when an actor performs it on a stage.",
-    "why": "“Dramatic” is too general. What does the repetition show?"
+    "why": "“Dramatic” is too general. What does the repetition show?",
+    "rung": "technique"
    },
    {
     "text": "The “spot” is blood that isn’t really there, which shows that she feels guilty about the murder.",
-    "why": "This is right about guilt, but it doesn’t compare her with how she was earlier."
+    "why": "This is right about guilt, but it doesn’t compare her with how she was earlier.",
+    "rung": "thin"
    }
   ]
  },
@@ -1677,16 +1707,19 @@
   "answer": "In this chiasmus, “fair” and “foul” mirror each other, so good and evil are inverted. This suggests that the witches want to disrupt the natural moral order.",
   "wrong": [
    {
-    "text": "The witches chant this together in the first scene, in thunder and lightning, after they have agreed to meet Macbeth when the battle is over.",
-    "why": "This describes the scene but doesn’t explain the line."
+    "text": "The witches chant this together in the first scene, in thunder and lightning, after they have agreed to meet Macbeth when the battle is over. They know that they will see him before the end of the day.",
+    "why": "This describes the scene but doesn’t explain the line.",
+    "rung": "plot"
    },
    {
-    "text": "The line uses alliteration, repetition and paradox, which are three techniques that Shakespeare often uses in his plays.",
-    "why": "Three correct techniques, but nothing about their effect. One explained well beats three listed."
+    "text": "The line uses alliteration, repetition and paradox, which are three techniques that Shakespeare often uses in his plays. They make the line sound strange and easy to remember.",
+    "why": "Three correct techniques, but nothing about their effect. One explained well beats three listed.",
+    "rung": "technique"
    },
    {
     "text": "It means that things which look good can be bad, and things which look bad can be good.",
-    "why": "This is a clear translation, but it doesn’t say what the line shows about the witches or how it is written."
+    "why": "This is a clear translation, but it doesn’t say what the line shows about the witches or how it is written.",
+    "rung": "thin"
    }
   ]
  },
@@ -1711,15 +1744,18 @@
   "wrong": [
    {
     "text": "Macbeth describes the body to the others after Macduff finds it. He is also explaining why he killed the two guards outside the room.",
-    "why": "This explains the situation but says nothing about how Duncan is presented."
+    "why": "This explains the situation but says nothing about how Duncan is presented.",
+    "rung": "plot"
    },
    {
     "text": "“Silver skin” is alliteration and “golden” is a colour adjective, so this short description is full of different techniques that make it stand out from the lines around it.",
-    "why": "This labels the techniques but doesn’t say what they suggest about Duncan."
+    "why": "This labels the techniques but doesn’t say what they suggest about Duncan.",
+    "rung": "technique"
    },
    {
-    "text": "Macbeth makes the body sound beautiful because he wants the others to believe that he loved Duncan.",
-    "why": "This is a good point about Macbeth’s lies, but the question is about Duncan as a king."
+    "text": "Macbeth makes the body sound beautiful because he wants the others to believe that he loved Duncan. He pretends to be heartbroken, so that nobody will suspect him of the murder.",
+    "why": "This is a good point about Macbeth’s lies, but the question is about Duncan as a king.",
+    "rung": "thin"
    }
   ]
  },
@@ -1744,15 +1780,18 @@
   "wrong": [
    {
     "text": "Macduff says this to Malcolm in England, where he has gone to ask him to come back to Scotland and help to defeat Macbeth.",
-    "why": "This gives the background to the scene, but doesn’t look at the quote."
+    "why": "This gives the background to the scene, but doesn’t look at the quote.",
+    "rung": "plot"
    },
    {
     "text": "“Bleed” is repeated and “poor” is an adjective. Shakespeare uses them both for emphasis, so that the audience notices this line.",
-    "why": "“For emphasis” isn’t enough. What is being emphasised, and why?"
+    "why": "“For emphasis” isn’t enough. What is being emphasised, and why?",
+    "rung": "technique"
    },
    {
     "text": "Macduff loves his country and he is upset that so many people are suffering because of Macbeth.",
-    "why": "This understands Macduff, but it misses the image of a bleeding body."
+    "why": "This understands Macduff, but it misses the image of a bleeding body.",
+    "rung": "thin"
    }
   ]
  },
@@ -1777,16 +1816,19 @@
   "answer": "The metaphor “butcher” compares Macbeth to a man who cuts up animals. This makes him seem to kill without feeling, although the audience has also seen his guilt.",
   "wrong": [
    {
-    "text": "Malcolm says this at the end of the play, after Macduff has killed Macbeth and the thanes have greeted Malcolm as their new king.",
-    "why": "This tells us when the line is said but not how Macbeth is presented."
+    "text": "Malcolm says this at the end of the play, after Macduff has killed Macbeth and the thanes have greeted Malcolm as their new king. The thanes are standing around him and the battle is over.",
+    "why": "This tells us when the line is said but not how Macbeth is presented.",
+    "rung": "plot"
    },
    {
     "text": "“Butcher” is a metaphor and “fiend-like” is a simile, so Malcolm uses two different comparisons in only one line.",
-    "why": "This labels both comparisons but doesn’t explain either of them."
+    "why": "This labels both comparisons but doesn’t explain either of them.",
+    "rung": "technique"
    },
    {
-    "text": "“Dead” tells us that Macbeth has been killed, and “butcher” tells us that he murdered several people.",
-    "why": "This explains the words in a simple way. It doesn’t ask whether Malcolm’s description is fair."
+    "text": "“Dead” tells us that Macbeth has been killed, and “butcher” tells us that he murdered several people. He is glad that Macbeth is gone, because Scotland will be safer without him.",
+    "why": "This explains the words in a simple way. It doesn’t ask whether Malcolm’s description is fair.",
+    "rung": "thin"
    }
   ]
  },
@@ -1812,15 +1854,18 @@
   "wrong": [
    {
     "text": "Banquo says this to Macbeth after Ross tells them that Macbeth is the new Thane of Cawdor. The first part of the prophecy has come true.",
-    "why": "This explains why Banquo says it, but not how the line works."
+    "why": "This explains why Banquo says it, but not how the line works.",
+    "rung": "plot"
    },
    {
-    "text": "“Instruments” is a metaphor, “darkness” is imagery, and there is a contrast between “truths” and “betray” in the same line.",
-    "why": "This finds good techniques but doesn’t explain any of them."
+    "text": "“Instruments” is a metaphor, “darkness” is imagery, and there is a contrast between “truths” and “betray” in the same line. All of these help to make Banquo’s warning more effective.",
+    "why": "This finds good techniques but doesn’t explain any of them.",
+    "rung": "technique"
    },
    {
     "text": "Banquo doesn’t trust the witches, even though what they said has turned out to be true.",
-    "why": "This idea is right, but it needs words from the quote to prove it."
+    "why": "This idea is right, but it needs words from the quote to prove it.",
+    "rung": "thin"
    }
   ]
  },
@@ -4014,15 +4059,18 @@
   "wrong": [
    {
     "text": "Mr Birling says this at the dinner table while he gives Gerald and Eric his views on the future, just before the Inspector comes to the house. He also tells them that there will not be a war.",
-    "why": "This says when the line comes, but not what it shows about him."
+    "why": "This says when the line comes, but not what it shows about him.",
+    "rung": "plot"
    },
    {
-    "text": "This is repetition and the word “absolutely” is an adverb, so Priestley uses more than one technique to make the line stand out to the audience.",
-    "why": "This names techniques. What do they show about Mr Birling?"
+    "text": "This is repetition and the word “absolutely” is an adverb, so Priestley uses more than one technique to make the line stand out to the audience. Repetition like this is also easy to remember.",
+    "why": "This names techniques. What do they show about Mr Birling?",
+    "rung": "technique"
    },
    {
     "text": "“Unsinkable” shows that he thinks the ship is very safe and well made.",
-    "why": "This explains the word, but it misses that he is wrong and that the audience knows it."
+    "why": "This explains the word, but it misses that he is wrong and that the audience knows it.",
+    "rung": "thin"
    }
   ]
  },
@@ -4047,15 +4095,18 @@
   "wrong": [
    {
     "text": "Mr Birling says this to Gerald and Eric after dinner. He is telling them how a man should live, and he is interrupted soon afterwards when the doorbell rings and Inspector Goole comes in.",
-    "why": "This describes the moment but doesn’t look at his words."
+    "why": "This describes the moment but doesn’t look at his words.",
+    "rung": "plot"
    },
    {
     "text": "“Like bees in a hive” is a simile, because it uses the word “like” to compare two things. Similes help the audience to imagine something more clearly.",
-    "why": "This explains what a simile is, not what this one shows."
+    "why": "This explains what a simile is, not what this one shows.",
+    "rung": "technique"
    },
    {
     "text": "Mr Birling doesn’t believe in community, and he thinks that people should look after themselves instead of thinking about anybody else at all.",
-    "why": "This idea is right, but it needs to explain how his words show it."
+    "why": "This idea is right, but it needs to explain how his words show it.",
+    "rung": "thin"
    }
   ]
  },
@@ -4079,15 +4130,18 @@
   "wrong": [
    {
     "text": "Mr Birling says this to the two young men just before the doorbell rings. The Inspector then spends the rest of the play proving that he is wrong, by showing the family what each of them did.",
-    "why": "This is a good point about structure, but it doesn’t explain his words."
+    "why": "This is a good point about structure, but it doesn’t explain his words.",
+    "rung": "plot"
    },
    {
     "text": "“His own” is repeated and “has to” is a modal phrase, so the line sounds powerful and will stick in the audience’s minds for a long time.",
-    "why": "“Sounds powerful” is too general. What does the repetition show?"
+    "why": "“Sounds powerful” is too general. What does the repetition show?",
+    "rung": "technique"
    },
    {
     "text": "He is saying that people should look after themselves and their families.",
-    "why": "This is a clear translation, but it doesn’t explain how the line works."
+    "why": "This is a clear translation, but it doesn’t explain how the line works.",
+    "rung": "thin"
    }
   ]
  },
@@ -4111,15 +4165,18 @@
   "wrong": [
    {
     "text": "Mrs Birling says this when she is telling the Inspector why she didn’t believe Eva. She was the head of the charity committee that turned Eva away.",
-    "why": "This explains the situation but not her words."
+    "why": "This explains the situation but not her words.",
+    "rung": "plot"
    },
    {
     "text": "The exclamation mark shows strong emotion and “girl” is a noun. Priestley uses these to make the line sound dramatic on the stage.",
-    "why": "“Dramatic” is too general. What emotion does she show, and about whom?"
+    "why": "“Dramatic” is too general. What emotion does she show, and about whom?",
+    "rung": "technique"
    },
    {
     "text": "Mrs Birling is unkind and she is wrong, because Eva really did refuse the money when she found out that it had been stolen from Mr Birling’s office. It is Eric who took it.",
-    "why": "This is a good point about the irony, but it doesn’t explain how her words show prejudice."
+    "why": "This is a good point about the irony, but it doesn’t explain how her words show prejudice.",
+    "rung": "thin"
    }
   ]
  },
@@ -4143,15 +4200,18 @@
   "wrong": [
    {
     "text": "This is from the start of the play, before anybody has spoken. Priestley describes each member of the family as they sit at the table after dinner, so that the actors know how to play them.",
-    "why": "This says where the line comes, but not what it suggests."
+    "why": "This says where the line comes, but not what it suggests.",
+    "rung": "plot"
    },
    {
-    "text": "“Cold” is an adjective and “woman” is a noun. Priestley chose these simple words so that an actor could understand them easily.",
-    "why": "This labels the words but doesn’t explain their effect."
+    "text": "“Cold” is an adjective and “woman” is a noun. Priestley chose these simple words so that an actor could understand them easily. They are short words, so they are easy to remember.",
+    "why": "This labels the words but doesn’t explain their effect.",
+    "rung": "technique"
    },
    {
     "text": "Mrs Birling isn’t a very friendly person, and she might not be a loving mother or wife.",
-    "why": "This is a sensible idea, but it doesn’t look at how it links to the rest of the play."
+    "why": "This is a sensible idea, but it doesn’t look at how it links to the rest of the play.",
+    "rung": "thin"
    }
   ]
  },
@@ -4176,15 +4236,18 @@
   "wrong": [
    {
     "text": "Sheila says this in Act 1 when she hears how her father sacked Eva after the strike. She has only just come back into the room, and Gerald and Eric are there too.",
-    "why": "This gives the background but doesn’t explain her words."
+    "why": "This gives the background but doesn’t explain her words.",
+    "rung": "plot"
    },
    {
     "text": "Priestley uses a contrast and a dash in this line. The dash makes the actor pause, and pauses are often used in plays to create tension.",
-    "why": "This finds techniques, but what is being contrasted, and why?"
+    "why": "This finds techniques, but what is being contrasted, and why?",
+    "rung": "technique"
    },
    {
-    "text": "Sheila feels sorry for the workers and thinks that her father should have been kinder to them.",
-    "why": "This is right, but it doesn’t explain how the line shows it."
+    "text": "Sheila feels sorry for the workers and thinks that her father should have been kinder to them. She is kinder than he is, and she isn’t afraid to say what she thinks in front of him.",
+    "why": "This is right, but it doesn’t explain how the line shows it.",
+    "rung": "thin"
    }
   ]
  },
@@ -4209,15 +4272,18 @@
   "wrong": [
    {
     "text": "Sheila says this in Act 2 while Gerald is telling the Inspector about Daisy Renton. She has just found out why he was so busy last summer, and she decides to stay and hear the whole story.",
-    "why": "This explains the situation but not how she has changed."
+    "why": "This explains the situation but not how she has changed.",
+    "rung": "plot"
    },
    {
     "text": "“Fairy prince” is a metaphor and there is also a stage direction, which tells the actor to say the line in a sarcastic voice.",
-    "why": "These points are right, but what do they show about Sheila?"
+    "why": "These points are right, but what do they show about Sheila?",
+    "rung": "technique"
    },
    {
-    "text": "Sheila is angry and upset with Gerald, because he has lied to her and spent time with another woman when he should have been with her.",
-    "why": "This understands her feelings, but it doesn’t explain the image or how she has changed."
+    "text": "Sheila is angry and upset with Gerald, because he has lied to her and spent time with another woman when he should have been with her. She feels that he has let her down, and she wants him to know it.",
+    "why": "This understands her feelings, but it doesn’t explain the image or how she has changed.",
+    "rung": "thin"
    }
   ]
  },
@@ -4241,15 +4307,18 @@
   "wrong": [
    {
     "text": "The Inspector says this to Mrs Birling at the start of Act 2, after she notices how upset Sheila is about the death of Eva Smith.",
-    "why": "This describes the moment but not how the young are presented."
+    "why": "This describes the moment but not how the young are presented.",
+    "rung": "plot"
    },
    {
-    "text": "“Impressionable” is an adjective and “young ones” is a noun phrase, so the Inspector uses two kinds of descriptive language here.",
-    "why": "This labels the words but doesn’t say what they suggest."
+    "text": "“Impressionable” is an adjective and “young ones” is a noun phrase, so the Inspector uses two kinds of descriptive language here. Both of them help to describe the young people in the family.",
+    "why": "This labels the words but doesn’t say what they suggest.",
+    "rung": "technique"
    },
    {
-    "text": "The Inspector thinks that young people listen to him more than older people do.",
-    "why": "This is right, but it doesn’t explain why this matters in the play."
+    "text": "The Inspector thinks that young people listen to him more than older people do. They are more likely to say sorry, and they seem more upset about what happened to Eva.",
+    "why": "This is right, but it doesn’t explain why this matters in the play.",
+    "rung": "thin"
    }
   ]
  },
@@ -4275,15 +4344,18 @@
   "wrong": [
    {
     "text": "The Inspector says this to Eric in Act 3, after Eric has admitted what he did. The rest of the family are there to hear it, and it is almost time for the Inspector to leave.",
-    "why": "This tells us when the line is said, but not how Eva was treated."
+    "why": "This tells us when the line is said, but not how Eva was treated.",
+    "rung": "plot"
    },
    {
-    "text": "This is a list of three. Lists of three are a persuasive technique, and they make a speech easier for people in the audience to remember.",
-    "why": "This could be said about any list of three. What is this one listing?"
+    "text": "This is a list of three. Lists of three are a persuasive technique, and they make a speech easier for people in the audience to remember. Priestley uses them more than once in the play.",
+    "why": "This could be said about any list of three. What is this one listing?",
+    "rung": "technique"
    },
    {
-    "text": "Eric treated Eva very badly, and the Inspector is angry with him because she deserved much better than that.",
-    "why": "This idea is right, but it doesn’t look at the words in the list."
+    "text": "Eric treated Eva very badly, and the Inspector is angry with him because she deserved much better than that. Eric is ashamed, and he knows that he can’t change what he did.",
+    "why": "This idea is right, but it doesn’t look at the words in the list.",
+    "rung": "thin"
    }
   ]
  },
@@ -4308,15 +4380,18 @@
   "wrong": [
    {
     "text": "The Inspector tells the family this after Mr Birling has explained why he sacked her. It was some time before she found another job.",
-    "why": "This gives the background but doesn’t explain the line."
+    "why": "This gives the background but doesn’t explain the line.",
+    "rung": "plot"
    },
    {
     "text": "There are several adjectives here, such as “lonely” and “half-starved”, and they are separated by commas to make a list.",
-    "why": "This spots the list but doesn’t say what effect it has."
+    "why": "This spots the list but doesn’t say what effect it has.",
+    "rung": "technique"
    },
    {
     "text": "Eva had a hard life with no family, no money and not enough food to eat.",
-    "why": "This repeats the quote in other words. What does the way it is written show?"
+    "why": "This repeats the quote in other words. What does the way it is written show?",
+    "rung": "thin"
    }
   ]
  },
@@ -4341,15 +4416,18 @@
   "wrong": [
    {
     "text": "The Inspector says this in his final speech in Act 3, just before he walks out and leaves the family to think about what they have done. Gerald isn’t in the room at this point.",
-    "why": "This says when the line comes, but not what it suggests."
+    "why": "This says when the line comes, but not what it suggests.",
+    "rung": "plot"
    },
    {
     "text": "“We” is a pronoun and “one body” is a metaphor, so Priestley fits two persuasive techniques into a very short sentence.",
-    "why": "This counts the techniques but doesn’t explain them."
+    "why": "This counts the techniques but doesn’t explain them.",
+    "rung": "technique"
    },
    {
     "text": "The Inspector is telling the family that people should help each other.",
-    "why": "This is the right idea, but it needs to explain how his words show it."
+    "why": "This is the right idea, but it needs to explain how his words show it.",
+    "rung": "thin"
    }
   ]
  },
@@ -4373,15 +4451,18 @@
   "wrong": [
    {
     "text": "The Inspector says this at the end of his final speech, then he leaves the house. The family are shocked and start to argue.",
-    "why": "This describes what happens next, but not how the warning works."
+    "why": "This describes what happens next, but not how the warning works.",
+    "rung": "plot"
    },
    {
-    "text": "“Fire and blood and anguish” is a list of three nouns, and “lesson” is a metaphor. Both of these are techniques that make a speech more powerful.",
-    "why": "“More powerful” is too general. What do they suggest?"
+    "text": "“Fire and blood and anguish” is a list of three nouns, and “lesson” is a metaphor. Both of these are techniques that make a speech more powerful. They also make it easier to remember.",
+    "why": "“More powerful” is too general. What do they suggest?",
+    "rung": "technique"
    },
    {
     "text": "The Inspector is warning them that something bad will happen if they don’t change the way they behave.",
-    "why": "This is right, but it doesn’t explain his words or why they mattered in 1945."
+    "why": "This is right, but it doesn’t explain his words or why they mattered in 1945.",
+    "rung": "thin"
    }
   ]
  },
@@ -4406,15 +4487,18 @@
   "wrong": [
    {
     "text": "The Inspector says this in Act 1 after Mr Birling complains that his workers wanted too much money. Mr Birling is annoyed by the reply.",
-    "why": "This describes the conversation but not how the line works."
+    "why": "This describes the conversation but not how the line works.",
+    "rung": "plot"
    },
    {
-    "text": "“Ask” and “take” are both verbs, and “the earth” is an exaggeration, so this line has several techniques in it for us to write about.",
-    "why": "This lists techniques but doesn’t explain any of them."
+    "text": "“Ask” and “take” are both verbs, and “the earth” is an exaggeration, so this line has several techniques in it for us to write about. They make the line sound clever.",
+    "why": "This lists techniques but doesn’t explain any of them.",
+    "rung": "technique"
    },
    {
-    "text": "The Inspector disagrees with Mr Birling and thinks that he should have paid the workers more.",
-    "why": "This is right, but it doesn’t explain what the contrast suggests about the rich."
+    "text": "The Inspector disagrees with Mr Birling and thinks that he should have paid the workers more. He thinks that Mr Birling was unfair to them, and that he should have listened to what they wanted.",
+    "why": "This is right, but it doesn’t explain what the contrast suggests about the rich.",
+    "rung": "thin"
    }
   ]
  },
@@ -4438,15 +4522,18 @@
   "wrong": [
    {
     "text": "This stage direction is at the start of the play. The light changes when the Inspector arrives at the house, while the family are still celebrating the engagement of Sheila and Gerald.",
-    "why": "This says when the light changes but not what it suggests."
+    "why": "This says when the light changes but not what it suggests.",
+    "rung": "plot"
    },
    {
     "text": "“Pink”, “intimate”, “brighter” and “harder” are all adjectives. Priestley uses many adjectives in his stage directions to give clear instructions.",
-    "why": "This labels the words but doesn’t explain the effect of the change."
+    "why": "This labels the words but doesn’t explain the effect of the change.",
+    "rung": "technique"
    },
    {
     "text": "The lighting is soft at first and then it gets brighter, so the audience can see the actors more clearly.",
-    "why": "This describes the change literally. What could it symbolise?"
+    "why": "This describes the change literally. What could it symbolise?",
+    "rung": "thin"
    }
   ]
  },
@@ -6571,15 +6658,18 @@
   "wrong": [
    {
     "text": "Enfield says this in Chapter 1, when he is telling Utterson about the night that he saw Hyde knock a girl over in the street and then keep walking.",
-    "why": "This retells the moment. It doesn’t look at the words."
+    "why": "This retells the moment. It doesn’t look at the words.",
+    "rung": "plot"
    },
    {
-    "text": "Stevenson uses the word “juggernaut”, which is a powerful word that helps the reader to picture Hyde.",
-    "why": "“Helps the reader to picture” is too general. What do they picture?"
+    "text": "Stevenson uses the word “juggernaut”, which is a powerful word that helps the reader to picture Hyde. It is also an unusual word, so it stands out from the rest of the sentence.",
+    "why": "“Helps the reader to picture” is too general. What do they picture?",
+    "rung": "thin"
    },
    {
-    "text": "Hyde is cruel, because he has hurt a child and he doesn’t care.",
-    "why": "This is right, but it doesn’t explain how the language shows it."
+    "text": "Hyde is cruel, because he has hurt a child and he doesn’t care. He doesn’t stop to help her, and he isn’t sorry about it even when everyone is angry with him.",
+    "why": "This is right, but it doesn’t explain how the language shows it.",
+    "rung": "thin"
    }
   ]
  },
@@ -6603,16 +6693,19 @@
   "answer": "The noun “deformity” is unsettling because Enfield only has a “feeling” of it. He can’t explain what is wrong, so Hyde seems mysterious as well as disturbing.",
   "wrong": [
    {
-    "text": "The noun “deformity” proves that Hyde must be evil, because an ugly face always shows an evil person.",
-    "why": "Some Victorians believed this, but it isn’t true. Write about the belief, not as if it were a fact."
+    "text": "The noun “deformity” proves that Hyde must be evil, because an ugly face always shows an evil person. Enfield can see this straight away, so we know that he is right about Hyde.",
+    "why": "Some Victorians believed this, but it isn’t true. Write about the belief, not as if it were a fact.",
+    "rung": "misread"
    },
    {
     "text": "Enfield is describing what Hyde looks like to Utterson. He says that he can’t describe him properly, and that he has never disliked a man so much.",
-    "why": "This tells us what Enfield says, but not how the words work."
+    "why": "This tells us what Enfield says, but not how the words work.",
+    "rung": "plot"
    },
    {
     "text": "“Strong feeling” is a phrase with an adjective and a noun, which adds detail to the sentence.",
-    "why": "This names the words, but not what they suggest."
+    "why": "This names the words, but not what they suggest.",
+    "rung": "technique"
    }
   ]
  },
@@ -6638,15 +6731,18 @@
   "wrong": [
    {
     "text": "Utterson has just met Hyde for the first time and he doesn’t like him, so he uses some insulting words about him as he walks home and thinks about his friend.",
-    "why": "This explains why he says it, but not what the words suggest."
+    "why": "This explains why he says it, but not what the words suggest.",
+    "rung": "plot"
    },
    {
     "text": "“Troglodytic” is a difficult word, which shows that Utterson is clever and has read many books.",
-    "why": "This tells us about Utterson. The question is about how he sees Hyde."
+    "why": "This tells us about Utterson. The question is about how he sees Hyde.",
+    "rung": "thin"
    },
    {
     "text": "The exclamation mark makes the sentence more dramatic and exciting to read.",
-    "why": "“Dramatic and exciting” could be said about any quote."
+    "why": "“Dramatic and exciting” could be said about any quote.",
+    "rung": "technique"
    }
   ]
  },
@@ -6671,15 +6767,18 @@
   "wrong": [
    {
     "text": "The verb “clubbed” shows that Hyde hits him with a stick. He knocks him down and he keeps on hitting him, and the maid who is watching from the window faints because it is so horrible.",
-    "why": "This explains what happens, but not what the word choice suggests."
+    "why": "This explains what happens, but not what the word choice suggests.",
+    "rung": "plot"
    },
    {
     "text": "Stevenson uses violent verbs to make the reader want to read on and find out what happens next.",
-    "why": "This could be said about any exciting scene."
+    "why": "This could be said about any exciting scene.",
+    "rung": "technique"
    },
    {
     "text": "The verb “broke” shows that Hyde’s stick breaks while he is hitting Sir Danvers.",
-    "why": "The stick does break, but here “broke out” is about Hyde losing control."
+    "why": "The stick does break, but here “broke out” is about Hyde losing control.",
+    "rung": "misread"
    }
   ]
  },
@@ -6702,16 +6801,19 @@
   "answer": "The noun “reinvasion” makes the darkness sound like an enemy army that has come back. “Mournful” adds sadness, as if the city is grieving for Carew.",
   "wrong": [
    {
-    "text": "The fog makes London dark and gloomy, which creates a scary atmosphere for the reader.",
-    "why": "This is true, but it is general. Which words make it scary, and how?"
+    "text": "The fog makes London dark and gloomy, which creates a scary atmosphere for the reader. The reader feels nervous and wants to know what Utterson will find there.",
+    "why": "This is true, but it is general. Which words make it scary, and how?",
+    "rung": "thin"
    },
    {
     "text": "Utterson is travelling through Soho with a police officer to find Hyde’s house, and it is a very foggy morning, so they can’t see much from the cab.",
-    "why": "This describes the scene, but not the language."
+    "why": "This describes the scene, but not the language.",
+    "rung": "plot"
    },
    {
     "text": "This is alliteration, because the sounds in the words are repeated to make them stand out.",
-    "why": "The words don’t start with the same sound, so this isn’t alliteration."
+    "why": "The words don’t start with the same sound, so this isn’t alliteration.",
+    "rung": "misread"
    }
   ]
  },
@@ -6735,15 +6837,18 @@
   "wrong": [
    {
     "text": "The building is the back of Dr Jekyll’s house, and Hyde uses the door to go in and out. Utterson and Enfield walk past it on a Sunday and Enfield tells his story.",
-    "why": "This explains what the building is, not how it is described."
+    "why": "This explains what the building is, not how it is described.",
+    "rung": "plot"
    },
    {
     "text": "“Sinister” is an adjective. Adjectives describe nouns, and this one describes the building.",
-    "why": "This explains what an adjective is, but not what this one suggests."
+    "why": "This explains what an adjective is, but not what this one suggests.",
+    "rung": "technique"
    },
    {
-    "text": "Stevenson describes the building so that the reader can imagine it clearly in their mind.",
-    "why": "Every description does this. What is special about this one?"
+    "text": "Stevenson describes the building so that the reader can imagine it clearly in their mind. This makes it seem real, and it helps us to remember the building when it comes back later in the story.",
+    "why": "Every description does this. What is special about this one?",
+    "rung": "thin"
    }
   ]
  },
@@ -6767,15 +6872,18 @@
   "wrong": [
    {
     "text": "“Barred with iron” shows that Jekyll was worried about thieves, because he kept expensive equipment and chemicals in his cabinet and didn’t want anyone to break in and steal them.",
-    "why": "This is a practical reason. What could the bars suggest about Jekyll’s life?"
+    "why": "This is a practical reason. What could the bars suggest about Jekyll’s life?",
+    "rung": "misread"
    },
    {
-    "text": "The windows are described with the noun “iron”, which is a type of metal.",
-    "why": "This is a fact about the word. What does it suggest?"
+    "text": "The windows are described with the noun “iron”, which is a type of metal. Iron is strong and heavy, and it was often used in buildings in Victorian times.",
+    "why": "This is a fact about the word. What does it suggest?",
+    "rung": "technique"
    },
    {
-    "text": "This is a good description, and it makes the reader feel tension.",
-    "why": "“Good” and “tension” are too general without a reason."
+    "text": "This is a good description, and it makes the reader feel tension. It makes us want to read on and find out what is in the room.",
+    "why": "“Good” and “tension” are too general without a reason.",
+    "rung": "thin"
    }
   ]
  },
@@ -6800,15 +6908,18 @@
   "wrong": [
    {
     "text": "Lanyon has had a shock and he is very ill. Utterson visits him and sees that he looks much older, and Lanyon says that he will never get better.",
-    "why": "This tells the story, but it doesn’t look at how the words show the change."
+    "why": "This tells the story, but it doesn’t look at how the words show the change.",
+    "rung": "plot"
    },
    {
     "text": "“Rosy” is a colour word and it makes us think of roses, which are romantic flowers.",
-    "why": "“Rosy” here is about healthy red cheeks, not romance."
+    "why": "“Rosy” here is about healthy red cheeks, not romance.",
+    "rung": "misread"
    },
    {
-    "text": "Stevenson uses contrast in this quote to show that two things are different.",
-    "why": "This says what contrast is. What does it show about Lanyon?"
+    "text": "Stevenson uses contrast in this quote to show that two things are different. Contrast is a good way to make a description interesting and to help the reader remember it.",
+    "why": "This says what contrast is. What does it show about Lanyon?",
+    "rung": "technique"
    }
   ]
  },
@@ -6834,15 +6945,18 @@
   "wrong": [
    {
     "text": "Hyde drinks the potion in front of Dr Lanyon, and then he changes into Dr Jekyll. Lanyon is so shocked by what he sees that he screams, and he never recovers from it.",
-    "why": "This explains what happens, but not how the words make it horrifying."
+    "why": "This explains what happens, but not how the words make it horrifying.",
+    "rung": "plot"
    },
    {
     "text": "The word “black” is a colour, and it shows that it was dark in the room at midnight.",
-    "why": "“Black” describes his face, not the light in the room."
+    "why": "“Black” describes his face, not the light in the room.",
+    "rung": "misread"
    },
    {
     "text": "The word “suddenly” is an adverb, and it makes the reader feel shocked.",
-    "why": "This is a start, but it doesn’t say what the change looks like or why it is frightening."
+    "why": "This is a start, but it doesn’t say what the change looks like or why it is frightening.",
+    "rung": "technique"
    }
   ]
  },
@@ -6867,15 +6981,18 @@
   "wrong": [
    {
     "text": "Lanyon is terrified because he has seen Hyde turn into Jekyll. He writes this at the end of his letter to Utterson, and he knows that he is going to die soon.",
-    "why": "This gives the reason for his fear, but it doesn’t explore the language."
+    "why": "This gives the reason for his fear, but it doesn’t explore the language.",
+    "rung": "plot"
    },
    {
-    "text": "“Deadliest” is a superlative, which means that it is the most of something. Writers use superlatives to exaggerate.",
-    "why": "This explains the term, but not its effect here."
+    "text": "“Deadliest” is a superlative, which means that it is the most of something. Writers use superlatives to exaggerate. They are often used in horror stories to make things sound worse.",
+    "why": "This explains the term, but not its effect here.",
+    "rung": "technique"
    },
    {
     "text": "The quote shows that Lanyon is sitting down because he is too weak to stand up.",
-    "why": "It is terror that “sits” here, not Lanyon."
+    "why": "It is terror that “sits” here, not Lanyon.",
+    "rung": "misread"
    }
   ]
  },
@@ -6900,15 +7017,18 @@
   "wrong": [
    {
     "text": "Jekyll is telling Utterson not to worry about him and Hyde. They are talking after a dinner party, and Utterson has asked him about his will again.",
-    "why": "This gives the background, but it doesn’t look at Jekyll’s words."
+    "why": "This gives the background, but it doesn’t look at Jekyll’s words.",
+    "rung": "plot"
    },
    {
-    "text": "Jekyll is telling the truth, because he does manage to get rid of Hyde for ever.",
-    "why": "He can’t. He is wrong about this, which is what makes the line important."
+    "text": "Jekyll is telling the truth, because he does manage to get rid of Hyde for ever. He promises Utterson this, and he keeps his promise before the end of the story.",
+    "why": "He can’t. He is wrong about this, which is what makes the line important.",
+    "rung": "misread"
    },
    {
-    "text": "The pronoun “I” is used twice, which shows that Jekyll is talking about himself.",
-    "why": "This is right, but what does it suggest about him?"
+    "text": "The pronoun “I” is used twice, which shows that Jekyll is talking about himself. Pronouns tell us who is speaking, and this one makes it clear that it is him.",
+    "why": "This is right, but what does it suggest about him?",
+    "rung": "technique"
    }
   ]
  },
@@ -6934,15 +7054,18 @@
   "wrong": [
    {
     "text": "Jekyll writes this in a letter to Utterson, to explain why he can’t see his friends any more. He says that he must be left alone, and Utterson is confused by it.",
-    "why": "This tells us when he writes it, but not how the words work."
+    "why": "This tells us when he writes it, but not how the words work.",
+    "rung": "plot"
    },
    {
-    "text": "The two words “sinners” and “sufferers” both begin with the letter “s”, so they stand out.",
-    "why": "This spots the sound. What does it help to show?"
+    "text": "The two words “sinners” and “sufferers” both begin with the letter “s”, so they stand out. Stevenson often repeats sounds in his sentences, to make them more pleasant to read.",
+    "why": "This spots the sound. What does it help to show?",
+    "rung": "technique"
    },
    {
     "text": "Jekyll is a very bad man, and the word “sinners” proves that he is not sorry at all.",
-    "why": "The second half of the quote shows how much he is suffering."
+    "why": "The second half of the quote shows how much he is suffering.",
+    "rung": "misread"
    }
   ]
  },
@@ -6968,15 +7091,18 @@
   "wrong": [
    {
     "text": "Jekyll thinks that everyone has a good side and a bad side. He believes that they are always fighting, and he wants to use science to help people with this problem.",
-    "why": "This explains his idea, but not how the metaphor shows it."
+    "why": "This explains his idea, but not how the metaphor shows it.",
+    "rung": "thin"
    },
    {
     "text": "The metaphor “polar twins” shows that Jekyll had a twin brother who was the opposite of him.",
-    "why": "The twins are the two sides of one person, not two real people."
+    "why": "The twins are the two sides of one person, not two real people.",
+    "rung": "misread"
    },
    {
     "text": "“Continuously struggling” is a verb phrase that shows a lot of action in the sentence.",
-    "why": "This names the words, but what do they suggest about people?"
+    "why": "This names the words, but what do they suggest about people?",
+    "rung": "technique"
    }
   ]
  },
@@ -7002,15 +7128,18 @@
   "wrong": [
    {
     "text": "Jekyll likes being Hyde at first, but then he can’t stop taking the potion. In the end he is changing into Hyde all the time and he runs out of the salt.",
-    "why": "This tells the story, but it doesn’t explore the words."
+    "why": "This tells the story, but it doesn’t explore the words.",
+    "rung": "plot"
    },
    {
     "text": "“Slavery” is a strong word, and it makes the reader feel sorry for Jekyll.",
-    "why": "This is a start, but why does this word make us feel sorry for him?"
+    "why": "This is a start, but why does this word make us feel sorry for him?",
+    "rung": "thin"
    },
    {
-    "text": "“Power” shows that Jekyll has become a powerful leader whom other people must obey.",
-    "why": "The power is the potion. It lets him become Hyde."
+    "text": "“Power” shows that Jekyll has become a powerful leader whom other people must obey. He can make all of his servants and friends do what he wants, so nobody can stop him.",
+    "why": "The power is the potion. It lets him become Hyde.",
+    "rung": "misread"
    }
   ]
  },
@@ -7035,15 +7164,18 @@
   "wrong": [
    {
     "text": "Utterson is a lawyer who is quiet and serious, but he has many friends. He goes for a walk with Enfield every Sunday, and he worries about Dr Jekyll.",
-    "why": "This is about Utterson, but it isn’t about this quote."
+    "why": "This is about Utterson, but it isn’t about this quote.",
+    "rung": "plot"
    },
    {
     "text": "“Down-going” is a phrase that means going down, like walking down a hill.",
-    "why": "Here it means that their lives are getting worse."
+    "why": "Here it means that their lives are getting worse.",
+    "rung": "misread"
    },
    {
     "text": "Stevenson describes Utterson in a positive way, so the reader knows that he is good.",
-    "why": "This is right, but which word shows it, and how?"
+    "why": "This is right, but which word shows it, and how?",
+    "rung": "thin"
    }
   ]
  },

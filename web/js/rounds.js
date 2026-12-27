@@ -24,8 +24,18 @@ const Rounds = {
   },
   // The assessment objective (what the exam marks are for) that a question practises, in students' words.
   AO: { AO1: "Knowing the text", AO2: "How it is written", AO3: "Message and context" },
+  // The ladder shown on "Best analysis" once it is answered: what kind of comment each choice is, weakest first.
+  // Each wrong answer's step is in rounds.csv (rungs). SHOW_LADDER false hides the labels.
+  SHOW_LADDER: true,
+  LADDER: { plot: "Retells the plot", technique: "Names the technique", thin: "True but thin", best: "HOW, then EFFECT" },
   state: null,
 
+  rungText(rung) {
+    if (!this.SHOW_LADDER || !rung) return "";
+    if (rung === "misread") return "Misreads the quote";
+    const steps = Object.keys(this.LADDER);
+    return `Step ${steps.indexOf(rung) + 1} of ${steps.length}: ${this.LADDER[rung]}`;
+  },
   preview() {
     return typeof Look !== "undefined" && Look.remember("extras", "gca-extras") === "on";
   },
@@ -37,7 +47,10 @@ const Rounds = {
   itemsFor(set, kind) {
     const mine = ModelRounds.KINDS.includes(kind) ? ModelRounds.questionsForSet(set, kind)
       : this.questionsFor(set.text, kind).filter((q) => q.sets.includes(set.id));
-    return mine.map((q) => ({ id: "rd:" + q.id, round: q, word: q.question, definition: this.answerText(q) }));
+    return mine.map((q) => this.item(q));
+  },
+  item(q) {
+    return { id: "rd:" + q.id, round: q, word: q.question, definition: this.answerText(q) };
   },
   // The right answer in one line, for the lists of what to look at again.
   answerText(q) {
@@ -79,7 +92,7 @@ const Rounds = {
     }
     s.options = Engine.shuffle(q.shape === "order"
       ? [...q.events.map((text, i) => ({ text, i })), ...(q.extras || []).map((text) => ({ text, i: Infinity }))]   // extras never fit
-      : [{ text: q.answer, right: true }, ...q.wrong.map((w) => ({ text: w.text, why: w.why }))]);
+      : [{ text: q.answer, right: true }, ...q.wrong.map((w) => ({ text: w.text, why: w.why, rung: w.rung }))]);
     // Events must not start out already in order.
     if (q.shape === "order" && s.options.every((o, i) => o.i === i)) s.options.push(s.options.shift());
   },
@@ -140,7 +153,7 @@ const Rounds = {
   },
   // The question has been answered: save it, score it like any other question, and keep the streak going.
   scoreInLesson() {
-    const s = run.session, right = this.state.wasRight, id = s.items[0].id;
+    const s = run.session, right = this.state.wasRight, id = s.current.id;
     if (right) {
       s.right += 1;
       s.streak += 1;
@@ -159,6 +172,7 @@ const Rounds = {
       Celebrate.check(s.streak);
     } else Sound.miss();
     if (typeof Haptic !== "undefined") Haptic[right ? "right" : "wrong"]();
+    if (run.review) Review.onReviewAnswer(id, right);
     run.phase = right ? "right" : "wrong";
   },
   lessonScreen(run) {
@@ -220,14 +234,16 @@ const Rounds = {
       // After an answer, the reason a weaker answer is weaker is shown on the one picked, or on all of them for "best analysis".
       const why = s.done && !order && o.why && (i === s.picked || q.kind === "analysis") ? `<span class="plan-why">${esc(o.why)}</span>` : "";
       const mark = cls === " ok" ? `<span class="plan-why">✓ ${q.kind === "analysis" ? "Strongest" : "Right answer"}</span>` : cls === " bad" && !order ? `<span class="plan-why">✗ Your answer</span>` : "";
-      return `<button type="button" class="${q.look ? "build-tile" : "plan-card"}${cls}" data-round-tap="${i}"${s.done || (order && s.slips.includes(i)) ? " disabled" : ""}>${esc(o.text)}${mark}${why}</button>`;
+      const rung = s.done && q.kind === "analysis" ? this.rungText(o.right ? "best" : o.rung) : "";
+      return `<button type="button" class="${q.look ? "build-tile" : "plan-card"}${cls}" data-round-tap="${i}"${s.done || (order && s.slips.includes(i)) ? " disabled" : ""}>${esc(o.text)}${mark}${rung ? `<span class="plan-why plan-rung">${rung}</span>` : ""}${why}</button>`;
     }).join("");
     const lesson = this.inLesson();
     const last = s.at + 1 >= s.queue.length;
-    const count = lesson ? Mix.countCard(run.mix) : null;
-    const lastInLesson = lesson && run.mix.index >= run.mix.queue.length - 1 && (s.wasRight || item.again);
+    const review = lesson && run.review;   // Due today: asked once, with no second try
+    const count = !lesson ? null : review ? { label: "Due today", count: `${run.session.index} of ${run.session.items.length}` } : Mix.countCard(run.mix);
+    const lastInLesson = lesson && !review && run.mix.index >= run.mix.queue.length - 1 && (s.wasRight || item.again);
     const next = lesson
-      ? `<button type="button" class="check-btn" data-action="next">${lastInLesson ? "Finish lesson" : "Continue"}</button>`
+      ? `<button type="button" class="check-btn" data-action="next">${lastInLesson ? "Finish lesson" : review && run.session.index >= run.session.items.length ? "See your result" : "Continue"}</button>`
       : `<button type="button" class="check-btn" data-round-next>${last ? "See your result" : "Next question"}</button>`;
     // Green for an answer that is right (or has now been put right), red only for a wrong one.
     const mood = s.wasRight || order || s.phrases ? "is-right" : "is-wrong";
@@ -245,7 +261,7 @@ const Rounds = {
       ${options ? `<div class="${q.look ? "build-bank" : "plan-list"}">${options}</div>` : ""}
       <div role="status">
         ${s.msg ? `<p class="model-result">${esc(s.msg)}</p>` : ""}
-        ${s.done ? `<p class="plan-shows plan-example ${mood}"><b>${s.wasRight ? `Correct!${gain}` : q.look === "gaps" || s.phrases ? (q.model && q.model.once ? "Here is the whole analysis." : "Complete now.") : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
+        ${s.done ? `<p class="plan-shows plan-example ${mood}"><b>${s.wasRight ? `Correct!${gain}` : q.look === "gaps" || s.phrases ? (q.model && q.model.once ? "Here is the whole analysis." : "Complete now.") : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${review ? ` ${Screens.reviewNote(s.wasRight, run)}` : !s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
       </div>
       ${s.done ? `<div class="report-spot"><div class="model-actions ${mood}">${next}${lesson && typeof Report !== "undefined" ? Report.link() : ""}</div></div>` : ""}`;
   },
