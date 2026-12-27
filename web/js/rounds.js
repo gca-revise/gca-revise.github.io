@@ -41,7 +41,7 @@ const Rounds = {
   },
   // The right answer in one line, for the lists of what to look at again.
   answerText(q) {
-    if (q.shape === "phrases") return q.events.join(", ");
+    if (q.shape === "phrases") return q.model.once ? q.model.parts[1].text : q.events.join(", ");
     if (q.shape !== "order") return q.stem ? `${q.stem} ${q.answer}` : q.answer;
     return q.events.join(q.look === "phrases" ? " " : q.look === "gaps" ? ", " : " → ");
   },
@@ -233,7 +233,7 @@ const Rounds = {
     const mood = s.wasRight || order || s.phrases ? "is-right" : "is-wrong";
     const gain = lesson && s.done && s.wasRight ? Screens.gainText(run) : "";
     return `
-      <p class="model-title">${lesson ? `${this.KINDS[q.kind].name} · ${count.label.split(" · ")[0]} ${count.count}` : `Question ${s.at + 1} of ${s.queue.length}${item.again ? " · Another go" : ""}`}</p>
+      <p class="model-title">${lesson ? `${this.KINDS[q.kind].name} · ${count.label.split(" · ")[0]} ${count.count}` : `Question ${s.at + 1} of ${s.queue.length}${item.again ? " · Another go" : ""}`}${q.beta && typeof Planner !== "undefined" ? Planner.BETA : ""}</p>
       <p class="rounds-ao"><b>${this.KINDS[q.kind].ao}</b> ${this.AO[this.KINDS[q.kind].ao]}</p>
       ${q.quote ? `<p class="plan-big">“${esc(q.quote)}”</p>` : ""}
       ${q.quote || q.kind !== "context" ? `<p class="plan-src">${esc(this.where(q))}</p>` : ""}
@@ -245,7 +245,7 @@ const Rounds = {
       ${options ? `<div class="${q.look ? "build-bank" : "plan-list"}">${options}</div>` : ""}
       <div role="status">
         ${s.msg ? `<p class="model-result">${esc(s.msg)}</p>` : ""}
-        ${s.done ? `<p class="plan-shows plan-example ${mood}"><b>${s.wasRight ? `Correct!${gain}` : q.look === "gaps" || s.phrases ? "Complete now." : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
+        ${s.done ? `<p class="plan-shows plan-example ${mood}"><b>${s.wasRight ? `Correct!${gain}` : q.look === "gaps" || s.phrases ? (q.model && q.model.once ? "Here is the whole analysis." : "Complete now.") : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
       </div>
       ${s.done ? `<div class="report-spot"><div class="model-actions ${mood}">${next}${lesson && typeof Report !== "undefined" ? Report.link() : ""}</div></div>` : ""}`;
   },

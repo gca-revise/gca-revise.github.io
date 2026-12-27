@@ -1865,6 +1865,18 @@ showResults();
       playLong(0).wasRight && playLong(1).wasRight && playLong(2).done && !playLong(2).wasRight);
     Data.quotes = quotes; Rounds.state = null;
     Phrases.ON = false;
+    // HOW, then EFFECT: the newer "Build the analysis" (effects.csv).
+    const wasEffects = Data.effects, step = (n) => ({ ask: "?", answer: n + " it works.", wrong: wrong(n), explain: "yes" });
+    Data.effects = [{ model: "m", opening: "He uses one,", steps: [step("so"), step("This")], approved: false }];
+    const effect = ModelRounds.question(inLesson, "whole");
+    check("how and effect: takes the place of tapping phrases into order, in preview until approved",
+      effect.shape === "phrases" && !effect.beta && ((Rounds.preview = () => false), ModelRounds.question(inLesson, "whole").beta === true));
+    Rounds.preview = () => true;
+    const playEffect = (slips) => { Rounds.startOne(effect, false); let n = 0;
+      while (!Rounds.state.done && n++ < 9) { const good = slips-- <= 0; Rounds.pickPhrase(Rounds.state.phrases.options.findIndex((o) => !!o.right === good)); Rounds.nextPhrase(); }
+      return `${n}${Rounds.state.wasRight}`; };
+    check("how and effect: always two picks, right or wrong, so nobody is stuck", playEffect(0) === "2true" && playEffect(1) === "2false" && playEffect(9) === "2false");
+    Data.effects = wasEffects;
     check("phrases: the off switch brings the typed gaps back", Phrases.stepsFor(model).length === 0);
     Phrases.ON = true;
     Data.phrases = keep; Rounds.preview = wasPreview;

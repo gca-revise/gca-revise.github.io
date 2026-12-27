@@ -3,7 +3,7 @@
 // They grow over a set (teacher, 25 Dec: "build up from simpler to longer over course of a set"):
 //   sentence   tap the phrases of one sentence into order (nothing extra to catch you out)
 //   words      finish one sentence: pick the phrase that fits (or tap single words, for a model with no phrases yet)
-//   whole      tap the whole analysis into order, with two phrases that do not belong
+//   whole      pick HOW the technique works, then its EFFECT; until that is approved, tap the whole analysis into order (beta)
 //   paragraph  fill the gaps in the whole model
 // The Core knowledge set already ends with Build it and Complete it, so its lessons get only the short ones.
 const ModelRounds = {
@@ -53,9 +53,15 @@ const ModelRounds = {
       return { ...q, look: "phrases", question: "Tap the phrases in order to build the sentence.", events: this.firstSentence(m),
         explain: "The technique comes first, then how it works." };
     }
+    if (kind === "whole" && this.effectFor(m)) {
+      const e = this.effectFor(m);
+      const model = { id: "", once: true, steps: e.steps, parts: [evidence, { label: "HOW, then EFFECT", text: [e.opening, ...e.steps.map((x) => x.answer)].join(" ") }] };
+      return { ...q, shape: "phrases", question: "Build the strongest analysis.", evidence: "", model, events: e.steps.map((x) => x.answer),
+        explain: "HOW the technique works comes first. Then the EFFECT says what it makes us think or feel, and why." };
+    }
     if (kind === "whole") {
       return { ...q, look: "phrases", question: "Build the whole analysis. Two phrases do not belong.", events: m.tiles, extras: m.decoys, slipsAllowed: 1,
-        explain: `How the technique works comes first, then what it shows. ${this.note()}` };
+        beta: true, explain: `How the technique works comes first, then what it shows. ${this.note()}` };
     }
     // Whole phrases to pick from, each wrong one with its reason, where the model has them (phrases.js).
     const steps = typeof Phrases === "undefined" ? [] : Phrases.stepsFor(m);
@@ -77,6 +83,11 @@ const ModelRounds = {
     const pieces = m.parts.map((p) => p.pieces);
     return { ...q, look: "gaps", question: "Tap the words in order to complete the model.", evidence: "", pieces, events: pieces.flatMap((p) => this.gapsIn(p)), slipsAllowed: 1,
       explain: `Read the whole model through once more, out loud if you can. ${this.note()}` };
+  },
+  // The newer version of "Build the analysis": pick HOW the technique works, then its EFFECT (effects.csv). The teacher
+  // found the first version weak (27 Dec), so it is marked beta and this takes its place, quote by quote, once approved.
+  effectFor(m) {
+    return Data.effects.find((e) => e.model === m.id && (e.approved || Rounds.preview()));
   },
   questionsFor(textId, kind) {
     return this.modelsFor(textId).map((m) => this.question(m, kind)).filter((q) => q.events.length);

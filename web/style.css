@@ -2685,7 +2685,7 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
 /* The gap fill with whole phrases (phrases.js) */
 .phrase-text { line-height: 1.7; scroll-margin-top: 16px; }
 .phrase-in { background: var(--nl-right-bg, #D1FAE5); color: var(--nl-right-ink, #065F46); border-radius: 6px; padding: 1px 6px; font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.phrase-gap { padding: 1px 22px; border-bottom: 3px dashed var(--nl-muted, var(--muted)); border-radius: 6px 6px 0 0; font-weight: 800; }
+.phrase-gap { white-space: nowrap; display: inline-block; line-height: 1.3; padding: 1px 22px; border-bottom: 3px dashed var(--nl-muted, var(--muted)); border-radius: 6px 6px 0 0; font-weight: 800; }
 .phrase-gap.is-now { background: var(--tint); border-color: var(--jewel, var(--accent)); }
 .phrase-box .phrase-ask { margin-top: 18px; }
 

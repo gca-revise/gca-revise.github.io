@@ -9,9 +9,10 @@ const Phrases = {
 
   // A paragraph's gaps, in order. `lead` is the gap's own sentence up to the gap (for a one-sentence question).
   stepsFor(model) {
-    if (!this.ON || !model || !model.parts.length) return [];
+    if (!model || !model.parts.length || !(this.ON || model.steps)) return [];
     const text = model.parts[model.parts.length - 1].text;
-    return Data.phrases.filter((p) => p.model === model.id && (p.approved || Rounds.preview())).map((p) => {
+    // HOW, then EFFECT brings its own steps (model-rounds.js).
+    return (model.steps || Data.phrases.filter((p) => p.model === model.id && (p.approved || Rounds.preview()))).map((p) => {
       const at = text.indexOf(p.answer);
       return { ...p, at, lead: text.slice(text.lastIndexOf(". ", at) + 1, at).trim() };
     }).filter((p) => p.at >= 0);
@@ -35,11 +36,11 @@ const Phrases = {
     s.picked = index;
     s.filled.push(s.queue[0]);
   },
-  // On to the next gap. A missed one is emptied again and goes to the back of the queue.
+  // On to the next gap. A missed one is emptied again and goes to the back of the queue (`once`: it stays filled in).
   next(s) {
     if (s.picked === null) return;
     const at = s.queue.shift();
-    if (!s.options[s.picked].right) {
+    if (!s.options[s.picked].right && !s.model.once) {
       s.queue.push(at);
       s.filled = s.filled.filter((i) => i !== at);
     }
@@ -78,7 +79,7 @@ const Phrases = {
   body(s, back) {
     const step = s.steps[s.queue[0]], evidence = s.model.parts[0], analysis = s.model.parts[s.model.parts.length - 1];
     const answered = s.picked !== null, right = answered && !!s.options[s.picked].right;
-    const last = right && s.queue.length === 1;
+    const last = (right || s.model.once) && s.queue.length === 1;
     const paragraph = `
       <p class="model-title">${esc(evidence.label || "Evidence")}</p>
       <p class="model-part">${esc(evidence.text)}</p>
@@ -95,15 +96,15 @@ const Phrases = {
     }
     const options = s.options.map((o, i) => {
       const cls = answered ? (o.right ? " ok" : i === s.picked ? " bad" : "") : "";
-      const mark = cls === " ok" ? "✓ Right answer" : cls === " bad" ? "✗ Your answer" : "";
+      const mark = cls === " ok" ? (s.model.once ? "✓ Strongest" : "✓ Right answer") : cls === " bad" ? "✗ Your answer" : "";
       return `<button type="button" class="plan-card${cls}" data-phrase-pick="${i}"${answered ? " disabled" : ""}>${esc(o.text)}${mark ? `<span class="plan-why">${mark}</span>` : ""}</button>`;
     }).join("");
     return `${paragraph}
       <h2 class="plan-h phrase-ask" tabindex="-1">${esc(step.ask)}</h2>
       <div class="plan-list">${options}</div>
-      <div role="status">${answered ? `<p class="plan-shows plan-example ${right ? "is-right" : "is-wrong"}"><b>${right ? "Correct!" : "Not quite."}</b> ${esc(right ? step.explain : s.options[s.picked].why)}${right ? "" : " You’ll get another go at the end."}</p>` : ""}</div>
+      <div role="status">${answered ? `<p class="plan-shows plan-example ${right ? "is-right" : "is-wrong"}"><b>${right ? "Correct!" : "Not quite."}</b> ${esc(right ? step.explain : s.options[s.picked].why)}${right || s.model.once ? "" : " You’ll get another go at the end."}</p>` : ""}</div>
       <div class="model-actions${answered ? (right ? " is-right" : " is-wrong") : ""}">${answered
-        ? `<button type="button" class="check-btn" data-phrase-next>${last ? "See the whole paragraph" : "Continue"}</button>`
+        ? `<button type="button" class="check-btn" data-phrase-next>${last ? (s.model.once ? "See the whole analysis" : "See the whole paragraph") : "Continue"}</button>`
         : back ? `<a class="pill" href="${back}">Back to the set</a>` : ""}</div>`;
   },
 

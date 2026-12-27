@@ -1,0 +1,187 @@
+[
+ {
+  "model": "mac-core-1",
+  "opening": "Shakespeare uses chiasmus,",
+  "steps": [
+   {
+    "ask": "HOW does the chiasmus work?",
+    "answer": "swapping “fair” and “foul” so that each one becomes the other.",
+    "wrong": [
+     {
+      "text": "putting two opposite words side by side in one short line.",
+      "why": "That is contrast. Chiasmus does more: the second half of the line flips the first half over."
+     },
+     {
+      "text": "making the line rhyme so that it sounds like a magic spell.",
+      "why": "It does sound like a spell, but chiasmus is about the order of the words, not their sound."
+     }
+    ],
+    "explain": "The line says the same thing forwards and backwards, so the two words trade places."
+   },
+   {
+    "ask": "What is the EFFECT on the audience?",
+    "answer": "This is unsettling, because the audience can no longer tell good from evil.",
+    "wrong": [
+     {
+      "text": "This tells the audience that the witches are evil and like to cause trouble.",
+      "why": "True, but it only describes the witches. It doesn’t say what the swapped words do to us."
+     },
+     {
+      "text": "This is comforting, because good and evil seem to balance each other out.",
+      "why": "They don’t balance. They blur together, so nothing can be trusted."
+     }
+    ],
+    "explain": "It says how the audience feels, and why the swapped words make them feel it."
+   }
+  ],
+  "approved": false
+ },
+ {
+  "model": "mac-core-2",
+  "opening": "Shakespeare uses the imperative “hide”,",
+  "steps": [
+   {
+    "ask": "HOW does the imperative work?",
+    "answer": "so Macbeth is ordering the lights of heaven to go dark.",
+    "wrong": [
+     {
+      "text": "which is a command word that tells someone to do something.",
+      "why": "This is what an imperative is. It doesn’t say how this one works: who is he ordering, and to do what?"
+     },
+     {
+      "text": "so Macbeth is asking the stars to guide him to the crown.",
+      "why": "“Hide” tells them to stop shining, not to show him the way."
+     }
+    ],
+    "explain": "It says who gives the order, who must obey, and what he wants."
+   },
+   {
+    "ask": "What is the EFFECT on the audience?",
+    "answer": "This makes his ambition sinister: he would put out heaven’s light to protect it.",
+    "wrong": [
+     {
+      "text": "This shows that Macbeth knows the difference between right and wrong.",
+      "why": "True, but thin. It could be said about many lines, and it leaves out the darkness."
+     },
+     {
+      "text": "This makes the audience pity him, because he is hiding from his enemies.",
+      "why": "He isn’t hiding from enemies. He is hiding what he wants to do."
+     }
+    ],
+    "explain": "It says how the image makes Macbeth seem, and uses the darkness to explain why."
+   }
+  ],
+  "approved": false
+ },
+ {
+  "model": "mac-core-3",
+  "opening": "Shakespeare personifies ambition as a rider",
+  "steps": [
+   {
+    "ask": "HOW does the personification work?",
+    "answer": "who leaps so high that he comes crashing down.",
+    "wrong": [
+     {
+      "text": "who is thrown off because his horse is too wild.",
+      "why": "Nothing here blames the horse. The rider’s own leap makes him fall."
+     },
+     {
+      "text": "who races ahead and leaves all the others behind.",
+      "why": "He isn’t winning a race. The quote ends with the word “falls”."
+     }
+    ],
+    "explain": "It follows the whole picture, from the leap to the fall."
+   },
+   {
+    "ask": "What is the EFFECT on the audience?",
+    "answer": "This fills us with dread, because Macbeth has imagined his own fall before he begins.",
+    "wrong": [
+     {
+      "text": "This shows the audience that Macbeth is a very ambitious man who wants to be king.",
+      "why": "True, but he has already told us this. What does the falling rider add?"
+     },
+     {
+      "text": "This makes us feel safe, because Macbeth has now decided not to kill Duncan at all.",
+      "why": "He is unsure at this point, but Lady Macbeth soon changes his mind. The picture is a warning."
+     }
+    ],
+    "explain": "It says what we feel, and links the picture to what will happen later."
+   }
+  ],
+  "approved": false
+ },
+ {
+  "model": "mac-core-4",
+  "opening": "Shakespeare uses the metaphor of “scorpions”",
+  "steps": [
+   {
+    "ask": "HOW does the metaphor work?",
+    "answer": "to turn his thoughts into creatures that sting him from inside.",
+    "wrong": [
+     {
+      "text": "to compare his enemies to creatures that creep up on him.",
+      "why": "The scorpions are in his “mind”, so they are his own thoughts, not his enemies."
+     },
+     {
+      "text": "to show that his plans are as clever and deadly as an animal.",
+      "why": "He isn’t proud of these scorpions. They are hurting him."
+     }
+    ],
+    "explain": "It says what the scorpions stand for, and what they do to him."
+   },
+   {
+    "ask": "What is the EFFECT on the audience?",
+    "answer": "This makes his guilt and fear feel like physical pain, so the crown seems like torture.",
+    "wrong": [
+     {
+      "text": "This shows that Macbeth is worried about Banquo and cannot stop thinking about him.",
+      "why": "True, but “worried” is too mild. Scorpions sting. What does that make his fear feel like?"
+     },
+     {
+      "text": "This makes him seem more powerful, because scorpions are dangerous and everyone fears them.",
+      "why": "He isn’t the scorpion here. He is the one who is being stung."
+     }
+    ],
+    "explain": "It uses the sting to explain how his fear feels, then what the crown has cost him."
+   }
+  ],
+  "approved": false
+ },
+ {
+  "model": "mac-core-5",
+  "opening": "Shakespeare repeats the imperative “out”,",
+  "steps": [
+   {
+    "ask": "HOW do the repeated imperatives work?",
+    "answer": "as if she can order the stain away, just as she once ordered Macbeth.",
+    "wrong": [
+     {
+      "text": "as if she is shouting at a servant to leave her bedroom at once.",
+      "why": "She is talking to the “spot” of blood, which only she can see."
+     },
+     {
+      "text": "which means that she says the same command word more than once.",
+      "why": "This is what repetition is. It doesn’t say what the commands are trying to do."
+     }
+    ],
+    "explain": "It says who she is ordering, and links back to when her orders worked."
+   },
+   {
+    "ask": "What is the EFFECT on the audience?",
+    "answer": "This makes her seem powerless, because the stain will not obey her.",
+    "wrong": [
+     {
+      "text": "This shows that Lady Macbeth feels guilty about the murder.",
+      "why": "True, but thin. How do the commands show her guilt, and how does she seem now?"
+     },
+     {
+      "text": "This makes her seem determined, because she refuses to give up.",
+      "why": "She is panicking, not in control. Giving more orders doesn’t work."
+     }
+    ],
+    "explain": "It says how she seems now, and uses the failed command to explain why."
+   }
+  ],
+  "approved": false
+ }
+]

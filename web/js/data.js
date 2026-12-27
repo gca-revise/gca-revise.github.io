@@ -7,6 +7,7 @@ const Data = {
   sets: [],
   models: [],
   phrases: [],
+  effects: [],
   plans: [],
   rounds: [],
 
@@ -19,7 +20,7 @@ const Data = {
         if (!r.ok) throw new Error(`Could not load ${name}.json`);
         return r.json();
       });
-    return Promise.all(["texts", "vocab", "quotes", "techniques", "characters", "sets", "models", "plans", "rounds", "phrases"].map(get));
+    return Promise.all(["texts", "vocab", "quotes", "techniques", "characters", "sets", "models", "plans", "rounds", "phrases", "effects"].map(get));
   },
 
   start() {
@@ -30,7 +31,7 @@ const Data = {
   async load() {
     const pending = this.pending || this.fetchAll();
     this.pending = null; // a second load() fetches fresh copies
-    [this.texts, this.vocab, this.quotes, this.techniques, this.characters, this.sets, this.models, this.plans, this.rounds, this.phrases] = await pending;
+    [this.texts, this.vocab, this.quotes, this.techniques, this.characters, this.sets, this.models, this.plans, this.rounds, this.phrases, this.effects] = await pending;
   },
 
   // The model paragraph that ends a set (none for most sets).
