@@ -6,12 +6,12 @@
   "answer": "Birling’s arrogant certainty",
   "wrong": [
    {
-    "text": "Birling’s nervous doubt",
-    "why": "Repeating a word can sound nervous, but “absolutely” shows he has no doubt at all."
+    "text": "Birling’s attempt to hide his doubts",
+    "why": "Repeating a word can hint at doubt, but Birling really believes this. That is what makes it ironic."
    },
    {
-    "text": "Birling’s pride in his workers",
-    "why": "He is praising the ship, not the people who built it."
+    "text": "Birling’s patriotic pride",
+    "why": "He may be proud of the ship, but “absolutely” stresses how sure he is, not his country."
    }
   ],
   "explain": "Saying “unsinkable” twice, with “absolutely”, makes Birling sound completely sure of himself.",
@@ -28,8 +28,8 @@
     "why": "1912 is when the play is set. The audience came later, from 1945."
    },
    {
-    "text": "the other characters know the Titanic sank",
-    "why": "Nobody on stage knows. That gap between characters and audience is the irony."
+    "text": "the 1945 audience knows that war is coming",
+    "why": "Birling is wrong about war too, but this quote is about the Titanic. By 1945 the war had already happened."
    }
   ],
   "explain": "The audience knows something Birling does not.",
@@ -42,12 +42,12 @@
   "answer": "his capitalist confidence as misplaced",
   "wrong": [
    {
-    "text": "his socialist views as dangerous",
-    "why": "Birling is a capitalist. The Inspector is the one who speaks for socialism."
+    "text": "his socialist confidence as misplaced",
+    "why": "Close, but Birling is a capitalist. The Inspector is the one who speaks for socialism."
    },
    {
-    "text": "his faith in progress as wise",
-    "why": "He is wrong about the Titanic, so the audience stops trusting his judgement."
+    "text": "his capitalist greed as deliberate",
+    "why": "Greed is a fair criticism of Birling elsewhere, but this quote shows false confidence, not a plan to make money."
    }
   ],
   "explain": "If Birling is wrong about the Titanic, the audience doubts his other opinions too, including his ideas about business.",
@@ -60,12 +60,12 @@
   "answer": "setting an economic term against a human one",
   "wrong": [
    {
-    "text": "setting a rich character against a poor one",
-    "why": "The contrast is between two ways of describing the same workers, not between two characters."
+    "text": "setting the workers against their employers",
+    "why": "Sheila does take the workers’ side, but both phrases describe the workers. The contrast is in how they are seen."
    },
    {
-    "text": "setting the past against the present",
-    "why": "Both phrases are about the workers now. Nothing in the quote is about time."
+    "text": "setting an emotional term against a violent one",
+    "why": "“Cheap labour” is cold, not violent. It counts workers as a cost."
    }
   ],
   "explain": "“Cheap labour” is how a business counts workers. “People” is how Sheila sees them.",
@@ -78,12 +78,12 @@
   "answer": "the workers are humanised",
   "wrong": [
    {
-    "text": "the workers are blamed",
-    "why": "Sheila is defending the workers, not blaming them."
+    "text": "the workers are dehumanised",
+    "why": "“Cheap labour” does dehumanise them, but Sheila rejects that phrase and ends on “people”."
    },
    {
-    "text": "the workers sound powerful",
-    "why": "“People” gives them dignity, but “cheap labour” shows how little power they have."
+    "text": "the workers are idealised",
+    "why": "She does not say that they are perfect. She only says that they are human beings."
    }
   ],
   "explain": "Calling them “people” makes the audience see human beings, not a cost.",
@@ -97,11 +97,11 @@
   "wrong": [
    {
     "text": "rejecting his socialist logic",
-    "why": "Mr Birling is a capitalist: he puts profit before his workers."
+    "why": "Close, but Mr Birling is a capitalist: he puts profit before his workers."
    },
    {
-    "text": "accepting his business advice",
-    "why": "“But” shows that she is disagreeing with him."
+    "text": "softening his capitalist logic",
+    "why": "“But” and “they’re people” challenge the whole idea. She is not asking for a gentler version of it."
    }
   ],
   "explain": "She will not judge workers by what they cost, which is how her father thinks.",
@@ -114,12 +114,12 @@
   "answer": "contempt for the working class",
   "wrong": [
    {
-    "text": "concern for Eva’s reputation",
-    "why": "“That sort” treats Eva as a type, not a person. Mrs Birling is judging her, not worrying about her."
+    "text": "pity for the working class",
+    "why": "She helps to run a charity, so pity might seem likely, but “that sort” looks down on Eva."
    },
    {
-    "text": "surprise at Eva’s honesty",
-    "why": "She does not believe Eva was honest. “As if” shows she thinks the story is untrue."
+    "text": "fear of the working class",
+    "why": "She sounds scornful, not scared. “As if” dismisses the idea that Eva could be honest."
    }
   ],
   "explain": "“That sort” lumps Eva in with a whole class of people, and the exclamation mark makes it sound scornful.",
@@ -132,12 +132,12 @@
   "answer": "poor people are greedy",
   "wrong": [
    {
-    "text": "poor people are lazy",
-    "why": "The quote is about refusing money, not about refusing work."
+    "text": "poor people are ungrateful",
+    "why": "Being ungrateful would mean turning help down. Mrs Birling does not believe that Eva turned it down at all."
    },
    {
-    "text": "poor people are proud",
-    "why": "If she thought Eva was proud, she would believe that Eva had refused the money."
+    "text": "poor people are lazy",
+    "why": "The quote is about refusing money, not about refusing work."
    }
   ],
   "explain": "She cannot imagine a poor girl turning money down.",
@@ -150,12 +150,12 @@
   "answer": "the upper class’s lack of compassion",
   "wrong": [
    {
-    "text": "the working class’s lack of gratitude",
-    "why": "That is what Mrs Birling might say. Priestley is criticising her, not Eva."
+    "text": "the working class’s lack of morals",
+    "why": "That is Mrs Birling’s view of Eva. Priestley wants us to criticise her for it."
    },
    {
-    "text": "young people’s lack of respect",
-    "why": "Mrs Birling is one of the older characters. Priestley shows more hope in the young."
+    "text": "the upper class’s lack of education",
+    "why": "Mrs Birling is not short of education. What she lacks is sympathy."
    }
   ],
   "explain": "Mrs Birling helps to run a charity but feels no sympathy. Priestley uses her to criticise powerful people who do not care.",
@@ -168,12 +168,12 @@
   "answer": "how Eva was dehumanised",
   "wrong": [
    {
-    "text": "how Eva was admired",
-    "why": "Eric says he liked her, but the list shows him treating her as less than a person."
+    "text": "how Eva was underpaid",
+    "why": "Low pay is how Mr Birling treated her badly. This list is about how Eric used her."
    },
    {
-    "text": "how Eric was provoked",
-    "why": "Nothing here blames Eva. The list is about what Eric did to her."
+    "text": "how Eva lost her self-respect",
+    "why": "The list describes how Eric treated her, not how she saw herself."
    }
   ],
   "explain": "Eva was treated first like an animal, then like an object.",
@@ -186,12 +186,12 @@
   "answer": "each noun strips away more of her humanity",
   "wrong": [
    {
-    "text": "each noun makes her sound more dangerous",
-    "why": "“Animal” might suggest danger, but “a thing” is lifeless and harmless."
+    "text": "each noun makes her sound more like a beast",
+    "why": "Only “animal” does that. “A thing” is not even alive, so the list goes further."
    },
    {
-    "text": "each noun shows more of her personality",
-    "why": "The nouns take her identity away. They tell us nothing about who she was."
+    "text": "each noun makes Eric sound more out of control",
+    "why": "“Drunken” suggests that, but the nouns in the list describe how Eva was treated."
    }
   ],
   "explain": "An “animal” is at least alive. A “thing” is not.",
@@ -204,12 +204,12 @@
   "answer": "the Inspector as condemning this abuse of power",
   "wrong": [
    {
-    "text": "the Inspector as excusing this abuse of power",
-    "why": "“As if she was an animal” attacks what Eric did. It does not excuse it."
+    "text": "the Inspector as forgiving this abuse of power",
+    "why": "Eric is sorry, but the Inspector does not let him off here. “Just used her” accuses him."
    },
    {
-    "text": "the Inspector as unsure who is to blame",
-    "why": "“Just used her” is a direct accusation. He is certain what Eric did."
+    "text": "the Inspector as surprised by this abuse of power",
+    "why": "He already knows what happened. He is accusing Eric, not finding out."
    }
   ],
   "explain": "The Inspector reminds Eric that Eva was a person. Priestley makes him the voice against this treatment.",
@@ -222,12 +222,12 @@
   "answer": "everyone in society is connected",
   "wrong": [
    {
-    "text": "everyone in society is in competition",
-    "why": "That is closer to Mr Birling’s view. The parts of one body work together."
+    "text": "everyone in society has the same role",
+    "why": "The parts of a body do different jobs. The point is that they depend on each other."
    },
    {
-    "text": "everyone in society is religious",
-    "why": "The image comes from the Bible, but the Inspector uses it to talk about society, not faith."
+    "text": "everyone in society should follow the Church",
+    "why": "The image comes from the Bible, but the Inspector uses it to talk about caring for other people."
    }
   ],
   "explain": "If one part of a body is hurt, the whole body feels it.",
@@ -240,12 +240,12 @@
   "answer": "all are responsible for one another",
   "wrong": [
    {
-    "text": "the rich are only responsible for themselves",
-    "why": "That is Mr Birling’s view: people should look after themselves and their own families."
+    "text": "all are responsible for themselves",
+    "why": "That is closer to Mr Birling’s view. “One body” means the opposite."
    },
    {
-    "text": "the poor are responsible for their own problems",
-    "why": "Eva’s problems were made worse by other people’s choices."
+    "text": "the rich alone are responsible for the poor",
+    "why": "The rich do have a duty, but “we” includes everybody."
    }
   ],
   "explain": "“We” includes the Birlings, the Inspector and the audience.",
@@ -258,12 +258,12 @@
   "answer": "the upper class cannot ignore the poor",
   "wrong": [
    {
-    "text": "the working class must look after themselves",
-    "why": "Socialism is about people looking after each other, not being left alone."
+    "text": "the upper class should give more to charity",
+    "why": "Mrs Birling already helps to run a charity, and it turned Eva away. Priestley wants more than donations."
    },
    {
-    "text": "business owners know what is best",
-    "why": "That is Mr Birling’s view. Priestley’s socialist message challenges it."
+    "text": "the working class should rise up against the rich",
+    "why": "The Inspector does warn of trouble to come, but “one body” is about belonging together, not fighting."
    }
   ],
   "explain": "If all are one body, people with money and power cannot say that the poor are not their concern.",
@@ -276,12 +276,12 @@
   "answer": "\"fair\" and \"foul\" mirror each other",
   "wrong": [
    {
-    "text": "\"fair\" is said more often than \"foul\"",
-    "why": "Each word is said twice. The order flips the second time."
+    "text": "\"fair\" and \"foul\" begin with the same sound",
+    "why": "True, but that is alliteration. Chiasmus is about flipping the order of the words."
    },
    {
-    "text": "\"fair\" and \"foul\" rhyme with each other",
-    "why": "They start with the same letter, but they do not rhyme."
+    "text": "\"fair\" and \"foul\" are repeated in the same order",
+    "why": "Look again: the second half swaps them, so it goes fair, foul, foul, fair."
    }
   ],
   "explain": "The words swap places in the second half: fair, foul, foul, fair.",
@@ -294,12 +294,12 @@
   "answer": "good and evil are inverted",
   "wrong": [
    {
-    "text": "good and evil are kept apart",
+    "text": "good and evil are kept separate",
     "why": "“Is” joins the two words, so the line mixes good and evil up."
    },
    {
-    "text": "good defeats evil",
-    "why": "Neither side wins in this line. Each one turns into the other."
+    "text": "evil is made stronger than good",
+    "why": "The line does not say that one side is stronger. Each one turns into the other."
    }
   ],
   "explain": "If fair is foul, nothing in the play can be trusted to be what it seems.",
@@ -312,12 +312,12 @@
   "answer": "disrupt the natural moral order",
   "wrong": [
    {
-    "text": "protect the natural moral order",
-    "why": "Calling good things foul turns the moral order upside down. It does not protect it."
+    "text": "restore the natural moral order",
+    "why": "That is what Malcolm does at the end. Calling good things foul turns the order upside down."
    },
    {
-    "text": "explain the natural moral order",
-    "why": "The witches are not teaching anyone. Their chant makes right and wrong harder to tell apart."
+    "text": "enforce the natural moral order",
+    "why": "Enforcing it would mean keeping everything in its place. The witches swap things round."
    }
   ],
   "explain": "Many Jacobeans believed that God gave everything its place. Swapping good and evil attacks that order.",
@@ -330,12 +330,12 @@
   "answer": "he cannot be seen",
   "wrong": [
    {
-    "text": "he can see more clearly",
-    "why": "Hiding the stars makes it darker, so he would see less, not more."
+    "text": "he cannot see what he is doing",
+    "why": "“Let not light see” is about who can see him, not about what he can see."
    },
    {
-    "text": "Duncan cannot be seen",
-    "why": "“My black and deep desires” are what he wants hidden, and they are his own."
+    "text": "he cannot be tempted any further",
+    "why": "Darkness would not stop the temptation. He is hiding his desires, not fighting them."
    }
   ],
   "explain": "Darkness would hide his thoughts from God.",
@@ -348,12 +348,12 @@
   "answer": "light and dark imagery",
   "wrong": [
    {
-    "text": "blood and water imagery",
-    "why": "That pattern comes later, with the murder and Lady Macbeth’s guilt."
+    "text": "fate and prophecy imagery",
+    "why": "Stars can suggest fate, but this line is about “light” and “black” desires."
    },
    {
-    "text": "animal and bird imagery",
-    "why": "The play uses that too, but there are no animals or birds in this line."
+    "text": "fire and blood imagery",
+    "why": "“Fires” here means starlight, and there is no blood in this line."
    }
   ],
   "explain": "In the play, light often stands for goodness, and darkness hides evil.",
@@ -366,12 +366,12 @@
   "answer": "Macbeth knows his ambition is wrong",
   "wrong": [
    {
-    "text": "Macbeth is proud of his ambition",
-    "why": "People show off what they are proud of. He wants this hidden."
+    "text": "Macbeth believes his ambition is fate",
+    "why": "The prophecy has tempted him, but he says “my” desires. He does not blame fate here."
    },
    {
-    "text": "Macbeth has given up his ambition",
-    "why": "He still has the “desires”. He only wants them hidden."
+    "text": "Macbeth fears his ambition will fail",
+    "why": "He does worry about that later. Here he is worried about being seen, not about losing."
    }
   ],
   "explain": "He calls his own desires “black”, so part of him already knows they are evil.",
@@ -384,12 +384,12 @@
   "answer": "a rider who vaults too far and falls",
   "wrong": [
    {
-    "text": "a soldier who fights bravely and wins",
-    "why": "“Falls” shows that this ends badly. There is no victory in the line."
+    "text": "a rider who is thrown by his horse",
+    "why": "Close, but this rider causes his own fall: ambition “overleaps itself”."
    },
    {
-    "text": "a king who climbs slowly to the throne",
-    "why": "“Vaulting” is a sudden leap, not a slow climb."
+    "text": "a climber who reaches too high and falls",
+    "why": "Climbing too high is a common image for ambition, but “vaulting” and “overleaps” describe a jump."
    }
   ],
   "explain": "The rider leaps for the saddle, goes too far and lands on the other side.",
@@ -402,12 +402,12 @@
   "answer": "Macbeth’s downfall",
   "wrong": [
    {
-    "text": "Macbeth’s escape",
-    "why": "“Falls” points to defeat, not escape."
+    "text": "Duncan’s murder",
+    "why": "The murder is what he is already thinking about. “Falls” hints at what will happen to Macbeth afterwards."
    },
    {
-    "text": "Macbeth’s peaceful reign",
-    "why": "“Falls” warns that he will not keep what he grabs."
+    "text": "Lady Macbeth’s guilt",
+    "why": "That does come later, but this image is about his own ambition."
    }
   ],
   "explain": "Like the rider, Macbeth will reach too far and lose everything.",
@@ -420,12 +420,12 @@
   "answer": "his hamartia, or fatal flaw",
   "wrong": [
    {
-    "text": "his greatest strength",
-    "why": "It drives him on, but the image ends in a fall."
+    "text": "his hubris, or excessive pride",
+    "why": "Hubris is too much pride. Here he is admitting a weakness, not boasting."
    },
    {
-    "text": "his duty to Scotland",
-    "why": "Killing Duncan would betray his king and country."
+    "text": "his catharsis, or release of emotion",
+    "why": "Catharsis is what the audience feels at the end of a tragedy. It does not cause the hero’s fall."
    }
   ],
   "explain": "A hamartia is the flaw in a tragic hero that leads to their ruin.",
@@ -438,12 +438,12 @@
   "answer": "a nest of poisonous creatures",
   "wrong": [
    {
-    "text": "a pack of loyal animals",
-    "why": "Scorpions sting. They are not loyal or friendly."
+    "text": "a battlefield full of enemies",
+    "why": "He does see enemies everywhere, but scorpions are creatures that sting, not soldiers."
    },
    {
-    "text": "an army of brave soldiers",
-    "why": "There is nothing brave here. The scorpions are attacking him from inside."
+    "text": "a trap set by his enemies",
+    "why": "Nobody else has set this. The danger is inside his own mind."
    }
   ],
   "explain": "“Full of” makes it sound as if his mind has room for nothing else.",
@@ -456,12 +456,12 @@
   "answer": "his thoughts sting and torment him",
   "wrong": [
    {
-    "text": "his thoughts make him feel powerful",
-    "why": "He is king, but the scorpions are hurting him. He does not sound in control."
+    "text": "his thoughts make him cruel and violent",
+    "why": "They do lead to more murders, but in this line he is the one being hurt."
    },
    {
-    "text": "his thoughts are calm and organised",
-    "why": "A mind “full of scorpions” is anything but calm."
+    "text": "his thoughts become slow and confused",
+    "why": "Scorpions suggest sharp pain, not confusion."
    }
   ],
   "explain": "He has the crown, but his own mind hurts him and he cannot escape it.",
@@ -474,12 +474,12 @@
   "answer": "guilt and fear are poisoning his power",
   "wrong": [
    {
-    "text": "guilt and fear are protecting his power",
-    "why": "Fear pushes him to more murders, and they turn people against him."
+    "text": "guilt and fear are making him repent",
+    "why": "Repenting would mean being sorry and changing. He has already arranged Banquo’s murder."
    },
    {
-    "text": "love and loyalty are strengthening his power",
-    "why": "He says “dear wife”, but the line is about his suffering."
+    "text": "guilt and fear are feeding his ambition",
+    "why": "He already has the crown. The scorpions show guilt and fear hurting him, not pushing him higher."
    }
   ],
   "explain": "Being king should make him strong, but he cannot enjoy a crown he is afraid of losing.",
@@ -492,12 +492,12 @@
   "answer": "her earlier commands to Macbeth and evil spirits",
   "wrong": [
    {
-    "text": "her earlier kindness to Duncan and his men",
-    "why": "That kindness was an act. The contrast is between the orders she gave then and the orders she gives now."
+    "text": "her earlier prayers for God’s forgiveness",
+    "why": "She never asks God to forgive her. She called on evil spirits instead."
    },
    {
-    "text": "her earlier fear of the three witches",
-    "why": "She never meets the witches, and she called on evil spirits without fear."
+    "text": "her earlier orders to have Banquo killed",
+    "why": "Macbeth arranges that himself, and keeps it from her."
    }
   ],
   "explain": "Earlier she gave orders and got what she wanted. Now she orders a spot to go, and it will not.",
@@ -510,12 +510,12 @@
   "answer": "she cannot even control her own mind",
   "wrong": [
    {
-    "text": "she has more power than ever before",
-    "why": "She is giving orders to a spot that is not there."
+    "text": "she cannot make her servants obey her",
+    "why": "Her gentlewoman is watching, but she is not speaking to her. She is ordering a spot to go."
    },
    {
-    "text": "she no longer cares about the murder",
-    "why": "She keeps trying to wash the blood away, so it still troubles her."
+    "text": "she has chosen to confess to the doctor",
+    "why": "The doctor overhears her, but she is asleep and does not know he is there."
    }
   ],
   "explain": "She is asleep, and seeing blood that is not there.",
@@ -528,12 +528,12 @@
   "answer": "a stain that cannot be washed clean",
   "wrong": [
    {
-    "text": "a stain that is fading with time",
-    "why": "Time has passed since the murder, but she still sees the “spot”."
+    "text": "a stain that confession has removed",
+    "why": "She does say what she did, but it brings no relief. The “spot” is still there."
    },
    {
-    "text": "a stain that everyone can see",
-    "why": "Nobody else sees it. The “spot” is in her mind."
+    "text": "a stain that others have put on her",
+    "why": "She helped to plan the murder, so the guilt is her own."
    }
   ],
   "explain": "Water can wash off blood, but it cannot wash away what she has done.",
@@ -546,12 +546,12 @@
   "answer": "without anger or hurry",
   "wrong": [
    {
-    "text": "in a sudden rage",
-    "why": "That fits the Carew murder later. Here, “calmly” shows no temper at all."
+    "text": "with anger held back",
+    "why": "“Calmly” does not hint at hidden anger. The shock is that Hyde seems to feel nothing."
    },
    {
-    "text": "by complete accident",
-    "why": "After an accident, most people would stop to help. Hyde calmly carries on."
+    "text": "with cruel enjoyment",
+    "why": "He is cruel, but “calmly” shows no pleasure. He seems to feel nothing at all."
    }
   ],
   "explain": "Most people would be horrified. Hyde is not even bothered.",
@@ -564,12 +564,12 @@
   "answer": "cold and inhuman",
   "wrong": [
    {
-    "text": "nervous and ashamed",
-    "why": "“Calmly” shows that he feels nothing about what he has done."
+    "text": "cold and calculating",
+    "why": "He is cold, but calculating means planning for a purpose. He tramples the child for no reason."
    },
    {
-    "text": "wild and excited",
-    "why": "“Trampled” is violent, but “calmly” takes away any excitement."
+    "text": "cruel and excitable",
+    "why": "He is cruel, but “calmly” shows no excitement."
    }
   ],
   "explain": "Hurting a child without any feeling makes him seem less than human.",
@@ -582,12 +582,12 @@
   "answer": "a document signed by the Devil",
   "wrong": [
    {
-    "text": "a letter written by Dr Jekyll",
-    "why": "Utterson is worried about Jekyll, but the signature in this image is Satan’s."
+    "text": "a contract Hyde has signed with the Devil",
+    "why": "Close, but the signature is Satan’s, not Hyde’s."
    },
    {
-    "text": "a painting of a holy saint",
-    "why": "Satan is the opposite of a saint."
+    "text": "a portrait painted by the Devil",
+    "why": "A signature is writing. Utterson says he can “read” it, like words on a page."
    }
   ],
   "explain": "A signature can show who something belongs to, so Hyde seems to belong to the Devil.",
@@ -600,12 +600,12 @@
   "answer": "his evil seems stamped on his body",
   "wrong": [
    {
-    "text": "his evil seems well hidden",
-    "why": "Utterson can “read” it on his face, so it is not hidden."
+    "text": "his evil seems hidden behind his face",
+    "why": "Jekyll hides his evil, but Utterson can “read” Hyde’s at once."
    },
    {
-    "text": "his evil seems easy to forgive",
-    "why": "“Satan” is one of the strongest words for evil that Utterson could choose."
+    "text": "his evil seems forced on him by others",
+    "why": "The signature marks Hyde out as evil. It does not make him a victim."
    }
   ],
   "explain": "Utterson can “read” the evil just by looking at him.",
@@ -618,12 +618,12 @@
   "answer": "sin corrupts the soul",
   "wrong": [
    {
-    "text": "religion corrupts the soul",
-    "why": "Religion was meant to save the soul. “Satan” links Hyde to sin."
+    "text": "science corrupts the soul",
+    "why": "That fear matters elsewhere in the novel, but “Satan” and “damnation” are about sin."
    },
    {
-    "text": "sin is always forgiven",
-    "why": "That would be a comfort, not a fear. Satan’s mark makes Hyde seem already damned."
+    "text": "sin can be hidden from others",
+    "why": "Victorians did worry about that too, but here the evil shows clearly on Hyde’s face."
    }
   ],
   "explain": "Many Victorians believed that a sinful life damaged the soul.",
@@ -636,12 +636,12 @@
   "answer": "he has lost all human restraint",
   "wrong": [
    {
-    "text": "he is copying another person",
-    "why": "“To ape” can mean to copy, but here his “fury” is compared to an animal’s."
+    "text": "he is stronger than other men",
+    "why": "An ape is strong, but “ape-like” describes his “fury”, so the point is his lack of control."
    },
    {
-    "text": "he has planned every blow",
-    "why": "“Fury” and “storm” show him out of control, not following a plan."
+    "text": "he has turned into a real animal",
+    "why": "This is a simile. He is like an ape, but he is still in human form."
    }
   ],
   "explain": "“Fury” and “a storm of blows” show that nothing is holding him back.",
@@ -654,12 +654,12 @@
   "answer": "his violence seems instinctive",
   "wrong": [
    {
-    "text": "his violence seems justified",
-    "why": "Sir Danvers Carew did nothing to deserve this."
+    "text": "his violence seems premeditated",
+    "why": "Premeditated means planned. “Ape-like fury” bursts out without thought."
    },
    {
-    "text": "his violence seems reluctant",
-    "why": "“Hailing down” shows blow after blow, with no holding back."
+    "text": "his violence seems defensive",
+    "why": "Animals do attack to defend themselves, but Sir Danvers had not threatened him."
    }
   ],
   "explain": "He attacks the way an animal would, without stopping to think.",
@@ -672,12 +672,12 @@
   "answer": "a regression to a primitive state",
   "wrong": [
    {
-    "text": "a revolution by the poor",
-    "why": "Some Victorians did worry about that, but “ape-like” points to evolution, not politics."
+    "text": "a rise in crime in the cities",
+    "why": "That was a real worry, but “atavistic” and “ape-like” point to evolution."
    },
    {
-    "text": "an invasion by another country",
-    "why": "“Ape-like” points to evolution, not to war."
+    "text": "a collapse of religious belief",
+    "why": "Darwin’s ideas did shake some people’s faith, but “ape-like” is about humans slipping backwards."
    }
   ],
   "explain": "Darwin’s ideas made some people afraid that humans could slip back towards animals.",
@@ -690,12 +690,12 @@
   "answer": "Jekyll sounds certain and scientific",
   "wrong": [
    {
-    "text": "Jekyll sounds doubtful and confused",
-    "why": "“Truly” is a word for something you are sure of."
+    "text": "Jekyll sounds honest and apologetic",
+    "why": "“Truly” can mean honestly, but he is not saying sorry here. He is stating a theory."
    },
    {
-    "text": "Jekyll sounds angry and bitter",
-    "why": "There are no angry words here. He is stating what he sees as a fact."
+    "text": "Jekyll sounds shocked and horrified",
+    "why": "He is stating a belief he has worked out, not reacting to a surprise."
    }
   ],
   "explain": "Saying “truly” twice makes it sound like something he has proved.",
@@ -708,12 +708,12 @@
   "answer": "a fact of human nature",
   "wrong": [
    {
-    "text": "a problem only Jekyll has",
-    "why": "“Man” means all people, not just Jekyll."
+    "text": "a result of his experiment",
+    "why": "The potion separates his two sides. It does not create them: he says that “man” is already two."
    },
    {
-    "text": "a trick played by Hyde",
-    "why": "This is Jekyll’s own theory, and he believed it before Hyde existed."
+    "text": "a weakness in wicked people",
+    "why": "“Man” means everyone, not only the wicked."
    }
   ],
   "explain": "“Man” means all human beings, so Jekyll is making a claim about everyone.",
@@ -726,12 +726,12 @@
   "answer": "Jekyll’s hubris",
   "wrong": [
    {
-    "text": "Jekyll’s modesty",
-    "why": "A modest person would not claim to speak for all of “man”."
+    "text": "Jekyll’s hypocrisy",
+    "why": "He is a hypocrite, but a confident claim about all human beings shows pride."
    },
    {
-    "text": "Jekyll’s loyalty",
-    "why": "The line is about his theory, not about his friends."
+    "text": "Jekyll’s repentance",
+    "why": "He does feel regret in this chapter, but this line states his theory with confidence."
    }
   ],
   "explain": "Hubris is dangerous pride. He is sure that he understands human nature, and it helps to destroy him.",
@@ -744,12 +744,12 @@
   "answer": "a wild animal locked up for too long",
   "wrong": [
    {
-    "text": "a prisoner who has learned his lesson",
-    "why": "He comes out “roaring”, so being locked up has not made him any better."
+    "text": "a wild animal that has been tamed",
+    "why": "A tamed animal would come out quietly. He comes out “roaring”."
    },
    {
-    "text": "a pet that has been well looked after",
-    "why": "“Devil” and “caged” show something dangerous, not something cared for."
+    "text": "a criminal kept in prison for too long",
+    "why": "“Caged” and “roaring” describe a beast, not a man."
    }
   ],
   "explain": "“Long caged” helps to explain why he is so violent when he gets out.",
@@ -762,12 +762,12 @@
   "answer": "hidden desires grow stronger",
   "wrong": [
    {
-    "text": "hidden desires fade away",
-    "why": "If they faded, Hyde would come out weaker. He comes out “roaring”."
+    "text": "hidden desires are always sinful",
+    "why": "Many Victorians might have said so, but the danger here is the build-up: “long caged”, then “roaring”."
    },
    {
-    "text": "hidden desires are easy to control",
-    "why": "Jekyll held his “devil” back for two months, then lost control of it."
+    "text": "hidden desires are found out in the end",
+    "why": "That is a risk too, but the quote is about the force of the escape, not about being caught."
    }
   ],
   "explain": "Locking Hyde away made him worse, not better.",
