@@ -1864,6 +1864,13 @@ showResults();
     check("phrases in a lesson: the long one ends when every phrase is in, and allows one slip, not two",
       playLong(0).wasRight && playLong(1).wasRight && playLong(2).done && !playLong(2).wasRight);
     Data.quotes = quotes; Rounds.state = null;
+    const usualLength = Phrases.LONG;
+    Phrases.LONG = 10;
+    const lp = Phrases.start(model);
+    Phrases.pick(lp, lp.options.findIndex((o) => !o.right)); Phrases.next(lp);
+    Phrases.pick(lp, lp.options.findIndex((o) => o.right)); Phrases.next(lp);
+    check("phrases: in a long paragraph a missed gap is asked again at its own place", lp.queue.join() === "0" && !Phrases.paragraph(lp).includes("presents"));
+    Phrases.LONG = usualLength;
     Phrases.ON = false;
     // HOW, then EFFECT: the newer "Build the analysis" (effects.csv).
     const wasEffects = Data.effects, step = (n) => ({ ask: "?", answer: n + " it works.", wrong: wrong(n), explain: "yes" });

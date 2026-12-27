@@ -313,8 +313,8 @@ const Data = {
     for (const part of parts) {
       let sec = sections[part.section];
       if (!sec) sec = sections[part.section] = { id: part.sectionId, name: part.sectionName, total: 0, learned: 0, done: true, key: null, parts: [] };
-      // The essay plan and the extra questions were added later: a set whose completion bonus was already paid stays complete.
-      const paid = (part.key === "plan" || part.extra) && (paidSets || (typeof Points !== "undefined" ? Points.read().sets : [])).includes(set.id);
+      // Essay plans, some model paragraphs and the extra questions were added later: a set whose completion bonus was already paid stays complete.
+      const paid = (part.key === "plan" || part.key === "model" || part.extra) && (paidSets || (typeof Points !== "undefined" ? Points.read().sets : [])).includes(set.id);
       const learned = part.flag ? (saved[part.flag] || paid ? part.items.length : 0) : paid ? part.items.length : part.items.filter((i) => retired.has(i.id)).length;
       const done = learned === part.items.length;
       sec.total += part.items.length;

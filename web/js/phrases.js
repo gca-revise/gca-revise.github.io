@@ -6,6 +6,7 @@
 const Phrases = {
   // The off switch: change to false (and publish) and every paragraph goes back to typed gaps.
   ON: true,
+  LONG: 700,   // letters: a paragraph longer than this fills more than a phone screen
 
   // A paragraph's gaps, in order. `lead` is the gap's own sentence up to the gap (for a one-sentence question).
   stepsFor(model) {
@@ -62,7 +63,8 @@ const Phrases = {
   // The paragraph so far: it stops at the furthest gap reached, so nothing after it is given away.
   paragraph(s) {
     const text = s.model.parts[s.model.parts.length - 1].text;
-    const furthest = Math.max(...s.filled, s.queue.length ? s.queue[0] : -1);
+    // In a long paragraph a missed gap is asked again at its own place, so the question is never far below its gap.
+    const furthest = s.queue.length && text.length > this.LONG ? s.queue[0] : Math.max(...s.filled, s.queue.length ? s.queue[0] : -1);
     let html = "", from = 0;
     for (let i = 0; i < s.steps.length; i++) {
       const { at, answer } = s.steps[i];
@@ -80,14 +82,15 @@ const Phrases = {
     const step = s.steps[s.queue[0]], evidence = s.model.parts[0], analysis = s.model.parts[s.model.parts.length - 1];
     const answered = s.picked !== null, right = answered && !!s.options[s.picked].right;
     const last = (right || s.model.once) && s.queue.length === 1;
-    const paragraph = `
+    const given = evidence === analysis ? "" : `
       <p class="model-title">${esc(evidence.label || "Evidence")}</p>
-      <p class="model-part">${esc(evidence.text)}</p>
-      <p class="model-title">${esc(analysis.label || "Analysis")}</p>
+      <p class="model-part">${esc(evidence.text)}</p>`;   // a full-length model is one part, with its quotes inside it
+    const paragraph = `${given}
+      <p class="model-title">${esc(analysis.label || (given ? "Analysis" : "Model paragraph"))}</p>
       <p class="model-part phrase-text">${this.paragraph(s)}</p>`;
     if (!step) {
       return `${paragraph}
-        <p class="bank-help">${esc(Screens.CORE_NOTE)}</p>
+        ${s.model.core ? `<p class="bank-help">${esc(Screens.CORE_NOTE)}</p>` : ""}
         <p class="model-result" role="status">That is the whole paragraph. Read it through once more, out loud if you can.</p>
         <div class="model-actions">
           <button type="button" class="check-btn is-right" data-model-continue>Finish this step</button>
@@ -114,7 +117,8 @@ const Phrases = {
     box.innerHTML = this.body(run.phrases, `#/text/${run.textId}/set/${run.lesson.setId}`);
     const target = box.querySelector("[data-phrase-next], [data-model-continue]") || box.querySelector(".phrase-ask");
     target.focus({ preventScroll: true });
-    if (top) box.querySelector(".phrase-text").scrollIntoView({ block: "start" });
+    const text = box.querySelector(".phrase-text"), gap = text.textContent.length > this.LONG / 2 && text.querySelector(".is-now");
+    if (top) (gap || text).scrollIntoView({ block: "start" });
     else target.scrollIntoView({ block: "nearest" });
   },
 };

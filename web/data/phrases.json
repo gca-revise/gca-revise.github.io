@@ -772,5 +772,275 @@
   ],
   "explain": "Locking Hyde away made him worse, not better.",
   "approved": true
+ },
+ {
+  "id": "mac-model-ambition-p1",
+  "model": "mac-model-ambition",
+  "ask": "What do the witches really do?",
+  "answer": "the witches only act as a catalyst",
+  "wrong": [
+   {
+    "text": "the witches decide his fate for him",
+    "why": "If the flaw was already in him, the witches cannot be the cause. He makes the choice."
+   },
+   {
+    "text": "the witches only act as a warning",
+    "why": "They tempt him rather than warn him. It is Banquo who sees the danger."
+   }
+  ],
+  "explain": "A catalyst speeds something up without causing it.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-ambition-p2",
+  "model": "mac-model-ambition",
+  "ask": "What does the rider metaphor show about him?",
+  "answer": "a man who understands the danger",
+  "wrong": [
+   {
+    "text": "a man who is blind to the danger",
+    "why": "He describes the fall before it happens, so he can see the danger."
+   },
+   {
+    "text": "a man who is pushed into danger",
+    "why": "That would make him a passive victim, which is exactly what he is not."
+   }
+  ],
+  "explain": "He knows that the leap ends in a fall, and he still wants to jump.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-ambition-p3",
+  "model": "mac-model-ambition",
+  "ask": "Why does he command the stars to hide?",
+  "answer": "he wants to hide his plan from God",
+  "wrong": [
+   {
+    "text": "he wants God to approve of his plan",
+    "why": "“Hide” shows the opposite: he does not want God to see it."
+   },
+   {
+    "text": "he wants to hide his plan from Duncan",
+    "why": "He does deceive Duncan, but the stars symbolise God, not the king."
+   }
+  ],
+  "explain": "If the stars stand for God, then without them nobody is watching.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-ambition-p4",
+  "model": "mac-model-ambition",
+  "ask": "Why does this matter in the great chain of being?",
+  "answer": "threatens the natural order",
+  "wrong": [
+   {
+    "text": "restores the natural order",
+    "why": "That is what Malcolm does at the end. Macbeth wants to take someone else’s place."
+   },
+   {
+    "text": "follows the natural order",
+    "why": "The chain asks everyone to keep the place God gave them. He wants to move up."
+   }
+  ],
+  "explain": "Kings were believed to be chosen by God, so removing one breaks the chain.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-ambition-p5",
+  "model": "mac-model-ambition",
+  "ask": "What is Shakespeare’s message?",
+  "answer": "not an outside force but unchecked ambition",
+  "wrong": [
+   {
+    "text": "not ambition but the power of the witches",
+    "why": "The paragraph has argued that his flaw was inside him before the witches spoke."
+   },
+   {
+    "text": "not murder itself but the risk of being caught",
+    "why": "Macbeth is destroyed from within by his own choices, not by being found out."
+   }
+  ],
+  "explain": "Unchecked means that nothing holds it back. Macbeth sees the danger and does not stop.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-fate-p1",
+  "model": "mac-model-fate",
+  "ask": "What does Banquo help to show?",
+  "answer": "the prophecy can only come true if Macbeth chooses to act",
+  "wrong": [
+   {
+    "text": "the prophecy will come true whatever Macbeth chooses to do",
+    "why": "That is how it seems at first. “However” tells you that the argument is about to turn."
+   },
+   {
+    "text": "the prophecy was meant for Banquo and not for Macbeth",
+    "why": "Both men are given a prophecy. The difference is in how they react."
+   }
+  ],
+  "explain": "A foil shows up another character by contrast. Both hear the witches, but only Macbeth acts.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-fate-p2",
+  "model": "mac-model-fate",
+  "ask": "What does his command show?",
+  "answer": "he is already hooked by their promise",
+  "wrong": [
+   {
+    "text": "he is already suspicious of their promise",
+    "why": "That is Banquo. Macbeth demands to hear more."
+   },
+   {
+    "text": "he is already in control of the witches",
+    "why": "He tries to command them, but they vanish without answering."
+   }
+  ],
+  "explain": "“Tell me more” shows how much he wants the prophecy to be true.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-fate-p3",
+  "model": "mac-model-fate",
+  "ask": "What do these “instruments” suggest?",
+  "answer": "the supernatural uses small truths as tools",
+  "wrong": [
+   {
+    "text": "the supernatural only ever tells us lies",
+    "why": "Banquo says that they “tell us truths”. The danger is that small truths make us trust them."
+   },
+   {
+    "text": "the supernatural always tells the whole truth",
+    "why": "They do tell truths, but only to “betray us”. They leave out what matters."
+   }
+  ],
+  "explain": "Once one small thing comes true, people are ready to believe the rest.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-fate-p4",
+  "model": "mac-model-fate",
+  "ask": "What does the contrast between them show?",
+  "answer": "each man has free will",
+  "wrong": [
+   {
+    "text": "each man has the same fate",
+    "why": "They hear the same witches but behave differently, so it is not fate that decides."
+   },
+   {
+    "text": "each man is equally ambitious",
+    "why": "Banquo is interested too, but he is suspicious where Macbeth is eager."
+   }
+  ],
+  "explain": "If the witches controlled them, both men would react in the same way.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-fate-p5",
+  "model": "mac-model-fate",
+  "ask": "What is Shakespeare’s message?",
+  "answer": "we are responsible for our choices",
+  "wrong": [
+   {
+    "text": "we are too weak to resist for long",
+    "why": "Banquo does not act on the prophecy, so resisting is possible."
+   },
+   {
+    "text": "we are not to blame if we give in",
+    "why": "If evil cannot force us, then the blame is ours."
+   }
+  ],
+  "explain": "Macbeth chose to act, so he cannot blame the witches.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-lady-p1",
+  "model": "mac-model-lady",
+  "ask": "What does Shakespeare suggest about her strength?",
+  "answer": "her strength is only an act",
+  "wrong": [
+   {
+    "text": "her strength grows as the play goes on",
+    "why": "She starts strong and ends sleepwalking, so it does the opposite."
+   },
+   {
+    "text": "her strength comes from her husband",
+    "why": "He is the one who is panicking here. She is trying to hold them both together."
+   }
+  ],
+  "explain": "She seems calm after the murder, but the guilt is there underneath.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-lady-p2",
+  "model": "mac-model-lady",
+  "ask": "What does “little” make the murder sound like?",
+  "answer": "a small stain that can simply be rinsed away",
+  "wrong": [
+   {
+    "text": "a serious sin that only God can forgive",
+    "why": "She says that “a little water” is enough. She does not mention God."
+   },
+   {
+    "text": "a painful memory that will slowly fade",
+    "why": "“Clears us” sounds quick and easy, not slow or painful."
+   }
+  ],
+  "explain": "She talks about murder as if it were a spill.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-lady-p3",
+  "model": "mac-model-lady",
+  "ask": "How does her confidence fit ideas about women?",
+  "answer": "subverts gender expectations",
+  "wrong": [
+   {
+    "text": "confirms gender expectations",
+    "why": "A Jacobean audience expected women to be gentle and obedient. She takes charge."
+   },
+   {
+    "text": "escapes gender expectations",
+    "why": "Her behaviour is shocking because the expectations are still there. She goes against them."
+   }
+  ],
+  "explain": "To subvert something is to turn it upside down.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-lady-p4",
+  "model": "mac-model-lady",
+  "ask": "What does her command show now?",
+  "answer": "she no longer has control even of her own mind",
+  "wrong": [
+   {
+    "text": "she has at last found a way to remove her guilt",
+    "why": "The stain “will not obey her”, so the guilt is still there."
+   },
+   {
+    "text": "she no longer has any control over her husband",
+    "why": "Macbeth has stopped confiding in her, but this command is to a stain, not to him."
+   }
+  ],
+  "explain": "Her orders used to work. Now even an imagined stain ignores her.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-lady-p5",
+  "model": "mac-model-lady",
+  "ask": "How does she change?",
+  "answer": "one who cannot command herself",
+  "wrong": [
+   {
+    "text": "one who will not obey her husband",
+    "why": "Obeying Macbeth is not the point here. What rules her is her guilt."
+   },
+   {
+    "text": "one who regrets nothing she has done",
+    "why": "Her sleepwalking shows how much the guilt troubles her."
+   }
+  ],
+  "explain": "At the start she controls others. By the end she cannot control her own mind.",
+  "approved": true
  }
 ]
