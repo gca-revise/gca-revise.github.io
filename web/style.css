@@ -1751,8 +1751,10 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   border: 2px solid var(--nl-edge);
   box-shadow: none;
 }
-.new-look .fb-source,
-.new-look .gap-filled { color: var(--jewel); }
+.new-look .fb-source { color: var(--jewel); }
+/* The right word, once shown, is green in every text (Macbeth's own colour is red, which looked like a mistake). */
+.new-look .gap-filled { color: #047857; }
+.new-look.theme-dark .gap-filled { color: var(--nl-right-edge); }
 .new-look .gap-blank { border-bottom-color: var(--jewel); }
 .new-look .q-label,
 .new-look .side-label,
@@ -2686,3 +2688,14 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
 .phrase-gap { padding: 1px 22px; border-bottom: 3px dashed var(--nl-muted, var(--muted)); border-radius: 6px 6px 0 0; font-weight: 800; }
 .phrase-gap.is-now { background: var(--tint); border-color: var(--jewel, var(--accent)); }
 .phrase-box .phrase-ask { margin-top: 18px; }
+
+/* After an answer, the explanation and the button under it are green for right and red for wrong,
+   never the text's own colour: Macbeth's is red, so a right answer looked wrong. */
+.plan-example.is-right { border-left-color: var(--nl-right-edge, #17724B); background: var(--nl-right-bg, #EAF7F0); color: var(--nl-right-ink, #065F46); }
+.plan-example.is-wrong { border-left-color: var(--nl-wrong-edge, #B42A47); background: var(--nl-wrong-bg, #FDECEF); color: var(--nl-wrong-ink, #8E1F37); }
+.check-btn.is-right, .model-actions.is-right .check-btn { background: var(--nl-right-btn, #17724B); border-bottom-color: var(--nl-right-ink, #0F5135); }
+.model-actions.is-wrong .check-btn { background: var(--nl-wrong-btn, #B42A47); border-bottom-color: var(--nl-wrong-ink, #8E1F37); }
+.new-look.theme-dark .plan-example.is-right { background: var(--nl-right-bg); }
+.new-look.theme-dark .plan-example.is-wrong { background: var(--nl-wrong-bg); }
+.new-look.theme-dark .model-box .check-btn.is-right, .new-look.theme-dark .model-box .model-actions.is-right .check-btn { color: #022C22; border-bottom-color: #047857; }
+.new-look.theme-dark .model-box .model-actions.is-wrong .check-btn { color: #fff; border-bottom-color: #9F1239; }

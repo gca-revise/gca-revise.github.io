@@ -229,6 +229,8 @@ const Rounds = {
     const next = lesson
       ? `<button type="button" class="check-btn" data-action="next">${lastInLesson ? "Finish lesson" : "Continue"}</button>`
       : `<button type="button" class="check-btn" data-round-next>${last ? "See your result" : "Next question"}</button>`;
+    // Green for an answer that is right (or has now been put right), red only for a wrong one.
+    const mood = s.wasRight || order || s.phrases ? "is-right" : "is-wrong";
     const gain = lesson && s.done && s.wasRight ? Screens.gainText(run) : "";
     return `
       <p class="model-title">${lesson ? `${this.KINDS[q.kind].name} · ${count.label.split(" · ")[0]} ${count.count}` : `Question ${s.at + 1} of ${s.queue.length}${item.again ? " · Another go" : ""}`}</p>
@@ -243,9 +245,9 @@ const Rounds = {
       ${options ? `<div class="${q.look ? "build-bank" : "plan-list"}">${options}</div>` : ""}
       <div role="status">
         ${s.msg ? `<p class="model-result">${esc(s.msg)}</p>` : ""}
-        ${s.done ? `<p class="plan-shows plan-example"><b>${s.wasRight ? `Correct!${gain}` : q.look === "gaps" || s.phrases ? "Complete now." : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
+        ${s.done ? `<p class="plan-shows plan-example ${mood}"><b>${s.wasRight ? `Correct!${gain}` : q.look === "gaps" || s.phrases ? "Complete now." : order ? "In order now." : "Not quite."}</b> ${q.kind === "analysis" ? "Why the green answer is strongest: " : ""}${esc(q.explain)}${!s.wasRight && !item.again ? " You’ll get another go at the end." : ""}</p>` : ""}
       </div>
-      ${s.done ? `<div class="report-spot"><div class="model-actions">${next}${lesson && typeof Report !== "undefined" ? Report.link() : ""}</div></div>` : ""}`;
+      ${s.done ? `<div class="report-spot"><div class="model-actions ${mood}">${next}${lesson && typeof Report !== "undefined" ? Report.link() : ""}</div></div>` : ""}`;
   },
 
   doneBody() {

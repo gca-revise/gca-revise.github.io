@@ -89,7 +89,7 @@ const Phrases = {
         <p class="bank-help">${esc(Screens.CORE_NOTE)}</p>
         <p class="model-result" role="status">That is the whole paragraph. Read it through once more, out loud if you can.</p>
         <div class="model-actions">
-          <button type="button" class="check-btn" data-model-continue>Finish this step</button>
+          <button type="button" class="check-btn is-right" data-model-continue>Finish this step</button>
           <a class="pill" href="${back}">Back to the set</a>
         </div>`;
     }
@@ -101,8 +101,8 @@ const Phrases = {
     return `${paragraph}
       <h2 class="plan-h phrase-ask" tabindex="-1">${esc(step.ask)}</h2>
       <div class="plan-list">${options}</div>
-      <div role="status">${answered ? `<p class="plan-shows plan-example"><b>${right ? "Correct!" : "Not quite."}</b> ${esc(right ? step.explain : s.options[s.picked].why)}${right ? "" : " You’ll get another go at the end."}</p>` : ""}</div>
-      <div class="model-actions">${answered
+      <div role="status">${answered ? `<p class="plan-shows plan-example ${right ? "is-right" : "is-wrong"}"><b>${right ? "Correct!" : "Not quite."}</b> ${esc(right ? step.explain : s.options[s.picked].why)}${right ? "" : " You’ll get another go at the end."}</p>` : ""}</div>
+      <div class="model-actions${answered ? (right ? " is-right" : " is-wrong") : ""}">${answered
         ? `<button type="button" class="check-btn" data-phrase-next>${last ? "See the whole paragraph" : "Continue"}</button>`
         : back ? `<a class="pill" href="${back}">Back to the set</a>` : ""}</div>`;
   },

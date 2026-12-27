@@ -1619,6 +1619,9 @@ showResults();
     Rounds.next();
     check("rounds: the round ends with a result", !Rounds.current() && Rounds.doneBody().includes("0 of 2"));
     check("rounds: every kind says which assessment objective it practises", Object.values(Rounds.KINDS).every((k) => Rounds.AO[k.ao]));
+    const tone = (right) => { Rounds.startOne({ kind: "story", shape: "choose", question: "Q", answer: "A", wrong: [{ text: "B" }], explain: "E" }, false); Rounds.tap(Rounds.state.options.findIndex((o) => !!o.right === right)); return Rounds.questionBody(); };
+    check("rounds: the explanation and button are marked right after a right answer, and wrong after a wrong one",
+      tone(true).split("is-right").length === 3 && !tone(true).includes("is-wrong") && tone(false).split("is-wrong").length === 3 && !tone(false).includes("is-right"));
     Rounds.LIVE = false;
     check("rounds: the master switch hides everything from students", Rounds.preview() || (Rounds.questionsFor("macbeth", "analysis").length === 0 && ModelRounds.modelsFor("macbeth").length === 0));
     Rounds.LIVE = true;

@@ -46,7 +46,7 @@ Object.assign(Screens, {
             <button type="submit" class="check-btn">Check</button>
             <button type="button" class="pill" data-model-show>Give up and reveal answers</button>
             ${lesson
-              ? `<button type="button" class="check-btn" data-model-continue hidden>Finish this step</button>
+              ? `<button type="button" class="check-btn is-right" data-model-continue hidden>Finish this step</button>
                  <a class="pill" href="#/text/${textId}/set/${lesson.setId}">Back to the set</a>`
               : `<a class="pill" href="#/text/${textId}">Back to ${esc(t.name)}</a>`}
           </div>
@@ -97,7 +97,7 @@ Object.assign(Screens, {
           <div class="model-actions">
             ${locked ? "" : `<button type="button" class="check-btn" data-build-check>Check</button>
             <button type="button" class="pill" data-build-show>Give up and reveal the answer</button>`}
-            ${b.status === "right" ? `<button type="button" class="check-btn" data-build-continue>Finish this step</button>` : ""}
+            ${b.status === "right" ? `<button type="button" class="check-btn is-right" data-build-continue>Finish this step</button>` : ""}
             ${b.status === "shown" ? `<button type="button" class="check-btn" data-build-reset>Try again</button>` : ""}
             <a class="pill" href="#/text/${run.textId}/set/${lesson.setId}">Back to the set</a>
           </div>
