@@ -1,10 +1,136 @@
-// The scrolling world: a sky and silhouettes drawn in code, which change as you scroll down the page.
-// Macbeth only so far: a storm on the heath, a castle at night, then Birnam Wood advancing at dawn.
+// The scrolling worlds: a sky drawn in code with Gemini's silhouettes, changing as you scroll down the page.
+// Macbeth: a storm on the heath, the castle at night, then Birnam Wood advancing at dawn.
+// Jekyll and Hyde: the by-street in fog, London under a full moon, then the laboratory.
 // Used by world-scenes.js. With Reduce motion on, it only redraws when the page is scrolled.
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const sm = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+const mix = (a, b, t) => a + (b - a) * t;
+
 const ScrollWorld = {
-  NAMES: ["heath", "castle", "windows", "wood"],
-  picture: (name) => `img/worlds/macbeth-s-${name}.webp`,
+  SCENES: {
+    macbeth: {
+      names: ["heath", "castle", "windows", "wood"],
+      // sky keyframes: progress, top, middle, horizon
+      sky: [[0,"#151a2e","#3b3f63","#7d7190"],[.22,"#10142a","#343a5c","#6d7b74"],[.42,"#060a1e","#152046","#3a3f6e"],[.58,"#12060f","#4a0f1e","#a8332a"],[.74,"#1b1330","#7a3550","#e58a4e"],[1,"#27365c","#c46a5a","#f6c77a"]],
+      night: (p) => sm(.2,.4,p) * (1 - sm(.66,.82,p)),
+      paint(g) {
+        const { x, W, H, U, p, t, still, night, glow, put, poly, land, clouds, mist, R1, R2, R3, drops, storm } = g;
+        function dagger(px,py,s,a){x.save();x.globalAlpha=a;glow(px,py,120*s,'rgba(190,215,255,.35)');x.translate(px,py);x.rotate(Math.PI-.55);x.scale(s,s);const g=x.createLinearGradient(-8,0,8,0);g.addColorStop(0,'#8d9ab4');g.addColorStop(.5,'#f3f7ff');g.addColorStop(1,'#6b7690');x.fillStyle=g;poly([[0,-92],[8,-66],[6,18],[-6,18],[-8,-66]]);x.fillStyle='#c9a35a';poly([[-24,18],[24,18],[18,27],[-18,27]]);x.fillRect(-5,27,10,34);x.beginPath();x.arc(0,66,7,0,7);x.fill();x.fillStyle='rgba(150,10,20,.85)';poly([[0,-92],[8,-66],[6,-40],[1,-52],[-2,-34],[-8,-66]]);x.restore()}
+        // moon sinks, sun rises
+        const my=H*mix(.5,.14,sm(.18,.45,p))+H*.6*sm(.6,.85,p),mx=W*mix(.8,.68,p);
+        if(p<.86){glow(mx,my,90*U,'rgba(230,230,255,.35)');x.fillStyle=p>.52&&p<.7?'#e88a6c':'#eceafa';x.beginPath();x.arc(mx,my,26*U,0,7);x.fill()}
+        const sun=sm(.72,1,p);if(sun){const sy=H*mix(.92,.42,sun);glow(W*.5,sy,300*U,'rgba(255,200,120,.55)');x.fillStyle='#ffe0a3';x.beginPath();x.arc(W*.5,sy,44*U,0,7);x.fill()}
+        const sunny = sm(.72,1,p); clouds(sunny, "20,16,36");
+        land(R1,H*(.66-.05*sm(0,1,p)),H*.16,'rgba(30,27,52,.72)');
+        land(R2,H*(.74-.03*sm(0,.5,p)),H*.11,'rgba(20,18,36,.92)');
+        // castle: far on the horizon, close up, then high on Dunsinane
+        const near=sm(.22,.56,p),away=sm(.66,.84,p),cs=U*mix(mix(.28,1.12,near),.62,away),cy=mix(mix(H*.66,H*.8,near),H*.62,away),ca=sm(.14,.3,p);
+        if(ca){const cw=520*cs,cx=W*mix(mix(.72,.5,near),.5,away),lit=sm(.3,.6,p)*(1-sm(.9,1,p));x.globalAlpha=ca;glow(cx,cy-cw*.12,cw*.55,"rgba(190,140,190,.3)");put("castle","#0a0713",cx,cy,cw,.7);
+          if(lit>0){x.globalAlpha=ca*lit*.85;x.shadowColor="rgba(255,160,60,.8)";x.shadowBlur=6;put("windows","#ffcf7a",cx,cy,cw,.7);x.shadowBlur=0}x.globalAlpha=1}
+        land(R3,H*(.86+.02*sm(.6,.8,p)),H*.08,'#0d0b17');
+        // the heath: the witches round their cauldron slide past as you leave
+        const gone=sm(.14,.34,p);if(gone<1){const hw=Math.max(W,Math.min(H*1.05,W*1.7))*(1+gone*.6),hh=hw*617/1099,base=H+gone*H*.45;
+          x.globalAlpha=1-sm(.55,1,gone);const gy=base-hh*.27;glow(W/2,base-hh*.32,hw*.42,'rgba(160,150,215,.42)');glow(W/2,gy,hw*.2,'rgba(110,255,150,.4)');put("heath","#09070f",W/2,base,hw,1);
+          x.fillStyle='#8dffab';x.beginPath();x.ellipse(W/2,gy,hw*.045,hw*.007,0,0,7);x.fill();
+          if(!still)for(let i=0;i<12;i++){const k=(t*.25+i/12)%1;x.fillStyle=`rgba(150,255,170,${.4*(1-k)})`;x.beginPath();x.arc(W/2+Math.sin(i*2+t)*hw*.035*(.4+k),gy-k*hw*.16,(.004+k*.012)*hw,0,7);x.fill()}
+          x.globalAlpha=1}
+        // the dagger
+        const da=sm(.5,.56,p)*(1-sm(.63,.69,p));if(da)dagger(W*.5,H*.4+(still?0:Math.sin(t*1.4)*10),U*1.15,da);
+        // Birnam Wood: two ranks of the army, marching opposite ways, rise towards the castle
+        const wood=sm(.66,.97,p);if(wood){const tw=Math.max(520*U,W*.75);
+          [["#1c2829",.74,.86,1],["#0a1112",1,1,-1]].forEach(([colour,size,at,way],row)=>{const w=tw*size,y=H*at+(1-wood)*H*(.3+row*.1)+H*.02+(still?0:Math.sin(t*2.2+row*2)*2);
+            const shift=(((way*wood*W*.5+row*w*.4)%w)+w)%w;
+            for(let cx=shift-w/2;cx-w/2<W;cx+=w-2)put("wood",colour,cx,y,w,1);
+            x.fillStyle=colour;x.fillRect(0,y-1,W,H-y+2)})}
+        mist(.16*(1-night*.3), "170,170,200");
+        storm(1-sm(.12,.3,p));
+      },
+    },
+    "jekyll-hyde": {
+      names: ["street", "streetlit", "london", "londonlit", "lab"],
+      sky: [[0,"#14161c","#2f3334","#75714c"],[.22,"#10131d","#262d3c","#5f6258"],[.42,"#070b18","#17213f","#48557a"],[.62,"#090a14","#1d1a33","#4f3550"],[.8,"#081512","#14362c","#4c7a50"],[1,"#2a2c45","#8a5a5e","#e3ab7c"]],
+      night: (p) => sm(.24,.42,p) * (1 - sm(.7,.88,p)),
+      paint(g) {
+        const { x, W, H, U, p, t, still, night, glow, put, pic, poly, clouds, mist } = g;
+        const flicker = still ? 1 : .9 + .06 * Math.sin(t * 7) + .04 * Math.sin(t * 17);
+        // a full moon climbs over the city, then sinks before dawn
+        const up = sm(.2,.5,p), down = sm(.7,.9,p), mx = W * .74, my = H * mix(.46,.17,up) + H * .7 * down;
+        if (up && down < 1) { x.globalAlpha = up; glow(mx,my,120*U,"rgba(225,230,255,.4)"); x.fillStyle = "#eeecf6"; x.beginPath(); x.arc(mx,my,34*U,0,7); x.fill(); x.globalAlpha = 1; }
+        const dawn = sm(.8,1,p);
+        if (dawn) glow(W*.5, H*mix(.9,.6,dawn), 320*U, "rgba(255,190,130,.5)");
+        clouds(dawn, "16,18,24");
+        // London: far off behind the street, close for the middle of the book, then seen past the laboratory
+        const near = sm(.2,.52,p), away = sm(.66,.86,p);
+        const lw = Math.max(W, 620*U) * mix(mix(.75,1.3,near),.9,away), base = mix(mix(H*.8,H*1.02,near),H*.78,away);
+        const colour = near > .5 && away < .5 ? "#0a0b15" : "#161826";
+        [-1,0,1].forEach((i) => {
+          const cx = W/2 + i*(lw-2);
+          if (cx - lw/2 > W || cx + lw/2 < 0) return;
+          put("london", colour, cx, base, lw, .86);
+          x.globalAlpha = sm(.2,.45,p) * (1 - dawn) * (.65 - .45*away);
+          put("londonlit", "#ffcf7a", cx, base, lw, .86);
+          x.globalAlpha = 1;
+        });
+        const h = (lw * 617) / 1099, floor = base + h * .13;
+        x.fillStyle = colour; x.fillRect(0, floor, W, Math.max(0, H - floor));
+        // the by-street, with its lamp and door, slides past as you leave
+        const gone = sm(.16,.36,p);
+        if (gone < 1) {
+          const w = Math.max(W, Math.min(H*1.05, W*1.28)) * (1 + gone*.6), sh = (w*617)/1099, b = H + gone*H*.45;
+          const left = W/2 - w/2, lampX = left + w*.167, lampY = b - sh*.76;
+          x.globalAlpha = 1 - sm(.55,1,gone);
+          glow(W/2, b - sh*.3, w*.5, "rgba(190,185,130,.34)");
+          glow(lampX, lampY, w*.22, `rgba(255,196,100,${.6*flicker})`);
+          put("street", "#08080c", W/2, b, w, 1);
+          put("streetlit", "#ffc870", W/2, b, w, 1);
+          x.fillStyle = `rgba(255,214,140,${.85*flicker})`; x.beginPath(); x.ellipse(lampX, lampY, w*.011, w*.018, 0, 0, 7); x.fill();
+          x.globalAlpha = 1;
+        }
+        // Sir Danvers Carew: the stick, broken in two
+        const cane = sm(.48,.54,p) * (1 - sm(.62,.68,p));
+        if (cane) {
+          x.save(); x.globalAlpha = cane; x.translate(W*.5, H*.42); x.scale(U*1.1, U*1.1);
+          glow(0,0,110,"rgba(255,220,180,.3)");
+          const lean = still ? 0 : Math.sin(t*1.2)*.06;
+          [[-34,-14,-.95,true],[34,20,-.45,false]].forEach(([dx,dy,a,head]) => {
+            x.save(); x.translate(dx,dy); x.rotate(a + lean);
+            x.fillStyle = "#8a5a34"; x.fillRect(-44,-6,88,12); x.fillStyle = "#b98555"; x.fillRect(-44,-6,88,3);
+            x.fillStyle = "#d9b466";
+            if (head) { x.beginPath(); x.arc(-46,0,11,0,7); x.fill(); poly([[44,-6],[58,-4],[46,-1],[55,6],[44,6]]); }
+            else { x.fillRect(38,-6,10,12); poly([[-44,-6],[-55,-2],[-45,0],[-58,5],[-44,6]]); }
+            x.restore();
+          });
+          x.restore();
+        }
+        // the laboratory rises into view, its glass glowing green
+        const lab = sm(.68,.95,p), art = pic("lab");
+        if (lab && art) {
+          const w = Math.max(W, Math.min(H*1.05, W*1.12)), sh = (w*art.height)/art.width, b = H + (1-lab)*H*.5, top = b - sh;
+          x.globalAlpha = sm(0,.4,lab);
+          // a haze between the room and the city, so the bench stands out
+          const haze = x.createLinearGradient(0, top - sh*.2, 0, top + sh*.5);
+          haze.addColorStop(0, "rgba(40,80,62,0)"); haze.addColorStop(1, "rgba(62,108,82,.9)");
+          x.fillStyle = haze; x.fillRect(0, top - sh*.2, W, H);
+          glow(W/2, top + sh*.62, w*.44, `rgba(120,255,160,${.42*flicker})`);
+          glow(W/2 - w/2 + w*.82, top + sh*.52, w*.16, "rgba(200,220,255,.4)");
+          put("lab", "#07090c", W/2, b, w, 1);
+          x.fillStyle = "#07090c"; x.fillRect(0, top + sh*.82, W, H);
+          if (!still) for (let i = 0; i < 14; i++) {
+            const k = (t*.18 + i/14) % 1;
+            x.fillStyle = `rgba(160,255,180,${.35*(1-k)})`; x.beginPath();
+            x.arc(W/2 + Math.sin(i*2.4 + t)*w*.02 + (i%5 - 2)*w*.05, top + sh*.55 - k*sh*.45, (.003 + k*.008)*w, 0, 7); x.fill();
+          }
+          x.globalAlpha = 1;
+        }
+        // London fog, thickest in the street
+        mist(.3 - .14*sm(.2,.5,p), p < .66 ? "190,188,150" : "150,200,170");
+        mist(.18*(1 - sm(.15,.4,p)), "190,188,150", -.18);
+      },
+    },
+  },
+  pictures: (id) => ScrollWorld.SCENES[id].names.map((name) => `img/worlds/${id}-s-${name}.webp`),
   start(host) {
+    const id = host.dataset.text, scene = ScrollWorld.SCENES[id];
     const c = host.querySelector("canvas"), body = host.querySelector(".sw-body"), trail = host.querySelector(".sw-trail");
     const x = c.getContext("2d");
     const still = Worlds.reduced();
@@ -24,7 +150,7 @@ const ScrollWorld = {
     };
     // Gemini's silhouettes, coloured in here. tint() keeps one coloured copy of each.
     const art = {}, tinted = {};
-    ScrollWorld.NAMES.forEach((name) => { art[name] = new Image(); art[name].onload = () => ask(); art[name].src = ScrollWorld.picture(name); });
+    ScrollWorld.pictures(id).forEach((src, i) => { const img = new Image(); img.onload = () => ask(); img.src = src; art[scene.names[i]] = img; });
     const tint = (name, colour) => {
       const key = name + colour, img = art[name];
       if (!tinted[key]) {
@@ -52,62 +178,52 @@ const ScrollWorld = {
       const top = trail.getBoundingClientRect().top + window.scrollY, far = top + trail.offsetHeight - window.innerHeight;
       return far > 0 ? Math.max(0, Math.min(1, window.scrollY / far)) : 0;
     };
-    let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-    const stars=Array.from({length:140},()=>[rnd(),rnd()*.6,rnd()*1.5+.3,rnd()*6]);
-    const drops=Array.from({length:150},()=>[rnd(),rnd(),.6+rnd()*.6]);
-    const ridge=n=>{let v=.5;return Array.from({length:n+1},()=>(v=Math.max(0,Math.min(1,v+(rnd()-.5)*.55))))};
-    const R1=ridge(14),R2=ridge(11),R3=ridge(9);
-        const clamp=v=>Math.max(0,Math.min(1,v)),sm=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)},mix=(a,b,t)=>a+(b-a)*t;
-    const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-    // sky keyframes: progress, top, middle, horizon
-    const SKY=[[0,'#151a2e','#3b3f63','#7d7190'],[.22,'#10142a','#343a5c','#6d7b74'],[.42,'#060a1e','#152046','#3a3f6e'],[.58,'#12060f','#4a0f1e','#a8332a'],[.74,'#1b1330','#7a3550','#e58a4e'],[1,'#27365c','#c46a5a','#f6c77a']];
-    function sky(p){let i=0;while(i<SKY.length-2&&p>SKY[i+1][0])i++;const a=SKY[i],b=SKY[i+1],t=clamp((p-a[0])/(b[0]-a[0]));return [1,2,3].map(k=>{const A=rgb(a[k]),B=rgb(b[k]);return `rgb(${A.map((v,j)=>mix(v,B[j],t)|0)})`})}
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const stars = Array.from({ length: 140 }, () => [rnd(), rnd()*.6, rnd()*1.5+.3, rnd()*6]);
+    const drops = Array.from({ length: 150 }, () => [rnd(), rnd(), .6+rnd()*.6]);
+    const ridge = (n) => { let v = .5; return Array.from({ length: n+1 }, () => (v = clamp(v + (rnd()-.5)*.55))); };
+    const R1 = ridge(14), R2 = ridge(11), R3 = ridge(9);
+    const rgb = (h) => [1,3,5].map((i) => parseInt(h.slice(i,i+2),16));
+    function sky(p){let i=0;while(i<scene.sky.length-2&&p>scene.sky[i+1][0])i++;const a=scene.sky[i],b=scene.sky[i+1],t=clamp((p-a[0])/(b[0]-a[0]));return [1,2,3].map(k=>{const A=rgb(a[k]),B=rgb(b[k]);return `rgb(${A.map((v,j)=>mix(v,B[j],t)|0)})`})}
     function land(r,base,amp,col){x.fillStyle=col;x.beginPath();x.moveTo(-10,H+10);const n=r.length-1;for(let i=0;i<=n;i++){const px=i/n*(W+20)-10,py=base-r[i]*amp;if(!i)x.lineTo(px,py);else{const qx=(i-.5)/n*(W+20)-10;x.bezierCurveTo(qx,base-r[i-1]*amp,qx,py,px,py)}}x.lineTo(W+10,H+10);x.fill()}
     function glow(px,py,r,col){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}
     function poly(pts){x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill()}
-    function dagger(px,py,s,a){x.save();x.globalAlpha=a;glow(px,py,120*s,'rgba(190,215,255,.35)');x.translate(px,py);x.rotate(Math.PI-.55);x.scale(s,s);const g=x.createLinearGradient(-8,0,8,0);g.addColorStop(0,'#8d9ab4');g.addColorStop(.5,'#f3f7ff');g.addColorStop(1,'#6b7690');x.fillStyle=g;poly([[0,-92],[8,-66],[6,18],[-6,18],[-8,-66]]);x.fillStyle='#c9a35a';poly([[-24,18],[24,18],[18,27],[-18,27]]);x.fillRect(-5,27,10,34);x.beginPath();x.arc(0,66,7,0,7);x.fill();x.fillStyle='rgba(150,10,20,.85)';poly([[0,-92],[8,-66],[6,-40],[1,-52],[-2,-34],[-8,-66]]);x.restore()}
+    let t = 0, p = 0;
+    const clouds = (fade, colour) => {
+      for (let i = 0; i < 7; i++) {
+        const cx = ((i*.23 + (still ? 0 : t*.006*(1+i%3))) % 1.4 - .2)*W, cy = H*(.08+(i%4)*.09) - p*H*.15;
+        x.save(); x.translate(cx,cy); x.scale(3.4,1); glow(0,0,44*U,`rgba(${colour},${.55-.3*fade})`); x.restore();
+      }
+    };
+    const mist = (strength, colour, raise = 0) => {
+      for (let i = 0; i < 5; i++) {
+        const at = ((i*.29 + (still ? 0 : t*.012*(i%2 ? 1 : -1))) % 1.4 + 1.4) % 1.4 - .2;
+        x.save(); x.translate(at*W, H*(.8+raise+(i%3)*.06)); x.scale(4,1); glow(0,0,60*U,`rgba(${colour},${strength})`); x.restore();
+      }
+    };
+    // rain and lightning
+    const storm = (rain) => {
+     if(rain&&!still){x.strokeStyle=`rgba(200,210,240,${.35*rain})`;x.lineWidth=1;x.beginPath();drops.forEach(([a,b,v])=>{const yy=((b+t*v*1.3)%1)*H,xx=((a+1-(t*v*.25)%1)%1)*W;x.moveTo(xx,yy);x.lineTo(xx-4,yy+16*v)});x.stroke();
+      if(t>next){flash=1;next=t+4+Math.random()*5}if(flash>.01){x.fillStyle=`rgba(225,230,255,${flash*.35*rain})`;x.fillRect(0,0,W,H);flash*=.86}}
+    };
     const draw = (ms) => {
       asked = false;
       if (!c.isConnected) return stop();
       size();
-      const t = still ? 0 : ms / 1000, target = where();
+      t = still ? 0 : ms / 1000;
+      const target = where();
       P = P === null || still ? target : P + (target - P) * 0.09;
-      const p = P;
-     x.setTransform(D,0,0,D,0,0);const S=sky(p);const g=x.createLinearGradient(0,0,0,H*.82);g.addColorStop(0,S[0]);g.addColorStop(.6,S[1]);g.addColorStop(1,S[2]);x.fillStyle=g;x.fillRect(0,0,W,H);
-     const night=sm(.2,.4,p)*(1-sm(.66,.82,p));
-     x.fillStyle='#fff';stars.forEach(([a,b,r,f])=>{x.globalAlpha=night*(still?.8:.5+.5*Math.sin(t*1.5+f));x.fillRect(a*W,b*H-p*60,r,r)});x.globalAlpha=1;
-     // moon sinks, sun rises
-     const my=H*mix(.5,.14,sm(.18,.45,p))+H*.6*sm(.6,.85,p),mx=W*mix(.8,.68,p);
-     if(p<.86){glow(mx,my,90*U,'rgba(230,230,255,.35)');x.fillStyle=p>.52&&p<.7?'#e88a6c':'#eceafa';x.beginPath();x.arc(mx,my,26*U,0,7);x.fill()}
-     const sun=sm(.72,1,p);if(sun){const sy=H*mix(.92,.42,sun);glow(W*.5,sy,300*U,'rgba(255,200,120,.55)');x.fillStyle='#ffe0a3';x.beginPath();x.arc(W*.5,sy,44*U,0,7);x.fill()}
-     // clouds
-     for(let i=0;i<7;i++){const cx=((i*.23+(still?0:t*.006*(1+i%3)))%1.4-.2)*W,cy=H*(.08+(i%4)*.09)-p*H*.15;x.save();x.translate(cx,cy);x.scale(3.4,1);glow(0,0,44*U,`rgba(20,16,36,${.55-.3*sun})`);x.restore()}
-     land(R1,H*(.66-.05*sm(0,1,p)),H*.16,'rgba(30,27,52,.72)');
-     land(R2,H*(.74-.03*sm(0,.5,p)),H*.11,'rgba(20,18,36,.92)');
-     // castle: far on the horizon, close up, then high on Dunsinane
-     const near=sm(.22,.56,p),away=sm(.66,.84,p),cs=U*mix(mix(.28,1.12,near),.62,away),cy=mix(mix(H*.66,H*.8,near),H*.62,away),ca=sm(.14,.3,p);
-     if(ca){const cw=520*cs,cx=W*mix(mix(.72,.5,near),.5,away),lit=sm(.3,.6,p)*(1-sm(.9,1,p));x.globalAlpha=ca;glow(cx,cy-cw*.12,cw*.55,"rgba(190,140,190,.3)");put("castle","#0a0713",cx,cy,cw,.7);
-       if(lit>0){x.globalAlpha=ca*lit*.85;x.shadowColor="rgba(255,160,60,.8)";x.shadowBlur=6;put("windows","#ffcf7a",cx,cy,cw,.7);x.shadowBlur=0}x.globalAlpha=1}
-     land(R3,H*(.86+.02*sm(.6,.8,p)),H*.08,'#0d0b17');
-     // the heath: the witches round their cauldron slide past as you leave
-     const gone=sm(.14,.34,p);if(gone<1){const hw=Math.max(W,Math.min(H*1.05,W*1.7))*(1+gone*.6),hh=hw*617/1099,base=H+gone*H*.45;
-       x.globalAlpha=1-sm(.55,1,gone);const gy=base-hh*.27;glow(W/2,base-hh*.32,hw*.42,'rgba(160,150,215,.42)');glow(W/2,gy,hw*.2,'rgba(110,255,150,.4)');put("heath","#09070f",W/2,base,hw,1);
-       x.fillStyle='#8dffab';x.beginPath();x.ellipse(W/2,gy,hw*.045,hw*.007,0,0,7);x.fill();
-       if(!still)for(let i=0;i<12;i++){const k=(t*.25+i/12)%1;x.fillStyle=`rgba(150,255,170,${.4*(1-k)})`;x.beginPath();x.arc(W/2+Math.sin(i*2+t)*hw*.035*(.4+k),gy-k*hw*.16,(.004+k*.012)*hw,0,7);x.fill()}
-       x.globalAlpha=1}
-     // the dagger
-     const da=sm(.5,.56,p)*(1-sm(.63,.69,p));if(da)dagger(W*.5,H*.4+(still?0:Math.sin(t*1.4)*10),U*1.15,da);
-     // Birnam Wood: two ranks of the army, marching opposite ways, rise towards the castle
-     const wood=sm(.66,.97,p);if(wood){const tw=Math.max(520*U,W*.75);
-       [["#1c2829",.74,.86,1],["#0a1112",1,1,-1]].forEach(([colour,size,at,way],row)=>{const w=tw*size,y=H*at+(1-wood)*H*(.3+row*.1)+H*.02+(still?0:Math.sin(t*2.2+row*2)*2);
-         const shift=(((way*wood*W*.5+row*w*.4)%w)+w)%w;
-         for(let cx=shift-w/2;cx-w/2<W;cx+=w-2)put("wood",colour,cx,y,w,1);
-         x.fillStyle=colour;x.fillRect(0,y-1,W,H-y+2)})}
-     // mist
-     for(let i=0;i<5;i++){const mxx=((i*.29+(still?0:t*.012*(i%2?1:-1)))%1.4+1.4)%1.4-.2;x.save();x.translate(mxx*W,H*(.8+(i%3)*.06));x.scale(4,1);glow(0,0,60*U,`rgba(170,170,200,${.16*(1-night*.3)})`);x.restore()}
-     // rain and lightning on the heath
-     const rain=1-sm(.12,.3,p);if(rain&&!still){x.strokeStyle=`rgba(200,210,240,${.35*rain})`;x.lineWidth=1;x.beginPath();drops.forEach(([a,b,v])=>{const yy=((b+t*v*1.3)%1)*H,xx=((a+1-(t*v*.25)%1)%1)*W;x.moveTo(xx,yy);x.lineTo(xx-4,yy+16*v)});x.stroke();
-      if(t>next){flash=1;next=t+4+Math.random()*5}if(flash>.01){x.fillStyle=`rgba(225,230,255,${flash*.35*rain})`;x.fillRect(0,0,W,H);flash*=.86}}
+      p = P;
+      x.setTransform(D,0,0,D,0,0);
+      const S = sky(p), back = x.createLinearGradient(0,0,0,H*.82);
+      back.addColorStop(0,S[0]); back.addColorStop(.6,S[1]); back.addColorStop(1,S[2]);
+      x.fillStyle = back; x.fillRect(0,0,W,H);
+      const night = scene.night(p);
+      x.fillStyle = "#fff";
+      stars.forEach(([a,b,r,f]) => { x.globalAlpha = night*(still ? .8 : .5+.5*Math.sin(t*1.5+f)); x.fillRect(a*W,b*H-p*60,r,r); });
+      x.globalAlpha = 1;
+      scene.paint({ x, W, H, U, p, t, still, night, glow, put, pic: (n) => art[n].naturalWidth ? art[n] : null, poly, land, clouds, mist, storm, drops, R1, R2, R3 });
       if (!still) ask();
     };
     const ask = () => { if (!asked) { asked = true; requestAnimationFrame(draw); } };

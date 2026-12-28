@@ -27,6 +27,11 @@ const WorldScenes = {
       weather: "fog", hero: 0.68, floor: "#1D2624", edge: "#1E1A18", main: "#0E9F6E", mainEdge: "#04603F",
       props: { lamp: [140, 418, 1.5], cab: [271, 370, 1.35], door: [292, 320, 1.2], railings: [351, 244], crate: [344, 196, 0.8] },
       objects: ["vial", "cane", "will", "carew"],
+      scroll: [
+        ["If he be Mr. Hyde, I shall be Mr. Seek.", "Utterson, Chapter 2"],
+        ["With ape-like fury, he was trampling his victim under foot.", "The Carew murder, Chapter 4"],
+        ["I learned to recognise the thorough and primitive duality of man.", "Jekyll’s full statement, Chapter 10"],
+      ],
     },
     inspector: {
       weather: "glow", hero: 0.7, floor: "#3A2216", edge: "#C08A2E", main: "#D97706", mainEdge: "#8A4306",
@@ -53,7 +58,7 @@ const WorldScenes = {
   pictures(id) {
     const at = (name) => `img/worlds/${id}-${name}.webp`;
     const def = this.DEFS[id], props = Object.keys(def.props);
-    if (def.scroll) return ScrollWorld.NAMES.map(ScrollWorld.picture);
+    if (def.scroll) return ScrollWorld.pictures(id);
     return ["hero", "ground", "path", ...props].map(at);
   },
 
@@ -111,7 +116,7 @@ const WorldScenes = {
         <div class="sw-trail">
           <div class="sw-head">
             <a class="sw-back" href="#/" aria-label="Back to home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
-            <h1>${esc(Data.text(id).title || Data.text(id).name)}</h1>
+            <h1${(Data.text(id).title || Data.text(id).name).length > 10 ? ` class="is-long"` : ""}>${esc(Data.text(id).title || Data.text(id).name)}</h1>
             <p>“${esc(def.quote || Worlds.DEFS[id].quote)}”</p>
             <span class="sw-done">${done} of ${sets.length} sets done</span>
           </div>
