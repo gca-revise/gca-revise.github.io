@@ -1944,6 +1944,41 @@ showResults();
     check("dark mode: every pale box has a dark version" + (bad.length ? " (missing: " + bad.join(", ") + ")" : ""), !bad.length);
     check("dark mode: the dark --tint beats the pale one each page writes on itself", /\.theme-dark \[style\*="--tint"\] \{ --tint: [^;]+ !important/.test(css));
   }
+  {
+    // Long words must stay in one piece ("Physiognom / y"), so lay the real words out at phone width and look.
+    const frame = document.createElement("iframe");
+    frame.style.cssText = "position:absolute;left:-9999px;width:360px;height:800px;border:0";
+    document.body.appendChild(frame);
+    const doc = frame.contentDocument;
+    const sheet = doc.createElement("style");
+    sheet.textContent = (await (await fetch("style.css", { cache: "no-store" })).text()).replace(/url\(fonts\//g, `url(${new URL("fonts/", location.href)}`);
+    doc.head.appendChild(sheet);
+    doc.documentElement.className = "new-look";
+    await Promise.all(["700 17px Nunito", "400 14px Nunito"].map((f) => doc.fonts.load(f)));
+    const words = [...(await (await fetch("data/vocab.json")).json()).map((v) => [v.word, v.definition]),
+      ...(await (await fetch("data/techniques.json")).json()).map((t) => [t.name, t.definition])];
+    const splitWords = (el) => [...el.textContent.matchAll(/[^\s\-–—/]+/g)].filter((m) => {
+      const range = doc.createRange();
+      range.setStart(el.firstChild, m.index);
+      range.setEnd(el.firstChild, m.index + m[0].length);
+      return new Set([...range.getClientRects()].filter((r) => r.width).map((r) => Math.round(r.top))).size > 1;
+    }).map((m) => m[0]);
+    const layouts = {
+      "matching board": (four) => `<div class="run q match"><main class="run-main"><div class="run-left"><div class="m-grid">${four.map(([w, d]) => `<button class="m-cell m-word"><span class="w">${esc(w)}</span></button><button class="m-cell m-meaning"><span>${esc(d)}</span></button>`).join("")}</div></div></main></div>`,
+      "All matched list": (four) => `<div class="run right match-done"><main class="md-main"><div class="md-list">${four.map(([w, d]) => `<div class="md-row"><span class="md-word w">${esc(w)}</span><span class="md-def">${esc(d)}</span></div>`).join("")}</div></main></div>`,
+    };
+    for (const [name, html] of Object.entries(layouts)) {
+      const split = [];
+      let wide = false;
+      for (let i = 0; i < words.length; i += 4) {
+        doc.body.innerHTML = html(words.slice(i, i + 4));
+        doc.querySelectorAll(".w").forEach((el) => split.push(...splitWords(el)));
+        if (doc.documentElement.scrollWidth > 360) wide = true;
+      }
+      check(`long words: none splits across lines on a phone, ${name}` + (split.length ? ` (split: ${split.join(", ")})` : ""), !split.length && !wide);
+    }
+    frame.remove();
+  }
   showResults();
 })().catch((err) => {
   check("async checks ran without error: " + (err && err.message), false);

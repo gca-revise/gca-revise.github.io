@@ -399,7 +399,7 @@ button.pill { border: 0; font-family: inherit; cursor: pointer; }
 .fb-small { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A2A35; }
 .fb-word {
   font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 32px;
-  background: var(--nl-tile, #fff); border-radius: 20px; padding: 14px 28px; overflow-wrap: anywhere;
+  background: var(--nl-tile, #fff); border-radius: 20px; padding: 14px 28px; overflow-wrap: break-word; max-width: 100%;
 }
 .fb-sentence {
   background: rgba(255, 255, 255, 0.7); border-radius: 16px; padding: 12px 16px;
@@ -568,8 +568,9 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
 }
 .letter.ok { background: #17724B; }
 .letter.bad { background: #B42A47; }
-.choice-text { overflow-wrap: anywhere; }
-.choice-tag { margin-left: auto; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.choice-text { flex: 0 1000 auto; overflow-wrap: break-word; }
+/* The answer gives up space first, down to its longest word; only then does the tag go onto two lines. */
+.choice-tag { flex: 0 1 auto; margin-left: auto; font-size: 13px; font-weight: 700; text-align: right; }
 .choice.is-right { border: 3px solid #17724B; padding: 7px 15px; }
 .choice.is-right .choice-text { font-weight: 700; color: #155E3E; }
 .choice.is-right .choice-tag { color: #155E3E; }
@@ -626,22 +627,27 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
 /* ---------- Matching ---------- */
 .m-head h1 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .m-head p { font-size: 14px; color: var(--muted); margin-top: 6px; }
-.m-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+/* Long words: the words' column grows to fit its longest word, so "Physiognomy" never splits.
+   This needs overflow-wrap: break-word. "anywhere" lets the browser split a word to save space. */
+.m-grid { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.m-grid.m-notes { grid-template-columns: repeat(2, minmax(min-content, 1fr)); }
 .m-cell {
-  display: flex; align-items: center; gap: 8px;
+  position: relative; display: flex; align-items: center; gap: 8px;
   min-height: 84px; padding: 10px 12px; border-radius: 16px;
   background: #fff; border: 2px solid var(--line); color: var(--ink);
   font-family: 'Figtree', sans-serif; text-align: left; cursor: pointer;
 }
 .m-cell:hover:not(:disabled) { border-color: var(--navy); }
 .m-cell:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-.m-word span { font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+.m-word span { font-size: 17px; font-weight: 700; overflow-wrap: break-word; min-width: 0; }
 .m-meaning span { font-size: 14px; font-weight: 600; line-height: 1.25; }
 .m-notes .m-word span { font-size: 14px; font-weight: 600; line-height: 1.25; }
 .m-cell.sel { border: 3px solid var(--navy); padding: 9px 11px; color: var(--navy); }
 .m-cell.done { background: #E3F4EB; border-color: #17724B; opacity: 0.8; color: #155E3E; cursor: default; }
 .m-cell.slip { background: #FCEBEE; border-color: #B42A47; }
-.m-cell svg { flex: none; width: 18px; height: 18px; }
+/* The tick sits in the corner, so a matched word keeps its full width. */
+.m-cell svg { position: absolute; top: 5px; right: 6px; width: 16px; height: 16px; }
+.m-cell svg * { stroke: currentColor; }
 .m-status {
   display: flex; align-items: center; gap: 8px; align-self: flex-start;
   background: #fff; border: 2px solid var(--line); border-radius: 999px;
@@ -676,11 +682,26 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
 .match-done.near .md-sub { color: #5C4208; }
 .md-list { display: flex; flex-direction: column; gap: 8px; width: 100%; text-align: left; }
 .md-row { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 10px 14px; }
-.md-word { width: 104px; flex: none; font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+.md-word { width: 104px; flex: none; font-size: 17px; font-weight: 700; overflow-wrap: break-word; }
 .md-def { font-size: 14px; color: var(--muted); }
 /* Quotes: both sides are sentences, so they share the width */
 .md-quote .md-word, .md-quote .md-def { flex: 1 1 0; width: auto; min-width: 0; }
 .md-quote .md-word { font-size: 15px; }
+/* Words: one shared column, as wide as the longest word in the round, so no word splits and the meanings line up. */
+@supports (grid-template-columns: subgrid) {
+  .md-list { display: grid; grid-template-columns: minmax(var(--md-word, 104px), min-content) minmax(0, 1fr); gap: 8px 12px; }
+  .md-list > * { grid-column: 1 / -1; }
+  .md-row:not(.md-quote) { display: grid; grid-template-columns: subgrid; }
+  .md-row:not(.md-quote) .md-word { width: auto; }
+}
+@media (max-width: 379px) {
+  .fb-word { font-size: 26px; padding: 14px 16px; }
+}
+@media (max-width: 340px) {
+  .m-word span, .md-word { font-size: 15px; }
+  .choice-text { font-size: 16px; }
+  .m-cell, .new-look .m-cell.sel { padding-left: 8px; padding-right: 8px; }
+}
 .md-note { font-size: 13px; font-weight: 600; color: var(--muted); }
 .match-done.right .chip { border-color: transparent; color: #155E3E; }
 .md-btns { margin-top: auto; padding-top: 12px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -705,6 +726,7 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
   .match-done h1 { font-size: 48px; }
   .md-sub { font-size: 20px; }
   .md-row { padding: 14px 20px; border-radius: 16px; gap: 16px; }
+  .md-list { --md-word: 150px; column-gap: 16px; }
   .md-word { width: 150px; font-size: 20px; }
   .md-def { font-size: 17px; }
   .md-quote .md-word { font-size: 17px; }
@@ -1131,7 +1153,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   width: calc(33.333% - 8px); min-height: 48px; padding: 8px 6px;
   border: 0; border-radius: 14px;
   background: var(--navy); color: #fff;
-  font: 700 16px 'Figtree', sans-serif; line-height: 1.15; overflow-wrap: anywhere;
+  font: 700 16px 'Figtree', sans-serif; line-height: 1.15; overflow-wrap: break-word; hyphens: auto;
   cursor: pointer; will-change: transform;
 }
 .g-drop.g-wrong { background: #F2C9D1; color: #8E1F37; cursor: default; }

@@ -442,9 +442,23 @@ const Games = {
       b.textContent = label;
       b.style.left = `calc(${columns[i] * 33.333}% + 4px)`;
       area.appendChild(b);
+      Games.fitWord(b);
       // Staggered starts so the words do not all land at once.
       s.wave.drops.push({ el: b, label, y: -60 - i * 45, right: label === wave.target.word, out: false });
     });
+  },
+
+  // Shrink a falling word until it fits its lane. If it still does not fit at 12px, the browser hyphenates it.
+  fitWord(el) {
+    el.style.overflowWrap = "normal";
+    el.style.hyphens = "manual";
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (size > 12 && el.scrollWidth > el.clientWidth) {
+      size -= 1;
+      el.style.fontSize = `${size}px`;
+    }
+    el.style.overflowWrap = "";
+    el.style.hyphens = "";
   },
 
   rainStep(s, dt) {
