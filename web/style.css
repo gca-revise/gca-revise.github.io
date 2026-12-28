@@ -2295,7 +2295,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .idk-btn:hover { color: var(--navy, #0F2A4D); }
 .boost-pill { width: fit-content; margin: 8px auto 0; background: #FFF3C4; color: #6B4E00; border: 2px solid #F5C242; border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 800; }
 .theme-dark .boost-pill { background: #3A2F0B; color: #FFE08A; border-color: #8A6A12; }
-.chest-card { display: flex; align-items: center; gap: 16px; background: #FFF8E1; border: 2px solid #F5C242; border-radius: 16px; padding: 12px 18px; margin: 4px 0 12px; }
+.chest-card { display: flex; align-items: center; gap: 16px; background: #FFF8E1; border: 2px solid #F5C242; border-radius: 16px; padding: 12px 18px; margin: 4px 0 12px; cursor: pointer; }
 .theme-dark .chest-card { background: #2B2410; border-color: #8A6A12; color: #fff; }
 .chest-text { display: flex; flex-direction: column; gap: 2px; font-size: 17px; }
 .chest-text span { font-size: 14px; opacity: .8; }
@@ -2479,6 +2479,8 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .theme-dark .book-set-btn { color: #A5B4FC; }
 .theme-dark .book-set-btn.on { color: #0F172A; background: #A5B4FC; }
 .theme-dark .results tr.met td:nth-child(3) { color: #34D399; }
+.theme-dark .tile-num[style*="17724B"] { color: #34D399 !important; }   /* the end-of-lesson numbers */
+.theme-dark .tile-num[style*="B42A47"] { color: #FB7185 !important; }
 
 /* Markbook on a phone: a narrow frozen name column so the marks fit beside it */
 @media (max-width: 640px) {
@@ -2728,12 +2730,15 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
 .mascot-row > .q-card, .mascot-row > .fb-quote { flex: 1; min-width: 0; }
 .mascot { flex: none; width: 90px; text-align: center; }
 .mascot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mascot-floor { fill: #000; opacity: .22; }
+.theme-dark .mascot-floor { fill: #93A6E8; opacity: .34; }   /* a black shadow can't be seen in dark mode, so they stand in a pool of light */
 .mascot-art { opacity: 0; transition: opacity .15s; }
 .mascot.is-ready .mascot-art { opacity: 1; }
 .mascot-name { display: block; white-space: nowrap; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--nl-muted, #5B6478); }
-.mascot-duo { display: flex; justify-content: center; gap: 8px; padding-top: 24px; }
+.mascot-duo { display: flex; justify-content: center; align-items: flex-end; gap: 8px; padding-top: 24px; }
 .mascot-duo .mascot { width: 124px; }
-@media (min-width: 900px) { .mascot { width: 170px; } .mascot-row { gap: 20px; } .mascot-duo .mascot { width: 180px; } }
+.mascot-duo [data-outfit="sleep"] { width: 144px; }   /* her drawing is wider, to leave room for the candle */
+@media (min-width: 900px) { .mascot { width: 170px; } .mascot-row { gap: 20px; } .mascot-duo .mascot { width: 180px; } .mascot-duo [data-outfit="sleep"] { width: 209px; } }
 @media (max-width: 599px) {   /* phones: a slimmer card, so a long quote still fits beside the character */
   .mascot-row { gap: 6px; }
   .mascot-row > .mascot { width: 80px; }

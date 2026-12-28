@@ -253,10 +253,10 @@ Chest.stage = {
   },
 };
 
-// Tap the chest card to open the scene.
+// Tap anywhere on the chest card to open the scene. (Keyboards and screen readers use the chest button inside it.)
 document.addEventListener("click", (event) => {
-  const btn = event.target.closest("[data-chest-open]");
-  if (btn) Chest.stage.show(btn);
+  const card = event.target.closest("[data-chest-card]");
+  if (card) Chest.stage.show(card.querySelector("[data-chest-open]"));
 });
 
 // A little "chest appears" chime.
