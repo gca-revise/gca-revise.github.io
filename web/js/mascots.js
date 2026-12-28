@@ -9,13 +9,14 @@ const Mascots = {
   LIVE: ["macbeth", "inspector", "jekyll-hyde", "frankenstein"],
   WHO: {
     "macbeth|Macbeth": "macbeth", "macbeth|Lady Macbeth": "ladyMacbeth", "macbeth|Malcolm": "malcolm", "macbeth|Macduff": "macduff", "macbeth|Banquo": "banquo", "macbeth|Captain": "captain",
+    "macbeth|Donalbain": "donalbain", "macbeth|Lennox": "lennox", "macbeth|Ross": "ross", "macbeth|Murderer": "murderer",
     "macbeth|Witches": "witch", "macbeth|Second Witch": "witch",
     "inspector|Inspector Goole": "inspector", "inspector|Mr Birling": "mrBirling", "inspector|Mrs Birling": "mrsBirling",
     "inspector|Sheila": "sheila", "inspector|Eric": "eric", "inspector|Gerald": "gerald", "inspector|Edna": "edna",
     "frankenstein|Victor Frankenstein": "victor", "frankenstein|The Creature": "creature", "frankenstein|Walton": "walton", "frankenstein|Elizabeth": "elizabeth", "frankenstein|Justine": "justine",
     "jekyll-hyde|Dr Jekyll": "jekyll", "jekyll-hyde|Mr Hyde": "hyde", "jekyll-hyde|Mr Utterson": "utterson", "jekyll-hyde|Dr Lanyon": "lanyon", "jekyll-hyde|Mr Poole": "poole", "jekyll-hyde|Mr Enfield": "enfield", "jekyll-hyde|Mr Guest": "guest",
   },
-  NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth", malcolm: "Malcolm", macduff: "Macduff", banquo: "Banquo", captain: "Captain", witch: "Witch", inspector: "Inspector", mrBirling: "Mr Birling", mrsBirling: "Mrs Birling", sheila: "Sheila", eric: "Eric", gerald: "Gerald", edna: "Edna",
+  NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth", malcolm: "Malcolm", macduff: "Macduff", banquo: "Banquo", captain: "Captain", donalbain: "Donalbain", lennox: "Lennox", ross: "Ross", murderer: "Murderer", witch: "Witch", inspector: "Inspector", mrBirling: "Mr Birling", mrsBirling: "Mrs Birling", sheila: "Sheila", eric: "Eric", gerald: "Gerald", edna: "Edna",
     jekyll: "Dr Jekyll", hyde: "Mr Hyde", utterson: "Mr Utterson", lanyon: "Dr Lanyon", poole: "Mr Poole", enfield: "Mr Enfield", guest: "Mr Guest",
     victor: "Victor", creature: "The Creature", walton: "Walton", elizabeth: "Elizabeth", justine: "Justine", delacey: "De Lacey" },
   // The outfit for each act, in order. A character with one outfit all through the play is not listed.
