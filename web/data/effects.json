@@ -38,18 +38,18 @@
  },
  {
   "model": "mac-core-2",
-  "opening": "Shakespeare uses the “stars” as a symbol,",
+  "opening": "Shakespeare uses the symbolism of the “stars”,",
   "steps": [
    {
     "ask": "HOW does the symbolism work?",
-    "answer": "with the stars standing for God, whom Macbeth asks to look away from what he wants.",
+    "answer": "which stand for God, whom Macbeth asks to look away from what he wants.",
     "wrong": [
      {
-      "text": "with the stars standing for fate, which Macbeth asks to guide him towards the crown.",
+      "text": "which stand for fate, so Macbeth is asking it to guide him to the crown.",
       "why": "“Hide” asks them to stop shining. He isn’t asking to be guided."
      },
      {
-      "text": "with the stars standing for hope, which Macbeth feels he has lost now that Malcolm is the heir.",
+      "text": "which stand for hope, so Macbeth feels he has lost it now that Malcolm is the heir.",
       "why": "He hasn’t given up. He wants the crown, and he wants nobody to see it."
      }
     ],
@@ -79,7 +79,7 @@
   "steps": [
    {
     "ask": "HOW does the personification work?",
-    "answer": "who leaps too far and crashes to the ground, so that ambition destroys itself.",
+    "answer": "who leaps too far and crashes to the ground, so that ambition leads to Macbeth’s destruction.",
     "wrong": [
      {
       "text": "whose horse is too wild to control, so that he is thrown however hard he tries to stay on.",
@@ -94,7 +94,7 @@
    },
    {
     "ask": "What is the EFFECT on the audience?",
-    "answer": "This foreshadows his downfall, presenting ambition as the hamartia that will destroy him.",
+    "answer": "This foreshadows Macbeth’s downfall: even now, he seems to know that his ambition, his hamartia, will destroy him.",
     "wrong": [
      {
       "text": "This shows the audience that Macbeth is very ambitious and will do anything to be king.",
@@ -105,7 +105,7 @@
       "why": "He hesitates here, but Lady Macbeth soon changes his mind."
      }
     ],
-    "explain": "It links the fall to what happens later, and names ambition as his fatal flaw."
+    "explain": "It links the fall to what happens later, and shows that Macbeth can already see it coming."
    }
   ],
   "approved": false
@@ -116,7 +116,7 @@
   "steps": [
    {
     "ask": "HOW does the metaphor work?",
-    "answer": "to turn his thoughts into creatures that sting him again and again from inside.",
+    "answer": "to present Macbeth’s thoughts as creatures that sting him again and again from inside.",
     "wrong": [
      {
       "text": "to turn Banquo and Fleance into creatures that creep towards him and threaten his crown.",
@@ -153,22 +153,22 @@
   "steps": [
    {
     "ask": "HOW do the repeated imperatives work?",
-    "answer": "ordering a stain that only she can see, as though it must obey her.",
+    "answer": "as Lady Macbeth orders a spot of blood to disappear, but it is only in her mind, so it cannot obey her.",
     "wrong": [
      {
-      "text": "ordering an imagined servant to leave, as she did when she was in charge of the castle.",
+      "text": "as Lady Macbeth orders a servant to leave the room, so that nobody can see the blood on her hands.",
       "why": "She is talking to the “spot” of blood, not to a person."
      },
      {
-      "text": "using short exclamations, which make her speech sound loud and dramatic on stage.",
-      "why": "What are the commands aimed at, and do they work?"
+      "text": "as Lady Macbeth shouts in short bursts, so that her speech sounds loud and dramatic on the stage.",
+      "why": "What is the command aimed at, and does it work?"
      }
     ],
-    "explain": "It says what she is ordering, and that only she can see it."
+    "explain": "It says what she is ordering, and why the order can never work."
    },
    {
     "ask": "What is the EFFECT on the audience?",
-    "answer": "This reveals her psychological unravelling: she once commanded Macbeth, but cannot command her own guilt.",
+    "answer": "This shows that guilt has taken over her mind: she once controlled Macbeth, but now she cannot control herself.",
     "wrong": [
      {
       "text": "This shows that Lady Macbeth feels guilty about the murder and wants to be clean again.",
@@ -179,7 +179,7 @@
       "why": "She is sleepwalking and panicking. Her commands don’t work."
      }
     ],
-    "explain": "It says how she has changed, and why the failed command shows it."
+    "explain": "It says what guilt has done to her, and compares her with how she was before."
    }
   ],
   "approved": false
