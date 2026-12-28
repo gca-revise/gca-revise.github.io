@@ -13,16 +13,18 @@ permissions:
   pages: write
   id-token: write
 
+# A publish that is already running is left to finish, so that two publishes close together don't
+# send a "cancelled" email. The newest one waits its turn and goes out straight after.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Copy the website (leaving out the rule-check page)
@@ -39,8 +41,21 @@ jobs:
           sed -i 's#data/${name}.json#data/${name}.json?v='"$V"'#' site/js/data.js
           grep -c "?v=$V" site/index.html site/js/data.js
       - uses: actions/configure-pages@v5
+      # The package is named after the attempt, so pressing "Re-run" doesn't leave two with one name.
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: site
+      # GitHub sometimes can't see the package it has just been given. If so, wait and try once more.
       - id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
