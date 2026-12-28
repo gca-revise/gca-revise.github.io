@@ -51,11 +51,23 @@ const WorldScenes = {
       weather: "snow", hero: 0.71, floor: "#33475C", edge: "#22303F", main: "#0891B2", mainEdge: "#0B5468",
       props: { sledge: [333, 257], pine: [263, 328, 1.35], ice: [293, 271], hut: [344, 288, 1.15], lantern: [196, 296] },
       objects: ["oak", "book", "locket", "instruments", "fire"],
+      quote: "Beware, for I am fearless and therefore powerful",
+      scroll: [
+        ["I pursued nature to her hiding places", "Victor Frankenstein, Chapter 4"],
+        ["I ought to be thy Adam, but I am rather the fallen angel", "The Creature, Chapter 10"],
+        ["Like the archangel who aspired to omnipotence, I am chained in an eternal hell", "Victor Frankenstein, Chapter 24"],
+      ],
     },
     "power-conflict": {
       weather: "dust", hero: 0.7, floor: "#5C3527", edge: "#3A2016", main: "#7C3AED", mainEdge: "#4C1D95",
       props: { wire: [432, 237, 0.85], poppies: [323, 294], cannon: [351, 245], sandbags: [426, 187, 0.75], kite: [260, 305, 1.1] },
       objects: ["stoneface", "portrait", "boat", "helmet", "camera"],
+      quote: "Look on my Works, ye Mighty, and despair!",
+      scroll: [
+        ["The lone and level sands stretch far away", "Ozymandias, Percy Shelley"],
+        ["Into the mouth of Hell", "The Charge of the Light Brigade, Alfred, Lord Tennyson"],
+        ["There was once a country… I left it as a child", "The Emigrée, Carol Rumens"],
+      ],
     },
   },
 

@@ -2,6 +2,8 @@
 // Macbeth: a storm on the heath, the castle at night, then Birnam Wood advancing at dawn.
 // Jekyll and Hyde: the by-street in fog, London under a full moon, then the laboratory.
 // An Inspector Calls: the dining room, the streets of Brumley, then the Inspector in the doorway.
+// Frankenstein: the ship in the ice, the garret in a storm, then the Alps. Power and Conflict: the
+// broken statue, the Light Brigade, then the poppies.
 // Used by world-scenes.js. With Reduce motion on, it only redraws when the page is scrolled.
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const sm = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
@@ -194,6 +196,126 @@ const ScrollWorld = {
           x.globalAlpha = 1;
         }
         mist(.12*out, "170,150,160");
+      },
+    },
+    frankenstein: {
+      names: ["ship", "tower", "towerlit", "alps", "alpssnow"],
+      // polar night, the storm over the university, then morning in the Alps
+      sky: [[0,"#050b1a","#103052","#3c7a86"],[.24,"#070a18","#182544","#3a4a70"],[.45,"#07070f","#1c1a30","#3d3650"],[.62,"#0a0a14","#252238","#5a4e6a"],[.8,"#1a2740","#4f6a90","#b9c6d8"],[1,"#33263f","#a86478","#f2b98a"]],
+      night: (p) => 1 - sm(.68,.84,p),
+      paint(g) {
+        const { x, W, H, U, p, t, still, glow, put, pic, clouds, mist } = g;
+        // the northern lights over the ice
+        const north = 1 - sm(.14,.34,p);
+        if (north) for (let i = 0; i < 4; i++) {
+          x.save(); x.translate(W*(.15+i*.25) + (still ? 0 : Math.sin(t*.25+i*2)*W*.08), H*(.16+(i%2)*.09)); x.rotate(-.35); x.scale(.45,1.9);
+          glow(0,0,90*U,`rgba(90,255,190,${.3*north})`); x.restore();
+        }
+        const moon = 1 - sm(.6,.8,p);
+        if (moon) { const mx = W*.78, my = H*(.2 + .05*p); x.globalAlpha = moon; glow(mx,my,90*U,"rgba(220,235,255,.35)"); x.fillStyle = "#e8f0fb"; x.beginPath(); x.arc(mx,my,22*U,0,7); x.fill(); x.globalAlpha = 1; }
+        clouds(sm(.75,.9,p), "14,14,26");
+        // the Alps, with the Creature alone on his rock
+        const peaks = sm(.66,.93,p), art = pic("alps");
+        if (peaks && art) {
+          const w = Math.max(W, Math.min(H*1.2, W*1.25)), sh = (w*art.height)/art.width, b = H + (1-peaks)*H*.55;
+          x.globalAlpha = sm(0,.35,peaks);
+          glow(W*.6, b - sh*.7, w*.6, "rgba(255,200,160,.35)");
+          put("alpssnow", "#c3d0e4", W/2, b, w, 1);
+          put("alps", "#141a2c", W/2, b, w, 1);
+          x.globalAlpha = 1;
+        }
+        // Ingolstadt and the garret where he works, with lightning finding the rod
+        const town = sm(.18,.42,p) * (1 - sm(.66,.82,p)), tw = pic("tower");
+        if (town && tw) {
+          const w = Math.max(W, Math.min(H*1.05, W*1.3)), sh = (w*tw.height)/tw.width, b = H + (1-sm(.18,.42,p))*H*.35 + sm(.66,.82,p)*H*.4, top = b - sh;
+          const beat = still ? 0 : (t % 3.2) / 3.2, strike = p > .34 && !still && (beat < .07 || (beat > .12 && beat < .16));
+          x.globalAlpha = town;
+          glow(W/2, top + sh*.4, w*.3, strike ? "rgba(190,210,255,.8)" : "rgba(150,140,210,.35)");
+          put("tower", "#08070f", W/2, b, w, 1);
+          x.shadowColor = "rgba(170,230,255,.9)"; x.shadowBlur = 8;
+          put("towerlit", strike ? "#dff3ff" : "#ffcb7c", W/2, b, w, 1);
+          x.shadowBlur = 0;
+          if (strike || (still && p > .4)) {
+            x.strokeStyle = "#e8f4ff"; x.lineWidth = 3*U; x.shadowColor = "#9cc4ff"; x.shadowBlur = 18;
+            x.beginPath(); x.moveTo(W*.62, 0);
+            const tipY = top + sh*.07;
+            [[.57,.3],[.6,.42],[.52,.66],[.545,.74]].forEach(([a,c]) => x.lineTo(W*a, tipY*c));
+            x.lineTo(W/2, tipY); x.stroke(); x.shadowBlur = 0;
+          }
+          x.fillStyle = "#08070f"; x.fillRect(0, b - 2, W, H);
+          x.globalAlpha = 1;
+        }
+        // Walton's ship, held fast in the ice, slides past as you leave
+        const gone = sm(.16,.36,p);
+        if (gone < 1) {
+          const w = Math.max(W, Math.min(H*1.1, W*1.3)) * (1 + gone*.6), sh = (w*577)/1028, b = H + gone*H*.45;
+          x.globalAlpha = 1 - sm(.55,1,gone);
+          glow(W/2, b - sh*.45, w*.55, "rgba(150,220,235,.45)");
+          put("ship", "#06101d", W/2, b, w, 1);
+          x.globalAlpha = 1;
+        }
+        // snow, thickest on the ice
+        const flakes = still ? 0 : 90 - 55*sm(.2,.45,p);
+        x.fillStyle = "rgba(235,245,255,.75)";
+        for (let i = 0; i < flakes; i++) {
+          const fx = (((i*.618) % 1) + .03*Math.sin(t*.7+i) + 1) % 1, fy = ((i*.377) % 1 + t*(.03+(i%5)*.008)) % 1;
+          x.beginPath(); x.arc(fx*W, fy*H, (1+(i%3)*.7)*U*.9, 0, 7); x.fill();
+        }
+        mist(.12, "170,195,215");
+      },
+    },
+    "power-conflict": {
+      names: ["desert", "charge", "poppies", "heads"],
+      // desert evening, the red of battle, then a clear morning
+      sky: [[0,"#3b2452","#a8506a","#f0a05c"],[.24,"#2c1a3e","#8a3c58","#e08050"],[.45,"#160a12","#5a1a1c","#b8482a"],[.62,"#1a1016","#4a2424","#8a4a34"],[.8,"#1d2b4a","#5a6c94","#d9b9a8"],[1,"#2f4a78","#8fa6c8","#ffe2b4"]],
+      night: (p) => sm(.36,.46,p) * (1 - sm(.62,.74,p)) * .6,
+      paint(g) {
+        const { x, W, H, U, p, t, still, glow, put, pic, clouds, mist } = g;
+        // one sun: setting on the desert, rising over the poppies
+        const set = sm(.14,.42,p), rise = sm(.72,1,p), sx = W*mix(.66,.5,rise);
+        const sy = rise ? H*mix(.95,.4,rise) : H*(.42 + .5*set);
+        if (set < 1 || rise) { glow(sx,sy,230*U,"rgba(255,200,120,.5)"); x.fillStyle = "#ffe2ab"; x.beginPath(); x.arc(sx,sy,44*U,0,7); x.fill(); }
+        clouds(rise, "40,16,28");
+        // Ozymandias: what is left of him
+        const gone = sm(.18,.38,p);
+        if (gone < 1) {
+          const w = Math.max(W, Math.min(H*1.05, W*1.3)) * (1 + gone*.5), b = H + gone*H*.5;
+          x.globalAlpha = 1 - sm(.55,1,gone);
+          put("desert", "#1c0d16", W/2, b, w, 1);
+          x.globalAlpha = 1;
+        }
+        // the Light Brigade rides across as you scroll
+        const war = sm(.28,.42,p) * (1 - sm(.64,.76,p)), ride = pic("charge");
+        if (war && ride) {
+          const w = Math.max(W, Math.min(H*1.2, W*1.7)), sh = (w*ride.height)/ride.width, b = H + (1-war)*H*.25;
+          const x0 = W/2 + mix(-.45,.12,sm(.28,.72,p))*w;
+          x.globalAlpha = war;
+          const flash = still ? 0 : Math.max(0, 1 - ((t % 2.6) / .25));
+          glow(W*.92, b - sh*.3, w*.3, `rgba(255,190,90,${.3+.6*flash})`);
+          const bob = still ? 0 : Math.sin(t*9)*2.5*U;
+          put("charge", "#120708", x0, b + bob, w, 1);
+          put("charge", "#120708", x0 - w + 2, b + bob, w, 1);
+          put("charge", "#120708", x0 + w - 2, b + bob, w, 1);
+          x.fillStyle = "#120708"; x.fillRect(0, b - sh*.19, W, H);
+          x.globalAlpha = 1;
+        }
+        // poppies, for those who came home and those who did not
+        const field = sm(.68,.94,p), art = pic("poppies");
+        if (field && art) {
+          const w = Math.max(W, Math.min(H*1.1, W*1.2)), b = H + (1-field)*H*.55;
+          x.globalAlpha = sm(0,.35,field);
+          put("poppies", "#12121a", W/2, b, w, 1);
+          put("heads", "#d2263a", W/2, b, w, 1);
+          x.globalAlpha = 1;
+          if (!still) for (let i = 0; i < 16; i++) {
+            const k = (t*(.035+(i%4)*.006) + i*.173) % 1;
+            x.fillStyle = `rgba(220,50,60,${field*(1-k)*.9})`; x.beginPath();
+            x.ellipse(((i*.381) % 1)*W + Math.sin(t+i)*14, H*(.85 - k*.6), 4*U, 2.6*U, t*2+i, 0, 7); x.fill();
+          }
+        }
+        // drifting sand, then the smoke of the guns
+        const smoke = sm(.34,.48,p) * (1 - sm(.66,.8,p));
+        mist(.14 + .3*smoke, smoke > .3 ? "90,70,70" : "240,180,130", -.02);
       },
     },
   },
