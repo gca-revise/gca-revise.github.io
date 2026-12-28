@@ -5,7 +5,7 @@
   "steps": [
    {
     "ask": "HOW does the chiasmus work?",
-    "answer": "flipping “fair” and “foul” in a chanted line, like a spell that swaps good and evil.",
+    "answer": "which inverts “fair” and “foul” within one chanted line, as if the witches’ spell is turning morality on its head.",
     "wrong": [
      {
       "text": "putting two opposite words side by side, so that the audience can compare good with evil.",
@@ -16,7 +16,7 @@
       "why": "The chant matters, but what happens to “fair” and “foul”?"
      }
     ],
-    "explain": "It explains the flip, and why it matters that the witches are chanting."
+    "explain": "It says what the mirrored shape does, and why it matters that the witches are chanting."
    },
    {
     "ask": "What is the EFFECT on the audience?",
