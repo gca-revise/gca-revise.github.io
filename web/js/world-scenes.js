@@ -17,26 +17,35 @@ const WorldScenes = {
       props: { stones: [366, 288], cauldron: [247, 324], tree: [311, 309, 1.25], thistles: [285, 293], spears: [251, 312] },
       objects: ["goldcrown", "daggers", "ghost", "candle"],
       // Drawn by scroll-world.js instead of pictures: the sets come in three groups, with a line from the play between.
+      // Every quotation is worded exactly as in web/data/quotes.json.
+      quote: "Fair is foul and foul is fair",
       scroll: [
-        ["Stars, hide your fires;\nLet not light see my black and deep desires.", "Macbeth, at Forres, Act 1"],
-        ["Is this a dagger which I see before me,\nThe handle toward my hand?", "Macbeth, at Inverness, Act 2"],
-        ["Life’s but a walking shadow.", "Macbeth, at Dunsinane, Act 5"],
+        ["Stars hide your fires, let not light see my black and deep desires", "Macbeth, at Forres, Act 1"],
+        ["A dagger of the mind, a false creation", "Macbeth, at Inverness, Act 2"],
+        ["Out, out, brief candle!", "Macbeth, at Dunsinane, Act 5"],
       ],
     },
     "jekyll-hyde": {
       weather: "fog", hero: 0.68, floor: "#1D2624", edge: "#1E1A18", main: "#0E9F6E", mainEdge: "#04603F",
       props: { lamp: [140, 418, 1.5], cab: [271, 370, 1.35], door: [292, 320, 1.2], railings: [351, 244], crate: [344, 196, 0.8] },
       objects: ["vial", "cane", "will", "carew"],
+      quote: "Man is not truly one, but truly two",
       scroll: [
-        ["If he be Mr. Hyde, I shall be Mr. Seek.", "Utterson, Chapter 2"],
-        ["With ape-like fury, he was trampling his victim under foot.", "The Carew murder, Chapter 4"],
-        ["I learned to recognise the thorough and primitive duality of man.", "Jekyll’s full statement, Chapter 10"],
+        ["If he be Mr Hyde, I shall be Mr Seek", "Mr Utterson, Chapter 2"],
+        ["With ape-like fury, he was… hailing down a storm of blows", "The narrator, Chapter 4"],
+        ["It was the curse of mankind that these polar twins should be continuously struggling", "Dr Jekyll, Chapter 10"],
       ],
     },
     inspector: {
       weather: "glow", hero: 0.7, floor: "#3A2216", edge: "#C08A2E", main: "#D97706", mainEdge: "#8A4306",
       props: { chair: [168, 321], lamp: [179, 335, 1.4], fern: [220, 317, 1.1], clock: [124, 337, 1.4], gramophone: [223, 310] },
       objects: ["decanter", "ring", "photo", "phone", "paper"],
+      quote: "We are members of one body",
+      scroll: [
+        ["A chain of events", "Inspector Goole, Act 1"],
+        ["Public men, Mr Birling, have responsibilities as well as privileges", "Inspector Goole, Act 2"],
+        ["If men will not learn that lesson, then they will be taught it in fire and blood and anguish", "Inspector Goole, Act 3"],
+      ],
     },
     frankenstein: {
       weather: "snow", hero: 0.71, floor: "#33475C", edge: "#22303F", main: "#0891B2", mainEdge: "#0B5468",
@@ -103,7 +112,7 @@ const WorldScenes = {
           <span class="sw-name" aria-hidden="true">${at === active ? `<b>START</b>` : ""}<span>${esc(Worlds.keepActs(s.name))}</span>${current && s.blurb ? `<small>${esc(s.blurb)}</small>` : ""}</span></a>`;
       }).join("");
       const [words, who] = quotes[g];
-      return `<div class="sw-sets">${stones}</div><blockquote class="sw-quote">“${esc(words).replace("\n", "<br>")}”<small>${esc(who)}</small></blockquote>`;
+      return `<div class="sw-sets">${stones}</div><blockquote class="sw-quote">“${esc(words)}”<small>${esc(who)}</small></blockquote>`;
     }).join("");
     setTimeout(() => {
       const host = document.querySelector(`.world-scroll[data-text="${id}"]`);

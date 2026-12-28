@@ -1,6 +1,7 @@
 // The scrolling worlds: a sky drawn in code with Gemini's silhouettes, changing as you scroll down the page.
 // Macbeth: a storm on the heath, the castle at night, then Birnam Wood advancing at dawn.
 // Jekyll and Hyde: the by-street in fog, London under a full moon, then the laboratory.
+// An Inspector Calls: the dining room, the streets of Brumley, then the Inspector in the doorway.
 // Used by world-scenes.js. With Reduce motion on, it only redraws when the page is scrolled.
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const sm = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
@@ -125,6 +126,74 @@ const ScrollWorld = {
         // London fog, thickest in the street
         mist(.3 - .14*sm(.2,.5,p), p < .66 ? "190,188,150" : "150,200,170");
         mist(.18*(1 - sm(.15,.4,p)), "190,188,150", -.18);
+      },
+    },
+    inspector: {
+      names: ["dining", "town", "townlit", "door"],
+      // pink and intimate, then the streets of Brumley, then the hard light and the fire the Inspector warns of
+      sky: [[0,"#2b121c","#6b2f42","#c0707a"],[.22,"#24101c","#5a2a44","#9a5a68"],[.42,"#0b101d","#1d2741","#5d4a50"],[.62,"#090b14","#201b2b","#6e4330"],[.8,"#141821","#474f60","#c4cad2"],[1,"#1a0705","#7c2012","#f2933e"]],
+      night: (p) => sm(.3,.45,p) * (1 - sm(.66,.8,p)),
+      paint(g) {
+        const { x, W, H, U, p, t, still, glow, put, pic, clouds, mist } = g;
+        const flicker = still ? 1 : .9 + .06 * Math.sin(t * 6) + .04 * Math.sin(t * 15);
+        // the town: far behind the party, then all around, then behind the Inspector
+        const out = sm(.18,.42,p), end = sm(.66,.88,p);
+        if (out) {
+          const w = Math.max(W, 700*U) * mix(mix(.8,1.2,out),.95,end), base = mix(mix(H*.86,H*1.03,out),H*.84,end);
+          x.globalAlpha = out;
+          [-1,0,1].forEach((i) => {
+            const cx = W/2 + i*(w-2);
+            if (cx - w/2 > W || cx + w/2 < 0) return;
+            put("town", "#0b0a12", cx, base, w, .86);
+            x.globalAlpha = out * (1 - end*.8) * .7; put("townlit", "#ffc978", cx, base, w, .86); x.globalAlpha = out;
+          });
+          const floor = base + ((w*617)/1099)*.13;
+          x.fillStyle = "#0b0a12"; x.fillRect(0, floor, W, Math.max(0, H - floor));
+          x.globalAlpha = 1;
+          clouds(end, "20,14,20");
+        }
+        // the dining room: champagne, candles and a warm pink light
+        const gone = sm(.16,.36,p);
+        if (gone < 1) {
+          const w = Math.max(W, Math.min(H*1.05, W*1.12)) * (1 + gone*.6), sh = (w*617)/1099, b = H + gone*H*.45;
+          x.globalAlpha = 1 - sm(.55,1,gone);
+          glow(W/2, b - sh*.38, w*.55, `rgba(255,190,150,${.55*flicker})`);
+          put("dining", "#14070c", W/2, b, w, 1);
+          [-.078, .058].forEach((at) => { glow(W/2 + w*at, b - sh*.5, w*.07, `rgba(255,200,110,${.7*flicker})`); });
+          x.globalAlpha = 1;
+        }
+        // Gerald's ring
+        const ring = sm(.49,.55,p) * (1 - sm(.62,.68,p));
+        if (ring) {
+          x.save(); x.globalAlpha = ring; x.translate(W*.5, H*.42 + (still ? 0 : Math.sin(t*1.4)*9)); x.scale(U*1.15, U*1.15);
+          glow(0,0,120,"rgba(255,215,160,.35)");
+          x.lineWidth = 11; x.strokeStyle = "#d9ab4e"; x.beginPath(); x.ellipse(0,12,38,42,0,0,7); x.stroke();
+          x.lineWidth = 3; x.strokeStyle = "#ffe5a8"; x.beginPath(); x.ellipse(0,12,41,45,0,3.4,5); x.stroke();
+          x.fillStyle = "#eef6ff"; x.beginPath(); x.moveTo(-17,-38); x.lineTo(-8,-50); x.lineTo(8,-50); x.lineTo(17,-38); x.lineTo(0,-20); x.fill();
+          x.fillStyle = "#b9d3f0"; x.beginPath(); x.moveTo(-17,-38); x.lineTo(17,-38); x.lineTo(0,-20); x.fill();
+          x.restore();
+        }
+        // the Inspector in the doorway, the family around him
+        const door = sm(.68,.95,p), art = pic("door");
+        if (door && art) {
+          const w = Math.max(W, Math.min(H*1.1, W*1.14)), sh = (w*art.height)/art.width, b = H + (1-door)*H*.5, top = b - sh;
+          const fire = sm(.9,1,p);
+          x.globalAlpha = sm(0,.4,door);
+          const haze = x.createLinearGradient(0, top - sh*.2, 0, top + sh*.55);
+          const tone = fire > .5 ? "214,110,56" : "150,158,172";
+          haze.addColorStop(0, `rgba(${tone},0)`); haze.addColorStop(1, `rgba(${tone},.85)`);
+          x.fillStyle = haze; x.fillRect(0, top - sh*.2, W, H);
+          glow(W*.5, top + sh*.55, w*.3, fire > .5 ? `rgba(255,190,90,${.9*flicker})` : "rgba(255,255,255,.85)");
+          put("door", "#0b0708", W/2, b, w, 1);
+          x.fillStyle = "#0b0708"; x.fillRect(0, b - sh*.11, W, H);
+          if (!still && fire) for (let i = 0; i < 26; i++) {
+            const k = (t*(.1 + (i%5)*.02) + i*.137) % 1;
+            x.fillStyle = `rgba(255,${150 + (i%4)*25},60,${fire*(1-k)})`;
+            x.fillRect(((i*.381) % 1)*W + Math.sin(t*2 + i)*8, H - k*H*.85, 2.5, 2.5);
+          }
+          x.globalAlpha = 1;
+        }
+        mist(.12*out, "170,150,160");
       },
     },
   },

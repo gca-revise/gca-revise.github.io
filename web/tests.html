@@ -2041,6 +2041,11 @@ showResults();
       const spots = WorldScenes.spots(n, wide), high = WorldScenes.groundHeight(n, wide);
       return spots.length === n && new Set(spots.map(String)).size === n && spots.every(([x, y]) => x > 60 && x < (wide ? 1120 : 330) && y > 40 && y < high - 40);
     })));
+    const onList = await fetch("data/quotes.json").then((r) => r.json());
+    check("world scenes: every quotation on a scrolling world is worded as on the school's list", ids.filter((id) => WorldScenes.DEFS[id].scroll).every((id) => {
+      const listed = onList.filter((q) => q.text === id).map((q) => q.quote);
+      return [WorldScenes.DEFS[id].quote, ...WorldScenes.DEFS[id].scroll.map(([words]) => words)].every((words) => listed.includes(words));
+    }));
     check("world scenes: a scrolling world has a group of sets for each quote and no set is lost", ids.filter((id) => WorldScenes.DEFS[id].scroll).every((id) => Array.from({ length: 16 }, (_, i) => i + 3).every((n) => {
       const parts = WorldScenes.parts(n, WorldScenes.DEFS[id].scroll.length);
       return parts.reduce((a, b) => a + b) === n && parts.every((p) => p > 0);
