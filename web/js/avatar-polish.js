@@ -2,7 +2,7 @@
 //
 //  - A preview for now. ?avatars=new shows them on that device, ?avatars=old goes back. LIVE: true switches them on for everyone.
 //  - Everything is drawn over the old measurements, so hats, objects, prices and saved avatars all still fit.
-//  - The two braided styles and the curls were drawn in Gemini and turned into flat shapes: avatar-hair.js.
+//  - Simple drawn objects for these avatars to hold: avatar-simple-objects.js.
 //  - Whatever is not redrawn here (the scenes) is borrowed from AvatarArt.
 //
 // Each shape has flat colour, one darker shade, one lighter shine and an outline. No blur or gloss: they should stay plainly cartoon.
@@ -39,14 +39,23 @@ const AvatarPolish = Object.assign(Object.create(AvatarArt), {
   CAP: "M70 107C62 64 84 35 120 35C156 35 178 64 170 107C168 93 163 83 155 76C134 68 106 68 85 76C77 83 72 93 70 107Z",
 
   // ---- Hair ----
-  // Hair drawn in Gemini and turned into flat shapes (avatar-hair.js), here in any colour. All of it goes behind the head;
-  // `front` and `over` say which parts are also drawn in front of the head and in front of the clothes.
-  drawn(name, [base, light], front, over) {
-    const id = `dh${++AvatarArt.count}`, dark = base === this.HAIR[0][0] ? 0.55 : base === this.HAIR[1][0] ? 0.2 : 0;   // black and dark brown are lifted a little, or the plaits would not show
-    const main = this.mix(base, light, dark), tones = [this.INK, this.mix(base, "#1A0B10", dark ? 0.1 : 0.3), main, this.mix(light, "#FFFFFF", dark / 3)];
-    const shapes = AvatarHair[name].map((d, i) => `<path d="${d}" fill="${tones[i]}"${i ? "" : ` stroke="${this.INK}" stroke-width="28" stroke-linejoin="round"`}/>`).join("");
-    const use = (n, d) => (d ? this.cut(id + n, d, `<use href="#${id}"/>`) : "");
-    return { back: `<g id="${id}" transform="scale(.1)" fill-rule="evenodd">${shapes}</g>`, front: use("f", front), over: use("o", over) };
+  mirror(b) { return b.map((v, i) => (i % 2 ? v : 240 - v)); },
+  // One chunky plait along a curve (start, two bends, end), with a woven V every so often and a gold bead if asked.
+  braid([x, y, ax, ay, bx, by, x2, y2], w, c, dk, bead) {
+    const at = (t) => { const u = 1 - t, k = [u ** 3, 3 * u * u * t, 3 * u * t * t, t ** 3]; return [k[0] * x + k[1] * ax + k[2] * bx + k[3] * x2, k[0] * y + k[1] * ay + k[2] * by + k[3] * y2]; };
+    const pts = Array.from({ length: 41 }, (_, i) => at(i / 40)), step = w * 0.8, d = `M${x} ${y}C${ax} ${ay} ${bx} ${by} ${x2} ${y2}`;
+    let gone = step * 0.4, marks = "", glints = "";
+    for (let i = 1; i < pts.length; i++) {
+      const [px, py] = pts[i - 1], [qx, qy] = pts[i], len = Math.hypot(qx - px, qy - py);
+      gone += len;
+      if (gone < step || i > 38) continue;
+      gone -= step;
+      const turn = (Math.atan2(qy - py, qx - px) * 57.3 - 90).toFixed(0), a = w * 0.4, g = (v) => `<g transform="translate(${qx.toFixed(1)} ${qy.toFixed(1)}) rotate(${turn})">${v}</g>`;
+      marks += g(this.line(`M${-a} ${-a * 0.7}Q${-a * 0.3} ${a * 0.4} 0 ${a * 0.5}Q${a * 0.3} ${a * 0.4} ${a} ${-a * 0.7}`, dk, 3));
+      glints += g(this.line(`M${-a * 0.65} ${a * 0.5}L${-a * 0.3} ${a * 0.85}`, c[1], 2.6));
+    }
+    return this.line(d, this.INK, w + 6.4) + this.line(d, c[0], w) + marks + glints
+      + (bead ? `<rect x="${x2 - w * 0.55}" y="${y2 - 1}" width="${w * 1.1}" height="${w * 0.7}" rx="3" fill="#F5B92E" stroke="${this.INK}" stroke-width="3.400"/>` : "");
   },
   hairParts(name, c) {
     const A = this, [base, light] = c, dk = A.mix(base, "#1A0B10", 0.3), I = A.INK;
@@ -74,7 +83,15 @@ const AvatarPolish = Object.assign(Object.create(AvatarArt), {
             + A.line("M72 58q2 -11 12 -14M94 36q6 -8 16 -7M64 80q-3 -8 1 -14M92 55q5 -7 13 -5M118 44q6 -5 13 -1", light, 4.2) + strands("M140 32q9 0 13 8M164 52q9 4 9 13M140 55q8 -1 12 6M176 84q2 8 -2 14M160 72q5 1 7 6", 3.8),
         };
       }
-      case "curls": return A.drawn("curls", c, "M0-60H240V122H0Z M0 122H70V240H0Z M170 122H240V240H170Z", "");
+      case "curls": {   // a loose curly bob to the jaw, with a side parting
+        const d = "M100 35C82 25 58 38 57 60C44 63 39 80 47 91C35 99 35 116 46 124C39 138 50 154 66 152C74 162 88 164 98 160H142C152 164 166 162 174 152C190 154 201 138 194 124C205 116 205 99 193 91C201 80 196 63 183 58C180 32 126 12 100 35Z";
+        const line = "M170 124C163 116 171 105 164 98C157 97 160 87 152 83C143 86 138 78 131 77C117 76 106 68 101 53C98 66 92 73 84 77C85 86 75 88 76 98C68 104 77 115 70 124";
+        const all = A.shape(d, base, A.f("M74 100H166V170H74Z", dk) + A.f("M206 60C186 74 190 92 180 98C186 112 176 122 184 132C176 142 180 152 170 164H210Z", dk, 0.7) + A.f("M40 128C50 138 60 134 64 126C68 140 64 150 76 164H44Z", dk, 0.7)
+          + A.f("M96 40C112 48 126 66 152 70C166 74 172 84 176 98L166 110L130 86L100 70Z", dk, 0.55)
+          + shine("M68 62C70 48 82 40 93 42C84 48 80 56 78 66C75 69 68 67 68 62Z") + shine("M122 34C140 30 160 40 166 54C154 45 142 43 126 44C120 43 118 36 122 34Z", 0.85) + shine("M50 106C49 100 53 97 58 97C56 103 57 109 60 114C56 117 51 112 50 106Z", 0.8));
+        const locks = strands("M57 60C60 68 66 70 70 69M47 91C54 95 62 91 64 84M46 124C54 125 60 120 60 112M183 58C180 66 174 68 169 66M193 91C186 95 178 91 176 84M194 124C186 125 180 120 180 112M112 44C124 56 140 58 152 60", 3.8);
+        return { back: all, front: A.cut(`cu${++AvatarArt.count}`, `M0-60H240V240H170V124${line.slice(8)}V240H0Z`, all + locks) + A.line(line, I, 4.6) };
+      }
       case "long": {
         const d = "M108 36C80 34 60 56 63 92C64 105 66 114 70 122C75 110 76 99 82 89C94 82 105 70 112 55C122 71 142 82 157 88C164 98 165 110 170 122C174 114 176 105 177 92C180 54 152 30 108 36Z";
         const lock = "M69 106C66 132 60 154 53 174C48 190 50 208 58 222C61 217 64 215 67 219C70 224 74 225 77 220C86 208 90 194 88 178C86 160 76 142 74 116Z";
@@ -102,8 +119,22 @@ const AvatarPolish = Object.assign(Object.create(AvatarArt), {
             + A.pair(A.line("M76 66Q80 54 91 48", I, 10.5) + A.line("M76 66Q80 54 91 48", "#F5B92E", 6)),
         };
       }
-      case "braids": return A.drawn("braids", c, "M0-60H240V130H0Z", "M0 126H76L88 240H0Z M240 126H164L152 240H240Z");
-      case "canerows": return A.drawn("canerows", c, "M0-60H240V104H0Z", "");
+      case "braids": {   // long braids from a centre parting, falling in front of the shoulders
+        const left = [[116, 37, 58, 26, 54, 90, 46, 196], [117, 46, 72, 40, 64, 100, 61, 212], [118, 56, 88, 60, 70, 96, 77, 200]];
+        ++AvatarArt.count;
+        const half = (n, list, d) => A.cut(`br${n}${AvatarArt.count}`, d, list.map((b) => A.braid(b, 12.5, c, dk, true)).join(""));
+        const all = half("l", left, "M0-60H120V260H0Z") + half("r", left.map(A.mirror), "M120-60H240V260H120Z") + A.line("M120 35V63", I, 4);
+        const cut = (n, d) => A.cut(`br${n}${AvatarArt.count}`, d, all);
+        return { back: A.shape("M62 80C62 40 178 40 178 80L172 200H68Z", dk), front: A.f("M66 98C68 66 92 44 120 38C148 44 172 66 174 98C160 84 134 74 120 56C106 74 80 84 66 98Z", dk) + cut("f", "M0-60H240V130H0Z"), over: cut("o", "M0 129H240V260H0Z") };
+      }
+      case "canerows": {   // plaits lying flat, running back from the hairline, with the ends hanging behind the ears
+        const cap = "M71 106C60 62 84 37 120 37C156 37 180 62 169 106C167 88 160 78 148 73C130 67 110 67 92 73C80 78 73 88 71 106Z";
+        const rows = [[120, 80, 120, 28], [103, 82, 106, 28], [86, 86, 90, 30], [72, 100, 72, 36], [62, 122, 57, 54]];
+        const plait = ([x, y, x2, y2]) => A.braid([x, y, x + (x2 - x) * 0.2, y - 14, x2, y2 + 14, x2, y2], 13, c, dk, false);
+        const ends = [[72, 104, 62, 130, 60, 150, 56, 172], [84, 110, 76, 136, 76, 156, 75, 180]];
+        return { back: [...ends, ...ends.map(A.mirror)].map((b) => A.braid(b, 11, c, dk, true)).join(""),
+          front: A.cut(`cr${++AvatarArt.count}`, cap, A.f(cap, I) + [...rows.slice(1).map(A.mirror), ...rows].map(plait).join("")) + A.line(cap, I, 5) };
+      }
       case "locs": {
         const loc = ([x, y, cx, cy, x2, y2], w = 10) => {
           const d = `M${x} ${y}Q${cx} ${cy} ${x2} ${y2}`, n = Math.round(Math.hypot(x2 - x, y2 - y) / 11);
@@ -216,7 +247,7 @@ const AvatarPolish = Object.assign(Object.create(AvatarArt), {
       calm: A.line("M108 138Q121 141 133 136"),
       smile: A.line("M102 133.500Q120 149 138 133.500"),
     }[look.face] || "";
-    const shade = covered || AvatarHair[look.hair] ? "" : look.hair === "none" ? A.f("M84 72C90 60 101 54 112 53C104 59 96 66 91 75C88 79 82 77 84 72Z", "#fff", 0.3) : A.f("M66 112C72 94 80 86 88 83C104 80 136 80 152 83C162 88 168 98 172 112V40H66Z", dark, 0.55);
+    const shade = covered ? "" : look.hair === "none" ? A.f("M84 72C90 60 101 54 112 53C104 59 96 66 91 75C88 79 82 77 84 72Z", "#fff", 0.3) : A.f("M66 112C72 94 80 86 88 83C104 80 136 80 152 83C162 88 168 98 172 112V40H66Z", dark, 0.55);
     return (look.hair === "hijab" ? "" : A.shape("M75 99C66 95 59 101 60 111C61 121 68 127 77 123Z", skin, "", undefined, 4.4) + A.shape("M165 99C174 95 181 101 180 111C179 121 172 127 163 123Z", dark, "", undefined, 4.4) + A.line("M66 107Q71 106 72 113", dark, 3))
       + A.shape(A.FACE, skin, A.f("M168 60C166 118 152 146 112 162H190V50Z", dark, 0.5) + shade + `<ellipse cx="87" cy="127" rx="11" ry="7" fill="${blush}"/><ellipse cx="153" cy="127" rx="11" ry="7" fill="${blush}"/>`)
       + eye(100) + eye(140)
@@ -233,7 +264,7 @@ const AvatarPolish = Object.assign(Object.create(AvatarArt), {
   },
 
   // ---- Hats ----
-  PRESS: { curls: 0.84, afro: 0.95 },
+  PRESS: { curls: 0.88, afro: 0.95 },
   HATS: { crown: 0, witch: 77, top: 76, trilby: 80, laurel: 0, helmet: 76 },   // hair above this line is tucked away
   hatHtml(name) {
     const A = this, gold = "#F5B92E", deep = "#C77F12", pale = "#FFE27A", I = A.INK;

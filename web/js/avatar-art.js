@@ -299,7 +299,7 @@ const AvatarArt = {
     const A = this, D = A.artist(), id = `av${++A.count}`, covered = look.hair === "hijab" || look.hair === "turban";
     const cloth = A.CLOTH[look.wrap || 0], pal = !covered ? A.HAIR[look.hairColour] : [cloth[0], look.wrap === 7 ? "#fff" : "rgba(255,255,255,.38)", cloth[1]];
     const hair = D.hairParts(look.hair, pal);
-    const stage = close || !A.staging ? { back: "", mid: "", front: "", shift: 0 } : A.staging(look);
+    const stage = close || !A.staging ? { back: "", mid: "", front: "", shift: 0 } : D.staging(look);
     if (stage.face) look = { ...look, face: stage.face };
     const wants = look.object === "helmet" ? "helmet" : look.hat;
     const hat = this.fits({ ...look, hat: wants }) ? wants : "";
