@@ -1,9 +1,10 @@
-// The drawings behind mascots.js: Macbeth and Lady Macbeth as cut-out puppets, with three outfits each.
+// The drawings behind mascots.js: characters as cut-out puppets. Macbeth and Lady Macbeth have three outfits each.
 //
 //  - The pieces (head, body, arms, legs, plaits, cloak) are pictures in img/mascots/. Only the outfit on screen is loaded.
 //  - This file joins the pieces, draws the faces and moves everything. There is no video and no outside tool.
 //  - OUTFITS says where each piece goes. The first two letters of a picture's name say which outfit it belongs to:
 //    ms soldier, mk king, mt tyrant, lt noblewoman, lq queen, ln sleepwalking.
+//    ig Inspector Goole, mb Mr Birling, mm Mrs Birling, sb Sheila, eb Eric, gc Gerald, es Eva Smith, ed Edna.
 const Puppets = (() => {
   const K = "#33190A";   // the ink colour of every outline
   let uid = 0;
@@ -15,6 +16,15 @@ const Puppets = (() => {
     lt_head: [270, 276], lt_body: [355, 615.5], lt_aLu: [107.5, 182], lt_aLf: [107.5, 215.5], lt_aRu: [107.5, 182], lt_aRf: [107.5, 216],
     lq_head: [271, 328], lq_cloak: [316.5, 314], lq_body: [354.5, 615.5], lq_pL: [64.5, 304.5], lq_pR: [64, 304.5], lq_aLu: [101, 119], lq_aLf: [101, 155.5], lq_aRu: [101, 119], lq_aRf: [101, 155.5],
     ln_back: [262, 376.5], ln_head: [262, 376.5], ln_body: [354.5, 615.5], ln_aLu: [121, 182], ln_aLf: [121, 215.5], ln_aRu: [121.5, 182], ln_aRf: [121.5, 216], ln_candle: [221, 312],
+    // An Inspector Calls
+    ig_head: [324, 323.5], ig_body: [237, 380], ig_aLu: [112, 144], ig_aLf: [112, 181.5], ig_aRu: [112, 144], ig_aRf: [112, 181.5], ig_legL: [126.5, 136], ig_legR: [126.5, 136.5],
+    mb_head: [260.5, 298.5], mb_body: [246.5, 383], mb_aLu: [111.5, 144], mb_aLf: [111.5, 181.5], mb_aRu: [111.5, 144], mb_aRf: [111.5, 181.5], mb_legL: [126.5, 136.5], mb_legR: [127, 137],
+    eb_head: [265.5, 310.5], eb_body: [235, 358], eb_aLu: [111, 144], eb_aLf: [111, 181], eb_aRu: [111.5, 144], eb_aRf: [111.5, 180.5], eb_legL: [126, 166], eb_legR: [126.5, 166],
+    gc_head: [258.5, 302], gc_body: [235, 358], gc_aLu: [111, 144], gc_aLf: [111, 180.5], gc_aRu: [111.5, 144], gc_aRf: [111.5, 180.5], gc_legL: [126, 166], gc_legR: [126.5, 166],
+    mm_head: [272.5, 318], mm_aLu: [108.5, 205], mm_aLf: [108.5, 254], mm_body: [384, 616], mm_aRu: [107.5, 205], mm_aRf: [107.5, 254],
+    sb_head: [327, 293.5], sb_aLu: [108.5, 205], sb_aLf: [108.5, 254.5], sb_body: [353.5, 616], sb_aRu: [108, 205], sb_aRf: [108, 254.5],
+    es_head: [260, 296], es_aLu: [108, 205], es_aLf: [108, 253], es_body: [333.5, 615], es_aRu: [107.5, 205], es_aRf: [107.5, 253],
+    ed_head: [251, 301.5], ed_aLu: [108, 205], ed_aLf: [108, 253], ed_body: [349.5, 615], ed_aRu: [107.5, 205], ed_aRf: [107.5, 253.5],
   };
 const MAC={skin:'#FDC29C',brow:'#33241f',h:690,chin:330,hip:560,eye:{x:44,y:203,rx:21,ry:21},browY:166,mouth:268,mw:19,name:'Macbeth'},
  LADY={skin:'#FDCBA6',brow:'#4a1713',h:722,chin:281,hip:560,body:[-130,262,.74,.74],shoe:1,eye:{x:47,y:172,rx:22,ry:20},browY:141,mouth:243,mw:19,lash:1,name:'Lady Macbeth'};
@@ -26,11 +36,37 @@ const OUTFITS={
  noble:{...LADY,p:'lt_',head:[-135,13,1,1],arm:{s:.76,px:74,py:28,cut:165,ex:53,x:74,y:326,r:32,c:'#35628c'},plait:PL},
  queen:{...LADY,p:'lq_',head:[-135,0,1,1],cloak:[-206,276,1.3,1.26],arm:{s:.92,px:72,py:28,cut:102,ex:46,x:76,y:326,r:34,c:'#2f8065'},plait:PL},
  sleep:{...LADY,p:'ln_',head:[-130,13,1,1],back:1,arm:{s:.76,px:87,py:28,cut:165,ex:66,x:74,y:326,r:35,c:'#f0e5cb'},barefoot:1,candle:1}};
+// An Inspector Calls: one outfit each, because the play is a single evening. head is [left, top] from the middle of the face,
+// rest is how they look while waiting, glad after a right answer. as swaps a mood for one that suits them: nobody jumps for joy beside a quote about Eva's death.
+const MEN={h:690,chin:330,hip:560,eye:{x:42,y:200,rx:20,ry:18},browY:168,mouth:282,mw:19};
+const WOMEN={h:722,chin:281,hip:560,body:[-130,262,.74,.74],shoe:1,lash:1,eye:{x:44,y:178,rx:21,ry:20},browY:146,mouth:244,mw:16};
+// Their arm pieces have rounded ends that overlap by lap at the elbow, with an inked disc behind to finish the outline.
+const sleeve=(c,x=80)=>({s:.92,px:79,py:30,cut:104,ex:47.5,x,y:374,r:34.5,c,lap:40,under:1}),long=(c,r=29)=>({s:.76,px:74,py:28,cut:165,ex:50.7,x:72,y:326,r,c,lap:40,under:1});
+const LEGS={x:46,y:552,cx:74,dy:-27},COATLEGS={...LEGS,dy:3};   // under a long coat the legs start lower, so their tops stay hidden
+const SHEILA={...WOMEN,p:'sb_',skin:'#FECDA9',brow:'#3f271c',lip:'#8f2f35',shoes:'#5a1f28',head:[-163,-4,1,1],arm:long('#fdcaa3',25.5),as:{right:'nod'}};
+Object.assign(OUTFITS,{
+ inspector:{...MEN,p:'ig_',skin:'#FCC29D',brow:'#3f2a1c',head:[-161,8,1,1],body:[-104,298,.88,.88],arm:sleeve('#2f394c'),leg:COATLEGS,mouth:307,mw:11,browY:172,
+  rest:{open:.74,bAL:12,bAR:12,bY:5,px:0,mouth:'level'},as:{right:'tip',wrong:'shake'}},
+ mrBirling:{...MEN,p:'mb_',skin:'#FCC4A0',brow:'#6d6a68',head:[-130,32,1,1],body:[-114,298,.93,.87],arm:sleeve('#2e2d2c',90),leg:{...COATLEGS,x:50},eye:{x:44,y:192,rx:20,ry:17},browY:158,
+  rest:{open:.6,bAL:7,bAR:7,bY:-1,mouth:'smirk'},as:{right:'proud',wrong:'shake'}},
+ eric:{...MEN,p:'eb_',skin:'#FFC39E',brow:'#33231c',head:[-132,20,1,1],body:[-104,298,.88,.79],arm:sleeve('#2d3a52'),leg:LEGS,
+  rest:{open:.95,bAL:-14,bAR:-14,bY:-5,mouth:'sad'},as:{right:'nod'}},
+ gerald:{...MEN,p:'gc_',skin:'#FFC59F',brow:'#6b4a2a',head:[-129,28,1,1],body:[-104,298,.88,.79],arm:sleeve('#2e2d2c'),leg:LEGS,
+  rest:{open:.72,bAL:-2,bAR:3,bY:-3,mouth:'smile'},as:{right:'nod'}},
+ mrsBirling:{...WOMEN,p:'mm_',skin:'#FCCEAB',brow:'#3a2119',lip:'#9a2f3a',shoes:'#3a2119',head:[-136,-29,1,1],body:[-142,262,.74,.74],arm:long('#e9dfca',27.5),mw:13,
+  rest:{open:.56,bAL:13,bAR:13,bY:2,mouth:'sad'},glad:{open:.6,bAL:6,bAR:6,bY:-1,mouth:'smirk'},as:{right:'nod',wrong:'shake'}},
+ sheila:{...SHEILA,rest:{open:1,bAL:-3,bAR:-3,bY:-6,mouth:'grin'}},
+ sheilaLater:{...SHEILA,rest:{open:.88,bAL:-9,bAR:-9,bY:-2,mouth:'level'}},   // Acts 2 and 3: she has stopped smiling
+ eva:{...WOMEN,p:'es_',skin:'#FDCEAC',brow:'#7a3a20',head:[-129,-7,1,1],body:[-123,262,.74,.74],arm:long('#8b8275'),mw:13,
+  rest:{open:.8,bAL:-15,bAR:-15,bY:-1,py:3,mouth:'sad'},glad:{open:.85,bAL:-12,bAR:-12},as:{right:'nod',dance:'nod'}},
+ edna:{...WOMEN,p:'ed_',skin:'#FCCFAC',brow:'#a07a45',shoes:'#2f302f',head:[-124,-12,1,1],body:[-129,262,.74,.74],arm:long('#2f302f'),mw:13,
+  rest:{open:.9,bAL:-3,bAR:-3,bY:-2,mouth:'smile'},as:{right:'nod'}},
+});
 
   const im = (k, n, x = 0, y = 0) => { const [w, h] = SIZE[k.p + n]; return `<image href="img/mascots/${k.p + n}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`; };
   const T = (a) => `translate(${a[0]} ${a[1]}) scale(${a[2]} ${a[3]})`;
 function arm(k,s,id){const a=k.arm,W=SIZE[k.p+'aLu'][0],px=s=='L'?a.px:W-a.px,ex=s=='L'?a.ex:W-a.ex;
- return `<g data-p="arm${s}"><g transform="scale(${a.s}) translate(${-px} ${-a.py})"><circle cx="${ex}" cy="${a.cut}" r="${a.r}" fill="${a.c}" stroke="${K}" stroke-width="5"/><g data-p="fore${s}">${im(k,'a'+s+'f',0,a.cut-3)}${k.candle&&s=='R'?`<g data-p="candle"><circle data-p="glow" cy="-215" r="120" fill="url(#${id}g)"/><g transform="scale(1.02) translate(-92 -262)">${im(k,'candle')}</g></g>`:''}</g>${im(k,'a'+s+'u')}${a.under?'':`<circle cx="${ex}" cy="${a.cut}" r="${a.r-3}" fill="${a.c}"/>`}</g></g>`}
+ return `<g data-p="arm${s}"><g transform="scale(${a.s}) translate(${-px} ${-a.py})"><circle cx="${ex}" cy="${a.cut}" r="${a.r}" fill="${a.c}" stroke="${K}" stroke-width="5"/><g data-p="fore${s}">${im(k,'a'+s+'f',0,a.cut-(a.lap||3))}${k.candle&&s=='R'?`<g data-p="candle"><circle data-p="glow" cy="-215" r="120" fill="url(#${id}g)"/><g transform="scale(1.02) translate(-92 -262)">${im(k,'candle')}</g></g>`:''}</g>${im(k,'a'+s+'u')}${a.under?'':`<circle cx="${ex}" cy="${a.cut}" r="${a.r-3}" fill="${a.c}"/>`}</g></g>`}
 function face(k,id){const e=k.eye;let o='';
  for(const s of[-1,1]){const n=s<0?'L':'R';o+=`<g transform="translate(${s*e.x} ${e.y})"><g data-p="eye${n}"><clipPath id="${id}${n}"><ellipse rx="${e.rx}" ry="${e.ry}"/></clipPath><ellipse rx="${e.rx}" ry="${e.ry}" fill="#fff"/><g clip-path="url(#${id}${n})"><g data-p="pup${n}"><circle r="11.5" fill="#2b1712"/><circle cx="-4" cy="-4.5" r="3.6" fill="#fff"/></g><g data-p="lid${n}"><rect x="-50" y="-90" width="100" height="90" fill="${k.skin}"/><path d="M-50 0H50" stroke="${K}" stroke-width="6"/></g></g><ellipse rx="${e.rx}" ry="${e.ry}" fill="none" stroke="${K}" stroke-width="3.6"/>${k.lash?`<path d="M${s*(e.rx-3)} -9l${s*11} -8" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`:''}</g><path data-p="shut${n}" d="M${-e.rx} 6Q0 -18 ${e.rx} 6" fill="none" stroke="${K}" stroke-width="5.5" stroke-linecap="round"/></g>
  <g transform="translate(${s*e.x} ${k.browY})"><path data-p="brow${n}" d="M-25 4Q0 -9 25 2" fill="none" stroke="${k.brow}" stroke-width="${k.lash?8:11}" stroke-linecap="round"/></g>`}
@@ -40,6 +76,7 @@ const M={smile:(w)=>`<path d="M${-w} -2Q0 13 ${w} -2" fill="none" stroke="${K}" 
  smirk:(w)=>`<path d="M${-w} 4Q${w*.3} 10 ${w} -7" fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/>`,
  grin:(w)=>`<path d="M${-w*1.25} -8Q0 -3 ${w*1.25} -8Q${w*1.1} 21 0 22Q${-w*1.1} 21 ${-w*1.25} -8Z" fill="#6e1c1c" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M${-w*1.08} -5Q0 -1 ${w*1.08} -5L${w} 3Q0 6 ${-w} 3Z" fill="#fff"/><path d="M${-w*.6} 17Q0 5 ${w*.6} 17Q0 23 ${-w*.6} 17Z" fill="#e0696a"/>`,
  sad:(w)=>`<path d="M${-w} 8Q0 -9 ${w} 8" fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/>`,
+ level:(w)=>`<path d="M${-w} 2Q0 0 ${w} 2" fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/>`,
  oh:(w)=>`<ellipse cy="4" rx="${w*.5}" ry="12" fill="#6e1c1c" stroke="${K}" stroke-width="4"/>`};
   // Every number a pose can change, at rest: position (x, y whole puppet; tx, ty body over planted feet; uL, uR lifted feet), stretch, lean, head, arms, forearms, legs, eyes and brows.
 const Z={x:0,y:0,tx:0,ty:0,uL:0,uR:0,sx:1,sy:1,r:0,tr:0,hr:0,hy:0,aL:8,aR:8,fL:0,fR:0,lL:0,lR:0,kL:0,kR:0,open:1,lidA:0,bY:0,bAL:0,bAR:0,px:0,py:0,shut:0,mouth:'smile'};
@@ -54,6 +91,11 @@ const MOOD={
  sly:(t)=>({hr:-5+1.5*S(t*1.5),tr:2,aL:9,fL:0,aR:48,fR:-104,open:.55,bAL:13,bAR:-2,px:6,mouth:'smirk'}),
  right:(t)=>{const{up:j,dip:d}=JUMP(t*1.7%1);return{y:-80*j,ty:16*d,sy:1-.02*d,aL:70+52*j+8*S(t*10),aR:70+52*j-8*S(t*10),fL:26,fR:26,hr:5*S(t*5.3),lL:14*j,lR:14*j,bY:-9,open:1,mouth:'grin'}},
  wrong:(t)=>({y:0,sy:.965,hr:-13+2*S(t*1.6),hy:16,tr:-4,aL:92,fL:92,aR:4,fR:0,open:.45,py:6,bAL:-15,bAR:-15,bY:-2,mouth:'sad'}),
+ // Quieter moods for An Inspector Calls.
+ nod:(t)=>({hy:9*Math.max(0,S(t*4.6)),hr:-2+1.5*S(t*1.3),aL:16,aR:16,fL:8,fR:8,tr:.9,open:.92,bAL:-5,bAR:-5,bY:-6,mouth:'smile'}),
+ tip:(t)=>({hy:8*Math.max(0,S(t*2.8)),hr:3,aL:12,aR:112,fR:52,tr:1,open:.8,bAL:4,bAR:4,bY:-1,mouth:'smile'}),
+ proud:(t)=>({tr:-3+1.2*S(t*3),hr:-3+2*S(t*3),aL:46,aR:46,fL:-78,fR:-78,open:.5,bAL:-2,bAR:-2,bY:-9,mouth:'grin'}),
+ shake:(t)=>({hr:6*S(t*5),px:-6*S(t*5),hy:3,tr:1,aL:12,aR:12,fL:4,fR:4,open:.55,bAL:14,bAR:14,bY:4,mouth:'sad'}),
  worried:(t)=>({x:2.5*S(t*34),hr:2*S(t*2),hy:4,aL:30,fL:-70,aR:30,fR:-70,open:1,bAL:-15,bAR:-15,bY:-11,py:-1,px:9*S(t*2.2),mouth:'oh'}),
  // The feet stay on the floor and lift one at a time, except in the third move, which is a real jump.
  dance:(t,k,o)=>{const b=t*2.05+o.beat,B=Math.floor(b),f=b-B,m=Math.floor(B/8)%4,sd=B%2?1:-1,bo=ab(S(b*PI)),sw=S(b*PI),lift=S(f*PI),up=k.shoe?16:30,step={uL:sd<0?up*lift:0,uR:sd>0?up*lift:0,lL:sd<0?10*lift:0,lR:sd>0?10*lift:0},dip=(k.shoe?8:14)*(1-bo);
@@ -68,18 +110,20 @@ class Puppet {
  build(name){const el=this.el,k=this.k=OUTFITS[name];this.id='pp'+(++uid);
   const pl=s=>{const q=k.plait,W=SIZE['lq_p'+s][0];return `<g data-p="plait${s}"><g transform="scale(${s=='L'?q.s:q.s} ${q.s}) translate(${-W/2} ${-q.py})">${im({p:'lq_'},'p'+s)}</g></g>`};
   const leg=s=>{const q=k.leg,cx=s=='L'?q.cx:SIZE[k.p+'legR'][0]-q.cx;return `<g data-p="leg${s}">${q.rect?`<rect x="-33" y="-52" width="66" height="86" rx="20" fill="#3b3034" stroke="${K}" stroke-width="5"/>`:''}<g transform="translate(${-cx} ${q.dy})">${im(k,'leg'+s)}</g></g>`};
-  const shoe=s=>`<g data-p="leg${s}"><path d="M-15 -70V-6Q${s=='L'?-44:-20} 0 ${s=='L'?-42:-18} 13H${s=='L'?18:42}Q${s=='L'?20:44} 0 15 -6V-70Z" fill="${k.barefoot?k.skin:'#6b3f2a'}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/></g>`;
+  const shoe=s=>`<g data-p="leg${s}"><path d="M-15 -70V-6Q${s=='L'?-44:-20} 0 ${s=='L'?-42:-18} 13H${s=='L'?18:42}Q${s=='L'?20:44} 0 15 -6V-70Z" fill="${k.barefoot?k.skin:k.shoes||'#6b3f2a'}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/></g>`;
   el.innerHTML=`<svg viewBox="${k.candle?"-200 -40 500":"-215 -40 430"} ${k.h+60}" xmlns="http://www.w3.org/2000/svg"><ellipse data-p="shadow" cx="0" cy="${k.h}" rx="150" ry="15" class="mascot-floor"/>${k.candle?`<radialGradient id="${this.id}g"><stop offset="0" stop-color="#ffd97a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd97a" stop-opacity="0"/></radialGradient>`:''}<g data-p="root">${k.shoe?shoe('L')+shoe('R'):leg('L')+leg('R')}<g data-p="torso">${k.back?`<g data-p="back"><g transform="${T(k.head)}">${im(k,'back')}</g></g>`:''}${k.cloak?`<g data-p="cloak"><g transform="${T(k.cloak)}">${im(k,'cloak')}</g></g>`:''}${arm(k,'L')}${arm(k,'R',this.id)}<g transform="${T(k.body)}">${im(k,'body')}</g>${k.plait?pl('L')+pl('R'):''}<g data-p="head"><g transform="${T(k.head)}">${im(k,'head')}</g>${face(k,this.id)}</g></g></g></svg>`;
   this.p={};el.querySelectorAll('[data-p]').forEach(n=>this.p[n.dataset.p]=n)}
  set(m){if(m!=this.mood){this.mood=m;this.t0=null}}
  step(t,dt,snap){const k=this.k,v=this.v,px=v.x+v.tx,py=v.y+v.ty,phr=v.hr;if(this.t0==null)this.t0=t;
-  const calm=this.o.calm;const tt=calm?.3:t-this.t0,g={...Z,...MOOD[this.mood](tt,k,this.o)};
+  const calm=this.o.calm;const tt=calm?.3:t-this.t0,g={...Z,...MOOD[(k.as&&k.as[this.mood])||this.mood](tt,k,this.o)};
+  if(k.rest&&this.mood=='idle')Object.assign(g,k.rest);
+  if(k.glad&&this.mood=='right')Object.assign(g,k.glad);
   if(k.candle&&this.mood=='idle'){g.aR=34;g.fR=62;g.open=.95;g.px=0;g.bAL=g.bAR=-10;g.bY=-3;g.mouth='sad'}
   if(k.lash){if(g.fL<0){g.fL*=.55;g.aL*=.9}if(g.fR<0){g.fR*=.55;g.aR*=.9}}
   if(calm)g.y=g.x=g.r=g.tx=g.ty=g.uL=g.uR=0;
   const e=snap||calm?1:1-Math.exp(-dt*(this.mood=='dance'||this.mood=='right'?20:9));
   for(const n in g)if(typeof g[n]=='number')v[n]+=(g[n]-v[n])*e;
-  if(g.mouth!=this.mm){this.mm=g.mouth;this.p.mouth.innerHTML=M[g.mouth](k.mw)}
+  if(g.mouth!=this.mm){this.mm=g.mouth;this.p.mouth.innerHTML=k.lip&&g.mouth!='grin'?M[g.mouth](k.mw).replaceAll(K,k.lip):M[g.mouth](k.mw)}
   // loose bits swing behind the movement
   const vx=(v.x+v.tx-px)/dt,vy=(v.y+v.ty-py)/dt,vh=(v.hr-phr)/dt;
   for(const[s,tg,st,dm]of[[this.sp,-v.r-v.tr-v.hr*.75+vx*.055,90,7],[this.cl,-v.tr*.6+vx*.03,60,6]]){s.v+=((tg-s.a)*st-s.v*dm)*Math.min(dt,.03);s.a+=s.v*Math.min(dt,.03)}

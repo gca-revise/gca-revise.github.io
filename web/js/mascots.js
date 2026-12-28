@@ -1,4 +1,4 @@
-// Mascots: Macbeth and Lady Macbeth say their own quotes, react to each answer and dance at the end of a lesson.
+// Mascots: the characters of Macbeth and An Inspector Calls say their own quotes, react to each answer and dance at the end of a lesson.
 //
 //  - Students see them in the texts listed in LIVE. ?mascots=on shows every text's characters on that device,
 //    ?mascots=off hides them all.
@@ -7,10 +7,22 @@
 //  - They only ever say the real quote: invented lines could be learned by mistake.
 const Mascots = {
   LIVE: ["macbeth"],
-  WHO: { "macbeth|Macbeth": "macbeth", "macbeth|Lady Macbeth": "ladyMacbeth" },
-  NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth" },
-  // What each character wears in Acts 1 and 2, in Act 3, and in Acts 4 and 5.
-  WARDROBE: { macbeth: ["soldier", "king", "tyrant"], ladyMacbeth: ["noble", "queen", "sleep"] },
+  WHO: {
+    "macbeth|Macbeth": "macbeth", "macbeth|Lady Macbeth": "ladyMacbeth",
+    "inspector|Inspector Goole": "inspector", "inspector|Mr Birling": "mrBirling", "inspector|Mrs Birling": "mrsBirling",
+    "inspector|Sheila": "sheila", "inspector|Eric": "eric", "inspector|Gerald": "gerald", "inspector|Edna": "edna",
+  },
+  NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth", inspector: "Inspector", mrBirling: "Mr Birling", mrsBirling: "Mrs Birling", sheila: "Sheila", eric: "Eric", gerald: "Gerald", edna: "Edna" },
+  // The outfit for each act, in order. A character with one outfit all through the play is not listed.
+  // Sheila's clothes stay the same, but she stops smiling after Act 1.
+  WARDROBE: {
+    macbeth: ["soldier", "soldier", "king", "tyrant", "tyrant"], ladyMacbeth: ["noble", "noble", "queen", "sleep", "sleep"],
+    sheila: ["sheila", "sheilaLater", "sheilaLater"],
+  },
+  // With no act: Macbeth and Lady Macbeth are dressed as king and queen.
+  USUAL_ACT: { macbeth: 3, ladyMacbeth: 3, sheila: 1 },
+  // Who dances at the end of a lesson. In An Inspector Calls it is the two who learn from the evening.
+  DANCERS: { macbeth: ["macbeth", "ladyMacbeth"], inspector: ["sheila", "eric"] },
   LASTS: { right: 2.2, wrong: 3.2 },   // seconds, then back to standing
   puppets: new WeakMap(),
   loaded: {},   // outfit: its pictures, once every one has arrived
@@ -26,10 +38,10 @@ const Mascots = {
     return (q && this.WHO[`${q.text}|${(q.speaker || "").trim()}`]) || "";
   },
 
-  // The outfit for an act. With no act they are dressed as king and queen.
+  // The outfit for an act.
   outfit(name, act) {
-    const n = Number(act) || 3;
-    return this.WARDROBE[name][n < 3 ? 0 : n < 4 ? 1 : 2];
+    const outfits = this.WARDROBE[name];
+    return outfits ? outfits[(Number(act) || this.USUAL_ACT[name]) - 1] || outfits[outfits.length - 1] : name;
   },
 
   // The character for this moment of a quote question, or "".
@@ -52,11 +64,12 @@ const Mascots = {
   // Add the characters to a finished screen.
   decorate(html, run) {
     if (run.mix && run.mix.done) {
-      if (run.textId !== "macbeth" || !this.on("macbeth") || !run.mix.queue.length) return html;
+      const dancers = this.DANCERS[run.textId];
+      if (!dancers || !this.on(run.textId) || !run.mix.queue.length) return html;
       // They dance in the clothes of the last quote in the lesson.
       const last = run.mix.queue.filter((q) => q.item && q.item.quote && q.item.quote.act).pop();
       const act = last && last.item.quote.act;
-      return html.replace(/<div class="done-head">/, (m) => `<div class="mascot-duo">${this.html("macbeth", "dance", act, false)}${this.html("ladyMacbeth", "dance", act, false)}</div>${m}`);
+      return html.replace(/<div class="done-head">/, (m) => `<div class="mascot-duo">${dancers.map((name) => this.html(name, "dance", act, false)).join("")}</div>${m}`);
     }
     const name = this.forRun(run);
     if (!name || !this.on(run.session.current.quote.text)) return html;
