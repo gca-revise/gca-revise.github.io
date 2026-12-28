@@ -7,6 +7,7 @@
 //    ml Malcolm, wi a witch.
 //    ig Inspector Goole, mb Mr Birling, mm Mrs Birling, sb Sheila, eb Eric, gc Gerald, es Eva Smith, ed Edna.
 //    jk Dr Jekyll, hy Mr Hyde, ut Mr Utterson, ly Dr Lanyon.
+//    fv Victor Frankenstein, fc the Creature, fw Walton, fe Elizabeth.
 const Puppets = (() => {
   const K = "#33190A";   // the ink colour of every outline
   let uid = 0;
@@ -36,6 +37,11 @@ const Puppets = (() => {
     jk_head: [258, 303.5], jk_body: [237, 379.5], jk_aLu: [111, 144], jk_aLf: [111, 181], jk_aRu: [111.5, 144], jk_aRf: [111.5, 181], jk_legL: [126, 136], jk_legR: [126.5, 136],
     hy_head: [302, 308], hy_body: [264, 337.5], hy_aLu: [117.5, 144], hy_aLf: [117.5, 185], hy_aRu: [117.5, 144], hy_aRf: [117.5, 184.5], hy_legL: [134, 167], hy_legR: [134.5, 167],
     ut_head: [268.5, 328], ut_body: [220.5, 340], ut_aLu: [110.5, 144], ut_aLf: [110.5, 180.5], ut_aRu: [111, 144], ut_aRf: [111, 180.5], ut_legL: [133.5, 166], ut_legR: [133.5, 166],
+    // Frankenstein
+    fv_head: [325, 318.5], fv_body: [248, 387], fv_aLu: [112, 144], fv_aLf: [112, 179.5], fv_aRu: [112, 144], fv_aRf: [112, 180], fv_legL: [130, 136.5], fv_legR: [130.5, 136.5],
+    fc_head: [293, 326.5], fc_body: [338.5, 386.5], fc_aLu: [115.5, 144], fc_aLf: [115.5, 183.5], fc_aRu: [115.5, 144], fc_aRf: [115.5, 183.5], fc_legL: [134, 139], fc_legR: [134, 139.5],
+    fw_head: [373, 308.5], fw_body: [285.5, 349], fw_aLu: [120, 144], fw_aLf: [120, 185.5], fw_aRu: [119.5, 144], fw_aRf: [119.5, 185], fw_legL: [132.5, 170], fw_legR: [133, 169.5],
+    fe_head: [278, 343], fe_body: [328, 563.5], fe_aLu: [132, 229], fe_aLf: [132, 264], fe_aRu: [132, 229], fe_aRf: [132, 264],
     ly_head: [237, 280], ly_body: [266, 452], ly_aLu: [109.5, 167], ly_aLf: [109.5, 213.5], ly_aRu: [110, 167], ly_aRf: [110, 213.5], ly_legL: [125.5, 147], ly_legR: [125.5, 147],
   };
 const MAC={skin:'#FDC29C',brow:'#33241f',h:690,chin:330,hip:560,eye:{x:44,y:203,rx:21,ry:21},browY:166,mouth:268,mw:19,name:'Macbeth'},
@@ -73,6 +79,17 @@ Object.assign(OUTFITS,{
   rest:{open:.8,bAL:-15,bAR:-15,bY:-1,py:3,mouth:'sad'},glad:{open:.85,bAL:-12,bAR:-12},as:{right:'nod',dance:'nod'}},
  edna:{...WOMEN,p:'ed_',skin:'#FCCFAC',brow:'#a07a45',shoes:'#2f302f',head:[-124,-12,1,1],body:[-129,262,.74,.74],arm:long('#2f302f'),mw:13,
   rest:{open:.9,bAL:-3,bAR:-3,bY:-2,mouth:'smile'},as:{right:'nod'}},
+});
+// Frankenstein: one outfit each. The Creature follows the novel (yellow skin, flowing black hair, black lips), never the films.
+Object.assign(OUTFITS,{
+ victor:{...MEN,p:'fv_',skin:'#FBC9A4',brow:'#4a2d1c',head:[-164,12,1,1],body:[-109,298,.88,.86],arm:sleeve('#3f6e50',84),leg:COATLEGS,eye:{x:42,y:206,rx:20,ry:18},browY:172,mouth:294,mw:15,
+  rest:{open:.7,bAL:-12,bAR:-12,bY:-3,mouth:'level'},as:{right:'nod',wrong:'worried'}},
+ creature:{...MEN,p:'fc_',skin:'#EDD49A',brow:'#25211f',lip:'#1d1716',head:[-146,41,1,1],body:[-155,296,.92,.88],arm:{...sleeve('#5b4239',98),ex:50.25},leg:{...COATLEGS,x:52},eye:{x:42,y:205,rx:19,ry:16},browY:178,mouth:298,mw:17,
+  rest:{open:.78,bAL:-15,bAR:-15,bY:0,py:2,mouth:'sad'},glad:{open:.85,bAL:-10,bAR:-10},as:{right:'nod'}},
+ walton:{...MEN,p:'fw_',skin:'#FFCBA0',brow:'#a87a35',head:[-187,22,1,1],body:[-127,292,.9,.88],arm:{...sleeve('#2d5580',98),ex:56},leg:LEGS,eye:{x:41,y:204,rx:20,ry:18},browY:176,mouth:290,mw:18,
+  rest:{open:.95,bAL:2,bAR:2,bY:-5,mouth:'smile'},as:{right:'nod'}},
+ elizabeth:{...WOMEN,p:'fe_',skin:'#FDCBA9',brow:'#a5742f',lip:'#a8434a',shoes:'#e9dfca',head:[-119,-1,.86,.86],body:[-131,262,.81,.81],arm:{s:.7,px:98,py:28,cut:189,ex:60,x:66,y:322,r:30,c:'#add0e0',lap:40,under:1},eye:{x:40,y:186,rx:19,ry:18},browY:156,mouth:250,mw:14,
+  rest:{open:.92,bAL:-7,bAR:-7,bY:-3,mouth:'smile'},as:{right:'nod'}},
 });
 // Jekyll and Hyde: one outfit each.
 Object.assign(OUTFITS,{

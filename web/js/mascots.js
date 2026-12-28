@@ -1,4 +1,4 @@
-// Mascots: the characters of Macbeth and An Inspector Calls say their own quotes, react to each answer and dance at the end of a lesson.
+// Mascots: the characters of Macbeth, An Inspector Calls and Frankenstein say their own quotes, react to each answer and dance at the end of a lesson.
 //
 //  - Students see them in the texts listed in LIVE. ?mascots=on shows every text's characters on that device,
 //    ?mascots=off hides them all.
@@ -6,16 +6,18 @@
 //  - "Who said it?" never shows the speaker until it has been answered.
 //  - They only ever say the real quote: invented lines could be learned by mistake.
 const Mascots = {
-  LIVE: ["macbeth", "inspector", "jekyll-hyde"],
+  LIVE: ["macbeth", "inspector", "jekyll-hyde", "frankenstein"],
   WHO: {
     "macbeth|Macbeth": "macbeth", "macbeth|Lady Macbeth": "ladyMacbeth", "macbeth|Malcolm": "malcolm", "macbeth|Macduff": "macduff", "macbeth|Banquo": "banquo", "macbeth|Captain": "captain",
     "macbeth|Witches": "witch", "macbeth|Second Witch": "witch",
     "inspector|Inspector Goole": "inspector", "inspector|Mr Birling": "mrBirling", "inspector|Mrs Birling": "mrsBirling",
     "inspector|Sheila": "sheila", "inspector|Eric": "eric", "inspector|Gerald": "gerald", "inspector|Edna": "edna",
+    "frankenstein|Victor Frankenstein": "victor", "frankenstein|The Creature": "creature", "frankenstein|Walton": "walton", "frankenstein|Elizabeth": "elizabeth",
     "jekyll-hyde|Dr Jekyll": "jekyll", "jekyll-hyde|Mr Hyde": "hyde", "jekyll-hyde|Mr Utterson": "utterson", "jekyll-hyde|Dr Lanyon": "lanyon",
   },
   NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth", malcolm: "Malcolm", macduff: "Macduff", banquo: "Banquo", captain: "Captain", witch: "Witch", inspector: "Inspector", mrBirling: "Mr Birling", mrsBirling: "Mrs Birling", sheila: "Sheila", eric: "Eric", gerald: "Gerald", edna: "Edna",
-    jekyll: "Dr Jekyll", hyde: "Mr Hyde", utterson: "Mr Utterson", lanyon: "Dr Lanyon" },
+    jekyll: "Dr Jekyll", hyde: "Mr Hyde", utterson: "Mr Utterson", lanyon: "Dr Lanyon",
+    victor: "Victor", creature: "The Creature", walton: "Walton", elizabeth: "Elizabeth" },
   // The outfit for each act, in order. A character with one outfit all through the play is not listed.
   // Sheila's clothes stay the same, but she stops smiling after Act 1.
   WARDROBE: {
@@ -25,7 +27,7 @@ const Mascots = {
   // With no act: Macbeth and Lady Macbeth are dressed as king and queen.
   USUAL_ACT: { macbeth: 3, ladyMacbeth: 3, sheila: 1 },
   // Who dances at the end of a lesson. No quote is spoken by Hyde, so this is where he appears. In An Inspector Calls it is the two who learn from the evening.
-  DANCERS: { macbeth: ["macbeth", "ladyMacbeth"], inspector: ["sheila", "eric"], "jekyll-hyde": ["jekyll", "hyde"] },
+  DANCERS: { macbeth: ["macbeth", "ladyMacbeth"], inspector: ["sheila", "eric"], "jekyll-hyde": ["jekyll", "hyde"], frankenstein: ["victor", "creature"] },
   LASTS: { right: 2.2, wrong: 3.2 },   // seconds, then back to standing
   puppets: new WeakMap(),
   loaded: {},   // outfit: its pictures, once every one has arrived
