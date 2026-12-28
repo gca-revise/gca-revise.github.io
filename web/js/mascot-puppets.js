@@ -6,7 +6,7 @@
 //    ms soldier, mk king, mt tyrant, lt noblewoman, lq queen, ln sleepwalking.
 //    ml Malcolm, wi a witch.
 //    ig Inspector Goole, mb Mr Birling, mm Mrs Birling, sb Sheila, eb Eric, gc Gerald, es Eva Smith, ed Edna.
-//    jk Dr Jekyll, hy Mr Hyde, ut Mr Utterson, ly Dr Lanyon.
+//    jk Dr Jekyll, hy Mr Hyde, ut Mr Utterson, ly Dr Lanyon, po Mr Poole, en Mr Enfield, gu Mr Guest.
 //    fv Victor Frankenstein, fc the Creature, fw Walton, fe Elizabeth, fj Justine.
 const Puppets = (() => {
   const K = "#33190A";   // the ink colour of every outline
@@ -44,6 +44,11 @@ const Puppets = (() => {
     fe_head: [278, 343], fe_body: [328, 563.5], fe_aLu: [132, 229], fe_aLf: [132, 264], fe_aRu: [132, 229], fe_aRf: [132, 264],
     fj_head: [290.5, 301.5], fj_body: [306, 564], fj_aLu: [145, 210], fj_aLf: [145, 282], fj_aRu: [145, 210], fj_aRf: [145, 282],
     ly_head: [237, 280], ly_body: [266, 452], ly_aLu: [109.5, 167], ly_aLf: [109.5, 213.5], ly_aRu: [110, 167], ly_aRf: [110, 213.5], ly_legL: [125.5, 147], ly_legR: [125.5, 147],
+    po_head: [259, 246.5], po_body: [208, 452], po_aLu: [95, 167], po_aLf: [95, 213], po_aRu: [94.5, 167], po_aRf: [94.5, 213], po_legL: [92.5, 147], po_legR: [92.5, 147],
+
+    en_head: [267.5, 275.5], en_body: [257, 452], en_aLu: [110, 167], en_aLf: [110, 213], en_aRu: [111, 167], en_aRf: [111, 213], en_legL: [106.5, 147], en_legR: [106.5, 147],
+
+    gu_head: [204.5, 242.5], gu_body: [250, 452], gu_aLu: [91.5, 167], gu_aLf: [91.5, 213], gu_aRu: [91.5, 167], gu_aRf: [91.5, 213], gu_legL: [93, 147], gu_legR: [93, 147],
   };
 const MAC={skin:'#FDC29C',brow:'#33241f',h:690,chin:330,hip:560,eye:{x:44,y:203,rx:21,ry:21},browY:166,mouth:268,mw:19,name:'Macbeth'},
  LADY={skin:'#FDCBA6',brow:'#4a1713',h:722,chin:281,hip:560,body:[-130,262,.74,.74],shoe:1,eye:{x:47,y:172,rx:22,ry:20},browY:141,mouth:243,mw:19,lash:1,name:'Lady Macbeth'};
@@ -104,6 +109,12 @@ Object.assign(OUTFITS,{
   rest:{open:.78,bAL:4,bAR:4,bY:0,mouth:'level'},as:{right:'tip',wrong:'shake'}},
  lanyon:{...MEN,p:'ly_',skin:'#FCC69E',brow:'#b9b2a6',head:[-118.7,51,1,1],body:[-105,298,.79,.74],arm:{s:.8,px:73,py:35,cut:127,ex:44.5,x:80,y:374,r:35,c:'#5e2037',lap:40,under:1},leg:{x:34,y:552,cx:86,dy:-7},nose:'#f5ae8a',
   rest:{open:1,bAL:-12,bAR:-12,bY:-5,mouth:'level'},as:{right:'nod',wrong:'shake'}},
+ poole:{...MEN,p:'po_',skin:'#FCC7A4',brow:'#b9b6b0',head:[-129.5,84,1,1],body:[-93.6,298,0.9,.74],arm:{s:.8,px:62.75,py:35,cut:127,ex:35.5,x:72,y:374,r:30.5,c:'#2d2d31',lap:40,under:1},leg:{x:40,y:552,cx:60,dy:-7},
+  rest:{open:.72,bAL:-14,bAR:-14,bY:-3,mouth:'level'},as:{right:'nod',wrong:'shake'}},
+ enfield:{...MEN,p:'en_',skin:'#FCC7A0',brow:'#a9793f',head:[-134,55,1,1],body:[-102.8,298,0.8,.74],arm:{s:.8,px:74.5,py:35,cut:127,ex:46.75,x:81,y:374,r:35.25,c:'#35496a',lap:40,under:1},leg:{x:40,y:552,cx:69,dy:-7},mouth:303,mw:12,
+  rest:{open:.82,bAL:-3,bAR:-3,bY:-4,mouth:'smile'},as:{right:'proud'}},
+ guest:{...MEN,p:'gu_',skin:'#FCC7A0',brow:'#3a2418',head:[-113.7,59,1.12,1.12],body:[-100,298,0.8,.74],arm:{s:.8,px:61,py:35,cut:127,ex:36.25,x:78,y:374,r:30.75,c:'#7b5433',lap:40,under:1},leg:{x:40,y:552,cx:60,dy:-7},
+  rest:{open:.74,bAL:3,bAR:3,bY:0,mouth:'level'},as:{right:'tip',wrong:'shake'}},
 });
 // The later Macbeth characters, one outfit each, joined in the same way.
 const LONGARM={s:.82,cut:126,ex:40};   // Macduff, Banquo and the Captain were drawn with longer arms

@@ -13,10 +13,10 @@ const Mascots = {
     "inspector|Inspector Goole": "inspector", "inspector|Mr Birling": "mrBirling", "inspector|Mrs Birling": "mrsBirling",
     "inspector|Sheila": "sheila", "inspector|Eric": "eric", "inspector|Gerald": "gerald", "inspector|Edna": "edna",
     "frankenstein|Victor Frankenstein": "victor", "frankenstein|The Creature": "creature", "frankenstein|Walton": "walton", "frankenstein|Elizabeth": "elizabeth", "frankenstein|Justine": "justine",
-    "jekyll-hyde|Dr Jekyll": "jekyll", "jekyll-hyde|Mr Hyde": "hyde", "jekyll-hyde|Mr Utterson": "utterson", "jekyll-hyde|Dr Lanyon": "lanyon",
+    "jekyll-hyde|Dr Jekyll": "jekyll", "jekyll-hyde|Mr Hyde": "hyde", "jekyll-hyde|Mr Utterson": "utterson", "jekyll-hyde|Dr Lanyon": "lanyon", "jekyll-hyde|Mr Poole": "poole", "jekyll-hyde|Mr Enfield": "enfield", "jekyll-hyde|Mr Guest": "guest",
   },
   NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth", malcolm: "Malcolm", macduff: "Macduff", banquo: "Banquo", captain: "Captain", witch: "Witch", inspector: "Inspector", mrBirling: "Mr Birling", mrsBirling: "Mrs Birling", sheila: "Sheila", eric: "Eric", gerald: "Gerald", edna: "Edna",
-    jekyll: "Dr Jekyll", hyde: "Mr Hyde", utterson: "Mr Utterson", lanyon: "Dr Lanyon",
+    jekyll: "Dr Jekyll", hyde: "Mr Hyde", utterson: "Mr Utterson", lanyon: "Dr Lanyon", poole: "Mr Poole", enfield: "Mr Enfield", guest: "Mr Guest",
     victor: "Victor", creature: "The Creature", walton: "Walton", elizabeth: "Elizabeth", justine: "Justine" },
   // The outfit for each act, in order. A character with one outfit all through the play is not listed.
   // Sheila's clothes stay the same, but she stops smiling after Act 1.
