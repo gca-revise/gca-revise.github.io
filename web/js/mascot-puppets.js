@@ -18,6 +18,9 @@ const Puppets = (() => {
     lt_head: [270, 276], lt_body: [355, 615.5], lt_aLu: [107.5, 182], lt_aLf: [107.5, 215.5], lt_aRu: [107.5, 182], lt_aRf: [107.5, 216],
     lq_head: [271, 328], lq_cloak: [316.5, 314], lq_body: [354.5, 615.5], lq_pL: [64.5, 304.5], lq_pR: [64, 304.5], lq_aLu: [101, 119], lq_aLf: [101, 155.5], lq_aRu: [101, 119], lq_aRf: [101, 155.5],
     ln_back: [262, 376.5], ln_head: [262, 376.5], ln_body: [354.5, 615.5], ln_aLu: [121, 182], ln_aLf: [121, 215.5], ln_aRu: [121.5, 182], ln_aRf: [121.5, 216], ln_candle: [221, 312],
+    md_head: [228, 322], md_body: [339, 495], md_aLu: [106, 166], md_aLf: [106, 215], md_aRu: [106.5, 166], md_aRf: [106.5, 215], md_legL: [126, 170.5], md_legR: [126, 170.5],
+    bq_head: [228, 323], bq_body: [382.5, 495], bq_aLu: [106.5, 166], bq_aLf: [106.5, 215], bq_aRu: [106.5, 166], bq_aRf: [106.5, 215], bq_legL: [126, 170.5], bq_legR: [126, 170.5],
+    cp_head: [238.5, 315.5], cp_body: [338.5, 450], cp_aLu: [106.5, 166], cp_aLf: [106.5, 215], cp_aRu: [106.5, 166], cp_aRf: [106.5, 215], cp_legL: [126, 170.5], cp_legR: [126, 170.5],
     ml_head: [284, 287.5], ml_body: [262.5, 470.5], ml_aLu: [106.5, 144], ml_aLf: [106.5, 183.5], ml_aRu: [106.5, 144], ml_aRf: [106.5, 183], ml_legL: [130.5, 168.5], ml_legR: [131, 168.5],
     wi_back: [443, 520.5], wi_head: [443, 520.5], wi_body: [315.5, 507], wi_aLu: [135.5, 182], wi_aLf: [135.5, 222], wi_aRu: [135.5, 182], wi_aRf: [135.5, 221.5],
     // An Inspector Calls
@@ -83,9 +86,16 @@ Object.assign(OUTFITS,{
   rest:{open:1,bAL:-12,bAR:-12,bY:-5,mouth:'level'},as:{right:'nod',wrong:'shake'}},
 });
 // The later Macbeth characters, one outfit each, joined in the same way.
+const LONGARM={s:.82,cut:126,ex:40};   // Macduff, Banquo and the Captain were drawn with longer arms
 Object.assign(OUTFITS,{
  malcolm:{...MEN,p:'ml_',skin:'#FCCBA6',brow:'#8a5a24',head:[-140,43,1,1],body:[-110,298,.84,.72],arm:{...sleeve('#5b2f72',84),ex:45.5},leg:LEGS,mw:16,
   rest:{open:.86,bAL:5,bAR:5,bY:0,mouth:'level'},as:{right:'nod'}},
+ macduff:{...MEN,p:'md_',skin:'#FCCBA2',brow:'#8a3f22',head:[-121,24,1.06,1.06],body:[-125,298,.74,.7],arm:{...sleeve('#3f618c',88),...LONGARM},leg:LEGS,mouth:264,mw:15,browY:166,
+  rest:{open:.82,bAL:9,bAR:9,bY:1,mouth:'level'},as:{right:'nod'}},
+ banquo:{...MEN,p:'bq_',skin:'#B57350',brow:'#33241f',head:[-121,23,1.06,1.06],body:[-141,298,.74,.7],arm:{...sleeve('#d9a21f',88),...LONGARM},leg:LEGS,mouth:263,mw:15,browY:166,
+  rest:{open:.86,bAL:4,bAR:4,bY:-1,mouth:'level'},as:{right:'nod'}},
+ captain:{...MEN,p:'cp_',skin:'#FCCBA2',brow:'#7a5432',head:[-125,37,1.06,1.06],body:[-125,298,.74,.75],arm:{...sleeve('#8d8f93',88),...LONGARM},leg:LEGS,mouth:288,mw:15,browY:178,eye:{x:42,y:208,rx:20,ry:17},
+  rest:{open:.66,bAL:-8,bAR:-8,bY:0,mouth:'level'},as:{right:'nod'}},
  witch:{...WOMEN,p:'wi_',skin:'#CDD5A0',brow:'#6f6f70',barefoot:1,head:[-169,2,.76,.76],back:1,body:[-128,262,.82,.88],arm:{s:.88,px:94,py:28,cut:142,ex:62,x:74,y:322,r:35,c:'#47704b',lap:40,under:1},mw:18,
   rest:{open:.7,bAL:14,bAR:2,bY:1,mouth:'smirk'},as:{right:'cackle',wrong:'shake'}},
 });
