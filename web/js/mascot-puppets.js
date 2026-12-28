@@ -6,7 +6,7 @@
 //    ms soldier, mk king, mt tyrant, lt noblewoman, lq queen, ln sleepwalking.
 //    ml Malcolm, wi a witch.
 //    ig Inspector Goole, mb Mr Birling, mm Mrs Birling, sb Sheila, eb Eric, gc Gerald, es Eva Smith, ed Edna.
-//    jk Dr Jekyll, hy Mr Hyde, ut Mr Utterson.
+//    jk Dr Jekyll, hy Mr Hyde, ut Mr Utterson, ly Dr Lanyon.
 const Puppets = (() => {
   const K = "#33190A";   // the ink colour of every outline
   let uid = 0;
@@ -33,6 +33,7 @@ const Puppets = (() => {
     jk_head: [258, 303.5], jk_body: [237, 379.5], jk_aLu: [111, 144], jk_aLf: [111, 181], jk_aRu: [111.5, 144], jk_aRf: [111.5, 181], jk_legL: [126, 136], jk_legR: [126.5, 136],
     hy_head: [302, 308], hy_body: [264, 337.5], hy_aLu: [117.5, 144], hy_aLf: [117.5, 185], hy_aRu: [117.5, 144], hy_aRf: [117.5, 184.5], hy_legL: [134, 167], hy_legR: [134.5, 167],
     ut_head: [268.5, 328], ut_body: [220.5, 340], ut_aLu: [110.5, 144], ut_aLf: [110.5, 180.5], ut_aRu: [111, 144], ut_aRf: [111, 180.5], ut_legL: [133.5, 166], ut_legR: [133.5, 166],
+    ly_head: [237, 280], ly_body: [266, 452], ly_aLu: [109.5, 167], ly_aLf: [109.5, 213.5], ly_aRu: [110, 167], ly_aRf: [110, 213.5], ly_legL: [125.5, 147], ly_legR: [125.5, 147],
   };
 const MAC={skin:'#FDC29C',brow:'#33241f',h:690,chin:330,hip:560,eye:{x:44,y:203,rx:21,ry:21},browY:166,mouth:268,mw:19,name:'Macbeth'},
  LADY={skin:'#FDCBA6',brow:'#4a1713',h:722,chin:281,hip:560,body:[-130,262,.74,.74],shoe:1,eye:{x:47,y:172,rx:22,ry:20},browY:141,mouth:243,mw:19,lash:1,name:'Lady Macbeth'};
@@ -78,6 +79,8 @@ Object.assign(OUTFITS,{
   rest:{open:.7,bAL:16,bAR:16,bY:4,tr:3,hr:-7,aL:16,aR:16,mouth:'smirk'},jig:{bAL:15,bAR:15,bY:4}},
  utterson:{...MEN,p:'ut_',skin:'#FACBA5',brow:'#8d8880',head:[-134,4,1,1],body:[-97,298,.88,.83],arm:sleeve('#4b3d34'),leg:LEGS,
   rest:{open:.78,bAL:4,bAR:4,bY:0,mouth:'level'},as:{right:'tip',wrong:'shake'}},
+ lanyon:{...MEN,p:'ly_',skin:'#FCC69E',brow:'#b9b2a6',head:[-118.7,51,1,1],body:[-105,298,.79,.74],arm:{s:.8,px:73,py:35,cut:127,ex:44.5,x:80,y:374,r:35,c:'#5e2037',lap:40,under:1},leg:{x:34,y:552,cx:86,dy:-7},nose:'#f5ae8a',
+  rest:{open:1,bAL:-12,bAR:-12,bY:-5,mouth:'level'},as:{right:'nod',wrong:'shake'}},
 });
 // The later Macbeth characters, one outfit each, joined in the same way.
 Object.assign(OUTFITS,{
@@ -94,6 +97,7 @@ function arm(k,s,id){const a=k.arm,W=SIZE[k.p+'aLu'][0],px=s=='L'?a.px:W-a.px,ex
 function face(k,id){const e=k.eye;let o='';
  for(const s of[-1,1]){const n=s<0?'L':'R';o+=`<g transform="translate(${s*e.x} ${e.y})"><g data-p="eye${n}"><clipPath id="${id}${n}"><ellipse rx="${e.rx}" ry="${e.ry}"/></clipPath><ellipse rx="${e.rx}" ry="${e.ry}" fill="#fff"/><g clip-path="url(#${id}${n})"><g data-p="pup${n}"><circle r="11.5" fill="#2b1712"/><circle cx="-4" cy="-4.5" r="3.6" fill="#fff"/></g><g data-p="lid${n}"><rect x="-50" y="-90" width="100" height="90" fill="${k.skin}"/><path d="M-50 0H50" stroke="${K}" stroke-width="6"/></g></g><ellipse rx="${e.rx}" ry="${e.ry}" fill="none" stroke="${K}" stroke-width="3.6"/>${k.lash?`<path d="M${s*(e.rx-3)} -9l${s*11} -8" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`:''}</g><path data-p="shut${n}" d="M${-e.rx} 6Q0 -18 ${e.rx} 6" fill="none" stroke="${K}" stroke-width="5.5" stroke-linecap="round"/></g>
  <g transform="translate(${s*e.x} ${k.browY})"><path data-p="brow${n}" d="M-25 4Q0 -9 25 2" fill="none" stroke="${k.brow}" stroke-width="${k.lash?8:11}" stroke-linecap="round"/></g>`}
+ if(k.nose)o+=`<g transform="translate(0 ${k.mouth-40})" stroke="#7a2f22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-18 -5Q-24 10 -11 10Q0 19 11 10Q24 10 18 -5" fill="${k.nose}"/><path d="M-3 -40Q-3 -27 -9 -15" fill="none"/></g>`;   // for a head drawn without a nose: nose is its colour
  return o+`<g transform="translate(0 ${k.mouth})" data-p="mouth"></g>`}
   // Mouths.
 const M={smile:(w)=>`<path d="M${-w} -2Q0 13 ${w} -2" fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/>`,
