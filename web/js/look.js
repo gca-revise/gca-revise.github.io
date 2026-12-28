@@ -2,6 +2,7 @@
 // The new look (question screens, home screen, worlds, tab bar) is on for everyone (9 Dec).
 // ?new=off goes back to the old look on that device (?new=on turns it back on).
 // Add ?theme=dark to try dark mode (?theme=light to go back).
+// ?mockup=on is a trial of a more detailed look, to show people for advice (?mockup=off to leave).
 // The choice is remembered on this device, so it stays on while you move around the app.
 const Look = {
   remember(param, key) {
@@ -22,7 +23,12 @@ const Look = {
     root.toggle("new-home", this.isHome);
     root.toggle("theme-dark", this.dark);
     root.toggle("reduce-motion", this.reduceMotion());
+    // ?mockup=on shows the trial look (mockup.js) on that device; ?mockup=off leaves it. Off for everyone else.
+    this.mockup = this.remember("mockup", "gca-mockup") === "on" && this.isNew;
+    root.toggle("mockup", this.mockup);
   },
+
+  detailed() { return !!this.mockup; },
 
   setDark(on) {
     try { localStorage.setItem("gca-theme", on ? "dark" : "light"); } catch (e) {}

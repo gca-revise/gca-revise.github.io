@@ -1,0 +1,52 @@
+/* The trial look (?mockup=on). Every rule starts with html.mockup, so nobody else is affected. See js/mockup.js.
+   One evening sky for everything: dark at the top, a warm line at the horizon, black paper-cut shapes in front.
+   Flat colours, no gloss and no glows. */
+html.mockup { --mk-sky: #3A3566; --mk-low: #B9777A; --mk-ink: #141127; --mk-art: url("img/mockup/macbeth.svg"); }
+html.mockup [data-text="macbeth"] { --mk-sky: #2F2B55; --mk-low: #9A5F78; --mk-art: url("img/mockup/macbeth.svg"); }
+html.mockup [data-text="inspector"] { --mk-sky: #4A2A3A; --mk-low: #C08255; --mk-art: url("img/mockup/inspector.svg"); }
+html.mockup [data-text="jekyll-hyde"] { --mk-sky: #22393F; --mk-low: #7F9A86; --mk-art: url("img/mockup/jekyll-hyde.svg"); }
+html.mockup [data-text="frankenstein"] { --mk-sky: #1F3355; --mk-low: #6E9CB0; --mk-art: url("img/mockup/frankenstein.svg"); }
+html.mockup [data-text="power-conflict"] { --mk-sky: #42294F; --mk-low: #C9805C; --mk-art: url("img/mockup/power-conflict.svg"); }
+
+/* Home: each text is a picture card. */
+html.mockup .text-card[data-text]:not([data-text="techniques"]) {
+  position: relative; min-height: 190px; align-content: start; color: #fff; border: 0; border-bottom: 5px solid var(--mk-ink);
+  background: var(--mk-art) center bottom / 100% auto no-repeat, linear-gradient(var(--mk-sky) 25%, var(--mk-low)) !important;
+}
+html.mockup .text-card[data-text]:not([data-text="techniques"]) .badge { visibility: hidden; }
+html.mockup .text-card[data-text]:not([data-text="techniques"]) :is(.tc-name, .tc-tag, .tc-learned) { color: #fff !important; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+
+/* Questions: the quote sits under a strip of the text's sky, on plain paper. */
+html.mockup .run .q-card {
+  position: relative; overflow: hidden; padding-top: 154px; background: var(--nl-tile, #fff); border: 2px solid var(--mk-ink);
+}
+html.mockup .run .q-card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 134px;
+  background: var(--mk-art) center bottom / 100% auto no-repeat, linear-gradient(var(--mk-sky) 25%, var(--mk-low));
+}
+html.mockup .mk-obj { position: absolute; top: 12px; left: 16px; height: 84px; max-width: 96px; object-fit: contain; }
+
+/* Chest: the same sky, a castle, and much less shine. */
+html.mockup .chest-stage { background: url("img/mockup/macbeth.svg") center bottom / 100% auto no-repeat, linear-gradient(#141127, #2F2B55 55%, #7A5270) !important; }
+html.mockup .chest-stage::before { display: none; }
+html.mockup .chest-scene [data-part="rays"], html.mockup .chest-scene [data-part="glow"] { opacity: 0.25; }
+html.mockup .chest-scene { filter: saturate(0.8); }
+
+/* League and dressing room: a night skyline across the top. */
+html.mockup .page-head:has(+ main [data-board-tabs]),
+html.mockup .page-head:has(+ main [data-av-room]) {
+  padding-bottom: 96px; background: url("img/mockup/macbeth.svg") center bottom / 100% auto no-repeat, linear-gradient(#1C1938, #4A3F72) !important;
+}
+/* Dressing room: objects stand on wooden shelves. */
+html.mockup [data-av-room] .av-item:has(.av-obj) { background: #4A2F22; border-color: #2E1C14; border-bottom: 8px solid #8A5A33; color: #FBE9C0; }
+html.mockup [data-av-room] .av-item:has(.av-obj) .av-obj { background: transparent; }
+html.mockup [data-av-room] .av-item:has(.av-obj)[aria-pressed="true"] { border-color: #E9C46A; }
+html.mockup .mk-card { margin: 14px auto 0; max-width: 150px; padding: 12px; border-radius: 16px; background: #F3E9D2; border: 2px solid var(--mk-ink); }
+html.mockup .mk-card svg { display: block; width: 100%; }
+html.mockup .av-dialog .mk-card { max-width: 220px; }
+/* Wide screens: keep the skylines a sensible height and repeat them sideways. */
+@media (min-width: 700px) {
+  html.mockup .chest-stage { background-size: auto 40%, auto !important; background-repeat: repeat-x, no-repeat !important; }
+  html.mockup .page-head:has(+ main [data-board-tabs]), html.mockup .page-head:has(+ main [data-av-room]) { background-size: auto 180px, auto !important; background-repeat: repeat-x, no-repeat !important; }
+  html.mockup .run .q-card::before { background-size: auto 134px, auto; background-repeat: repeat-x, no-repeat; }
+}
