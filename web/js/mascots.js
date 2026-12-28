@@ -6,13 +6,15 @@
 //  - "Who said it?" never shows the speaker until it has been answered.
 //  - They only ever say the real quote: invented lines could be learned by mistake.
 const Mascots = {
-  LIVE: ["macbeth", "inspector"],
+  LIVE: ["macbeth", "inspector", "jekyll-hyde"],
   WHO: {
     "macbeth|Macbeth": "macbeth", "macbeth|Lady Macbeth": "ladyMacbeth", "macbeth|Malcolm": "malcolm", "macbeth|Witches": "witch", "macbeth|Second Witch": "witch",
     "inspector|Inspector Goole": "inspector", "inspector|Mr Birling": "mrBirling", "inspector|Mrs Birling": "mrsBirling",
     "inspector|Sheila": "sheila", "inspector|Eric": "eric", "inspector|Gerald": "gerald", "inspector|Edna": "edna",
+    "jekyll-hyde|Dr Jekyll": "jekyll", "jekyll-hyde|Mr Hyde": "hyde", "jekyll-hyde|Mr Utterson": "utterson",
   },
-  NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth", malcolm: "Malcolm", witch: "Witch", inspector: "Inspector", mrBirling: "Mr Birling", mrsBirling: "Mrs Birling", sheila: "Sheila", eric: "Eric", gerald: "Gerald", edna: "Edna" },
+  NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth", malcolm: "Malcolm", witch: "Witch", inspector: "Inspector", mrBirling: "Mr Birling", mrsBirling: "Mrs Birling", sheila: "Sheila", eric: "Eric", gerald: "Gerald", edna: "Edna",
+    jekyll: "Dr Jekyll", hyde: "Mr Hyde", utterson: "Mr Utterson" },
   // The outfit for each act, in order. A character with one outfit all through the play is not listed.
   // Sheila's clothes stay the same, but she stops smiling after Act 1.
   WARDROBE: {
@@ -21,8 +23,8 @@ const Mascots = {
   },
   // With no act: Macbeth and Lady Macbeth are dressed as king and queen.
   USUAL_ACT: { macbeth: 3, ladyMacbeth: 3, sheila: 1 },
-  // Who dances at the end of a lesson. In An Inspector Calls it is the two who learn from the evening.
-  DANCERS: { macbeth: ["macbeth", "ladyMacbeth"], inspector: ["sheila", "eric"] },
+  // Who dances at the end of a lesson. No quote is spoken by Hyde, so this is where he appears. In An Inspector Calls it is the two who learn from the evening.
+  DANCERS: { macbeth: ["macbeth", "ladyMacbeth"], inspector: ["sheila", "eric"], "jekyll-hyde": ["jekyll", "hyde"] },
   LASTS: { right: 2.2, wrong: 3.2 },   // seconds, then back to standing
   puppets: new WeakMap(),
   loaded: {},   // outfit: its pictures, once every one has arrived

@@ -6,6 +6,7 @@
 //    ms soldier, mk king, mt tyrant, lt noblewoman, lq queen, ln sleepwalking.
 //    ml Malcolm, wi a witch.
 //    ig Inspector Goole, mb Mr Birling, mm Mrs Birling, sb Sheila, eb Eric, gc Gerald, es Eva Smith, ed Edna.
+//    jk Dr Jekyll, hy Mr Hyde, ut Mr Utterson.
 const Puppets = (() => {
   const K = "#33190A";   // the ink colour of every outline
   let uid = 0;
@@ -28,6 +29,10 @@ const Puppets = (() => {
     sb_head: [327, 293.5], sb_aLu: [108.5, 205], sb_aLf: [108.5, 254.5], sb_body: [353.5, 616], sb_aRu: [108, 205], sb_aRf: [108, 254.5],
     es_head: [260, 296], es_aLu: [108, 205], es_aLf: [108, 253], es_body: [333.5, 615], es_aRu: [107.5, 205], es_aRf: [107.5, 253],
     ed_head: [251, 301.5], ed_aLu: [108, 205], ed_aLf: [108, 253], ed_body: [349.5, 615], ed_aRu: [107.5, 205], ed_aRf: [107.5, 253.5],
+    // Jekyll and Hyde
+    jk_head: [258, 303.5], jk_body: [237, 379.5], jk_aLu: [111, 144], jk_aLf: [111, 181], jk_aRu: [111.5, 144], jk_aRf: [111.5, 181], jk_legL: [126, 136], jk_legR: [126.5, 136],
+    hy_head: [302, 308], hy_body: [264, 337.5], hy_aLu: [117.5, 144], hy_aLf: [117.5, 185], hy_aRu: [117.5, 144], hy_aRf: [117.5, 184.5], hy_legL: [134, 167], hy_legR: [134.5, 167],
+    ut_head: [268.5, 328], ut_body: [220.5, 340], ut_aLu: [110.5, 144], ut_aLf: [110.5, 180.5], ut_aRu: [111, 144], ut_aRf: [111, 180.5], ut_legL: [133.5, 166], ut_legR: [133.5, 166],
   };
 const MAC={skin:'#FDC29C',brow:'#33241f',h:690,chin:330,hip:560,eye:{x:44,y:203,rx:21,ry:21},browY:166,mouth:268,mw:19,name:'Macbeth'},
  LADY={skin:'#FDCBA6',brow:'#4a1713',h:722,chin:281,hip:560,body:[-130,262,.74,.74],shoe:1,eye:{x:47,y:172,rx:22,ry:20},browY:141,mouth:243,mw:19,lash:1,name:'Lady Macbeth'};
@@ -64,6 +69,15 @@ Object.assign(OUTFITS,{
   rest:{open:.8,bAL:-15,bAR:-15,bY:-1,py:3,mouth:'sad'},glad:{open:.85,bAL:-12,bAR:-12},as:{right:'nod',dance:'nod'}},
  edna:{...WOMEN,p:'ed_',skin:'#FCCFAC',brow:'#a07a45',shoes:'#2f302f',head:[-124,-12,1,1],body:[-129,262,.74,.74],arm:long('#2f302f'),mw:13,
   rest:{open:.9,bAL:-3,bAR:-3,bY:-2,mouth:'smile'},as:{right:'nod'}},
+});
+// Jekyll and Hyde: one outfit each.
+Object.assign(OUTFITS,{
+ jekyll:{...MEN,p:'jk_',skin:'#FFC49C',brow:'#4e4238',head:[-129,28,1,1],body:[-104,298,.88,.88],arm:sleeve('#1d5a40'),leg:{...COATLEGS,x:40},
+  rest:{open:.9,bAL:-9,bAR:-9,bY:-3,mouth:'smile'},stride:.35,as:{right:'nod'}},
+ hyde:{...MEN,p:'hy_',skin:'#C9CFA2',brow:'#2a2224',head:[-150,46,1,1],body:[-116,298,.88,.84],arm:{...sleeve('#48624a',84),px:84,ex:52.5},leg:LEGS,size:.88,eye:{x:40,y:214,rx:19,ry:17},browY:186,mouth:299,
+  rest:{open:.7,bAL:16,bAR:16,bY:4,tr:3,hr:-7,aL:16,aR:16,mouth:'smirk'},jig:{bAL:15,bAR:15,bY:4}},
+ utterson:{...MEN,p:'ut_',skin:'#FACBA5',brow:'#8d8880',head:[-134,4,1,1],body:[-97,298,.88,.83],arm:sleeve('#4b3d34'),leg:LEGS,
+  rest:{open:.78,bAL:4,bAR:4,bY:0,mouth:'level'},as:{right:'tip',wrong:'shake'}},
 });
 // The later Macbeth characters, one outfit each, joined in the same way.
 Object.assign(OUTFITS,{
@@ -129,6 +143,7 @@ class Puppet {
   const calm=this.o.calm;const tt=calm?.3:t-this.t0,g={...Z,...MOOD[(k.as&&k.as[this.mood])||this.mood](tt,k,this.o)};
   if(k.rest&&this.mood=='idle')Object.assign(g,k.rest);
   if(k.glad&&this.mood=='right')Object.assign(g,k.glad);
+  if(this.mood=='dance'){Object.assign(g,k.jig);if(k.stride)for(const n of['uL','uR','lL','lR'])g[n]*=k.stride}   // jig: a dancing face of their own; stride: smaller steps, so a long coat still covers the legs
   if(k.candle&&this.mood=='idle'){g.aR=34;g.fR=62;g.open=.95;g.px=0;g.bAL=g.bAR=-10;g.bY=-3;g.mouth='sad'}
   if(k.lash){if(g.fL<0){g.fL*=.55;g.aL*=.9}if(g.fR<0){g.fR*=.55;g.aR*=.9}}
   if(calm)g.y=g.x=g.r=g.tx=g.ty=g.uL=g.uR=0;
@@ -140,9 +155,9 @@ class Puppet {
   for(const[s,tg,st,dm]of[[this.sp,-v.r-v.tr-v.hr*.75+vx*.055,90,7],[this.cl,-v.tr*.6+vx*.03,60,6]]){s.v+=((tg-s.a)*st-s.v*dm)*Math.min(dt,.03);s.a+=s.v*Math.min(dt,.03)}
   if(calm){this.sp.a=this.cl.a=0}
   const lift=Math.max(-18,Math.min(26,vy*.035));
-  const s=(n,a)=>this.p[n]&&this.p[n].setAttribute('transform',a),h=k.h,f=x=>x.toFixed(2);
-  s('root',`translate(${f(v.x)} ${f(v.y)}) translate(0 ${h}) rotate(${f(v.r)}) scale(${f(v.sx)} ${f(v.sy)}) translate(0 ${-h})`);
-  this.p.shadow.setAttribute('rx',f(150+v.y*.45));this.p.shadow.setAttribute('cx',f(v.x));
+  const s=(n,a)=>this.p[n]&&this.p[n].setAttribute('transform',a),h=k.h,z=k.size||1,f=x=>x.toFixed(2);   // size: Hyde is smaller than Jekyll
+  s('root',`translate(${f(v.x)} ${f(v.y)}) translate(0 ${h}) rotate(${f(v.r)}) scale(${f(v.sx*z)} ${f(v.sy*z)}) translate(0 ${-h})`);
+  this.p.shadow.setAttribute('rx',f((150+v.y*.45)*z));this.p.shadow.setAttribute('cx',f(v.x));
   s('torso',`translate(${f(v.tx)} ${f(v.ty)}) rotate(${f(v.tr)} 0 ${k.hip})`);
   s('head',`translate(0 ${f(v.hy)}) rotate(${f(v.hr)} 0 ${k.chin-14})`);
   s('back',`translate(0 ${f(v.hy)}) rotate(${f(v.hr)} 0 ${k.chin-14})`);
