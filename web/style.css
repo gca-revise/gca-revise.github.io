@@ -2606,6 +2606,21 @@ main.planner { padding-top: 8px; }
 .av-own { color: var(--av-own); }
 .av-item > .av-obj { padding: 8px; aspect-ratio: 1; background: #5B6685; }
 .av-obj svg { display: block; width: 100%; }
+/* The moving light on the symbolic objects (object-art.js). Only faint overlays move, never the picture. */
+.fx-flicker { animation: fx-flicker 1.7s ease-in-out infinite; }
+.fx-breathe { animation: fx-breathe 4s ease-in-out infinite; }
+.fx-glint { transform-box: fill-box; transform-origin: center; animation: fx-glint 4.5s ease-in-out infinite; }
+.fx-rise { animation: fx-rise 2.6s ease-in infinite; }
+.fx-late1 { animation-delay: -.9s; }
+.fx-late2 { animation-delay: -1.8s; }
+.fx-spark { animation: fx-spark 3.2s linear infinite; }
+@keyframes fx-flicker { 0%, 100% { opacity: .75; } 22% { opacity: 1; } 41% { opacity: .65; } 63% { opacity: .95; } 80% { opacity: .7; } }
+@keyframes fx-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes fx-glint { 0%, 70%, 100% { opacity: 0; transform: scale(.2) rotate(0); } 82% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes fx-rise { 0% { opacity: 0; transform: translateY(2px); } 25% { opacity: .9; } 100% { opacity: 0; transform: translateY(-9px); } }
+@keyframes fx-spark { 0%, 58%, 100% { opacity: 0; } 62% { opacity: 1; } 68% { opacity: .5; } 74% { opacity: 1; } 84% { opacity: 0; } }
+.reduce-motion [class^="fx-"] { animation: none; }
+@media (prefers-reduced-motion: reduce) { [class^="fx-"] { animation: none; } }
 .av-says { margin-top: 14px; padding: 12px 16px; border-radius: 16px; background: var(--av-tint); }
 .av-says b { display: block; }
 .av-sub { margin: 18px 0 0; font-size: 16px; font-weight: 800; color: var(--nl-muted, #6B7280); }

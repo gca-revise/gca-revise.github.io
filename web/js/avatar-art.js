@@ -249,16 +249,6 @@ const AvatarArt = {
     return "";
   },
 
-  // ---- Objects ----
-  objectHtml(name) {
-    const A = this;
-    if (name === "raven") {
-      return `<g transform="translate(0 4)">` + A.p("M214 184L236 214L222 212L214 222L202 190Z", "#1B2340", 4.5) + A.p("M172 142C168 122 184 108 200 114C214 120 218 140 220 162C222 186 206 200 190 194C176 188 176 166 172 142Z", "#2B3560", 5)
-        + A.p("M192 146C206 144 220 164 220 192C204 192 190 172 192 146Z", "#1B2340", 4) + A.line("M202 160q8 8 10 18", "#53609B", 3.5) + A.p("M176 126L154 134L176 141Z", "#F5B92E", 4) + A.o(188, 129, 5, 5.5, "#fff") + A.o(187, 129.5, 2.8, 3.3, "#24130B") + A.line("M190 196v8M200 196v8", "#C77F12", 4.5) + "</g>";
-    }
-    return "";   // every other object is staged in avatar-objects.js
-  },
-
   // ---- Scenes ----
   sceneHtml(name, id) {
     const A = this, full = `<rect width="240" height="240" fill="url(#${id}s)"/>`, p = (d, f, o = 1) => `<path d="${d}" fill="${f}" opacity="${o}"/>`;

@@ -1,6 +1,6 @@
-// The treasure chest: its drawing and its movement. No outside library: the drawing is SVG
-// (shapes the browser draws itself) and a small player below moves the parts.
-// It was designed as a Rive animation first (mockups/rive-chest/scene.rml) and copied from that.
+// The treasure chest: its pictures and its movement. No outside library: a small player below moves the parts.
+// The pieces (img/objects/chest-*.webp) were drawn in Gemini in the "GCA Revise" style, like the characters.
+// The light, rays and stars are SVG (shapes the browser draws itself). The movement began as a Rive animation.
 //
 //  - ChestArt.still()    the closed chest as a picture, for the end-of-lesson card
 //  - ChestArt.scene()    the full scene, for the "open your chest" screen
@@ -9,21 +9,11 @@
 // The scene is 480 by 480. The chest stands at (240, 420) and its parts are placed from there,
 // so y = 0 is the ground and y = -118 is the rim where the lid meets the box.
 const ChestArt = {
-  INK: "#3B220E",
-  EDGE: "#9A6210",
-
   // ---- Drawing ----
   gradients() {
     const stops = (list) => list.map(([at, colour, alpha = 1]) => `<stop offset="${at}" stop-color="${colour}" stop-opacity="${alpha}"/>`).join("");
-    const down = (id, y1, y2, ...list) => `<linearGradient id="ca-${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}">${stops(list)}</linearGradient>`;
     const round = (id, r, ...list) => `<radialGradient id="ca-${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${r}">${stops(list)}</radialGradient>`;
-    const gold = [[0, "#FFE27A"], [0.55, "#F5B92E"], [1, "#C77F12"]];
     return `<defs>
-      ${[16, 18, 26, 32, 48, 72, 118].map((h) => down(`gold${h}`, -h / 2, h / 2, ...gold)).join("")}
-      ${down("wood", -59, 59, [0, "#B97B42"], [1, "#7E4C22"])}
-      ${down("lid", -86, 0, [0, "#CB8C50"], [1, "#90592A"])}
-      ${down("lining", -70, 0, [0, "#5A2A1E"], [1, "#B4532E"])}
-      ${down("lidgold", -86, 0, [0, "#F5B92E"], [1, "#C77F12"])}
       ${round("leak", 125, [0, "#FFF6B8"], [0.5, "#FFD84A", 0.53], [1, "#FFD84A", 0])}
       ${round("glow", 200, [0, "#FFE066", 0.73], [0.5, "#FFD23C", 0.27], [1, "#FFD23C", 0])}
       ${round("flash", 190, [0, "#FFFFFF"], [0.4, "#FFF3B0", 0.8], [1, "#FFE066", 0])}
@@ -34,9 +24,6 @@ const ChestArt = {
   // Small drawing helpers. Every shape is centred on its own (x, y).
   paint(fill, line, width) {
     return `fill="${fill}"${line ? ` stroke="${line}" stroke-width="${width}" stroke-linejoin="round"` : ""}`;
-  },
-  rect(x, y, w, h, fill, line, width, r = 0) {
-    return `<rect transform="translate(${x} ${y})" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${Math.min(r, w / 2, h / 2)}" ${this.paint(fill, line, width)}/>`;
   },
   oval(x, y, w, h, fill, line, width) {
     return `<ellipse transform="translate(${x} ${y})" rx="${w / 2}" ry="${h / 2}" ${this.paint(fill, line, width)}/>`;
@@ -67,41 +54,19 @@ const ChestArt = {
     return this.shape(corners, fill);
   },
 
-  DOME: [[-118, 0], [-118, -44, 40], [-84, -86, 50], [84, -86, 50], [118, -44, 40], [118, 0]],
-
-  boxHtml() {
-    const { INK, EDGE } = this;
-    const rivets = [-88, 88].map((x) => [-98, -20].map((y) => this.oval(x, y, 7, 7, "#FFF0B0", EDGE, 1.5)).join("")).join("");
-    return this.rect(0, -59, 230, 118, "url(#ca-wood)", INK, 6, 10)
-      + this.rect(0, -94, 226, 8, "rgba(255,255,255,.2)")
-      + this.rect(0, -37, 226, 3, "rgba(59,34,14,.4)") + this.rect(0, -72, 226, 3, "rgba(59,34,14,.4)")
-      + this.rect(0, -110, 244, 18, "url(#ca-gold18)", INK, 4, 4)
-      + this.rect(88, -59, 24, 118, "url(#ca-gold118)", INK, 4) + this.rect(-88, -59, 24, 118, "url(#ca-gold118)", INK, 4)
-      + rivets;
+  // One of the pictures, centred on x, with its foot on y. `ratio` is its height divided by its width.
+  pic(name, x, foot, width, ratio) {
+    const h = Math.round(width * ratio * 10) / 10;
+    return `<image href="img/objects/chest-${name}.webp" x="${x - width / 2}" y="${Math.round((foot - h) * 10) / 10}" width="${width}" height="${h}"/>`;
   },
-  lidHtml() {
-    const { INK, EDGE } = this;
-    const rivets = [-88, 88].map((x) => [-20, -52].map((y) => this.oval(x, y, 7, 7, "#FFF0B0", EDGE, 1.5)).join("")).join("");
-    return this.shape(this.DOME, "url(#ca-lid)", INK, 6)
-      + this.rect(0, -44, 214, 3, "rgba(59,34,14,.4)")
-      + this.shape([[-60, -76], [60, -76], [70, -66], [-70, -66]], "rgba(255,255,255,.25)")
-      + this.rect(0, -7, 244, 16, "url(#ca-gold16)", INK, 4, 4)
-      + this.rect(88, -36, 24, 72, "url(#ca-gold72)", INK, 4) + this.rect(-88, -36, 24, 72, "url(#ca-gold72)", INK, 4)
-      + rivets;
-  },
-  lockHtml() {
-    return this.rect(0, 0, 42, 48, "url(#ca-gold48)", this.INK, 4, 10) + this.rect(0, 6, 5, 14, this.INK, "", 0, 2) + this.oval(0, -3, 11, 11, this.INK);
-  },
-  // The lid seen from the front once it is open, with its red lining.
-  openLidHtml() {
-    return this.shape(this.DOME, "url(#ca-lidgold)", this.INK, 6)
-      + this.shape([[-98, -6], [-98, -40, 34], [-74, -70, 40], [74, -70, 40], [98, -40, 34], [98, -6]], "url(#ca-lining)", this.INK, 3);
-  },
-  treasureHtml() {
-    const coins = [[60, -119], [28, -121], [-10, -124], [-52, -120], [76, -124], [44, -133], [6, -139], [-34, -134], [-70, -124]];
-    return this.oval(0, -118, 216, 30, "#2A1408", this.INK, 4)
-      + coins.map(([x, y]) => this.oval(x, y, 40, 26, "url(#ca-gold26)", this.EDGE, 3)).join("");
-  },
+  WIDE: 262,
+  boxHtml() { return this.pic("box", 0, 1, this.WIDE, 323 / 560); },
+  // The front of the box again, without its opening, so that the treasure sits inside.
+  boxFrontHtml() { return `<svg x="-140" y="-117" width="280" height="122" viewBox="-140 -117 280 122">${this.boxHtml()}</svg>`; },
+  lidHtml() { return this.pic("lid", 0, 5, this.WIDE, 235 / 560); },
+  lockHtml() { return this.pic("lock", 0, 46, 72, 400 / 302); },
+  openLidHtml() { return this.pic("open", 0, -22, 236, 307 / 560); },
+  treasureHtml() { return this.pic("heap", 0, -92, 208, 239 / 560); },
   raysHtml() {
     return Array.from({ length: 9 }, (_, i) => {
       const a = (i - 4) * 0.31, long = i % 2 ? 340 : 300, half = 0.075;
@@ -111,8 +76,8 @@ const ChestArt = {
 
   // The closed chest on its own.
   still() {
-    return `<svg class="chest-svg" viewBox="112 210 256 218" aria-hidden="true">${this.gradients()}<g transform="translate(240 420)">
-      ${this.oval(0, 4, 270, 26, "rgba(0,0,0,.2)")}<g transform="translate(0 -118)">${this.lidHtml()}</g>${this.boxHtml()}<g transform="translate(0 -112)">${this.lockHtml()}</g></g></svg>`;
+    return `<svg class="chest-svg" viewBox="104 184 272 246" aria-hidden="true">${this.gradients()}<g transform="translate(240 420)">
+      ${this.oval(0, 4, 270, 26, "rgba(0,0,0,.2)")}${this.boxHtml()}<g transform="translate(0 -118)">${this.lidHtml()}</g><g transform="translate(0 -112)">${this.lockHtml()}</g></g></svg>`;
   },
 
   // The moving parts, from the back to the front, and where each one starts.
@@ -131,14 +96,14 @@ const ChestArt = {
   },
   scene() {
     const part = (name, html) => `<g data-part="${name}">${html}</g>`;
-    const coin = this.oval(0, 0, 32, 32, "url(#ca-gold32)", this.EDGE, 3) + this.star(16, 5, 0.45, "#FFF6C8");
+    const coin = this.pic("coin", 0, 19, 36, 290 / 280);
     return `<svg class="chest-scene" viewBox="0 0 480 480" aria-hidden="true">${this.gradients()}<g transform="translate(240 420)">
       ${this.oval(0, 4, 270, 26, "rgba(0,0,0,.33)")}
       ${part("glow", `<circle r="200" fill="url(#ca-glow)"/>`)}
       ${part("rays", this.raysHtml())}
-      ${part("chest", part("openLid", this.openLidHtml()) + part("treasure", this.treasureHtml())
+      ${part("chest", part("openLid", this.openLidHtml()) + this.boxHtml() + part("treasure", this.treasureHtml())
         + part("leak", `<ellipse rx="125" ry="13" fill="url(#ca-leak)"/>`)
-        + part("lid", this.lidHtml()) + part("box", this.boxHtml()) + part("lock", this.lockHtml()))}
+        + part("lid", this.lidHtml()) + part("box", this.boxFrontHtml()) + part("lock", this.lockHtml()))}
       ${part("flash", `<circle r="190" fill="url(#ca-flash)"/>`)}
       ${this.COINS.map((_, i) => part(`coin${i}`, coin)).reverse().join("")}
       ${this.SPARKS.map((_, i) => part(`spark${i}`, this.star(i % 2 ? 34 : 26, 4, 0.32, "#FFFBE0"))).reverse().join("")}

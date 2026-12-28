@@ -1436,6 +1436,10 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   const keys = Object.values(Avatar.TABS).flatMap(([part, list]) => list.map(([v]) => `${part}:${v}`))
     .concat(AvatarArt.HAIR.map((_, i) => `hairColour:${i}`), AvatarArt.CLOTH.map((_, i) => `cloth:${i}`));
   check("avatar: every price is for something that exists", Object.keys(Rubies.COST).every((k) => keys.includes(k)));
+  const pictures = [...new Set((JSON.stringify(ObjectArt) + ChestArt.scene()).match(/img\/objects\/[a-z-]+\.webp/g))];
+  const missing = pictures.filter((f) => { const r = new XMLHttpRequest(); r.open("HEAD", f, false); r.send(); return r.status !== 200; });
+  check("objects and chest: every picture is there" + (missing.length ? " - missing: " + missing.join(", ") : ""), pictures.length === 31 && !missing.length);
+  check("avatar: every object has a picture and its own place beside the student", Object.keys(Avatar.INFO).every((k) => Avatar.INFO[k].svg && Object.values(AvatarArt.staging({ ...Avatar.START, object: k })).join("").includes("img/objects/")));
   check("avatar: every object costs something", Object.keys(Avatar.INFO).every((k) => Rubies.price("object:" + k) > 0));
   const hairs = Avatar.TABS.Hair[1].map(([v]) => "hair:" + v).filter((k) => !["hair:hijab", "hair:turban"].includes(k)), none = Rubies.clean();
   check("avatar: every hairstyle is free as the first pick, and 2 rubies after it", hairs.length === 11

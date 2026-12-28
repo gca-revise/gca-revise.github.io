@@ -8,11 +8,11 @@ const Avatar = {
   KEY: "gca-avatar",
   START: { skin: 4, hair: "short", hairColour: 0, wrap: 6, face: "smile", glasses: false, outfit: "hoodie", colour: 6, hat: "", object: "", scene: "indigo" },
 
-  // The dagger and the raven are drawn specially, so they are described here; the rest are in object-art.js.
+  // The avatar holds one dagger, not two, and the raven belongs only here; the rest are described in object-art.js.
   INFO: {
     ...ObjectArt.items,
-    daggers: { text: "Macbeth", name: "The dagger", note: "Macbeth, Act 2, Scene 1: ‘Is this a dagger which I see before me, / The handle toward my hand?’", svg: `<g transform="translate(28 38) rotate(20) scale(.42)">${AvatarArt.dagger()}</g>` },
-    raven: { text: "Macbeth", name: "The raven", note: "Lady Macbeth, Act 1, Scene 5: ‘The raven himself is hoarse / That croaks the fatal entrance of Duncan’." },
+    daggers: { text: "Macbeth", name: "The dagger", note: "Macbeth, Act 2, Scene 1: ‘Is this a dagger which I see before me, / The handle toward my hand?’", svg: ObjectArt.extra.dagger },
+    raven: { text: "Macbeth", name: "The raven", note: "Lady Macbeth, Act 1, Scene 5: ‘The raven himself is hoarse / That croaks the fatal entrance of Duncan’.", svg: ObjectArt.extra.raven },
   },
 
   // Each tab of the dressing room: the part it changes, and the choices.
