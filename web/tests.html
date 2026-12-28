@@ -32,7 +32,7 @@
 <script src="js/classes.js"></script>
 <script src="js/report.js"></script>
 <script src="js/avatar-art.js"></script>
-<script src="js/avatar-pictures.js"></script>
+<script src="js/avatar-polish.js"></script>
 <script src="js/object-art.js"></script>
 <script src="js/avatar-objects.js"></script>
 <script src="js/rubies.js"></script>
@@ -1490,10 +1490,10 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   check("avatar: a shared computer never shows the last person's avatar", Avatar.look().skin === Avatar.START.skin);
   Avatar.clear();
   check("avatar: joining two devices keeps the newer look", Account.merge({ avatar: { at: 5, look: { skin: 1 } } }, { avatar: { at: 2, look: { skin: 2 } } }).avatar.at === 5);
-  check("avatar pictures: every hairstyle, hat and outfit has a place, and saved looks draw without gaps", ["hair", "hat", "outfit"].every((part) => Object.values(Avatar.TABS).find(([p]) => p === part)[1].every(([v]) =>
-    !v || v === "none" || AvatarPictures.PLACE[{ hair: "", hat: "hat-", outfit: "body-" }[part] + v]))
-    && Array.from({ length: 60 }, () => Avatar.shuffle()).every((l) => !/undefined|NaN|null/.test(AvatarPictures.figure(l, "t", l.hat))));
-  check("avatar pictures: only a preview for now", !AvatarPictures.LIVE);
+  check("avatar polish: every hairstyle, hat and outfit is drawn, with no gaps in any random look", ["hair", "hat", "outfit"].every((part) => Object.values(Avatar.TABS).find(([p]) => p === part)[1].every(([v]) =>
+    !v || v === "none" || (part === "hair" ? Object.keys(AvatarPolish.hairParts(v, ["#111111", "#222222", "#333333"])).length : part === "hat" ? AvatarPolish.hatHtml(v) : AvatarPolish.bodyHtml(v, Avatar.START))))
+    && Array.from({ length: 60 }, () => Avatar.shuffle()).every((l) => !/undefined|NaN|null/.test(AvatarPolish.backHtml(l.outfit, l) + AvatarPolish.bodyHtml(l.outfit, l) + AvatarPolish.faceHtml(l, "t") + AvatarPolish.hatHtml(l.hat) + JSON.stringify(AvatarPolish.hairParts(l.hair, ["#111111", "#222222", "#333333"])))));
+  check("avatar polish: only a preview for now", !AvatarPolish.LIVE);
   check("avatar: 200 random looks are all real choices that fit", Array.from({ length: 200 }, () => Avatar.shuffle()).every((l) => AvatarArt.fits(l) && JSON.stringify(Avatar.clean(l)) === JSON.stringify({ ...Avatar.START, ...l })));
 
   // Boards.

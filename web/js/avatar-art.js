@@ -291,23 +291,23 @@ const AvatarArt = {
     return !(look.hair === "turban" && this.HATS[look.hat]);
   },
 
-  // The new drawings (avatar-pictures.js), while they are a preview.
-  newLook() { return typeof AvatarPictures !== "undefined" && AvatarPictures.on(); },
+  // Who draws the figure: this file, or avatar-polish.js (a preview for now).
+  artist() { return typeof AvatarPolish !== "undefined" && AvatarPolish.on() ? AvatarPolish : AvatarArt; },
 
   // ---- The whole picture ----
   svg(look, close = false, label = "") {
-    const A = this, id = `av${++A.count}`, covered = look.hair === "hijab" || look.hair === "turban";
+    const A = this, D = A.artist(), id = `av${++A.count}`, covered = look.hair === "hijab" || look.hair === "turban";
     const cloth = A.CLOTH[look.wrap || 0], pal = !covered ? A.HAIR[look.hairColour] : [cloth[0], look.wrap === 7 ? "#fff" : "rgba(255,255,255,.38)", cloth[1]];
-    const hair = A.hairParts(look.hair, pal);
+    const hair = D.hairParts(look.hair, pal);
     const stage = close || !A.staging ? { back: "", mid: "", front: "", shift: 0 } : A.staging(look);
     if (stage.face) look = { ...look, face: stage.face };
     const wants = look.object === "helmet" ? "helmet" : look.hat;
     const hat = this.fits({ ...look, hat: wants }) ? wants : "";
-    const cutAt = hat ? A.HATS[hat] || 0 : 0;
+    const cutAt = hat ? D.HATS[hat] || 0 : 0;
     const tuck = (html, n) => (html && cutAt ? A.cut(id + n, `M0 ${cutAt}H240V300H0Z`, html) : html || "");
     const head = (html) => `<g class="av-head">${html}</g>`;
-    const figure = A.newLook() ? AvatarPictures.figure(look, id, hat) : A.backHtml(look.outfit) + tuck(hair.back, "h") + A.neckHtml(look) + A.bodyHtml(look.outfit, look, id)
-      + head(A.faceHtml(look, id) + tuck(hair.front, "g") + A.glassesHtml(look.glasses)) + (hair.over || "") + head(A.hatHtml(hat));
-    return `<svg class="avatar" viewBox="${close ? (A.newLook() ? "28 0 184 184" : "38 14 164 164") : "0 0 240 240"}" ${label ? `role="img" aria-label="${label}"` : `aria-hidden="true"`}>${A.sceneHtml(look.scene, id)}<g transform="translate(${close ? "0 10" : "8 30"}) scale(${close ? 1 : 0.93})">${stage.mid}${stage.back}<g transform="translate(${stage.shift} 0)">${figure}</g>${stage.front}</g></svg>`;
+    const figure = D.backHtml(look.outfit, look) + tuck(hair.back, "h") + D.neckHtml(look) + D.bodyHtml(look.outfit, look, id)
+      + head(D.faceHtml(look, id) + tuck(hair.front, "g") + D.glassesHtml(look.glasses)) + (hair.over || "") + head(D.hatHtml(hat));
+    return `<svg class="avatar" viewBox="${close ? "38 14 164 164" : "0 0 240 240"}" ${label ? `role="img" aria-label="${label}"` : `aria-hidden="true"`}>${A.sceneHtml(look.scene, id)}<g transform="translate(${close ? "0 10" : "8 30"}) scale(${close ? 1 : 0.93})">${stage.mid}${stage.back}<g transform="translate(${stage.shift} 0)">${figure}</g>${stage.front}</g></svg>`;
   },
 };

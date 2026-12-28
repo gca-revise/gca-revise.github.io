@@ -31,7 +31,7 @@ Object.assign(AvatarArt, {
   // A hand on the end of a sleeve. kind: "grip" (closed round something) or "open" (reaching or warming).
   hand(look, x, y, turn = 0, kind = "grip", flip = false) {
     const A = this, [skin, dark] = A.SKIN[look.skin] || A.SKIN[2];
-    const cloth = (A.newLook() ? AvatarPictures : A).SLEEVE[look.outfit] || A.CLOTH[look.colour][0];
+    const cloth = A.artist().SLEEVE[look.outfit] || A.CLOTH[look.colour][0];
     const sleeve = A.p("M-14 14L-22 130H24L15 14Z", cloth) + A.p("M-17 10H18V22H-17Z", look.outfit === "victorian" || look.outfit === "inspector" ? "#F8FAFC" : cloth);
     const finger = (fx, fy, h, r) => `<g transform="translate(${fx} ${fy}) rotate(${r})">${A.p(`M-4.6 0V${-h}a4.6 4.6 0 0 1 9.2 0V0Z`, skin, 3.5)}</g>`;
     const grip = A.p("M-17 -4C-17 -14 -11 -17 -2 -17H7C15 -17 18 -11 18 -3C18 8 13 14 3 14H-5C-13 14 -17 7 -17 -4Z", skin)
@@ -64,7 +64,7 @@ Object.assign(AvatarArt, {
       // ---- Worn, or on the shoulder ----
       raven: () => ({ front: lift(150, 90, 112) }),
       helmet: () => ({ hat: "helmet", back: `<g transform="rotate(-38 200 90)">${lift(136, 20, 130, "bayonet")}</g>` }),
-      locket: () => ({ front: put(75, A.newLook() ? 148 : 136, 90) }),
+      locket: () => ({ front: put(75, 136, 90) }),
       camera: () => ({ mid: A.glow(120, 110, 190, "#EF4444", 0.55), front: A.line("M90 176L84 196M150 176L156 196", A.INK, 9) + A.line("M90 176L84 196M150 176L156 196", "#7A3B22", 4)
         + put(66, 126, 118) + hand(76, 212, 24) + hand(158, 212, -24, "grip", true) }),
       // ---- In the hands ----
