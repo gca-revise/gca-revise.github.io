@@ -8,11 +8,11 @@
 const Mascots = {
   LIVE: ["macbeth", "inspector"],
   WHO: {
-    "macbeth|Macbeth": "macbeth", "macbeth|Lady Macbeth": "ladyMacbeth",
+    "macbeth|Macbeth": "macbeth", "macbeth|Lady Macbeth": "ladyMacbeth", "macbeth|Malcolm": "malcolm", "macbeth|Witches": "witch", "macbeth|Second Witch": "witch",
     "inspector|Inspector Goole": "inspector", "inspector|Mr Birling": "mrBirling", "inspector|Mrs Birling": "mrsBirling",
     "inspector|Sheila": "sheila", "inspector|Eric": "eric", "inspector|Gerald": "gerald", "inspector|Edna": "edna",
   },
-  NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth", inspector: "Inspector", mrBirling: "Mr Birling", mrsBirling: "Mrs Birling", sheila: "Sheila", eric: "Eric", gerald: "Gerald", edna: "Edna" },
+  NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth", malcolm: "Malcolm", witch: "Witch", inspector: "Inspector", mrBirling: "Mr Birling", mrsBirling: "Mrs Birling", sheila: "Sheila", eric: "Eric", gerald: "Gerald", edna: "Edna" },
   // The outfit for each act, in order. A character with one outfit all through the play is not listed.
   // Sheila's clothes stay the same, but she stops smiling after Act 1.
   WARDROBE: {

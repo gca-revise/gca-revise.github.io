@@ -4,6 +4,7 @@
 //  - This file joins the pieces, draws the faces and moves everything. There is no video and no outside tool.
 //  - OUTFITS says where each piece goes. The first two letters of a picture's name say which outfit it belongs to:
 //    ms soldier, mk king, mt tyrant, lt noblewoman, lq queen, ln sleepwalking.
+//    ml Malcolm, wi a witch.
 //    ig Inspector Goole, mb Mr Birling, mm Mrs Birling, sb Sheila, eb Eric, gc Gerald, es Eva Smith, ed Edna.
 const Puppets = (() => {
   const K = "#33190A";   // the ink colour of every outline
@@ -16,6 +17,8 @@ const Puppets = (() => {
     lt_head: [270, 276], lt_body: [355, 615.5], lt_aLu: [107.5, 182], lt_aLf: [107.5, 215.5], lt_aRu: [107.5, 182], lt_aRf: [107.5, 216],
     lq_head: [271, 328], lq_cloak: [316.5, 314], lq_body: [354.5, 615.5], lq_pL: [64.5, 304.5], lq_pR: [64, 304.5], lq_aLu: [101, 119], lq_aLf: [101, 155.5], lq_aRu: [101, 119], lq_aRf: [101, 155.5],
     ln_back: [262, 376.5], ln_head: [262, 376.5], ln_body: [354.5, 615.5], ln_aLu: [121, 182], ln_aLf: [121, 215.5], ln_aRu: [121.5, 182], ln_aRf: [121.5, 216], ln_candle: [221, 312],
+    ml_head: [284, 287.5], ml_body: [262.5, 470.5], ml_aLu: [106.5, 144], ml_aLf: [106.5, 183.5], ml_aRu: [106.5, 144], ml_aRf: [106.5, 183], ml_legL: [130.5, 168.5], ml_legR: [131, 168.5],
+    wi_back: [443, 520.5], wi_head: [443, 520.5], wi_body: [315.5, 507], wi_aLu: [135.5, 182], wi_aLf: [135.5, 222], wi_aRu: [135.5, 182], wi_aRf: [135.5, 221.5],
     // An Inspector Calls
     ig_head: [324, 323.5], ig_body: [237, 380], ig_aLu: [112, 144], ig_aLf: [112, 181.5], ig_aRu: [112, 144], ig_aRf: [112, 181.5], ig_legL: [126.5, 136], ig_legR: [126.5, 136.5],
     mb_head: [260.5, 298.5], mb_body: [246.5, 383], mb_aLu: [111.5, 144], mb_aLf: [111.5, 181.5], mb_aRu: [111.5, 144], mb_aRf: [111.5, 181.5], mb_legL: [126.5, 136.5], mb_legR: [127, 137],
@@ -62,6 +65,13 @@ Object.assign(OUTFITS,{
  edna:{...WOMEN,p:'ed_',skin:'#FCCFAC',brow:'#a07a45',shoes:'#2f302f',head:[-124,-12,1,1],body:[-129,262,.74,.74],arm:long('#2f302f'),mw:13,
   rest:{open:.9,bAL:-3,bAR:-3,bY:-2,mouth:'smile'},as:{right:'nod'}},
 });
+// The later Macbeth characters, one outfit each, joined in the same way.
+Object.assign(OUTFITS,{
+ malcolm:{...MEN,p:'ml_',skin:'#FCCBA6',brow:'#8a5a24',head:[-140,43,1,1],body:[-110,298,.84,.72],arm:{...sleeve('#5b2f72',84),ex:45.5},leg:LEGS,mw:16,
+  rest:{open:.86,bAL:5,bAR:5,bY:0,mouth:'level'},as:{right:'nod'}},
+ witch:{...WOMEN,p:'wi_',skin:'#CDD5A0',brow:'#6f6f70',barefoot:1,head:[-169,2,.76,.76],back:1,body:[-128,262,.82,.88],arm:{s:.88,px:94,py:28,cut:142,ex:62,x:74,y:322,r:35,c:'#47704b',lap:40,under:1},mw:18,
+  rest:{open:.7,bAL:14,bAR:2,bY:1,mouth:'smirk'},as:{right:'cackle',wrong:'shake'}},
+});
 
   const im = (k, n, x = 0, y = 0) => { const [w, h] = SIZE[k.p + n]; return `<image href="img/mascots/${k.p + n}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`; };
   const T = (a) => `translate(${a[0]} ${a[1]}) scale(${a[2]} ${a[3]})`;
@@ -96,6 +106,7 @@ const MOOD={
  tip:(t)=>({hy:8*Math.max(0,S(t*2.8)),hr:3,aL:12,aR:112,fR:52,tr:1,open:.8,bAL:4,bAR:4,bY:-1,mouth:'smile'}),
  proud:(t)=>({tr:-3+1.2*S(t*3),hr:-3+2*S(t*3),aL:46,aR:46,fL:-78,fR:-78,open:.5,bAL:-2,bAR:-2,bY:-9,mouth:'grin'}),
  shake:(t)=>({hr:6*S(t*5),px:-6*S(t*5),hy:3,tr:1,aL:12,aR:12,fL:4,fR:4,open:.55,bAL:14,bAR:14,bY:4,mouth:'sad'}),
+ cackle:(t)=>({hr:-7+4*S(t*2.6),hy:6*ab(S(t*8)),tr:2*S(t*2.6)+.9,aL:38+5*S(t*8),aR:38-5*S(t*8),fL:92,fR:92,open:.62,bAL:15,bAR:15,bY:-2,mouth:'grin'}),   // the witches
  worried:(t)=>({x:2.5*S(t*34),hr:2*S(t*2),hy:4,aL:30,fL:-70,aR:30,fR:-70,open:1,bAL:-15,bAR:-15,bY:-11,py:-1,px:9*S(t*2.2),mouth:'oh'}),
  // The feet stay on the floor and lift one at a time, except in the third move, which is a real jump.
  dance:(t,k,o)=>{const b=t*2.05+o.beat,B=Math.floor(b),f=b-B,m=Math.floor(B/8)%4,sd=B%2?1:-1,bo=ab(S(b*PI)),sw=S(b*PI),lift=S(f*PI),up=k.shoe?16:30,step={uL:sd<0?up*lift:0,uR:sd>0?up*lift:0,lL:sd<0?10*lift:0,lR:sd>0?10*lift:0},dip=(k.shoe?8:14)*(1-bo);
