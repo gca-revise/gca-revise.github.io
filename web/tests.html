@@ -2029,6 +2029,10 @@ showResults();
       const spots = WorldScenes.spots(n, wide), high = WorldScenes.groundHeight(n, wide);
       return spots.length === n && new Set(spots.map(String)).size === n && spots.every(([x, y]) => x > 60 && x < (wide ? 1120 : 330) && y > 40 && y < high - 40);
     })));
+    check("world scenes: a journey's stones stay in order and inside the picture, with room between places", [true, false].every((wide) => Array.from({ length: 16 }, (_, i) => i + 3).every((n) => {
+      const parts = WorldScenes.parts(n, 3), spots = WorldScenes.journeySpots(n, wide, parts);
+      return spots.length === n && parts.reduce((a, b) => a + b) === n && new Set(spots.map(String)).size === n && spots.every(([x]) => x > 60 && x < (wide ? 1120 : 330));
+    })));
   }
   showResults();
 })().catch((err) => {

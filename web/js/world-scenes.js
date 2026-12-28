@@ -16,6 +16,13 @@ const WorldScenes = {
       weather: "rain", hero: 0.69, floor: "#232B2A", edge: "#2A1C16", main: "#D42A50", mainEdge: "#8F1430",
       props: { stones: [366, 288], cauldron: [247, 324], tree: [311, 309, 1.25], thistles: [285, 293], spears: [251, 312] },
       objects: ["goldcrown", "daggers", "ghost", "candle"],
+      // The page is a journey: each part has its own picture and ground, and holds a third of the sets.
+      journey: [
+        { name: "The heath", vista: "j-heath", ground: "j-g-heath", size: 760, props: ["thistles", "tree"], skipFirst: true, objects: [] },
+        { name: "The castle", vista: "j-castle", ground: "j-g-castle", size: 190, props: [], objects: ["goldcrown", "daggers", "candle", "ghost"] },
+        { name: "Birnam Wood", vista: "j-wood", ground: "j-g-wood", size: 760, props: ["j-pine", "tree", "j-pine2", "spears"], objects: [] },
+      ],
+      sizes: { "j-pine": [140, 225], "j-pine2": [140, 215] },
     },
     "jekyll-hyde": {
       weather: "fog", hero: 0.68, floor: "#1D2624", edge: "#1E1A18", main: "#0E9F6E", mainEdge: "#04603F",
@@ -46,7 +53,9 @@ const WorldScenes = {
 
   pictures(id) {
     const at = (name) => `img/worlds/${id}-${name}.webp`;
-    return ["hero", "ground", "path", ...Object.keys(this.DEFS[id].props)].map(at);
+    const def = this.DEFS[id], props = Object.keys(def.props);
+    if (def.journey) return [...new Set([...def.journey.flatMap((z) => [z.vista, z.ground, ...z.props])])].map(at);
+    return ["hero", "ground", "path", ...props].map(at);
   },
 
   // Where the stones go. Phone: one below another, swinging from side to side. Laptop: three rows, there and back.
@@ -66,6 +75,74 @@ const WorldScenes = {
 
   groundHeight(count, wide) {
     return wide ? 1010 : 74 + (count - 1) * 118 + 110;
+  },
+
+  GAP: { phone: 250, wide: 330 },
+
+  // How many sets each part of a journey holds: as even as possible, earlier parts first.
+  parts(count, n) {
+    return Array.from({ length: n }, (_, i) => Math.ceil((count - i) / n));
+  },
+
+  // Stones for a journey: the usual places, pushed down to leave room for each new part's picture.
+  journeySpots(count, wide, parts) {
+    const gap = this.GAP[wide ? "wide" : "phone"];
+    let done = 0;
+    const zoneOf = parts.flatMap((n, z) => Array(n).fill(z));
+    if (!wide) return this.spots(count, false).map(([x, y], i) => [x, y + gap * zoneOf[i]]);
+    // On a laptop each part is one row, there and back.
+    return parts.flatMap((n, r) => Array.from({ length: n }, (_, i) => {
+      done++;
+      const x = n === 1 ? 590 : 150 + (i * 880) / (n - 1);
+      return [Math.round(r % 2 ? 1180 - x : x), 95 + r * (210 + gap) + (i % 2 ? 40 : 0)];
+    }));
+  },
+
+  journeyScene(id) {
+    const wide = Worlds.isWide(), def = this.DEFS[id], zones = def.journey;
+    const sets = Data.setsFor(id), done = sets.filter((s) => Screens.setStatus(s).complete).length;
+    const W = wide ? 1180 : 390, head = this.HEAD[wide ? "wide" : "phone"], gap = this.GAP[wide ? "wide" : "phone"];
+    const parts = this.parts(sets.length, zones.length), spots = this.journeySpots(sets.length, wide, parts);
+    const H = spots[spots.length - 1][1] + 120;
+    const ends = parts.reduce((a, n) => [...a, (a.length ? a[a.length - 1] : 0) + n], []);
+    // Where each part starts and stops, from the top of the ground.
+    const edges = [0, ...ends.slice(0, -1).map((e) => spots[e - 1][1] + 70), H];
+    const at = (name) => `img/worlds/${id}-${name}.webp`;
+    const grounds = zones.map((z, i) => `<div class="sc-zone" style="top:${head - 40 + edges[i]}px;height:${edges[i + 1] - edges[i] + 100}px;background-image:url(${at(z.ground)});background-size:${wide ? Math.round(z.size * 1.5) : z.size}px auto"></div>`).join("");
+    const vista = (z, top, high) => `<div class="sc-vista" style="top:${top}px;height:${high}px"><img alt="" src="${at(z.vista)}"></div>`;
+    const label = (z, top) => `<div class="sc-place" style="top:${top}px">${z.name}</div>`;
+    const vistas = zones.map((z, i) => i ? vista(z, head + edges[i] - 45, gap + 20) + label(z, head + edges[i] + gap - 40) : "").join("");
+    const line = this.line(spots, wide, wide ? 590 : 190, H);
+    const thick = wide ? 46 : 34;
+    const stroke = (width, colour, more = "") => `<path d="${line}" fill="none" stroke="${colour}" stroke-width="${width}" stroke-linecap="round" ${more}/>`;
+    const items = zones.map((z, i) => {
+      const mine = spots.slice(ends[i] - parts[i], ends[i]);
+      return this.dress(id, mine, wide, z);
+    }).join("");
+    Worlds._wideShown = wide;
+    setTimeout(() => { this.fit(); Worlds.playIntro(id); }, 0);
+    return `<div class="world world-scene is-journey w-${esc(id)}" data-text="${esc(id)}" data-wide="${wide ? 1 : 0}" style="--sc-floor:${def.floor};--sc-main:${def.main};--sc-main-edge:${def.mainEdge}">
+      <div class="sc-frame"><div class="sc-stage${wide ? " is-wide" : ""}" style="width:${W}px;height:${head + H}px">
+        ${grounds}
+        <div class="sc-hero" style="height:${head + 50}px"><img alt="" src="${at(zones[0].vista)}" class="sc-cover is-first"></div>
+        <svg class="sc-path" aria-hidden="true" style="top:${head}px" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+          ${stroke(thick + 9, "#5B3A22")}${stroke(thick, "#E4C187")}${stroke(4, "#FFF3D6", `stroke-dasharray="3 17"`)}</svg>
+        ${vistas}
+        ${this.weather(id, wide)}
+        <div class="sc-items" style="top:${head}px"><div aria-hidden="true">${typeof ObjectArt !== "undefined" ? ObjectArt.defs : ""}${items}</div>${this.stones(id, spots, wide)}</div>
+        ${this.titleBlock(id, done, sets.length)}
+      </div></div>
+      ${Worlds.practiseMore(id)}</div>`;
+  },
+
+  titleBlock(id, done, total) {
+    const def = this.DEFS[id];
+    return `<div class="sc-title">
+          <a class="sc-back" href="#/" aria-label="Back to home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+          <h1>${esc(Data.text(id).title || Data.text(id).name)}</h1>
+          <p>“${esc(def.quote || Worlds.DEFS[id].quote)}”</p>
+          <span class="sc-done">${done} of ${total} sets done</span>
+        </div>`;
   },
 
   // A smooth line through the stones, from the building at the top to the edge of the picture.
@@ -93,29 +170,31 @@ const WorldScenes = {
   },
 
   // Free places for scenery and objects: outside each bend on a phone, between the rows on a laptop.
-  slots(spots, wide) {
+  slots(spots, wide, above) {
     if (wide) {
       return spots.slice(1).flatMap(([x, y], i) => {
         const [x0, y0] = spots[i];
-        return Math.abs(y - y0) > 200 ? [] : [[(x + x0) / 2, Math.min(y, y0) + 272]];
+        return Math.abs(y - y0) > 200 ? [] : [[(x + x0) / 2, Math.min(y, y0) + (above ? -48 : 272)]];
       });
     }
     return spots.slice(1).map(([x, y], i) => [x > 195 ? 344 : 46, y - 52]);
   },
 
-  dress(id, spots, wide) {
-    const def = this.DEFS[id], size = wide ? 112 : 66;
-    const props = Object.entries(def.props), objects = [...def.objects];
+  dress(id, spots, wide, zone) {
+    const def = this.DEFS[id], size = wide ? 112 : zone ? 80 : 66;
+    const all = { ...def.props, ...def.sizes };
+    const props = zone ? zone.props.map((p) => [p, all[p]]) : Object.entries(def.props), objects = [...(zone ? zone.objects : def.objects)];
     let next = 0;
-    return this.slots(spots, wide).map(([x, y], i) => {
+    return this.slots(spots, wide, !!zone).map(([x, y], i) => {
+      if (!i && zone && zone.skipFirst) return "";
       // Every other place holds a symbolic object, until they have all been used.
-      const name = i % 2 === 0 ? objects.shift() : "";
+      const name = i % 2 === 0 || !props.length ? objects.shift() : "";
       const art = name && typeof ObjectArt !== "undefined" && ObjectArt.items[name];
       if (art) return `<svg class="sc-piece" style="left:${x - size / 2}px;top:${y - size}px" width="${size}" height="${size}" viewBox="0 0 60 60">${art.svg}</svg>`;
       if (!props.length) return "";
       const [prop, [w, h, scale = 1]] = props[next++ % props.length];
       // On a phone the space beside a name is 84 px wide.
-      const across = Math.min((size * 1.15 * (wide ? Math.min(scale, 1.15) : scale) * w) / h, 84 * (wide ? 3 : 1)), tall = (across * h) / w;
+      const across = Math.min((size * 1.15 * (wide ? Math.min(scale, 1.15) : scale) * w) / h, (zone ? 96 : 84) * (wide ? 3 : 1)), tall = (across * h) / w;
       const left = Math.min(Math.max(x - across / 2, wide ? 0 : -4), (wide ? 1180 : 394) - across);
       return `<img class="sc-piece" alt="" src="img/worlds/${id}-${prop}.webp" style="left:${Math.round(left)}px;top:${Math.round(y - tall)}px;width:${Math.round(across)}px;height:${Math.round(tall)}px">`;
     }).join("");
@@ -149,6 +228,7 @@ const WorldScenes = {
   },
 
   render(id) {
+    if (this.DEFS[id].journey) return this.journeyScene(id);
     const wide = Worlds.isWide(), def = this.DEFS[id];
     const sets = Data.setsFor(id), done = sets.filter((s) => Screens.setStatus(s).complete).length;
     const W = wide ? 1180 : 390, head = this.HEAD[wide ? "wide" : "phone"], H = this.groundHeight(sets.length, wide);
@@ -171,12 +251,7 @@ const WorldScenes = {
           <g transform="translate(0 7)">${stroke(thick + 8, "#000", `opacity=".28"`)}</g>${stroke(thick + 8, def.edge)}${stroke(thick, "url(#sc-cobbles)")}</svg>
         ${this.weather(id, wide)}
         <div class="sc-items" style="top:${head}px"><div aria-hidden="true">${typeof ObjectArt !== "undefined" ? ObjectArt.defs : ""}${this.dress(id, spots, wide)}</div>${this.stones(id, spots, wide)}</div>
-        <div class="sc-title">
-          <a class="sc-back" href="#/" aria-label="Back to home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
-          <h1>${esc(Data.text(id).title || Data.text(id).name)}</h1>
-          <p>“${esc(def.quote || Worlds.DEFS[id].quote)}”</p>
-          <span class="sc-done">${done} of ${sets.length} sets done</span>
-        </div>
+        ${this.titleBlock(id, done, sets.length)}
       </div></div>
       ${Worlds.practiseMore(id)}</div>`;
   },
