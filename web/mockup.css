@@ -3,7 +3,7 @@
    Flat colours, no gloss and no glows. */
 html.mockup { --mk-sky: #3A3566; --mk-low: #B9777A; --mk-ink: #141127; --mk-art: url("img/mockup/macbeth.webp"); }
 html.mockup [data-text="macbeth"] { --mk-sky: #2F2B55; --mk-low: #9A5F78; --mk-art: url("img/mockup/macbeth.webp"); }
-html.mockup [data-text="inspector"] { --mk-sky: #4A2A3A; --mk-low: #C08255; --mk-art: url("img/mockup/inspector.svg"); }
+html.mockup [data-text="inspector"] { --mk-sky: #4A2A3A; --mk-low: #C08255; --mk-art: url("img/mockup/inspector.webp"); }
 html.mockup [data-text="jekyll-hyde"] { --mk-sky: #22393F; --mk-low: #7F9A86; --mk-art: url("img/mockup/jekyll-hyde.webp"); }
 html.mockup [data-text="frankenstein"] { --mk-sky: #1F3355; --mk-low: #6E9CB0; --mk-art: url("img/mockup/frankenstein.svg"); }
 html.mockup [data-text="power-conflict"] { --mk-sky: #42294F; --mk-low: #C9805C; --mk-art: url("img/mockup/power-conflict.svg"); }
