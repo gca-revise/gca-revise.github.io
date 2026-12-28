@@ -152,7 +152,6 @@ const Mix = {
     if (q.kind === "round") {
       const game = new MatchGame({ items: q.items, mode: "learn", retiredIds: Store.retiredIds(), size: q.items.length, distinct: q.step === "qmatch" });
       game.qmatch = q.step === "qmatch";
-      game.qmeaning = game.qmatch && q.items.every((i) => i.kind === "meaning");
       game.streak = m.streak;
       game.bestStreak = m.bestStreak;
       game.newRound();

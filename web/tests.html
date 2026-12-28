@@ -1001,8 +1001,16 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   // A character set: every quote by the same speaker, so the quotes are matched to their notes instead.
   const qs = Array.from({ length: 4 }, (_, i) => ({ id: `q${i}`, text: "macbeth", quote: `Quote ${i}`, speaker: "Macbeth", act: "1", note: `Shows thing ${i}` }));
   const qm = Data.quoteMatchItems(qs);
-  check("match the quote: one speaker means quotes are matched to what they show", qm.length === 4 && qm.every((i) => i.kind === "meaning"));
+  check("match the quote: one speaker means quotes are matched to what they show", qm.length === 4 && qm.every((i, n) => i.word === `Shows thing ${n}`));
   check("match the quote: nothing to match gives no items", Data.quoteMatchItems([{ id: "z", text: "macbeth", quote: "Only", speaker: "X" }]).length === 0);
+  // Mr Enfield and Chapter 1 were both right for one quote, and only one was accepted (teacher, 28 Dec).
+  const people = ["Ann", "Bob", "Cat", "Dan", "Eve", "Fay", "Gus"].map((speaker, i) => ({ id: `s${i}`, text: "jekyll-hyde", quote: `Line ${i}`, speaker, chapter: String(i), master: true, note: `Shows ${i}` }));
+  check("match the quote: never to a speaker or a chapter, however many there are", Data.quoteMatchItems(people).length === 7 && Data.quoteMatchItems(people).every((i, n) => i.word === `Shows ${n}`));
+  const pair = (id, definition, word) => ({ id, definition, word });
+  const mixUp = [pair("a", "Ogre", "one"), pair("b", "You are an ogre", "two"), pair("c", "Fiend", "three"), pair("d", "Monster", "four"), pair("e", "Demon", "five")];
+  const together = (items) => items.some((x) => x.id === "a") && items.some((x) => x.id === "b");
+  check("match the quote: a quote inside another quote never shares its round",
+    Mixer.rounds(mixUp, mixUp, true).every((r) => !together(r.items)) && Array.from({ length: 20 }, () => new MatchGame({ items: mixUp, mode: "free", distinct: true }).newRound()).every((r) => r.length === 4 && !together(r)));
   // A small set: two key words and nothing else gives Choose it, Match, Type it.
   Data.quotes = []; Data.models = []; Data.techniques = [];
   Data.vocab = [{ id: "v1", word: "Tyrant", definition: "a cruel ruler", texts: ["macbeth"] }, { id: "v2", word: "Regicide", definition: "killing a king", texts: ["macbeth"] }];
@@ -1651,8 +1659,6 @@ showResults();
     const first = (k) => asked.indexOf(k), last2 = (k) => asked.lastIndexOf(k);
     check("rounds: a set asks what happens first, then context, then analysis, and ends on the message",
       first("story") === 0 && last2("story") < first("analysis") && last2("context") < first("analysis") && first("message") === asked.length - 1 && last2("analysis") < first("message"));
-    const line = (id, master) => ({ id, text: "macbeth", quote: "Quote " + id, speaker: "S" + id, act: "1", scene: id, master });
-    const where = Data.quoteMatchItems([line("1", ""), line("2", "yes"), line("3", ""), line("4", "yes")]).filter((i) => i.kind === "where").map((i) => i.quote.id);
     // The analysis activities inside lessons, from one sentence to the whole model (model-rounds.js).
     {
       const was = { models: Data.models, quotes: Data.quotes, approved: ModelRounds.APPROVED };
@@ -1683,7 +1689,6 @@ showResults();
       Object.assign(Data, { models: was.models, quotes: was.quotes });
       Object.assign(ModelRounds, { APPROVED: was.approved });
     }
-    check("matching: only core quotes are matched to their scene", where.every((id) => id === "2" || id === "4"));
     Data.rounds = keep;
     Rounds.state = null;
   }

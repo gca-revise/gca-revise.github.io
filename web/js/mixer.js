@@ -67,27 +67,23 @@ const Mixer = {
     return Math.max(1, Math.min(Mixer.MAX_LESSONS, Math.round(total / target)));
   },
 
-  // Matching rounds from some pairs: groups of 2 to 4, never two pairs with the same label if `distinct`.
+  // Matching rounds from some pairs: groups of 2 to 4, never two pairs that could be mixed up if `distinct`.
   // Short rounds are topped up from `pool` (pairs from elsewhere in the set).
   rounds(items, pool, distinct) {
     if (!items.length) return [];
     const size = Mixer.ROUND_SIZE;
     const count = Math.ceil(items.length / size);
     const groups = Array.from({ length: count }, () => []);
-    const labelUsed = groups.map(() => new Set());
     items.forEach((item, i) => {
-      const label = String(item.word).toLowerCase();
       // Prefer the next group in turn (an even spread), the first with room and no label clash.
       for (let k = 0; k < count; k++) {
         const g = (i + k) % count;
-        if (groups[g].length < size && !(distinct && labelUsed[g].has(label))) {
+        if (groups[g].length < size && !(distinct && groups[g].some((x) => QuoteTools.pairsClash(x, item)))) {
           groups[g].push(item);
-          labelUsed[g].add(label);
           return;
         }
       }
       groups.push([item]);
-      labelUsed.push(new Set([label]));
     });
     // Every round is topped up to ROUND_SIZE pairs with pairs from elsewhere in the set (as many
     // as the set has), so a lesson never gets a tiny 2-pair round. Topped-up pairs are only
@@ -103,7 +99,7 @@ const Mixer = {
         .sort((a, b) => Mixer.hash(key + a.id) - Mixer.hash(key + b.id));
       for (const extra of spare) {
         if (items.length >= size) break;
-        if (distinct && items.some((x) => String(x.word).toLowerCase() === String(extra.word).toLowerCase())) continue;
+        if (distinct && items.some((x) => QuoteTools.pairsClash(x, extra))) continue;
         items.push(extra);
         pad.push(extra.id);
       }

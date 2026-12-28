@@ -24,9 +24,7 @@ Object.assign(Screens, {
     if (item.quote) {
       const q = item.quote;
       const quoteSide = g.pending.side === "m";
-      if (quoteSide && item.kind === "who") lines.push(Data.quoteWhere(q) && `From: ${Data.quoteWhere(q)}`, q.note);
-      else if (quoteSide && item.kind === "where") lines.push(Data.quoteWho(q) && `Said by: ${Data.quoteWho(q)}`, q.note);
-      else if (quoteSide) lines.push(Data.quoteWho(q) && `Said by: ${Data.quoteWho(q)}`, Data.quoteWhere(q) && `From: ${Data.quoteWhere(q)}`);
+      if (quoteSide) lines.push(Data.quoteWho(q) && `Said by: ${Data.quoteWho(q)}`, Data.quoteWhere(q) && `From: ${Data.quoteWhere(q)}`);
       else lines.push("Tap a quote, then Explain more, to get a clue about it.");
     } else {
       // Prefer a sentence about the text being studied; the plain examples can be about any text.
@@ -47,10 +45,9 @@ Object.assign(Screens, {
   matching(run) {
     const g = run.session;
     const look = TEXT_LOOK[run.textId];
-    // Matching quotes to who said them / where they are from uses its own wording.
+    // Quotes are matched to what they show, with their own wording.
     const q = g.qmatch;
     const thing = q ? "quote" : Screens.noun(run);
-    const how = g.qmeaning ? "what it shows" : "who said it or where it is from";
     let status;
     const lost = !g.scoring();
     if (g.slip) {
@@ -59,10 +56,10 @@ Object.assign(Screens, {
     } else if (g.pending) {
       const found = g.words.find((w) => w.id === g.pending.id);
       status = g.pending.side === "w"
-        ? (q ? `${g.qmeaning ? "That meaning" : `“${found.word}”`} is selected. Now pick its quote.` : `“${found.word}” is selected. Now pick its meaning.`)
-        : (q ? `A quote is selected. Now pick ${how}.` : "A meaning is selected. Now pick its word.");
+        ? (q ? `That meaning is selected. Now pick its quote.` : `“${found.word}” is selected. Now pick its meaning.`)
+        : (q ? "A quote is selected. Now pick what it shows." : "A meaning is selected. Now pick its word.");
     } else {
-      status = lost ? "Keep going. This round will not score." : g.slips ? "One slip used. Another will lose the point." : g.explainUsed ? "Clue used: no bonus this round, but the point is still yours." : (q ? `Pick a quote, then ${how}.` : "Pick a word, then its meaning.");
+      status = lost ? "Keep going. This round will not score." : g.slips ? "One slip used. Another will lose the point." : g.explainUsed ? "Clue used: no bonus this round, but the point is still yours." : (q ? "Pick a quote, then what it shows." : "Pick a word, then its meaning.");
     }
     // The quotes go on the left (the instructions say "Pick a quote, then..."); for words, the word does.
     const rows = g.left.map((w, i) => {
@@ -75,10 +72,10 @@ Object.assign(Screens, {
         <main class="run-main">
           <div class="run-left">
             <div class="m-head">
-              <h1>${q ? `Match each quote to ${how}` : `Match each ${thing} to its meaning`}</h1>
-              <p>${q ? (g.qmeaning ? "Pick a quote, then what it shows." : "Pick a quote, then its speaker, poem, chapter or act and scene.") : `Pick a ${thing}, then its meaning.`} No slips and no clues earns a bonus point. ${g.matched.size} of ${g.words.length} matched.</p>
+              <h1>${q ? "Match each quote to what it shows" : `Match each ${thing} to its meaning`}</h1>
+              <p>${q ? "Pick a quote, then what it shows." : `Pick a ${thing}, then its meaning.`} No slips and no clues earns a bonus point. ${g.matched.size} of ${g.words.length} matched.</p>
             </div>
-            <div class="m-grid${g.qmeaning ? " m-notes" : ""}">${rows}</div>
+            <div class="m-grid${q ? " m-notes" : ""}">${rows}</div>
             <div class="m-status-row">
               <div class="m-status${g.slip ? " m-status-slip" : ""}" role="status"><span class="dot-sm" style="background:${g.slip ? "#B42A47" : "var(--navy)"}"></span>${esc(status)}</div>
               ${g.pending && !g.explain && !(q && g.pending.side === "w") ? `<button type="button" class="m-explain-btn" data-action="explain">Explain more</button>` : ""}

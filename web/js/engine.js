@@ -465,7 +465,7 @@ class MatchGame {
 
   constructor({ items, mode, retiredIds = new Set(), size = 4, distinct = false, random = Math.random }) {
     this.items = items;
-    this.distinct = distinct;   // labels must differ within a round (quote matching: two quotes can share a speaker)
+    this.distinct = distinct;   // pairs that could be mixed up never share a round (quote matching, see QuoteTools.pairsClash)
     this.mode = mode;
     this.retired = new Set(retiredIds);
     this.size = size;
@@ -513,7 +513,7 @@ class MatchGame {
     const rest = [];
     for (const w of this.bag) {
       const clash = picked.some((p) => this.distinct
-        ? p.word.toLowerCase() === w.word.toLowerCase()
+        ? QuoteTools.pairsClash(p, w)
         : Engine.isCorrect(p.word, w.word) || Engine.isCorrect(w.word, p.word));
       if (picked.length < size && !clash) picked.push(w);
       else rest.push(w);
@@ -523,7 +523,7 @@ class MatchGame {
     // so a round is never a single pair.
     if (this.distinct && picked.length < size) {
       for (const w of Engine.shuffle(pool.filter((p) => !picked.includes(p)), this.random)) {
-        if (picked.length < size && !picked.some((p) => p.word.toLowerCase() === w.word.toLowerCase())) picked.push(w);
+        if (picked.length < size && !picked.some((p) => QuoteTools.pairsClash(p, w))) picked.push(w);
       }
     }
     this.bag = rest.filter((w) => !picked.includes(w));
@@ -593,6 +593,15 @@ class MatchGame {
 // Questions about quotes ("Know it" level): who said it, which poem, pick the missing word.
 // Pure functions, so they can be tested without a screen.
 const QuoteTools = {
+  // Can two pairs not share a matching round? Their labels are the same, or one quote is inside the other
+  // ("Ogre" and "You are an ogre"), so either answer could be right.
+  pairsClash(a, b) {
+    if (String(a.word).toLowerCase() === String(b.word).toLowerCase()) return true;
+    const plain = (x) => ` ${QuoteTools.tokens(String(x.definition || "").toLowerCase()).map((t) => t.text).join(" ")} `;
+    const p = plain(a), q = plain(b);
+    return !!(p.trim() && q.trim()) && (p.includes(q) || q.includes(p));
+  },
+
   // The words in a quote, with their positions.
   tokens(text) {
     const out = [];

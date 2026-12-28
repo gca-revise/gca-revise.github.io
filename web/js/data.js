@@ -170,7 +170,7 @@ const Data = {
   SECTION_NAMES: { choose: "Choose it", qmatch: "Match the quote", type: "Type the gap", typeit: "Type it", model: "Complete the paragraph", tech: "Spot the technique", meaning: "What it shows", build: "Build it", plan: "Plan an essay", extra: "What happens and why" },
   PART_SECTION: { choose: "choose", match: "choose", qmatch: "qmatch", type: "type", finish: "typeit", typeword: "typeit", model: "model", tech: "tech", meaning: "meaning", build: "build", plan: "plan", story: "extra", context: "extra", analysis: "extra", message: "extra", sentence: "extra", words: "extra", whole: "extra", paragraph: "extra" },
 
-  // The labels a quote can be matched to: who said it, and where it is from.
+  // Who said a quote, and where it is from.
   quoteWho(q) {
     return q.text === "power-conflict" ? "" : (q.speaker || "").trim();
   },
@@ -181,34 +181,19 @@ const Data = {
     return "";
   },
 
-  // Items for "Match the quote": each quote is paired with whichever of who-said-it / where-it-is-from
-  // is the less shared in this set (so the pairs are easier to tell apart). The label is shown on the left.
-  // Matching a quote to its act and scene (or chapter) is hard, so only core quotes are matched that way
-  // (teacher, 24 Dec). `anyScene` gives the pairs as they were before that rule.
-  quoteMatchItems(quotes, anyScene = false) {
-    const count = (list) => list.reduce((m, l) => (l ? m.set(l, (m.get(l) || 0) + 1) : m), new Map());
-    const who = count(quotes.map((q) => this.quoteWho(q)));
-    const where = count(quotes.map((q) => this.quoteWhere(q)));
-    const items = [];
-    for (const q of quotes) {
-      const a = this.quoteWho(q), b = q.poem || q.master || anyScene ? this.quoteWhere(q) : "";
-      const useWho = a && (!b || who.get(a) < where.get(b));
-      const label = useWho ? a : b;
-      if (label) items.push({ id: "qm:" + q.id, word: label, definition: q.quote, quote: q, kind: useWho ? "who" : "where" });
-    }
-    if (new Set(items.map((i) => i.word)).size >= 6) return items;
-    // Too few different speakers or places (a character set: nearly every quote is by the same person),
-    // so match each quote to what it shows (its student note) instead. Every pair is then different.
-    const meanings = quotes.filter((q) => (q.note || "").trim())
-      .map((q) => ({ id: "qm:" + q.id, word: q.note.trim(), definition: q.quote, quote: q, kind: "meaning" }));
-    if (meanings.length >= 2) return meanings;
-    return new Set(items.map((i) => i.word)).size >= 2 ? items : [];
+  // Items for "Match the quote": each quote is matched to what it shows (its student note), in every set.
+  // Never to a speaker, chapter or scene: two quotes in a round could share one, so a right answer was
+  // marked wrong (teacher, 28 Dec). The multiple choice still asks who said a quote.
+  quoteMatchItems(quotes) {
+    const items = quotes.filter((q) => (q.note || "").trim())
+      .map((q) => ({ id: "qm:" + q.id, word: q.note.trim(), definition: q.quote, quote: q }));
+    return items.length >= 2 ? items : [];
   },
 
-  // Would this set have asked for the scenes of quotes that are not core quotes?
-  matchedScenes(quotes) {
-    return this.quoteMatchItems(quotes, true).some((i) => i.kind === "where" && !i.quote.poem && !i.quote.master);
-  },
+  // Sets whose questions on what happens took the place of matching quotes to scenes (24 Dec). They still have
+  // no quote matching, so their lessons do not change part-way through for students.
+  STORY_NOT_MATCHING: ["aic-t-women", "aic-t-generations", "jh-t-reputation", "jh-t-fear", "mac-c-rise", "mac-c-fall", "mac-c-lady",
+    "mac-c-scots", "mac-c-witches", "mac-t-ambition", "mac-t-appearance", "mac-t-gender", "mac-t-kingship", "mac-t-fate"],
 
   // Questions on what happens, context, analysis and message (rounds.js), and short versions of the two
   // analysis activities (model-rounds.js). Only the mixed lessons can play them.
@@ -242,9 +227,8 @@ const Data = {
     const tech = core ? QuoteTools.masterItems(this.quotes, set.text, "mtech", this.techniques, quoteIds) : [];
     const meaning = core ? QuoteTools.masterItems(this.quotes, set.text, "mmean", this.techniques, quoteIds) : [];
     const extra = this.extraParts(set);
-    // Questions on what happens take the place of matching quotes to scenes, in a set that has them.
     const story = extra.some((x) => x.key === "story" && x.items.length);
-    const qmatch = story && this.matchedScenes(setQuotes) ? [] : this.quoteMatchItems(setQuotes);
+    const qmatch = story && this.STORY_NOT_MATCHING.includes(set.id) ? [] : this.quoteMatchItems(setQuotes);
     const parts = [
       { key: "choose", items: [...gapItems, ...words] },
       { key: "match", items: words.length >= 2 ? words : [], flag: "match" },
