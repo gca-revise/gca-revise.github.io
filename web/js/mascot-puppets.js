@@ -7,7 +7,7 @@
 //    ml Malcolm, wi a witch.
 //    ig Inspector Goole, mb Mr Birling, mm Mrs Birling, sb Sheila, eb Eric, gc Gerald, es Eva Smith, ed Edna.
 //    jk Dr Jekyll, hy Mr Hyde, ut Mr Utterson, ly Dr Lanyon.
-//    fv Victor Frankenstein, fc the Creature, fw Walton, fe Elizabeth.
+//    fv Victor Frankenstein, fc the Creature, fw Walton, fe Elizabeth, fj Justine.
 const Puppets = (() => {
   const K = "#33190A";   // the ink colour of every outline
   let uid = 0;
@@ -42,6 +42,7 @@ const Puppets = (() => {
     fc_head: [293, 326.5], fc_body: [338.5, 386.5], fc_aLu: [115.5, 144], fc_aLf: [115.5, 183.5], fc_aRu: [115.5, 144], fc_aRf: [115.5, 183.5], fc_legL: [134, 139], fc_legR: [134, 139.5],
     fw_head: [373, 308.5], fw_body: [285.5, 349], fw_aLu: [120, 144], fw_aLf: [120, 185.5], fw_aRu: [119.5, 144], fw_aRf: [119.5, 185], fw_legL: [132.5, 170], fw_legR: [133, 169.5],
     fe_head: [278, 343], fe_body: [328, 563.5], fe_aLu: [132, 229], fe_aLf: [132, 264], fe_aRu: [132, 229], fe_aRf: [132, 264],
+    fj_head: [290.5, 301.5], fj_body: [306, 564], fj_aLu: [145, 210], fj_aLf: [145, 282], fj_aRu: [145, 210], fj_aRf: [145, 282],
     ly_head: [237, 280], ly_body: [266, 452], ly_aLu: [109.5, 167], ly_aLf: [109.5, 213.5], ly_aRu: [110, 167], ly_aRf: [110, 213.5], ly_legL: [125.5, 147], ly_legR: [125.5, 147],
   };
 const MAC={skin:'#FDC29C',brow:'#33241f',h:690,chin:330,hip:560,eye:{x:44,y:203,rx:21,ry:21},browY:166,mouth:268,mw:19,name:'Macbeth'},
@@ -90,6 +91,8 @@ Object.assign(OUTFITS,{
   rest:{open:.95,bAL:2,bAR:2,bY:-5,mouth:'smile'},as:{right:'nod'}},
  elizabeth:{...WOMEN,p:'fe_',skin:'#FDCBA9',brow:'#a5742f',lip:'#a8434a',shoes:'#e9dfca',head:[-119,-1,.86,.86],body:[-131,262,.81,.81],arm:{s:.7,px:98,py:28,cut:189,ex:60,x:66,y:322,r:30,c:'#add0e0',lap:40,under:1},eye:{x:40,y:186,rx:19,ry:18},browY:156,mouth:250,mw:14,
   rest:{open:.92,bAL:-7,bAR:-7,bY:-3,mouth:'smile'},as:{right:'nod'}},
+ justine:{...WOMEN,p:'fj_',skin:'#FDC8A2',brow:'#4a2d1c',lip:'#b0585a',shoes:'#2f302f',head:[-125,35,.86,.86],body:[-124,262,.81,.81],arm:{s:.7,px:104,py:28,cut:170,ex:57.75,x:62,y:322,r:30,c:'#6f625a',lap:40,under:1},eye:{x:40,y:197,rx:19,ry:18},browY:167,mouth:259,mw:14,
+  rest:{open:.9,bAL:-9,bAR:-9,bY:-2,mouth:'smile'},as:{right:'nod'}},
 });
 // Jekyll and Hyde: one outfit each.
 Object.assign(OUTFITS,{

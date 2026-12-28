@@ -69,7 +69,7 @@ const Screens = {
   },
 
   // The badge for a link of the Great Chain of Being (1 = Rock ... 12 = God), from web/badges/.
-  // The pictures are from game-icons.net (CC BY 3.0); the credit is on the Me screen and in web/badges/CREDITS.txt.
+  // Built by mockups/make_badges.py from the cartoon mascots (see web/badges/CREDITS.txt).
   leagueBadgeSrc(number) {
     return Points.badgeSrc(number);
   },
@@ -373,7 +373,6 @@ const Screens = {
           <p>What GCA Revise keeps about you, who can see it, and the rules for using the site.</p>
           <div class="pills"><a class="pill" href="#/privacy">Privacy statement</a></div>
         </section>
-        <p class="credits-note">League badge pictures by Lorc and Delapouite, from game-icons.net (CC BY 3.0), recoloured.</p>
       </main>`;
   },
 
