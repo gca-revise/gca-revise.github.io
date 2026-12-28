@@ -38,26 +38,26 @@
  },
  {
   "model": "mac-core-2",
-  "opening": "Shakespeare uses the imperative “hide”,",
+  "opening": "Shakespeare uses the “stars” as a symbol,",
   "steps": [
    {
-    "ask": "HOW does the imperative work?",
-    "answer": "as Macbeth orders the stars, which suggest God, to stop shining on what he wants.",
+    "ask": "HOW does the symbolism work?",
+    "answer": "with the stars standing for God, whom Macbeth asks to look away from what he wants.",
     "wrong": [
      {
-      "text": "as Macbeth orders the stars to light his way, so that he can see how to reach the crown.",
-      "why": "“Hide” tells them to go dark, not to light his way."
+      "text": "with the stars standing for fate, which Macbeth asks to guide him towards the crown.",
+      "why": "“Hide” asks them to stop shining. He isn’t asking to be guided."
      },
      {
-      "text": "which is a command, showing that Macbeth is a soldier who is used to being obeyed.",
-      "why": "Who is he ordering here, and to do what?"
+      "text": "with the stars standing for hope, which Macbeth feels he has lost now that Malcolm is the heir.",
+      "why": "He hasn’t given up. He wants the crown, and he wants nobody to see it."
      }
     ],
-    "explain": "It says who he is ordering and what the stars stand for."
+    "explain": "It says what the stars stand for, and what he wants from them."
    },
    {
     "ask": "What is the EFFECT on the audience?",
-    "answer": "This presents his ambition as sinful, something he wants to hide even from God.",
+    "answer": "This presents his ambition as sinful: he knows God would condemn it, yet he will not give it up.",
     "wrong": [
      {
       "text": "This shows the audience that Macbeth is very ambitious and badly wants to be king.",
@@ -68,7 +68,7 @@
       "why": "He doesn’t ask to be saved from these desires. He asks for them to be hidden."
      }
     ],
-    "explain": "It links the darkness to sin, for an audience who believed that God sees everything."
+    "explain": "It links the stars to sin, for an audience who believed that God sees everything."
    }
   ],
   "approved": false
