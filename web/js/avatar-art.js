@@ -304,7 +304,8 @@ const AvatarArt = {
     const wants = look.object === "helmet" ? "helmet" : look.hat;
     const hat = this.fits({ ...look, hat: wants }) ? wants : "";
     const cutAt = hat ? D.HATS[hat] || 0 : 0;
-    const tuck = (html, n) => (html && cutAt ? A.cut(id + n, `M0 ${cutAt}H240V300H0Z`, html) : html || "");
+    const press = (D.PRESS && D.PRESS[look.hair]) || 1;   // wide hair is pressed in a little under a brim
+    const tuck = (html, n) => (html && cutAt ? A.cut(id + n, `M0 ${cutAt}H240V300H0Z`, press < 1 ? `<g transform="translate(${120 * (1 - press)} 0) scale(${press} 1)">${html}</g>` : html) : html || "");
     const head = (html) => `<g class="av-head">${html}</g>`;
     const figure = D.backHtml(look.outfit, look) + tuck(hair.back, "h") + D.neckHtml(look) + D.bodyHtml(look.outfit, look, id)
       + head(D.faceHtml(look, id) + tuck(hair.front, "g") + D.glassesHtml(look.glasses)) + (hair.over || "") + head(D.hatHtml(hat));
