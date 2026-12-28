@@ -1,11 +1,12 @@
 // Mascots: Macbeth and Lady Macbeth say their own quotes, react to each answer and dance at the end of a lesson.
 //
-//  - Off for students while LIVE is false. ?mascots=on shows them on that device, ?mascots=off stops that.
+//  - Students see them in the texts listed in LIVE. ?mascots=on shows every text's characters on that device,
+//    ?mascots=off hides them all.
 //  - Their clothes follow the play: the act of the quote picks the outfit (WARDROBE). The drawings are in mascot-puppets.js.
 //  - "Who said it?" never shows the speaker until it has been answered.
 //  - They only ever say the real quote: invented lines could be learned by mistake.
 const Mascots = {
-  LIVE: false,
+  LIVE: ["macbeth"],
   WHO: { "macbeth|Macbeth": "macbeth", "macbeth|Lady Macbeth": "ladyMacbeth" },
   NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth" },
   // What each character wears in Acts 1 and 2, in Act 3, and in Acts 4 and 5.
@@ -15,9 +16,9 @@ const Mascots = {
   loaded: {},   // outfit: its pictures, once every one has arrived
   frame: null,
 
-  on() {
+  on(text) {
     const choice = typeof Look !== "undefined" ? Look.remember("mascots", "gca-mascots") : "";
-    return choice === "on" || (this.LIVE && choice !== "off");
+    return choice === "on" || (this.LIVE.includes(text) && choice !== "off");
   },
 
   // The character who says this quote, or "" if they have no drawing yet.
@@ -50,16 +51,15 @@ const Mascots = {
 
   // Add the characters to a finished screen.
   decorate(html, run) {
-    if (!this.on()) return html;
     if (run.mix && run.mix.done) {
-      if (run.textId !== "macbeth" || !run.mix.queue.length) return html;
+      if (run.textId !== "macbeth" || !this.on("macbeth") || !run.mix.queue.length) return html;
       // They dance in the clothes of the last quote in the lesson.
       const last = run.mix.queue.filter((q) => q.item && q.item.quote && q.item.quote.act).pop();
       const act = last && last.item.quote.act;
       return html.replace(/<div class="done-head">/, (m) => `<div class="mascot-duo">${this.html("macbeth", "dance", act, false)}${this.html("ladyMacbeth", "dance", act, false)}</div>${m}`);
     }
     const name = this.forRun(run);
-    if (!name) return html;
+    if (!name || !this.on(run.session.current.quote.text)) return html;
     const row = (box) => `<div class="mascot-row">${this.html(name, this.moodFor(run), run.session.current.quote.act)}${box}</div>`;
     return run.phase === "question"
       ? html.replace(/<section class="q-card">[\s\S]*?<\/section>/, row)

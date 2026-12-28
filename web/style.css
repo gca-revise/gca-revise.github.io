@@ -2737,8 +2737,9 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
 .mascot-name { display: block; white-space: nowrap; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--nl-muted, #5B6478); }
 .mascot-duo { display: flex; justify-content: center; align-items: flex-end; gap: 8px; padding-top: 24px; }
 .mascot-duo .mascot { width: 124px; }
-.mascot-duo [data-outfit="sleep"] { width: 144px; }   /* her drawing is wider, to leave room for the candle */
-@media (min-width: 900px) { .mascot { width: 170px; } .mascot-row { gap: 20px; } .mascot-duo .mascot { width: 180px; } .mascot-duo [data-outfit="sleep"] { width: 209px; } }
+.mascot-duo [data-mascot="ladyMacbeth"] { width: 114px; }   /* a little shorter than Macbeth (the user, 28 Dec) */
+.mascot-duo [data-outfit="sleep"] { width: 133px; }   /* her drawing is wider, to leave room for the candle */
+@media (min-width: 900px) { .mascot { width: 170px; } .mascot-row { gap: 20px; } .mascot-duo .mascot { width: 180px; } .mascot-duo [data-mascot="ladyMacbeth"] { width: 166px; } .mascot-duo [data-outfit="sleep"] { width: 193px; } }
 @media (max-width: 599px) {   /* phones: a slimmer card, so a long quote still fits beside the character */
   .mascot-row { gap: 6px; }
   .mascot-row > .mascot { width: 80px; }
