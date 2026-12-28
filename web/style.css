@@ -2755,6 +2755,10 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
 .mascot-duo [data-mascot="ladyMacbeth"] { width: 114px; }   /* a little shorter than Macbeth (the user, 28 Dec) */
 .mascot-duo [data-mascot="creature"] { width: 142px; }   /* the novel makes him about eight feet tall */
 .mascot-duo [data-outfit="sleep"] { width: 133px; }   /* her drawing is wider, to leave room for the candle */
+@media (max-width: 599px) {   /* three dancers (Frankenstein) are narrower, so all of them fit on a phone */
+  .mascot-duo .mascot:first-child:nth-last-child(3), .mascot-duo .mascot:first-child:nth-last-child(3) ~ .mascot { width: min(124px, 28vw); }
+  .mascot-duo .mascot:first-child:nth-last-child(3) ~ [data-mascot="creature"] { width: min(142px, 33vw); }
+}
 @media (min-width: 900px) { .mascot { width: 170px; } .mascot-row { gap: 20px; } .mascot-duo .mascot { width: 180px; } .mascot-duo [data-mascot="ladyMacbeth"] { width: 166px; } .mascot-duo [data-mascot="creature"] { width: 206px; } .mascot-duo [data-outfit="sleep"] { width: 193px; } }
 @media (max-width: 599px) {   /* phones: a slimmer card, so a long quote still fits beside the character */
   .mascot-row { gap: 6px; }

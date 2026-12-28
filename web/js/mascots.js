@@ -17,7 +17,7 @@ const Mascots = {
   },
   NAMES: { macbeth: "Macbeth", ladyMacbeth: "Lady Macbeth", malcolm: "Malcolm", macduff: "Macduff", banquo: "Banquo", captain: "Captain", witch: "Witch", inspector: "Inspector", mrBirling: "Mr Birling", mrsBirling: "Mrs Birling", sheila: "Sheila", eric: "Eric", gerald: "Gerald", edna: "Edna",
     jekyll: "Dr Jekyll", hyde: "Mr Hyde", utterson: "Mr Utterson", lanyon: "Dr Lanyon", poole: "Mr Poole", enfield: "Mr Enfield", guest: "Mr Guest",
-    victor: "Victor", creature: "The Creature", walton: "Walton", elizabeth: "Elizabeth", justine: "Justine" },
+    victor: "Victor", creature: "The Creature", walton: "Walton", elizabeth: "Elizabeth", justine: "Justine", delacey: "De Lacey" },
   // The outfit for each act, in order. A character with one outfit all through the play is not listed.
   // Sheila's clothes stay the same, but she stops smiling after Act 1.
   WARDROBE: {
@@ -26,8 +26,8 @@ const Mascots = {
   },
   // With no act: Macbeth and Lady Macbeth are dressed as king and queen.
   USUAL_ACT: { macbeth: 3, ladyMacbeth: 3, sheila: 1 },
-  // Who dances at the end of a lesson. No quote is spoken by Hyde, so this is where he appears. In An Inspector Calls it is the two who learn from the evening.
-  DANCERS: { macbeth: ["macbeth", "ladyMacbeth"], inspector: ["sheila", "eric"], "jekyll-hyde": ["jekyll", "hyde"], frankenstein: ["victor", "creature"] },
+  // Who dances at the end of a lesson. No quote is spoken by Hyde, so this is where he appears, and so does old De Lacey in Frankenstein. In An Inspector Calls it is the two who learn from the evening.
+  DANCERS: { macbeth: ["macbeth", "ladyMacbeth"], inspector: ["sheila", "eric"], "jekyll-hyde": ["jekyll", "hyde"], frankenstein: ["victor", "creature", "delacey"] },
   LASTS: { right: 2.2, wrong: 3.2 },   // seconds, then back to standing
   puppets: new WeakMap(),
   loaded: {},   // outfit: its pictures, once every one has arrived
