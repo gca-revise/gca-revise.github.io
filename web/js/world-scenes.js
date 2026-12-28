@@ -53,7 +53,7 @@ const WorldScenes = {
   pictures(id) {
     const at = (name) => `img/worlds/${id}-${name}.webp`;
     const def = this.DEFS[id], props = Object.keys(def.props);
-    if (def.scroll) return [];   // drawn in code
+    if (def.scroll) return ScrollWorld.NAMES.map(ScrollWorld.picture);
     return ["hero", "ground", "path", ...props].map(at);
   },
 
