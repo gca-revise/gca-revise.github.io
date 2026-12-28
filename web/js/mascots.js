@@ -6,7 +6,7 @@
 //  - "Who said it?" never shows the speaker until it has been answered.
 //  - They only ever say the real quote: invented lines could be learned by mistake.
 const Mascots = {
-  LIVE: ["macbeth"],
+  LIVE: ["macbeth", "inspector"],
   WHO: {
     "macbeth|Macbeth": "macbeth", "macbeth|Lady Macbeth": "ladyMacbeth",
     "inspector|Inspector Goole": "inspector", "inspector|Mr Birling": "mrBirling", "inspector|Mrs Birling": "mrsBirling",
