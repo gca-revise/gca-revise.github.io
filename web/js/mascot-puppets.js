@@ -45,8 +45,10 @@ const M={smile:(w)=>`<path d="M${-w} -2Q0 13 ${w} -2" fill="none" stroke="${K}" 
 const Z={x:0,y:0,sx:1,sy:1,r:0,tr:0,hr:0,hy:0,aL:8,aR:8,fL:0,fR:0,lL:0,lR:0,kL:0,kR:0,open:1,lidA:0,bY:0,bAL:0,bAR:0,px:0,py:0,shut:0,mouth:'smile'};
 const S = Math.sin, PI = Math.PI, ab = Math.abs;
   // Each mood gives the pose for a moment in time (seconds). Every part then eases towards it.
+  // Standing still uses leaning only, never stretching: browsers round the size of upright pictures to whole
+  // pixels, so a slow stretch judders.
 const MOOD={
- idle:(t,k)=>({y:0,sy:1+.012*S(t*2.4),hr:1.6*S(t*1.2),hy:2*S(t*2.4),aL:14+3*S(t*2.4),aR:14+3*S(t*2.4+.5),fL:4,fR:4,px:5*S(t*.7),open:.86,bAL:k.lash?13:7,bAR:k.lash?1:7,bY:k.lash?0:2,mouth:k.lash?'smirk':'smile'}),
+ idle:(t,k)=>({tr:.9+.7*S(t*1.1),hr:1.8*S(t*1.1-.9),aL:14+2.5*S(t*1.7),aR:14+2.5*S(t*1.7+.5),fL:4,fR:4,px:5*S(t*.7),open:.86,bAL:k.lash?13:7,bAR:k.lash?1:7,bY:k.lash?0:2,mouth:k.lash?'smirk':'smile'}),
  sly:(t)=>({hr:-5+1.5*S(t*1.5),tr:2,aL:9,fL:0,aR:48,fR:-104,open:.55,bAL:13,bAR:-2,px:6,mouth:'smirk'}),
  right:(t)=>{const j=ab(S(t*5.2));return{y:-70*j,sy:.95+.08*j,sx:1.04-.05*j,aL:112+12*S(t*10),aR:112-12*S(t*10),fL:26,fR:26,hr:5*S(t*5.2),lL:14*j,lR:14*j,bY:-9,open:1,shut:0,mouth:'grin'}},
  wrong:(t)=>({y:0,sy:.965,hr:-13+2*S(t*1.6),hy:16,tr:-4,aL:92,fL:92,aR:4,fR:0,open:.45,py:6,bAL:-15,bAR:-15,bY:-2,mouth:'sad'}),

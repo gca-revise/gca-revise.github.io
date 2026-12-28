@@ -1990,6 +1990,10 @@ showResults();
     check("mascots: Lady Macbeth is a noblewoman, then queen, then sleepwalking", ["1", "3", "5"].map((n) => Mascots.outfit("ladyMacbeth", n)).join() === "noble,queen,sleep");
     check("mascots: each quote gets its own speaker, and nobody else does", Mascots.forRun(at("Lady Macbeth", "1")) === "ladyMacbeth" && Mascots.forRun(at("Banquo", "1")) === "");
     check("mascots: \"Who said it?\" hides the speaker until it is answered", Mascots.forRun(at("Macbeth", "1", { game: "who" })) === "" && Mascots.forRun(at("Macbeth", "1", { game: "who", phase: "right" })) === "macbeth");
+    check("mascots: standing still never stretches or squashes them (it judders)", Object.keys(Puppets.OUTFITS).every((name) => {
+      const p = new Puppets.Puppet(document.createElement("div"), name);
+      return Array.from({ length: 300 }, (_, i) => p.step(i / 60, 1 / 60) || (p.v.sx === 1 && p.v.sy === 1 && p.v.tr > 0)).slice(60).every(Boolean);
+    }));
     const files = [...new Set(Object.keys(Puppets.OUTFITS).flatMap(Puppets.pictures))];
     const there = await Promise.all(files.map((f) => fetch(f).then((r) => r.ok, () => false)));
     check(`mascots: all ${files.length} pictures are in img/mascots`, files.length === Object.keys(Puppets.SIZE).length && there.every(Boolean));
