@@ -2762,3 +2762,55 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
   .mascot-row > .q-card, .mascot-row > .fb-quote { padding: 14px 12px; }
   .mascot-row .q-quote { padding: 12px; font-size: 20px; }
 }
+
+/* World scenes: the five text pages in the cartoon style (world-scenes.js). The same in light and dark mode. */
+.new-home .world-scene { background: var(--sc-floor); }
+.world-scene .sc-frame { margin: 0 auto; overflow: hidden; }
+.world-scene .sc-stage { position: relative; overflow: hidden; }
+.world-scene .sc-hero { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent); mask-image: linear-gradient(#000 calc(100% - 70px), transparent); }
+.world-scene .sc-hero img { position: absolute; max-width: none; }
+.world-scene .sc-ground { position: absolute; left: 0; right: 0; bottom: 0; background-position: top center; }
+.world-scene .sc-path { position: absolute; left: 0; overflow: visible; }
+.world-scene .sc-items { position: absolute; left: 0; right: 0; bottom: 0; }
+.world-scene .sc-piece { position: absolute; max-width: none; pointer-events: none; }
+.world-scene.w-jekyll-hyde .sc-piece { filter: drop-shadow(0 0 5px rgba(255, 240, 205, .5)); }
+.world-scene .sc-weather { position: absolute; left: 0; right: 0; top: 0; height: 900px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.world-scene .sc-weather i { position: absolute; left: var(--at); top: 0; animation: sc-fall linear infinite; }
+.world-scene .is-rain i { width: 2px; height: 22px; border-radius: 2px; background: rgba(214, 224, 240, .4); }
+.world-scene .is-snow i { width: 6px; height: 6px; background: radial-gradient(closest-side, rgba(255, 255, 255, .85) 75%, transparent); }
+.world-scene .is-dust i { left: 0; top: var(--at); width: 5px; height: 5px; background: radial-gradient(closest-side, rgba(255, 214, 160, .6) 70%, transparent); animation-name: sc-drift; }
+.world-scene .is-fog i { left: 0; top: calc(140px + var(--at) * .6); width: 70%; height: 130px; border-radius: 50%; background: radial-gradient(closest-side, rgba(200, 222, 210, .34), transparent); animation-name: sc-drift; }
+.world-scene .is-glow i { left: auto; right: 0; top: 60px; width: 300px; height: 300px; background: radial-gradient(closest-side, rgba(255, 170, 70, .3), transparent); animation-name: sc-flicker; }
+@keyframes sc-fall { from { transform: translate(0, -40px); } to { transform: translate(-60px, 900px); } }
+@keyframes sc-drift { from { transform: translateX(-840px); } to { transform: translateX(1240px); } }
+@keyframes sc-flicker { 0%, 100% { opacity: .55; } 30% { opacity: 1; } 55% { opacity: .7; } 80% { opacity: .95; } }
+.reduce-motion .world-scene .sc-weather { display: none; }
+@media (prefers-reduced-motion: reduce) { .world-scene .sc-weather { display: none; } }
+.world-scene .sc-title { position: absolute; left: 0; right: 0; top: 0; padding: 14px 18px 40px; color: #FFFFFF; background: linear-gradient(rgba(12,8,20,.72), rgba(12,8,20,.45) 60%, transparent); }
+.world-scene .sc-title h1 { margin: 4px 0 2px; font-size: 32px; line-height: 1.05; color: #FFFFFF; }
+.world-scene .sc-title p { margin: 0; font-style: italic; font-size: 15px; }
+.world-scene .sc-back { display: flex; align-items: center; width: 44px; height: 40px; color: #FFFFFF; }
+.world-scene .sc-done { display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 999px; background: rgba(12,8,20,.6); font-weight: 800; font-size: 13px; }
+.world-scene .is-wide .sc-title { right: auto; width: 620px; padding: 26px 40px 50px; background: radial-gradient(ellipse at 20% 30%, rgba(12,8,20,.7), transparent 70%); }
+.world-scene .is-wide .sc-title h1 { font-size: 50px; }
+.world-scene .is-wide .sc-title p { font-size: 19px; }
+.world-scene .sc-stone { position: absolute; width: 0; height: 0; color: #FFFFFF; text-decoration: none; }
+.world-scene .sc-disc { position: absolute; left: -31px; top: -31px; width: 62px; height: 62px; box-sizing: border-box; border-radius: 50%; border: 3px solid #2A1C16; background: #64708A; box-shadow: inset 0 -6px 0 #434D63, 0 4px 0 rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; font-family: var(--nl-display); font-weight: 700; font-size: 24px; }
+.world-scene .is-complete .sc-disc { background: #F2B632; box-shadow: inset 0 -6px 0 #C07F17, 0 4px 0 rgba(0,0,0,.35); color: #2A1C16; }
+.world-scene .is-next .sc-disc { left: -36px; top: -36px; width: 72px; height: 72px; background: var(--sc-main); box-shadow: inset 0 -7px 0 var(--sc-main-edge), 0 0 0 6px rgba(255,255,255,.45), 0 5px 0 6px rgba(0,0,0,.3); }
+.world-scene .sc-stone:active .sc-disc { transform: translateY(3px); }
+.world-scene .sc-stone:focus-visible { outline: none; }
+.world-scene .sc-stone:focus-visible .sc-disc { outline: 4px solid #FDE68A; outline-offset: 5px; }
+.world-scene .sc-name { position: absolute; width: max-content; max-width: 156px; padding: 6px 10px; border: 2px solid #2A1C16; border-radius: 12px; background: rgba(28,20,30,.86); font-weight: 800; font-size: 14px; line-height: 1.22; transform: translateY(-50%); }
+.world-scene .sc-name small { display: block; margin-top: 2px; font-weight: 700; font-size: 12px; color: #DDD6E4; }
+.world-scene .is-right .sc-name { left: 42px; }
+.world-scene .is-left .sc-name { right: 42px; text-align: right; }
+.world-scene .is-next.is-right .sc-name { left: 50px; }
+.world-scene .is-next.is-left .sc-name { right: 50px; }
+.world-scene .is-under .sc-name { top: 39px; left: 0; transform: translateX(-50%); text-align: center; }
+.world-scene .is-under.is-next .sc-name { top: 47px; }
+.world-scene .sc-start { display: table; margin-bottom: 4px; padding: 1px 9px; border-radius: 8px; background: #FFFFFF; color: var(--sc-main-edge); font-size: 12px; }
+.world-scene .is-left .sc-start { margin-left: auto; }
+.world-scene .is-under .sc-start { margin-left: auto; margin-right: auto; }
+.world-scene .w-more { max-width: 480px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+@media (min-width: 1024px) { .world-scene .w-more { max-width: 1100px; } }

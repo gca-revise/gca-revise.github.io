@@ -46,6 +46,7 @@
 <script src="js/model-rounds.js"></script>
 <script src="js/mascot-puppets.js"></script>
 <script src="js/mascots.js"></script>
+<script src="js/world-scenes.js"></script>
 <script>
 const results = [];
 function check(name, condition) { results.push({ name, ok: !!condition }); }
@@ -2015,6 +2016,19 @@ showResults();
     const files = [...new Set(Object.keys(Puppets.OUTFITS).flatMap(Puppets.pictures))];
     const there = await Promise.all(files.map((f) => fetch(f).then((r) => r.ok, () => false)));
     check(`mascots: all ${files.length} pictures are in img/mascots`, files.length === Object.keys(Puppets.SIZE).length && there.every(Boolean));
+  }
+  {
+    // World scenes: every picture is there, and the stones fit any number of sets.
+    const ids = Object.keys(WorldScenes.DEFS);
+    check("world scenes: students see them only in the texts listed in LIVE", ids.every((id) => WorldScenes.on(id) === WorldScenes.LIVE.includes(id)) && !WorldScenes.on("no-such-text"));
+    const files = ids.flatMap((id) => WorldScenes.pictures(id));
+    const there = await Promise.all(files.map((f) => fetch(f).then((r) => r.ok, () => false)));
+    check(`world scenes: all ${files.length} pictures are in img/worlds`, there.every(Boolean));
+    check("world scenes: every symbolic object has a drawing", ids.every((id) => WorldScenes.DEFS[id].objects.every((o) => ObjectArt.items[o])));
+    check("world scenes: 1 to 18 sets each get their own stone inside the picture", [true, false].every((wide) => Array.from({ length: 18 }, (_, i) => i + 1).every((n) => {
+      const spots = WorldScenes.spots(n, wide), high = WorldScenes.groundHeight(n, wide);
+      return spots.length === n && new Set(spots.map(String)).size === n && spots.every(([x, y]) => x > 60 && x < (wide ? 1120 : 330) && y > 40 && y < high - 40);
+    })));
   }
   showResults();
 })().catch((err) => {

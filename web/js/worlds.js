@@ -388,6 +388,7 @@ const Worlds = {
     const t = Data.text(id);
     const def = this.DEFS[id];
     if (!t || !def) return "";
+    if (typeof WorldScenes !== "undefined" && WorldScenes.on(id)) return WorldScenes.render(id);
     return this.isWide() ? this.renderWide(id) : this.renderArt(id);
   },
 
@@ -404,6 +405,6 @@ window.addEventListener("resize", () => {
   Worlds.fit(document.querySelector(".world-art.is-built"));
   Worlds.fitWide(document.querySelector(".world-wide.is-built"));
   // Crossing between phone and laptop width swaps the scene.
-  const onWorld = document.querySelector(".world-art, .world-wide");
+  const onWorld = document.querySelector(".world-art, .world-wide, .world-scene");
   if (onWorld && Worlds.isWide() !== Worlds._wideShown && typeof route === "function") route();
 });
