@@ -1261,5 +1261,600 @@
    "so only the rich are responsible for others.",
    "that the working class must look after themselves."
   ]
+ },
+ {
+  "id": "mac-core-6",
+  "text": "macbeth",
+  "title": "Explore how Shakespeare presents the effects of tyranny in Macbeth.",
+  "quotes": [
+   "mac-4-03"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 4 Scene 3, Macduff grieves for Scotland under Macbeth’s rule: \"Bleed, bleed, poor country!\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 4 Scene 3, Macduff grieves for Scotland under Macbeth’s rule: \"Bleed, bleed, poor country!\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Shakespeare uses personification, giving Scotland a wounded body that is losing its blood. As a king’s body was seen as one with his country, through Macbeth’s tyranny the whole of Scotland suffers and the natural order is broken, warning the audience about the terrible effects of tyranny.",
+    "pieces": [
+     {
+      "text": "Shakespeare uses "
+     },
+     {
+      "gap": "personification"
+     },
+     {
+      "text": ", giving Scotland a "
+     },
+     {
+      "gap": "wounded"
+     },
+     {
+      "text": " body that is losing its blood. As a king’s body was seen as one with his country, through Macbeth’s tyranny the whole of Scotland suffers and the "
+     },
+     {
+      "gap": "natural order"
+     },
+     {
+      "text": " is broken, warning the audience about the terrible effects of tyranny."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "personification",
+   "wounded",
+   "natural order"
+  ],
+  "core": true,
+  "tiles": [
+   "Shakespeare uses personification,",
+   "giving Scotland a wounded body",
+   "that is losing its blood.",
+   "As a king’s body was seen as one with his country,",
+   "through Macbeth’s tyranny the whole of Scotland suffers",
+   "and the natural order is broken,",
+   "warning the audience about the terrible effects of tyranny."
+  ],
+  "decoys": [
+   "so the audience pities Macbeth for the wounds he suffered in battle.",
+   "This presents him as a tragic hero who is losing control."
+  ]
+ },
+ {
+  "id": "mac-core-7",
+  "text": "macbeth",
+  "title": "Explore how Shakespeare presents gender in Macbeth.",
+  "quotes": [
+   "mac-1-09"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 1 Scene 5, Lady Macbeth calls on evil spirits: \"Take my milk for gall.\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 1 Scene 5, Lady Macbeth calls on evil spirits: \"Take my milk for gall.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Shakespeare uses the symbolism of \"milk\" to represent a mother’s care, which Lady Macbeth wants to swap for bitter poison. Jacobean women were expected to be gentle and nurturing, so in rejecting this she rejects nature itself and, like the witches, becomes a dangerous, unnatural force.",
+    "pieces": [
+     {
+      "text": "Shakespeare uses the "
+     },
+     {
+      "gap": "symbolism"
+     },
+     {
+      "text": " of \"milk\" to represent a mother’s care, which Lady Macbeth wants to swap for bitter poison. Jacobean women were expected to be gentle and "
+     },
+     {
+      "gap": "nurturing"
+     },
+     {
+      "text": ", so in rejecting this she rejects nature itself and, like the witches, becomes a dangerous, "
+     },
+     {
+      "gap": "unnatural"
+     },
+     {
+      "text": " force."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "symbolism",
+   "nurturing",
+   "unnatural"
+  ],
+  "core": true,
+  "tiles": [
+   "Shakespeare uses the symbolism of \"milk\"",
+   "to represent a mother’s care,",
+   "which Lady Macbeth wants to swap for bitter poison.",
+   "Jacobean women were expected to be gentle and nurturing,",
+   "so in rejecting this she rejects nature itself",
+   "and, like the witches, becomes a dangerous, unnatural force."
+  ],
+  "decoys": [
+   "to show that she is already as cold and bitter as poison.",
+   "so she proves that a woman can be just as brave as a soldier."
+  ]
+ },
+ {
+  "id": "mac-core-8",
+  "text": "macbeth",
+  "title": "Explore how Shakespeare presents kingship in Macbeth.",
+  "quotes": [
+   "mac-2-07"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 2 Scene 3, Macbeth describes Duncan’s body: \"His silver skin laced with his golden blood.\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 2 Scene 3, Macbeth describes Duncan’s body: \"His silver skin laced with his golden blood.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Shakespeare uses the imagery of \"silver\" and \"golden\" to compare Duncan’s body to precious metals, so he seems sacred even in death. Because a king was believed to be chosen by God, Macbeth has not just killed a man but broken the natural order, transgressing against God and the great chain of being.",
+    "pieces": [
+     {
+      "text": "Shakespeare uses the "
+     },
+     {
+      "gap": "imagery"
+     },
+     {
+      "text": " of \"silver\" and \"golden\" to compare Duncan’s body to precious metals, so he seems "
+     },
+     {
+      "gap": "sacred"
+     },
+     {
+      "text": " even in death. Because a king was believed to be chosen by God, Macbeth has not just killed a man but broken the "
+     },
+     {
+      "gap": "natural order"
+     },
+     {
+      "text": ", transgressing against God and the great chain of being."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "imagery",
+   "sacred",
+   "natural order"
+  ],
+  "core": true,
+  "tiles": [
+   "Shakespeare uses the imagery of \"silver\" and \"golden\"",
+   "to compare Duncan’s body to precious metals,",
+   "so he seems sacred even in death.",
+   "Because a king was believed to be chosen by God,",
+   "Macbeth has not just killed a man but broken the natural order,",
+   "transgressing against God and the great chain of being."
+  ],
+  "decoys": [
+   "so the audience sees that greed for Duncan’s riches drove the murder.",
+   "This presents Macbeth as a loyal subject who is overcome with grief,"
+  ]
+ },
+ {
+  "id": "aic-core-6",
+  "text": "inspector",
+  "title": "Explore how Priestley presents the younger generation in An Inspector Calls.",
+  "quotes": [
+   "aic-5-04"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Act 2, the Inspector explains why Sheila is so affected by Eva’s story: \"We often do on the young ones. They’re more impressionable.\"",
+    "pieces": [
+     {
+      "text": "For example, in Act 2, the Inspector explains why Sheila is so affected by Eva’s story: \"We often do on the young ones. They’re more impressionable.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Priestley uses the adjective \"impressionable\" to suggest that young people are progressive and open to new ideas, unlike their conservative parents. For an audience in 1945, just out of a war, this makes the young a symbol of hope that a fairer, more responsible society can be built.",
+    "pieces": [
+     {
+      "text": "Priestley uses the "
+     },
+     {
+      "gap": "adjective"
+     },
+     {
+      "text": " \"impressionable\" to suggest that young people are "
+     },
+     {
+      "gap": "progressive"
+     },
+     {
+      "text": " and open to new ideas, unlike their "
+     },
+     {
+      "gap": "conservative"
+     },
+     {
+      "text": " parents. For an audience in 1945, just out of a war, this makes the young a symbol of hope that a fairer, more responsible society can be built."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "adjective",
+   "progressive",
+   "conservative"
+  ],
+  "core": true,
+  "tiles": [
+   "Priestley uses the adjective \"impressionable\"",
+   "to suggest that young people are progressive and open to new ideas,",
+   "unlike their conservative parents.",
+   "For an audience in 1945, just out of a war,",
+   "this makes the young a symbol of hope",
+   "that a fairer, more responsible society can be built."
+  ],
+  "decoys": [
+   "to suggest that young people are too easily led to think for themselves,",
+   "this makes the young a warning that each generation repeats the last,"
+  ]
+ },
+ {
+  "id": "jh-core-6",
+  "text": "jekyll-hyde",
+  "title": "Explore how Stevenson presents Dr Jekyll.",
+  "quotes": [
+   "jh-2-06"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Chapter 3, Jekyll reassures Utterson about Hyde: \"The moment I choose, I can be rid of Mr Hyde.\"",
+    "pieces": [
+     {
+      "text": "For example, in Chapter 3, Jekyll reassures Utterson about Hyde: \"The moment I choose, I can be rid of Mr Hyde.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Stevenson uses the verb \"choose\" to suggest that Jekyll believes he controls Hyde, although he will later lose that power. This exposes his hubris, as he underestimates the repressed evil within him, which, once set free, cannot be controlled.",
+    "pieces": [
+     {
+      "text": "Stevenson uses the verb \"choose\" to suggest that Jekyll believes he "
+     },
+     {
+      "gap": "controls"
+     },
+     {
+      "text": " Hyde, although he will later lose that power. This exposes his "
+     },
+     {
+      "gap": "hubris"
+     },
+     {
+      "text": ", as he "
+     },
+     {
+      "gap": "underestimates"
+     },
+     {
+      "text": " the repressed evil within him, which, once set free, cannot be controlled."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "controls",
+   "hubris",
+   "underestimates"
+  ],
+  "core": true,
+  "tiles": [
+   "Stevenson uses the verb \"choose\"",
+   "to suggest that Jekyll believes he controls Hyde,",
+   "although he will later lose that power.",
+   "This exposes his hubris,",
+   "as he underestimates the repressed evil within him,",
+   "which, once set free, cannot be controlled."
+  ],
+  "decoys": [
+   "This shows his strength of will, as a good man can always master evil,",
+   "to suggest that Jekyll knows Hyde is winning but will not admit it,"
+  ]
+ },
+ {
+  "id": "jh-core-7",
+  "text": "jekyll-hyde",
+  "title": "Explore how Stevenson presents Dr Lanyon.",
+  "quotes": [
+   "jh-3-07"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Chapter 6, Utterson sees how much Lanyon has changed: \"The rosy man had grown pale; his flesh had fallen away.\"",
+    "pieces": [
+     {
+      "text": "For example, in Chapter 6, Utterson sees how much Lanyon has changed: \"The rosy man had grown pale; his flesh had fallen away.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Stevenson uses the contrast between \"rosy\" and \"pale\" to show how quickly Lanyon’s health has collapsed. As a traditional, God-fearing scientist, he is destroyed by seeing the impossible, warning the audience about the dangers of transgressive science.",
+    "pieces": [
+     {
+      "text": "Stevenson uses the "
+     },
+     {
+      "gap": "contrast"
+     },
+     {
+      "text": " between \"rosy\" and \"pale\" to show how quickly Lanyon’s health has "
+     },
+     {
+      "gap": "collapsed"
+     },
+     {
+      "text": ". As a "
+     },
+     {
+      "gap": "traditional"
+     },
+     {
+      "text": ", God-fearing scientist, he is destroyed by seeing the impossible, warning the audience about the dangers of transgressive science."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "contrast",
+   "collapsed",
+   "traditional"
+  ],
+  "core": true,
+  "tiles": [
+   "Stevenson uses the contrast between \"rosy\" and \"pale\"",
+   "to show how quickly Lanyon’s health has collapsed.",
+   "As a traditional, God-fearing scientist,",
+   "he is destroyed by seeing the impossible,",
+   "warning the audience",
+   "about the dangers of transgressive science."
+  ],
+  "decoys": [
+   "hinting that guilt over his own experiments is eating him away.",
+   "showing that his illness is simply the result of old age."
+  ]
+ },
+ {
+  "id": "jh-core-8",
+  "text": "jekyll-hyde",
+  "title": "Explore how Stevenson presents science and ambition.",
+  "quotes": [
+   "jh-4-10"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Chapter 10, Jekyll explains what happened after he found a way to become Hyde: \"My new power tempted me until I fell in slavery.\"",
+    "pieces": [
+     {
+      "text": "For example, in Chapter 10, Jekyll explains what happened after he found a way to become Hyde: \"My new power tempted me until I fell in slavery.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Stevenson uses the metaphor of \"slavery\" to show that Jekyll is now completely controlled. Ironically, the discovery that seemed to empower him has become his master. For a religious Victorian, giving in to temptation had made him a slave to sin.",
+    "pieces": [
+     {
+      "text": "Stevenson uses the "
+     },
+     {
+      "gap": "metaphor"
+     },
+     {
+      "text": " of \"slavery\" to show that Jekyll is now completely controlled. Ironically, the discovery that seemed to "
+     },
+     {
+      "gap": "empower"
+     },
+     {
+      "text": " him has become his master. For a religious Victorian, giving in to temptation had made him a slave to "
+     },
+     {
+      "gap": "sin"
+     },
+     {
+      "text": "."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "metaphor",
+   "empower",
+   "sin"
+  ],
+  "core": true,
+  "tiles": [
+   "Stevenson uses the metaphor of \"slavery\"",
+   "to show that Jekyll is now completely controlled.",
+   "Ironically, the discovery that seemed to empower him",
+   "has become his master.",
+   "For a religious Victorian,",
+   "giving in to temptation had made him a slave to sin."
+  ],
+  "decoys": [
+   "to show that Hyde is a separate being who has taken him prisoner.",
+   "giving in to temptation was not something he could be blamed for."
+  ]
+ },
+ {
+  "id": "jh-core-9",
+  "text": "jekyll-hyde",
+  "title": "Explore how Stevenson uses setting in the novel.",
+  "quotes": [
+   "jh-3-02"
+  ],
+  "set": "",
+  "parts": [
+   {
+    "label": "Evidence",
+    "text": "For example, in Chapter 4, Utterson travels through foggy Soho to find Hyde’s home: \"Mournful reinvasion of darkness.\"",
+    "pieces": [
+     {
+      "text": "For example, in Chapter 4, Utterson travels through foggy Soho to find Hyde’s home: \"Mournful reinvasion of darkness.\""
+     }
+    ]
+   },
+   {
+    "label": "Technique + Analysis",
+    "text": "Stevenson uses the metaphor \"reinvasion\" to compare the darkness to an army that keeps returning. This Gothic image suggests that evil cannot be held back for long, just as Jekyll’s respectable reputation cannot keep Hyde hidden for ever.",
+    "pieces": [
+     {
+      "text": "Stevenson uses the "
+     },
+     {
+      "gap": "metaphor"
+     },
+     {
+      "text": " \"reinvasion\" to compare the darkness to an army that keeps returning. This "
+     },
+     {
+      "gap": "Gothic"
+     },
+     {
+      "text": " image suggests that evil cannot be held back for long, just as Jekyll’s "
+     },
+     {
+      "gap": "respectable"
+     },
+     {
+      "text": " reputation cannot keep Hyde hidden for ever."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "metaphor",
+   "Gothic",
+   "respectable"
+  ],
+  "core": true,
+  "tiles": [
+   "Stevenson uses the metaphor \"reinvasion\"",
+   "to compare the darkness to an army that keeps returning.",
+   "This Gothic image suggests",
+   "that evil cannot be held back for long,",
+   "just as Jekyll’s respectable reputation",
+   "cannot keep Hyde hidden for ever."
+  ],
+  "decoys": [
+   "that evil belongs to the poor streets of Soho, far from men like Jekyll,",
+   "just as Utterson cannot escape a crime from his own past,"
+  ]
+ },
+ {
+  "id": "mac-model-structure",
+  "text": "macbeth",
+  "title": "Explore how Shakespeare structures Macbeth as a tragedy.",
+  "quotes": [],
+  "set": "mac-t-structure",
+  "parts": [
+   {
+    "label": "Point",
+    "text": "Shakespeare structures Macbeth as a tragedy, following a respected hero from success to ruin.",
+    "pieces": [
+     {
+      "text": "Shakespeare structures Macbeth as a tragedy, following a respected hero from success to ruin."
+     }
+    ]
+   },
+   {
+    "label": "Structure + Analysis",
+    "text": "In the exposition in Act 1, Macbeth is established as a brave soldier, but his ambition is revealed as his hamartia. The rising action follows the murder of Duncan, and Fleance’s escape is the pivotal moment, when Macbeth’s plans begin to go wrong. In the falling action he loses his allies, and his anagnorisis comes too late to save him, as he only learns the truth while fighting Macduff in Act 5. In the resolution, Malcolm, the rightful king, reclaims the throne and restores the natural order, teaching the audience that order and God’s will ultimately defeat the forces of chaos and evil: a reassuring, conservative message against the backdrop of the political instability of Jacobean England.",
+    "pieces": [
+     {
+      "text": "In the "
+     },
+     {
+      "gap": "exposition"
+     },
+     {
+      "text": " in Act 1, Macbeth is established as a brave soldier, but his ambition is revealed as his "
+     },
+     {
+      "gap": "hamartia"
+     },
+     {
+      "text": ". The rising action follows the murder of Duncan, and Fleance’s escape is the "
+     },
+     {
+      "gap": "pivotal moment"
+     },
+     {
+      "text": ", when Macbeth’s plans begin to go wrong. In the "
+     },
+     {
+      "gap": "falling action"
+     },
+     {
+      "text": " he loses his allies, and his "
+     },
+     {
+      "gap": "anagnorisis"
+     },
+     {
+      "text": " comes too late to save him, as he only learns the truth while fighting Macduff in Act 5. In the "
+     },
+     {
+      "gap": "resolution"
+     },
+     {
+      "text": ", Malcolm, the rightful king, reclaims the throne and restores the natural order, teaching the audience that order and God’s will ultimately defeat the forces of chaos and evil: a reassuring, conservative message against the backdrop of the political instability of Jacobean England."
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "exposition",
+   "hamartia",
+   "pivotal moment",
+   "falling action",
+   "anagnorisis",
+   "resolution"
+  ],
+  "core": false,
+  "tiles": [],
+  "decoys": []
  }
 ]

@@ -1042,5 +1042,509 @@
   ],
   "explain": "At the start she controls others. By the end she cannot control her own mind.",
   "approved": true
+ },
+ {
+  "id": "mac-core-6-p1",
+  "model": "mac-core-6",
+  "ask": "How does the personification work?",
+  "answer": "giving Scotland a wounded body",
+  "wrong": [
+   {
+    "text": "giving Scotland a voice to accuse Macbeth",
+    "why": "Scotland is spoken to here. It does not speak; it bleeds."
+   },
+   {
+    "text": "giving Macbeth a body that feels its own guilt",
+    "why": "“Poor country” shows that it is Scotland that bleeds, not Macbeth."
+   }
+  ],
+  "explain": "Countries cannot bleed, so Macduff makes Scotland sound like an injured person.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-6-p2",
+  "model": "mac-core-6",
+  "ask": "Why does Macbeth’s rule hurt the country?",
+  "answer": "one with his country",
+  "wrong": [
+   {
+    "text": "above the laws of his country",
+    "why": "A tyrant may act above the law, but that does not explain why Scotland itself bleeds."
+   },
+   {
+    "text": "protected by the loyalty of his country",
+    "why": "Nobles are turning against him, and protection does not explain the wound."
+   }
+  ],
+  "explain": "This is the body politic: what is wrong with the king spreads to the country.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-6-p3",
+  "model": "mac-core-6",
+  "ask": "What is the effect of Macbeth’s tyranny?",
+  "answer": "the whole of Scotland suffers",
+  "wrong": [
+   {
+    "text": "the nobles fight among themselves",
+    "why": "Some nobles flee or rebel, but “country” means everyone is wounded."
+   },
+   {
+    "text": "Macbeth suffers for what he has done",
+    "why": "He does suffer later, but this line grieves for Scotland."
+   }
+  ],
+  "explain": "His cruelty cannot be kept inside the court: the whole country bleeds.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-7-p1",
+  "model": "mac-core-7",
+  "ask": "What does Lady Macbeth’s “milk” represent?",
+  "answer": "a mother’s care",
+  "wrong": [
+   {
+    "text": "the kindness she sees in Macbeth",
+    "why": "She does use “milk” for Macbeth’s kindness earlier, but here it is “my milk”."
+   },
+   {
+    "text": "the innocence she had as a child",
+    "why": "This is the milk a mother gives, so it is about her role as a woman."
+   }
+  ],
+  "explain": "Milk feeds a baby, so it stands for gentleness and love.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-7-p2",
+  "model": "mac-core-7",
+  "ask": "What was expected of a Jacobean woman?",
+  "answer": "gentle and nurturing",
+  "wrong": [
+   {
+    "text": "loyal to her husband’s ambition",
+    "why": "Loyalty was expected, but not to a murder, and “milk” points to care."
+   },
+   {
+    "text": "silent about matters of the soul",
+    "why": "“Milk” is about looking after others, not about speaking or religion."
+   }
+  ],
+  "explain": "This is the expectation that Lady Macbeth is asking to lose.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-7-p3",
+  "model": "mac-core-7",
+  "ask": "What does rejecting gentleness make Lady Macbeth?",
+  "answer": "a dangerous, unnatural force",
+  "wrong": [
+   {
+    "text": "a loyal and equal partner",
+    "why": "Macbeth calls her his partner, but calling on spirits goes far beyond loyalty."
+   },
+   {
+    "text": "a victim of her husband’s ambition",
+    "why": "Nobody forces her. She calls the spirits herself."
+   }
+  ],
+  "explain": "Like the witches, she seems to work against the way God made things.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-8-p1",
+  "model": "mac-core-8",
+  "ask": "What do “silver” and “golden” compare Duncan’s body to?",
+  "answer": "precious metals",
+  "wrong": [
+   {
+    "text": "royal robes",
+    "why": "“Laced” does suggest clothing, but “silver” and “golden” are metals."
+   },
+   {
+    "text": "a holy statue",
+    "why": "That suits the idea of a holy king, but the words name metals."
+   }
+  ],
+  "explain": "Even his blood is “golden”, as if everything about him is valuable.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-8-p2",
+  "model": "mac-core-8",
+  "ask": "What do the precious metals make Duncan seem?",
+  "answer": "sacred even in death",
+  "wrong": [
+   {
+    "text": "powerful even in death",
+    "why": "A king is powerful, but a body covered in wounds has lost its power."
+   },
+   {
+    "text": "generous even in death",
+    "why": "Duncan was generous in life, but the metals here make him seem holy."
+   }
+  ],
+  "explain": "Macbeth makes the dead king sound like something holy that has been damaged.",
+  "approved": true
+ },
+ {
+  "id": "mac-core-8-p3",
+  "model": "mac-core-8",
+  "ask": "How far does Macbeth’s crime reach?",
+  "answer": "against God and the great chain of being",
+  "wrong": [
+   {
+    "text": "only as far as Duncan and his sons",
+    "why": "A king is chosen by God, so the crime goes far beyond one family."
+   },
+   {
+    "text": "only as far as the Scottish nobles",
+    "why": "They are shaken, but a king’s murder offends the whole order above and below him."
+   }
+  ],
+  "explain": "In the great chain of being, God places the king above all people, so killing him is a sin against that whole order.",
+  "approved": true
+ },
+ {
+  "id": "aic-core-6-p1",
+  "model": "aic-core-6",
+  "ask": "What does “impressionable” suggest?",
+  "answer": "young people are progressive and open to new ideas",
+  "wrong": [
+   {
+    "text": "young people are quick to feel guilty and quick to forget",
+    "why": "They do feel guilty, but Sheila and Eric do not forget."
+   },
+   {
+    "text": "young people care most about the impression they make",
+    "why": "That is closer to their parents. “Impressionable” means able to be affected."
+   }
+  ],
+  "explain": "Eva’s story makes an impression on Sheila, so she can learn from it.",
+  "approved": true
+ },
+ {
+  "id": "aic-core-6-p2",
+  "model": "aic-core-6",
+  "ask": "What are the parents like, compared with their children?",
+  "answer": "conservative parents",
+  "wrong": [
+   {
+    "text": "ashamed parents",
+    "why": "They fear a scandal, but they never feel ashamed of what they did to Eva."
+   },
+   {
+    "text": "forgetful parents",
+    "why": "They want to forget, but that is because they will not change their minds."
+   }
+  ],
+  "explain": "Mr and Mrs Birling end the play with the same views they began with.",
+  "approved": true
+ },
+ {
+  "id": "aic-core-6-p3",
+  "model": "aic-core-6",
+  "ask": "What do the young offer a 1945 audience?",
+  "answer": "a symbol of hope",
+  "wrong": [
+   {
+    "text": "a reason to feel guilt",
+    "why": "The audience may feel guilt, but the young show that change is possible."
+   },
+   {
+    "text": "a call to rebellion",
+    "why": "Sheila and Eric challenge their parents, but Priestley wants responsibility, not revolt."
+   }
+  ],
+  "explain": "After two wars, the audience had a chance to build something better.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-6-p1",
+  "model": "jh-core-6",
+  "ask": "What does Jekyll’s verb “choose” suggest?",
+  "answer": "Jekyll believes he controls Hyde",
+  "wrong": [
+   {
+    "text": "Jekyll is eager to be rid of Hyde",
+    "why": "He says he can get rid of Hyde, not that he wants to."
+   },
+   {
+    "text": "Jekyll regrets ever creating Hyde",
+    "why": "Regret comes later. Here he sounds confident."
+   }
+  ],
+  "explain": "“The moment I choose” makes it sound instant and easy.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-6-p2",
+  "model": "jh-core-6",
+  "ask": "Why is Jekyll’s confidence an example of hubris?",
+  "answer": "he underestimates the repressed evil within him",
+  "wrong": [
+   {
+    "text": "he is ashamed of the repressed evil within him",
+    "why": "He does hide Hyde, but shame is not the same as being too confident."
+   },
+   {
+    "text": "he blames society for the repressed evil within him",
+    "why": "Society’s pressure matters, but here he is boasting that he is in charge."
+   }
+  ],
+  "explain": "Hubris is dangerous overconfidence. He thinks he can switch Hyde off.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-6-p3",
+  "model": "jh-core-6",
+  "ask": "What does Stevenson warn about repressed evil once it is set free?",
+  "answer": "cannot be controlled",
+  "wrong": [
+   {
+    "text": "can be hidden by a good reputation",
+    "why": "Jekyll hopes so, but the novel shows it breaking out."
+   },
+   {
+    "text": "only harms those who are already wicked",
+    "why": "Jekyll is a respected man, and Hyde destroys him."
+   }
+  ],
+  "explain": "In the end Jekyll turns into Hyde without taking the potion.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-7-p1",
+  "model": "jh-core-7",
+  "ask": "What does the contrast between “rosy” and “pale” show?",
+  "answer": "how quickly Lanyon’s health has collapsed",
+  "wrong": [
+   {
+    "text": "how bitterly Lanyon has turned against Jekyll",
+    "why": "He has, but “pale” and “fallen away” describe his body."
+   },
+   {
+    "text": "how deeply Lanyon is grieving for Carew",
+    "why": "Carew’s death shocks London, but Lanyon’s change comes from what he saw."
+   }
+  ],
+  "explain": "He was hearty and red-faced, so the change is a shock.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-7-p2",
+  "model": "jh-core-7",
+  "ask": "What kind of scientist is Lanyon?",
+  "answer": "a traditional, God-fearing scientist",
+  "wrong": [
+   {
+    "text": "a man of secret experiments",
+    "why": "That is Jekyll. Lanyon called Jekyll’s ideas unscientific."
+   },
+   {
+    "text": "a man who secretly shares Jekyll’s ambition",
+    "why": "They are old friends and both doctors, but Lanyon rejected Jekyll’s ideas."
+   }
+  ],
+  "explain": "Lanyon believes there are limits that science should not cross, so what he sees shakes his whole world.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-7-p3",
+  "model": "jh-core-7",
+  "ask": "What does Lanyon’s collapse warn the audience about?",
+  "answer": "the dangers of transgressive science",
+  "wrong": [
+   {
+    "text": "the dangers of seeking fame through science",
+    "why": "It is what Lanyon sees that destroys him, not a wish for fame of his own."
+   },
+   {
+    "text": "the dangers of overwork in old age",
+    "why": "His decline comes from shock, not from age or work."
+   }
+  ],
+  "explain": "Transgressive means crossing a line: Jekyll’s experiment goes past the limits of nature.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-8-p1",
+  "model": "jh-core-8",
+  "ask": "What does the metaphor of “slavery” show?",
+  "answer": "Jekyll is now completely controlled",
+  "wrong": [
+   {
+    "text": "Jekyll is a prisoner of Victorian society",
+    "why": "Society is why he hides, but this slavery is to the power he created."
+   },
+   {
+    "text": "Jekyll can still choose when to stop",
+    "why": "He believed that once. “Slavery” means the choice is gone."
+   }
+  ],
+  "explain": "A slave has no choice, so Stevenson shows that Jekyll has lost all control.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-8-p2",
+  "model": "jh-core-8",
+  "ask": "What has happened to the discovery that seemed to empower him?",
+  "answer": "has become his master",
+  "wrong": [
+   {
+    "text": "has proved to be a failure",
+    "why": "The experiment worked. That is the trouble."
+   },
+   {
+    "text": "has been taken away from him",
+    "why": "He cannot get away from it, which is the opposite."
+   }
+  ],
+  "explain": "This is the irony: what gave him power now has power over him.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-8-p3",
+  "model": "jh-core-8",
+  "ask": "What had giving in to temptation made him, for a religious Victorian?",
+  "answer": "a slave to sin",
+  "wrong": [
+   {
+    "text": "a martyr to science",
+    "why": "He suffers for his own desires, not for the good of others."
+   },
+   {
+    "text": "a victim of bad luck",
+    "why": "He was tempted and gave in, so it was not chance."
+   }
+  ],
+  "explain": "Victorian readers were taught that giving in to temptation takes away your freedom.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-9-p1",
+  "model": "jh-core-9",
+  "ask": "What is the darkness in London compared to?",
+  "answer": "an army that keeps returning",
+  "wrong": [
+   {
+    "text": "a funeral that never ends",
+    "why": "“Mournful” suggests a funeral, but “invasion” is a word from war."
+   },
+   {
+    "text": "a ghost that haunts the city",
+    "why": "“Re-” means coming back, but an invasion is an attack by an army."
+   }
+  ],
+  "explain": "An invasion takes over a place. “Re-” shows that it has happened before.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-9-p2",
+  "model": "jh-core-9",
+  "ask": "What kind of image is the returning darkness?",
+  "answer": "Gothic",
+  "wrong": [
+   {
+    "text": "Romantic",
+    "why": "Romantic writing often finds comfort in nature. This darkness is a threat."
+   },
+   {
+    "text": "Realistic",
+    "why": "London is real, but a returning army of darkness is not a plain description."
+   }
+  ],
+  "explain": "Gothic writing uses darkness to suggest hidden evil.",
+  "approved": true
+ },
+ {
+  "id": "jh-core-9-p3",
+  "model": "jh-core-9",
+  "ask": "What cannot keep Hyde hidden for ever?",
+  "answer": "respectable reputation",
+  "wrong": [
+   {
+    "text": "scientific knowledge",
+    "why": "Science is how Hyde gets out. What hides him is Jekyll’s good name."
+   },
+   {
+    "text": "loyal friendships",
+    "why": "His friends worry about him, but the dark side of London stands against his public face."
+   }
+  ],
+  "explain": "His good name is like daylight: the darkness keeps coming back to overtake it.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-structure-p1",
+  "model": "mac-model-structure",
+  "ask": "What else does the exposition set up?",
+  "answer": "his ambition is revealed as his hamartia",
+  "wrong": [
+   {
+    "text": "his guilt is revealed as his hamartia",
+    "why": "Guilt comes after the murder. A hamartia is the flaw that causes it."
+   },
+   {
+    "text": "his ambition is revealed as his anagnorisis",
+    "why": "Anagnorisis is the moment of realising too late."
+   }
+  ],
+  "explain": "The exposition introduces the tragic hero and his fatal flaw.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-structure-p2",
+  "model": "mac-model-structure",
+  "ask": "What is the turning point, when his plans start to go wrong?",
+  "answer": "Fleance’s escape",
+  "wrong": [
+   {
+    "text": "Banquo’s murder",
+    "why": "That part of the plan works. It is who gets away that matters."
+   },
+   {
+    "text": "the banquet",
+    "why": "Macbeth unravels there, but the plan has already failed before the ghost appears."
+   }
+  ],
+  "explain": "Macbeth wanted Banquo’s whole family dead. From here he starts to lose control.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-structure-p3",
+  "model": "mac-model-structure",
+  "ask": "What happens when he learns the truth about Macduff?",
+  "answer": "his anagnorisis comes too late to save him",
+  "wrong": [
+   {
+    "text": "his hamartia comes too late to save him",
+    "why": "Hamartia is his flaw, and he has it from the start."
+   },
+   {
+    "text": "his catharsis comes too late to save him",
+    "why": "Catharsis is the release the audience feels, not Macbeth’s moment of realising."
+   }
+  ],
+  "explain": "He finally understands that the witches have tricked him.",
+  "approved": true
+ },
+ {
+  "id": "mac-model-structure-p4",
+  "model": "mac-model-structure",
+  "ask": "What does the resolution do?",
+  "answer": "restores the natural order",
+  "wrong": [
+   {
+    "text": "rewards Malcolm’s ambition",
+    "why": "Malcolm is the rightful heir, so this is not presented as ambition."
+   },
+   {
+    "text": "proves the witches powerless",
+    "why": "Their words have come true. What is put right is who rules."
+   }
+  ],
+  "explain": "The rightful king is back on the throne.",
+  "approved": true
  }
 ]
