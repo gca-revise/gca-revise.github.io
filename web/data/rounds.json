@@ -47,15 +47,15 @@
   "wrong": [
    {
     "text": "The old thane died in battle defending Duncan",
-    "why": ""
+    "why": "The old thane is alive when Duncan gives the title away: he is to be executed for treason."
    },
    {
     "text": "Macbeth asks for it as a reward",
-    "why": ""
+    "why": "Macbeth doesn’t ask for any reward. The title is Duncan’s idea."
    },
    {
     "text": "The witches tell Duncan to do it",
-    "why": ""
+    "why": "The witches predict the title, but they never speak to Duncan."
    }
   ]
  },
@@ -81,15 +81,15 @@
   "wrong": [
    {
     "text": "He will be king after Macbeth",
-    "why": ""
+    "why": "This mixes up the two promises: Banquo’s children will be kings, not Banquo himself."
    },
    {
     "text": "No man will ever harm him",
-    "why": ""
+    "why": "The promise that sounds like this is made to Macbeth, much later in the play."
    },
    {
     "text": "He will become Thane of Cawdor instead",
-    "why": ""
+    "why": "Cawdor is the title promised to Macbeth, not to Banquo."
    }
   ]
  },
@@ -115,15 +115,15 @@
   "wrong": [
    {
     "text": "Banquo will be the next king",
-    "why": ""
+    "why": "Duncan names his own son as heir, not Banquo."
    },
    {
     "text": "Macbeth must give up his new title",
-    "why": ""
+    "why": "Duncan is rewarding Macbeth, so he doesn’t take anything away."
    },
    {
     "text": "Duncan has heard about the witches",
-    "why": ""
+    "why": "Duncan never finds out about the witches."
    }
   ]
  },
@@ -150,15 +150,15 @@
   "wrong": [
    {
     "text": "Lady Macbeth begs him not to go through with it",
-    "why": ""
+    "why": "Lady Macbeth does the opposite: she pushes him to do it."
    },
    {
     "text": "Banquo threatens to tell Duncan",
-    "why": ""
+    "why": "Banquo knows nothing about the plan."
    },
    {
     "text": "The witches warn him not to",
-    "why": ""
+    "why": "The witches never warn him against it. They only tell him what he could become."
    }
   ]
  },
@@ -211,15 +211,15 @@
   "wrong": [
    {
     "text": "She wants to check that Duncan is dead",
-    "why": ""
+    "why": "She isn’t checking on Duncan. She goes because the daggers have to be put back."
    },
    {
     "text": "She hears the guards waking up",
-    "why": ""
+    "why": "The grooms have been drugged, and she needs them to stay asleep."
    },
    {
     "text": "She left her husband’s letter in there",
-    "why": ""
+    "why": "The letter is how she heard about the witches, but it isn’t why she goes back."
    }
   ]
  },
@@ -245,15 +245,15 @@
   "wrong": [
    {
     "text": "The guards are still awake",
-    "why": ""
+    "why": "The guards are not the problem: she has made them drunk."
    },
    {
     "text": "Macbeth makes her promise to leave it to him",
-    "why": ""
+    "why": "Macbeth makes no such request. She gives a different reason herself."
    },
    {
     "text": "She sees a dagger in the air",
-    "why": ""
+    "why": "It is Macbeth who sees the dagger, not Lady Macbeth."
    }
   ]
  },
@@ -278,15 +278,15 @@
   "wrong": [
    {
     "text": "The guards attacked him first",
-    "why": ""
+    "why": "The guards were asleep, so they never attacked anyone."
    },
    {
     "text": "The guards confessed to him that they did it",
-    "why": ""
+    "why": "The guards can’t confess: they are dead before anyone can question them."
    },
    {
     "text": "Malcolm ordered him to do it",
-    "why": ""
+    "why": "Malcolm gave no order. He has only just heard that his father is dead."
    }
   ]
  },
@@ -312,15 +312,15 @@
   "wrong": [
    {
     "text": "Malcolm to Ireland, Donalbain to England",
-    "why": ""
+    "why": "This swaps the two brothers round."
    },
    {
     "text": "Both of them to the King of England’s court",
-    "why": ""
+    "why": "Only one son heads for England. The brothers split up to be safer."
    },
    {
     "text": "Both of them to Macduff’s castle",
-    "why": ""
+    "why": "Neither son goes to Macduff. They leave Scotland."
    }
   ]
  },
@@ -371,15 +371,15 @@
   "wrong": [
    {
     "text": "Banquo has told Macduff about the murder",
-    "why": ""
+    "why": "Banquo never tells Macduff. He keeps his suspicions to himself."
    },
    {
     "text": "Banquo is planning to join Malcolm in England",
-    "why": ""
+    "why": "It is Malcolm and Macduff who meet in England. Banquo stays with Macbeth."
    },
    {
     "text": "Lady Macbeth tells him to do it",
-    "why": ""
+    "why": "Lady Macbeth doesn’t know the details of this plan."
    }
   ]
  },
@@ -404,15 +404,15 @@
   "wrong": [
    {
     "text": "He is killed with his father",
-    "why": ""
+    "why": "Banquo is killed, but his son gets away in the dark."
    },
    {
     "text": "He is taken to Macbeth",
-    "why": ""
+    "why": "The murderers never catch him, so he isn’t brought to Macbeth."
    },
    {
     "text": "He goes to warn Macduff",
-    "why": ""
+    "why": "Fleance runs for his life. He takes no warning to Macduff."
    }
   ]
  },
@@ -437,15 +437,15 @@
   "wrong": [
    {
     "text": "Only Lady Macbeth can see it",
-    "why": ""
+    "why": "Lady Macbeth can’t see it, which is why she is angry with her husband."
    },
    {
     "text": "It tells the guests who killed Banquo",
-    "why": ""
+    "why": "The ghost never speaks."
    },
    {
     "text": "It leads Macbeth out of the room",
-    "why": ""
+    "why": "Macbeth stays in the room, shouting at it, until it goes."
    }
   ]
  },
@@ -470,15 +470,15 @@
   "wrong": [
    {
     "text": "He has drunk too much wine on an empty stomach",
-    "why": ""
+    "why": "This isn’t her excuse. She suggests something that sounds like an old illness."
    },
    {
     "text": "He is upset that Banquo is late",
-    "why": ""
+    "why": "Banquo’s absence is mentioned, but it isn’t how she explains the outburst."
    },
    {
     "text": "He was wounded in the battle",
-    "why": ""
+    "why": "The battle was long before, and nobody says that he was hurt."
    }
   ]
  },
@@ -529,15 +529,15 @@
   "wrong": [
    {
     "text": "He should beware of Macduff, the Thane of Fife",
-    "why": ""
+    "why": "That is the first apparition, the armed head."
    },
    {
     "text": "He is safe until Birnam Wood moves",
-    "why": ""
+    "why": "That is the third apparition, a crowned child holding a tree."
    },
    {
     "text": "Banquo’s descendants will be kings",
-    "why": ""
+    "why": "Macbeth already knows this from the promise made to Banquo. It isn’t what the child says."
    }
   ]
  },
@@ -562,15 +562,15 @@
   "wrong": [
    {
     "text": "Lady Macduff has insulted him",
-    "why": ""
+    "why": "Lady Macduff has done nothing to him."
    },
    {
     "text": "The witches tell him to do it",
-    "why": ""
+    "why": "The apparition says to beware of Macduff, but the witches don’t order this attack."
    },
    {
     "text": "Malcolm is hiding there",
-    "why": ""
+    "why": "Malcolm is in England, far from the castle."
    }
   ]
  },
@@ -595,15 +595,15 @@
   "wrong": [
    {
     "text": "To frighten Macduff into going home to Scotland",
-    "why": ""
+    "why": "Malcolm wants Macduff’s help. He is not trying to send him away."
    },
    {
     "text": "To avoid fighting Macbeth",
-    "why": ""
+    "why": "Malcolm does plan to fight. He needs to know whom he can trust first."
    },
    {
     "text": "To see whether Macduff wants the crown",
-    "why": ""
+    "why": "Macduff isn’t after the crown. He wants Malcolm to take it."
    }
   ]
  },
@@ -628,15 +628,15 @@
   "wrong": [
    {
     "text": "He hides him until Macbeth dies",
-    "why": ""
+    "why": "Malcolm doesn’t stay hidden. He marches back to fight."
    },
    {
     "text": "He asks Macbeth to give up the crown",
-    "why": ""
+    "why": "The English king doesn’t bargain with Macbeth."
    },
    {
     "text": "He sends his own doctor to cure Lady Macbeth",
-    "why": ""
+    "why": "The king is said to heal the sick, but he sends soldiers, not a doctor."
    }
   ]
  },
@@ -689,15 +689,15 @@
   "wrong": [
    {
     "text": "Macbeth and a servant",
-    "why": ""
+    "why": "Macbeth isn’t there. He is busy getting ready for war."
    },
    {
     "text": "Ross and Lennox",
-    "why": ""
+    "why": "These are two of the lords. They don’t see her walk in her sleep."
    },
    {
     "text": "The three witches",
-    "why": ""
+    "why": "The witches never appear in this scene."
    }
   ]
  },
@@ -723,15 +723,15 @@
   "wrong": [
    {
     "text": "A storm blows the trees down the hill",
-    "why": ""
+    "why": "There is no storm: people cause the wood to move."
    },
    {
     "text": "The witches move it by magic",
-    "why": ""
+    "why": "The witches predict it, but they don’t make it happen."
    },
    {
     "text": "Macbeth’s men set fire to it",
-    "why": ""
+    "why": "There is no fire. It is Malcolm’s army that uses the trees."
    }
   ]
  },
@@ -756,15 +756,15 @@
   "wrong": [
    {
     "text": "The witches gave him a magic sword",
-    "why": ""
+    "why": "No magic weapon is used. The answer lies in how Macduff was born."
    },
    {
     "text": "Macbeth gives up without a fight at the end",
-    "why": ""
+    "why": "Macbeth refuses to give up, and fights to the end."
    },
    {
     "text": "He never had a mother",
-    "why": ""
+    "why": "Macduff did have a mother. What matters is how he was born."
    }
   ]
  },
@@ -789,15 +789,15 @@
   "wrong": [
    {
     "text": "Duncan’s funeral",
-    "why": ""
+    "why": "Duncan died long before the end of the play."
    },
    {
     "text": "A feast at Dunsinane",
-    "why": ""
+    "why": "Dunsinane is where the last battle happens, not the celebration."
    },
    {
     "text": "The trial of the witches",
-    "why": ""
+    "why": "There is no trial. The witches don’t appear at the end."
    }
   ]
  },
@@ -822,15 +822,15 @@
   "wrong": [
    {
     "text": "The people chose the king",
-    "why": ""
+    "why": "Scottish people didn’t vote for their king. “Sainted” is a religious word."
    },
    {
     "text": "The bravest soldier became king",
-    "why": ""
+    "why": "Bravery won Macbeth praise, but it didn’t give him a right to the crown."
    },
    {
     "text": "The Church could replace the king",
-    "why": ""
+    "why": "“Sainted” praises Duncan’s holiness. It doesn’t give the Church power to swap kings."
    }
   ]
  },
@@ -857,15 +857,15 @@
   "wrong": [
    {
     "text": "Plays were not allowed to mention blood or wounds",
-    "why": ""
+    "why": "Plays of the time were often full of blood, so this would not break a rule."
    },
    {
     "text": "Duncan was a real king who had only just died",
-    "why": ""
+    "why": "Duncan lived about 500 years before this audience, so it wasn’t recent news."
    },
    {
     "text": "Knives were seen as a coward’s weapon",
-    "why": ""
+    "why": "The weapon isn’t the shock. It is who was stabbed."
    }
   ]
  },
@@ -889,15 +889,15 @@
   "wrong": [
    {
     "text": "Earthquakes were common in Scotland at the time",
-    "why": ""
+    "why": "This explains it as ordinary weather, but the play treats it as a sign that something is wrong."
    },
    {
     "text": "The witches wanted to wake everyone up",
-    "why": ""
+    "why": "The witches don’t use it as an alarm. It reflects the crime itself."
    },
    {
     "text": "Macbeth’s army was marching nearby",
-    "why": ""
+    "why": "The army that marches on Macbeth comes much later."
    }
   ]
  },
@@ -922,15 +922,15 @@
   "wrong": [
    {
     "text": "Guests were not allowed to bring any guards with them",
-    "why": ""
+    "why": "Duncan has his attendants with him. The problem is what his host does."
    },
    {
     "text": "Only family members could stay in a castle",
-    "why": ""
+    "why": "Visitors often stayed in castles. Hosting the king was an honour."
    },
    {
     "text": "Kings were never allowed to sleep away from home",
-    "why": ""
+    "why": "Kings often travelled and stayed with their nobles."
    }
   ]
  },
@@ -955,15 +955,15 @@
   "wrong": [
    {
     "text": "A country is like a ship, with the soldiers as its crew",
-    "why": ""
+    "why": "A ship doesn’t bleed. The image treats Scotland as a living body."
    },
    {
     "text": "A country is like a family, with the witches as its mothers",
-    "why": ""
+    "why": "The witches are never shown as mothers of the country."
    },
    {
     "text": "A country is like a farm, with the thanes as its owners",
-    "why": ""
+    "why": "A farm doesn’t fit “bleed”: the word belongs to a wounded body."
    }
   ]
  },
@@ -987,15 +987,15 @@
   "wrong": [
    {
     "text": "Henry VIII, who had six wives",
-    "why": ""
+    "why": "Henry VIII died in 1547, long before the play was written."
    },
    {
     "text": "Charles I, who was later executed",
-    "why": ""
+    "why": "Charles I was James’s son. He became king in 1625."
    },
    {
     "text": "Edward VI, who died young",
-    "why": ""
+    "why": "Edward VI died in 1553, before Shakespeare was born."
    }
   ]
  },
@@ -1020,15 +1020,15 @@
   "wrong": [
    {
     "text": "James had once played Banquo on stage",
-    "why": ""
+    "why": "James was a king, not an actor."
    },
    {
     "text": "James wanted everyone to be afraid of him",
-    "why": ""
+    "why": "A king didn’t want people to fear everyone. The link is about his family."
    },
    {
     "text": "James had been named after Banquo",
-    "why": ""
+    "why": "The link is by family: it isn’t about being named after him."
    }
   ]
  },
@@ -1053,15 +1053,15 @@
   "wrong": [
    {
     "text": "He made it legal in England",
-    "why": ""
+    "why": "James did the opposite: the law against witchcraft became harsher."
    },
    {
     "text": "He thought that it was all a joke",
-    "why": ""
+    "why": "He took witchcraft very seriously and believed that it had harmed him."
    },
    {
     "text": "He asked witches for advice before every battle",
-    "why": ""
+    "why": "James saw witches as enemies, not advisers."
    }
   ]
  },
@@ -1086,15 +1086,15 @@
   "wrong": [
    {
     "text": "They were sent by God",
-    "why": ""
+    "why": "Witches were seen as the enemies of God."
    },
    {
     "text": "They protected the king",
-    "why": ""
+    "why": "People feared that witches wanted to harm the king, not protect him."
    },
    {
     "text": "They could only ever tell lies",
-    "why": ""
+    "why": "Banquo’s point is that they can tell the truth, and still do harm."
    }
   ]
  },
@@ -1118,15 +1118,15 @@
   "wrong": [
    {
     "text": "It was a real spell that was against the law",
-    "why": ""
+    "why": "It is a chant in a play, and its worry is what the words mean."
    },
    {
     "text": "It was a prayer that people said in church",
-    "why": ""
+    "why": "It is the opposite of a prayer: it comes from the witches."
    },
    {
     "text": "It gives away how the play will end",
-    "why": ""
+    "why": "The chant doesn’t reveal the ending. It muddles good and evil."
    }
   ]
  },
@@ -1150,15 +1150,15 @@
   "wrong": [
    {
     "text": "The Great Fire of London",
-    "why": ""
+    "why": "The Great Fire came in 1666, after Shakespeare had died."
    },
    {
     "text": "The Spanish Armada",
-    "why": ""
+    "why": "The Armada was an open attack from abroad in 1588, not a hidden plot."
    },
    {
     "text": "The Battle of Hastings",
-    "why": ""
+    "why": "The Battle of Hastings was in 1066, over 500 years earlier."
    }
   ]
  },
@@ -1183,15 +1183,15 @@
   "wrong": [
    {
     "text": "Refusing to answer any questions at all",
-    "why": ""
+    "why": "Equivocation means giving an answer, but a slippery one."
    },
    {
     "text": "Planning a crime with a group of friends",
-    "why": ""
+    "why": "It is about how you speak, not about planning with others."
    },
    {
     "text": "Repeating what other people say",
-    "why": ""
+    "why": "The trick is in words that have two meanings, not in copying someone."
    }
   ]
  },
@@ -1215,15 +1215,15 @@
   "wrong": [
    {
     "text": "They told him a complete lie from start to finish",
-    "why": ""
+    "why": "The promise about being born of a woman isn’t a lie: it just leaves something out."
    },
    {
     "text": "They refused to tell him anything at all",
-    "why": ""
+    "why": "They do tell him things, and he believes them."
    },
    {
     "text": "They told him he would become a witch",
-    "why": ""
+    "why": "They never say this. Their tricks are about his safety and his crown."
    }
   ]
  },
@@ -1248,15 +1248,15 @@
   "wrong": [
    {
     "text": "Fierce and ambitious",
-    "why": ""
+    "why": "These are the qualities that Lady Macbeth asks for, because women weren’t expected to have them."
    },
    {
     "text": "Equal to men in law",
-    "why": ""
+    "why": "Women had far fewer rights than men."
    },
    {
     "text": "Trained to fight",
-    "why": ""
+    "why": "Fighting was seen as men’s work."
    }
   ]
  },
@@ -1282,15 +1282,15 @@
   "wrong": [
    {
     "text": "Kindness made men good soldiers",
-    "why": ""
+    "why": "She is complaining, so she doesn’t see kindness as a soldier’s strength."
    },
    {
     "text": "Men were expected to raise the children",
-    "why": ""
+    "why": "The image of milk isn’t about who looked after children."
    },
    {
     "text": "Men had to obey their wives",
-    "why": ""
+    "why": "She wants to control her husband, but society didn’t expect this of men."
    }
   ]
  },
@@ -1315,15 +1315,15 @@
   "wrong": [
    {
     "text": "He says that men should never cry",
-    "why": ""
+    "why": "This is what Macduff disagrees with: he shows his grief openly."
    },
    {
     "text": "He says that women are braver than men",
-    "why": ""
+    "why": "He doesn’t compare men with women here. He talks about what a man may feel."
    },
    {
     "text": "He says that only soldiers feel pain",
-    "why": ""
+    "why": "Feeling pain isn’t limited to soldiers in his answer."
    }
   ]
  },
@@ -1890,15 +1890,15 @@
   "wrong": [
    {
     "text": "We are always braver when we act at night",
-    "why": ""
+    "why": "Darkness here isn’t about courage. Macbeth wants something hidden."
    },
    {
     "text": "Ambition only matters to kings and soldiers",
-    "why": ""
+    "why": "Macbeth is not yet king, and the warning about ambition applies to anyone."
    },
    {
     "text": "God doesn’t notice what people secretly want",
-    "why": ""
+    "why": "Macbeth fears being seen, which suggests that God does notice."
    }
   ]
  },
@@ -1923,15 +1923,15 @@
   "wrong": [
    {
     "text": "Success always comes to those who aim high",
-    "why": ""
+    "why": "This is the opposite of the image: aiming too high ends in a fall."
    },
    {
     "text": "Only foolish people have any ambition",
-    "why": ""
+    "why": "Macbeth is brave and clever, so this isn’t only about fools."
    },
    {
     "text": "It is safest to let others take the risks",
-    "why": ""
+    "why": "The play doesn’t praise using others. It shows the cost of reaching too far."
    }
   ]
  },
@@ -1956,15 +1956,15 @@
   "wrong": [
    {
     "text": "Tired people are more likely to commit crimes",
-    "why": ""
+    "why": "Macbeth’s problem isn’t tiredness leading to crime. The crime comes first, and costs him his rest."
    },
    {
     "text": "Kings should never sleep without their guards",
-    "why": ""
+    "why": "This takes the murder as a lesson about security, not about what it does to the murderer."
    },
    {
     "text": "Bad dreams can tell us what will happen next",
-    "why": ""
+    "why": "The line is about losing sleep, not about dreams that predict things."
    }
   ]
  },
@@ -1989,15 +1989,15 @@
   "wrong": [
    {
     "text": "We should never stop wanting more than we have",
-    "why": ""
+    "why": "Lady Macbeth has what she wanted and is still unhappy, so wanting more isn’t the answer."
    },
    {
     "text": "A royal title is the only way to be happy",
-    "why": ""
+    "why": "She has a royal title, and it hasn’t made her happy."
    },
    {
     "text": "Things always get better if we wait long enough",
-    "why": ""
+    "why": "Waiting doesn’t help her. Her guilt only grows."
    }
   ]
  },
@@ -2022,15 +2022,15 @@
   "wrong": [
    {
     "text": "Rich people find it easier to be forgiven",
-    "why": ""
+    "why": "Her wealth and rank don’t help her at all."
    },
    {
     "text": "Small crimes soon stop troubling us",
-    "why": ""
+    "why": "Her guilt doesn’t fade. It gets worse."
    },
    {
     "text": "Guilt is only a problem for the poor",
-    "why": ""
+    "why": "She is a queen, so guilt is not only for the poor."
    }
   ]
  },
@@ -2055,15 +2055,15 @@
   "wrong": [
    {
     "text": "We must keep our promises, whatever they cost",
-    "why": ""
+    "why": "The image is about how far she says she would go, not a lesson in keeping promises."
    },
    {
     "text": "Mothers are too gentle to want any power",
-    "why": ""
+    "why": "Lady Macbeth shows that a mother can want power fiercely."
    },
    {
     "text": "Children should always obey their parents",
-    "why": ""
+    "why": "No child disobeys anyone here. The shock is a parent’s cruelty."
    }
   ]
  },
@@ -2087,15 +2087,15 @@
   "wrong": [
    {
     "text": "Violence is soon forgotten",
-    "why": ""
+    "why": "The line says the opposite: blood calls for more blood."
    },
    {
     "text": "Violence keeps a country strong",
-    "why": ""
+    "why": "Scotland grows weaker as the violence goes on."
    },
    {
     "text": "Violence only hurts weak people",
-    "why": ""
+    "why": "The violence comes back on the powerful Macbeth himself."
    }
   ]
  },
@@ -2119,15 +2119,15 @@
   "wrong": [
    {
     "text": "Confident people are always protected by luck",
-    "why": ""
+    "why": "Macbeth feels protected, but the protection is false."
    },
    {
     "text": "Brave people can never be beaten in a fight",
-    "why": ""
+    "why": "His courage doesn’t save him: Macduff still kills him."
    },
    {
     "text": "Danger goes away if we refuse to think about it",
-    "why": ""
+    "why": "Ignoring the catch in the promise doesn’t remove it."
    }
   ]
  },
@@ -2151,15 +2151,15 @@
   "wrong": [
    {
     "text": "Tyrants only harm those who fight against them",
-    "why": ""
+    "why": "Lady Macduff and her children haven’t fought him at all."
    },
    {
     "text": "A ruler must be cruel to be respected",
-    "why": ""
+    "why": "This treats cruelty as a strength. The play shows it as tyranny."
    },
    {
     "text": "Families are safe if they stay at home",
-    "why": ""
+    "why": "Macduff’s family stay at home, and they are killed there."
    }
   ]
  },
@@ -2184,15 +2184,15 @@
   "wrong": [
    {
     "text": "Nature stays the same, whatever people do",
-    "why": ""
+    "why": "The darkness shows nature changing because of what people do."
    },
    {
     "text": "Evil things only ever happen at night",
-    "why": ""
+    "why": "The point is bigger than the time of day: it is dark when it should be light."
    },
    {
     "text": "Good always wins quickly, without any help",
-    "why": ""
+    "why": "Good doesn’t win quickly. Scotland suffers for a long time."
    }
   ]
  },
@@ -2217,15 +2217,15 @@
   "wrong": [
    {
     "text": "A true king is feared by all his people",
-    "why": ""
+    "why": "This sounds like Macbeth, not Duncan."
    },
    {
     "text": "A true king wins every battle himself",
-    "why": ""
+    "why": "Duncan doesn’t fight his own battles: Macbeth and Banquo do."
    },
    {
     "text": "A true king never trusts anybody",
-    "why": ""
+    "why": "Duncan trusts too easily, so Shakespeare isn’t saying this."
    }
   ]
  },
@@ -2250,15 +2250,15 @@
   "wrong": [
    {
     "text": "Any strong man has a right to be the king",
-    "why": ""
+    "why": "Macbeth is strong, yet he is still called “untitled”."
    },
    {
     "text": "A king should be free to do whatever he likes",
-    "why": ""
+    "why": "A king who does as he likes is a tyrant, which is being criticised here."
    },
    {
     "text": "A king has no need for his people’s support",
-    "why": ""
+    "why": "Macbeth loses support, and it helps to bring him down."
    }
   ]
  },
@@ -2283,15 +2283,15 @@
   "wrong": [
    {
     "text": "Good and evil are easy to tell apart",
-    "why": ""
+    "why": "The line mixes the two up, so it says that they are hard to tell apart."
    },
    {
     "text": "Beautiful things are always evil",
-    "why": ""
+    "why": "This goes too far. Appearances can mislead either way, but beauty isn’t always evil."
    },
    {
     "text": "Bad weather makes people do bad things",
-    "why": ""
+    "why": "The weather sets the mood, but the warning is about judging by appearances."
    }
   ]
  },
@@ -2316,15 +2316,15 @@
   "wrong": [
    {
     "text": "A strong king can command anything he likes",
-    "why": ""
+    "why": "Macbeth commands the ghost to leave, so the point is that orders aren’t enough."
    },
    {
     "text": "Dead people should be remembered with a feast",
-    "why": ""
+    "why": "The feast is where the ghost appears, but it isn’t a lesson about remembering the dead."
    },
    {
     "text": "Seeing things is a sign of great power",
-    "why": ""
+    "why": "The visions show a troubled mind, not power."
    }
   ]
  },
@@ -2349,15 +2349,15 @@
   "wrong": [
    {
     "text": "Evil only comes from magic, not from people",
-    "why": ""
+    "why": "The witch calls a man wicked, so evil is not only magic."
    },
    {
     "text": "Wicked people are easy to spot and avoid",
-    "why": ""
+    "why": "Duncan and the others don’t see Macbeth’s evil until too late."
    },
    {
     "text": "Witches are kinder than most people think",
-    "why": ""
+    "why": "This compares Macbeth with the witches. It doesn’t praise them."
    }
   ]
  },
@@ -2382,15 +2382,15 @@
   "wrong": [
    {
     "text": "The truth always protects the people who hear it",
-    "why": ""
+    "why": "Banquo’s point is that true words can still harm the hearer."
    },
    {
     "text": "Evil people are never able to tell the truth",
-    "why": ""
+    "why": "The witches do tell some truths. That is what makes them dangerous."
    },
    {
     "text": "We should never listen to what our friends say",
-    "why": ""
+    "why": "Banquo is warning about the witches, not about friends in general."
    }
   ]
  },
@@ -2414,15 +2414,15 @@
   "wrong": [
    {
     "text": "Temptation only works on people born evil",
-    "why": ""
+    "why": "Macbeth is praised as loyal at the start, so he isn’t simply born evil."
    },
    {
     "text": "Temptation always comes from our closest friends",
-    "why": ""
+    "why": "The dagger is in his own mind. No friend hands it to him."
    },
    {
     "text": "Temptation goes away once we give in to it",
-    "why": ""
+    "why": "Giving in leads Macbeth to more crimes, not to peace."
    }
   ]
  },
@@ -2446,15 +2446,15 @@
   "wrong": [
    {
     "text": "Our enemies always look like enemies",
-    "why": ""
+    "why": "The danger here is that enemies smile like friends."
    },
    {
     "text": "People who smile a lot are weak",
-    "why": ""
+    "why": "The smiles hide daggers, which is the opposite of weakness."
    },
    {
     "text": "It is dangerous to be too friendly",
-    "why": ""
+    "why": "The point isn’t to stop being friendly. It is that friendliness can be a mask."
    }
   ]
  },
@@ -2478,15 +2478,15 @@
   "wrong": [
    {
     "text": "They are always kinder than they look",
-    "why": ""
+    "why": "The line treats kindness as a weakness, not something hidden inside."
    },
    {
     "text": "They never notice other people’s kindness",
-    "why": ""
+    "why": "Lady Macbeth notices her husband’s kindness very clearly."
    },
    {
     "text": "They become kinder when they succeed",
-    "why": ""
+    "why": "Success makes the Macbeths crueller, not kinder."
    }
   ]
  },
@@ -2510,15 +2510,15 @@
   "wrong": [
    {
     "text": "Women are always more cruel than men",
-    "why": ""
+    "why": "One queen can’t show that all women are cruel."
    },
    {
     "text": "Queens have more power than kings do",
-    "why": ""
+    "why": "This is about how she is judged, not about who ranks higher."
    },
    {
     "text": "Women in power are soon forgotten",
-    "why": ""
+    "why": "She is remembered at the very end, in harsh words."
    }
   ]
  },
@@ -2542,15 +2542,15 @@
   "wrong": [
    {
     "text": "Soldiers should never be given rewards by their king",
-    "why": ""
+    "why": "The warning is about ambition, not about rewards."
    },
    {
     "text": "Brave people always become dangerous in the end",
-    "why": ""
+    "why": "Banquo is brave too, and he doesn’t turn to murder."
    },
    {
     "text": "Nobody should ever try to improve their life",
-    "why": ""
+    "why": "The play criticises ambition without limits, not every wish to do better."
    }
   ]
  },
@@ -2574,15 +2574,15 @@
   "wrong": [
    {
     "text": "A king is safe once all his enemies are dead",
-    "why": ""
+    "why": "Macbeth keeps killing enemies and never feels safe."
    },
    {
     "text": "A strong king never needs to feel afraid",
-    "why": ""
+    "why": "Macbeth grows more afraid as he grows more violent."
    },
    {
     "text": "A bad king can always rely on his friends",
-    "why": ""
+    "why": "He ends up alone, with few people he can rely on."
    }
   ]
  },
@@ -2606,15 +2606,15 @@
   "wrong": [
    {
     "text": "Wives should always make their husbands’ decisions",
-    "why": ""
+    "why": "The play doesn’t praise a wife for steering her husband into murder."
    },
    {
     "text": "People who are never caught can forget what they did",
-    "why": ""
+    "why": "Nobody catches her, yet she can’t forget."
    },
    {
     "text": "Strong people are never troubled by what they have done",
-    "why": ""
+    "why": "She seems strong at first, and is still broken by guilt."
    }
   ]
  },
@@ -2638,15 +2638,15 @@
   "wrong": [
    {
     "text": "Good leaders never show that they are upset",
-    "why": ""
+    "why": "Macduff shows his grief openly, so this can’t be the lesson."
    },
    {
     "text": "Good leaders must never leave their own country",
-    "why": ""
+    "why": "Both men go to England so that they can save Scotland."
    },
    {
     "text": "Good leaders should trust everyone they meet",
-    "why": ""
+    "why": "Malcolm tests Macduff first, so he doesn’t trust too quickly."
    }
   ]
  },
@@ -2670,15 +2670,15 @@
   "wrong": [
    {
     "text": "Anyone who tells the future should be obeyed",
-    "why": ""
+    "why": "Macbeth acts on what he is told, and it destroys him."
    },
    {
     "text": "A promise that comes true must be a good one",
-    "why": ""
+    "why": "The first promise comes true, and it leads to murder."
    },
    {
     "text": "It is always wrong to be suspicious of strangers",
-    "why": ""
+    "why": "Banquo is right to be suspicious of the witches."
    }
   ]
  },
@@ -2702,15 +2702,15 @@
   "wrong": [
    {
     "text": "Ambition is safe as long as it is kept a secret",
-    "why": ""
+    "why": "Keeping it secret doesn’t make Macbeth’s ambition safe."
    },
    {
     "text": "Ambition always makes people happier in the end",
-    "why": ""
+    "why": "Neither Macbeth ends up happier."
    },
    {
     "text": "Ambition is only dangerous in people who are weak",
-    "why": ""
+    "why": "Macbeth is a strong soldier, and ambition still destroys him."
    }
   ]
  },
@@ -2734,15 +2734,15 @@
   "wrong": [
    {
     "text": "Guilt fades quickly if nobody finds out",
-    "why": ""
+    "why": "Nobody proves their guilt at first, and it still grows."
    },
    {
     "text": "Guilt is only felt by people who are caught",
-    "why": ""
+    "why": "Lady Macbeth is never put on trial, but she still suffers."
    },
    {
     "text": "Guilt can be cured by staying busy",
-    "why": ""
+    "why": "Macbeth keeps busy with more crimes, and it doesn’t help."
    }
   ]
  },
@@ -2766,15 +2766,15 @@
   "wrong": [
    {
     "text": "Friendly people should never be trusted at all",
-    "why": ""
+    "why": "This goes too far: Banquo and Macduff can be trusted."
    },
    {
     "text": "People who look dangerous are always evil",
-    "why": ""
+    "why": "The witches look strange and are dangerous, but the Macbeths look welcoming and are too."
    },
    {
     "text": "A good liar will never be found out",
-    "why": ""
+    "why": "Macbeth lies well, and is still found out."
    }
   ]
  },
@@ -2798,15 +2798,15 @@
   "wrong": [
    {
     "text": "Men can only be brave if they never feel sad",
-    "why": ""
+    "why": "Macduff feels grief and is still brave."
    },
    {
     "text": "Women in the play have no influence at all",
-    "why": ""
+    "why": "Lady Macbeth has a great deal of influence."
    },
    {
     "text": "Kindness is a weakness in men and in women",
-    "why": ""
+    "why": "The play shows terrible results when kindness is pushed away."
    }
   ]
  },
@@ -2830,15 +2830,15 @@
   "wrong": [
    {
     "text": "A country does best under a king whom everyone fears",
-    "why": ""
+    "why": "Scotland suffers under Macbeth, whom people fear."
    },
    {
     "text": "A country is not affected by who its king is",
-    "why": ""
+    "why": "The whole country is harmed by Macbeth’s rule."
    },
    {
     "text": "A country should choose a new king every few years",
-    "why": ""
+    "why": "The play supports the rightful king, not a regular change of ruler."
    }
   ]
  },
@@ -2862,15 +2862,15 @@
   "wrong": [
    {
     "text": "Fate controls us, so nobody can be blamed for anything",
-    "why": ""
+    "why": "Macbeth makes his own choices, so he can be blamed."
    },
    {
     "text": "Predictions only come true if everybody believes in them",
-    "why": ""
+    "why": "Banquo hears a promise and doesn’t act on it, so belief isn’t the whole story."
    },
    {
     "text": "It is safest to do whatever we are told will happen",
-    "why": ""
+    "why": "Doing what he thinks is predicted leads Macbeth to ruin."
    }
   ]
  },

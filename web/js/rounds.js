@@ -28,8 +28,14 @@ const Rounds = {
   // Each wrong answer's step is in rounds.csv (rungs). SHOW_LADDER false hides the labels.
   SHOW_LADDER: true,
   LADDER: { plot: "Retells the plot", technique: "Names the technique", thin: "True but thin", best: "HOW, then EFFECT" },
+  // Texts whose reasons for wrong answers (what happens, context, message) students may see. Until a text is
+  // listed here, its reasons show only with ?extras=on. Best analysis always shows its reasons.
+  WHY_LIVE: [],
   state: null,
 
+  whyShown(q) {
+    return q.kind === "analysis" || this.WHY_LIVE.includes(q.text) || this.preview();
+  },
   rungText(rung) {
     if (!this.SHOW_LADDER || !rung) return "";
     if (rung === "misread") return "Misreads the quote";
@@ -232,7 +238,7 @@ const Rounds = {
       if (order && (o.i < s.placed || s.done)) return "";
       const cls = order ? (s.slips.includes(i) ? " bad" : "") : s.done ? (o.right ? " ok" : i === s.picked ? " bad" : "") : "";
       // After an answer, the reason a weaker answer is weaker is shown on the one picked, or on all of them for "best analysis".
-      const why = s.done && !order && o.why && (i === s.picked || q.kind === "analysis") ? `<span class="plan-why">${esc(o.why)}</span>` : "";
+      const why = s.done && !order && o.why && this.whyShown(q) && (i === s.picked || q.kind === "analysis") ? `<span class="plan-why">${esc(o.why)}</span>` : "";
       const mark = cls === " ok" ? `<span class="plan-why">✓ ${q.kind === "analysis" ? "Strongest" : "Right answer"}</span>` : cls === " bad" && !order ? `<span class="plan-why">✗ Your answer</span>` : "";
       const rung = s.done && q.kind === "analysis" ? this.rungText(o.right ? "best" : o.rung) : "";
       return `<button type="button" class="${q.look ? "build-tile" : "plan-card"}${cls}" data-round-tap="${i}"${s.done || (order && s.slips.includes(i)) ? " disabled" : ""}>${esc(o.text)}${mark}${rung ? `<span class="plan-why plan-rung">${rung}</span>` : ""}${why}</button>`;
