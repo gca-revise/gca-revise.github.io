@@ -1,6 +1,6 @@
 // The scrolling worlds: a sky drawn in code with Gemini's silhouettes, changing as you scroll down the page.
 // Macbeth: a storm on the heath, the castle at night, then Birnam Wood advancing at dawn.
-// Jekyll and Hyde: the by-street in fog, London under a full moon, then the laboratory.
+// Jekyll and Hyde: the by-street in fog, Carew and Hyde by the river under a full moon, then the laboratory.
 // An Inspector Calls: the dining room, the streets of Brumley, then the Inspector in the doorway.
 // Frankenstein: the ship in the ice, the garret in a storm, then the Alps. Power and Conflict: the
 // broken statue, the Light Brigade, then the poppies.
@@ -51,7 +51,7 @@ const ScrollWorld = {
     },
     "jekyll-hyde": {
       objects: ["cane"],
-      names: ["street", "streetlit", "london", "londonlit", "lab"],
+      names: ["street", "streetlit", "london", "londonlit", "lab", "carew", "carewlit"],
       sky: [[0,"#14161c","#2f3334","#75714c"],[.22,"#10131d","#262d3c","#5f6258"],[.42,"#070b18","#17213f","#48557a"],[.62,"#090a14","#1d1a33","#4f3550"],[.8,"#081512","#14362c","#4c7a50"],[1,"#2a2c45","#8a5a5e","#e3ab7c"]],
       night: (p) => sm(.24,.42,p) * (1 - sm(.7,.88,p)),
       paint(g) {
@@ -65,13 +65,15 @@ const ScrollWorld = {
         clouds(dawn, "16,18,24");
         // London: far off behind the street, close for the middle of the book, then seen past the laboratory
         const near = sm(.2,.52,p), away = sm(.66,.86,p);
+        // the lane by the river, where London steps back
+        const lane = sm(.3,.42,p) * (1 - sm(.58,.68,p));
         const lw = Math.max(W, 620*U) * mix(mix(.75,1.3,near),.9,away), base = mix(mix(H*.8,H*1.02,near),H*.78,away);
         const colour = near > .5 && away < .5 ? "#0a0b15" : "#161826";
         [-1,0,1].forEach((i) => {
           const cx = W/2 + i*(lw-2);
           if (cx - lw/2 > W || cx + lw/2 < 0) return;
           put("london", colour, cx, base, lw, .86);
-          x.globalAlpha = sm(.2,.45,p) * (1 - dawn) * (.65 - .45*away);
+          x.globalAlpha = sm(.2,.45,p) * (1 - dawn) * (.65 - .45*away) * (1 - .7*lane);
           put("londonlit", "#ffcf7a", cx, base, lw, .86);
           x.globalAlpha = 1;
         });
@@ -90,8 +92,22 @@ const ScrollWorld = {
           x.fillStyle = `rgba(255,214,140,${.85*flicker})`; x.beginPath(); x.ellipse(lampX, lampY, w*.011, w*.018, 0, 0, 7); x.fill();
           x.globalAlpha = 1;
         }
-        // Sir Danvers Carew: the stick, broken in two
-        const cane = sm(.48,.54,p) * (1 - sm(.62,.68,p));
+        // Sir Danvers Carew, as the maid saw it from her window by the light of the full moon
+        const come = sm(.3,.42,p), leave = sm(.58,.68,p);
+        if (come && leave < 1) {
+          const w = Math.max(W, Math.min(H*1.4, W*1.97)), sh = (w*619)/1101, b = H + (1-come)*H*.4 + leave*H*.5;
+          const left = W/2 - w * (w > W*1.3 ? .42 : .5), at = (px, py) => [left + (w*px)/1101, b - sh + (w*py)/1101];
+          x.globalAlpha = come * (1 - sm(.6,1,leave));
+          glow(...at(520,440), w*.4, "rgba(190,200,245,.6)");
+          x.fillStyle = "#07080f"; x.fillRect(0, b - sh*.08, W, H);
+          put("carew", "#07080f", left + w/2, b, w, 1);
+          glow(...at(268,265), w*.1, `rgba(255,196,100,${.55*flicker})`);
+          put("carewlit", "#ffc870", left + w/2, b, w, 1);
+          glow(...at(705,288), w*.09, `rgba(255,196,100,${.8*flicker})`);
+          x.globalAlpha = 1;
+        }
+        // then the stick, broken in two
+        const cane = sm(.57,.62,p) * (1 - sm(.68,.74,p));
         if (cane) {
           x.globalAlpha = cane; glow(W*.5, H*.36, 130*U, "rgba(255,220,180,.35)"); x.globalAlpha = 1;
           thing("cane", W*.5, H*.36, U*190, still ? 0 : Math.sin(t*1.2)*.06, cane);
