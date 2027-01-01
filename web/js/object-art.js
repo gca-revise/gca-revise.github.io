@@ -56,7 +56,7 @@ const ObjectArt = {
    "tint": "#059669",
    "name": "Sir Danvers Carew",
    "note": "The MP lies in the moonlit lane, his hat beside him. No gore, just fog.",
-   "svg": "<ellipse cx=\"30\" cy=\"55.8\" rx=\"24.4\" ry=\"1.8\" fill=\"#000\" opacity=\".28\"/>\n<image href=\"img/objects/carew.webp\" x=\"3.5\" y=\"25.9\" width=\"53\" height=\"30.1\"/>"
+   "svg": "<ellipse cx=\"30\" cy=\"55.8\" rx=\"24.4\" ry=\"1.8\" fill=\"#000\" opacity=\".28\"/>\n<image href=\"img/objects/carew.webp\" x=\"3.5\" y=\"24.1\" width=\"53\" height=\"31.9\"/>"
   },
   "will": {
    "text": "Jekyll & Hyde",
@@ -84,7 +84,7 @@ const ObjectArt = {
    "tint": "#C81E45",
    "name": "Banquo’s ghost",
    "note": "In Macbeth’s chair at the feast, Act 3: ‘Never shake thy gory locks at me.’",
-   "svg": "<ellipse cx=\"30\" cy=\"55.8\" rx=\"15.4\" ry=\"1.8\" fill=\"#000\" opacity=\".28\"/>\n<circle class=\"fx-breathe\" cx=\"30\" cy=\"24.2\" r=\"27\" fill=\"url(#ob-blue)\"/>\n<image href=\"img/objects/ghost.webp\" x=\"13.3\" y=\"3\" width=\"33.5\" height=\"53\"/>"
+   "svg": "<ellipse cx=\"30\" cy=\"55.8\" rx=\"13.8\" ry=\"1.8\" fill=\"#000\" opacity=\".28\"/>\n<circle class=\"fx-breathe\" cx=\"30\" cy=\"24.2\" r=\"27\" fill=\"url(#ob-blue)\"/>\n<image href=\"img/objects/ghost.webp\" x=\"15\" y=\"3\" width=\"30\" height=\"53\"/>"
   },
   "candle": {
    "text": "Macbeth",
