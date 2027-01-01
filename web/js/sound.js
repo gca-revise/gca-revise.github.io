@@ -138,9 +138,16 @@ const Sound = {
     }
   },
 
+  // The thunder of the Macbeth page, for the lightning over Frankenstein's garret. Same rules as bell().
+  thunder(asked) {
+    if (!asked && (!this.enabled() || (navigator.userActivation && !navigator.userActivation.hasBeenActive))) return false;
+    this.playFile("thunder", asked);
+    return true;
+  },
+
   // Play a world sound file (webm with m4a fallback), only if sound is on.
-  playFile(name) {
-    if (!this.enabled()) return;
+  playFile(name, asked) {
+    if (!asked && !this.enabled()) return;
     try {
       const a = new Audio();
       const ext = a.canPlayType("audio/webm; codecs=opus") ? "webm" : "m4a";

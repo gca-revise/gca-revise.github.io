@@ -144,7 +144,7 @@ const ScrollWorld = {
       // The doorbell rings as the light changes. Then the Birling works smoking by day, and the fire he warns of.
       sky: [[0,"#2b121c","#6b2f42","#c0707a"],[.2,"#2a1220","#6a2c48","#b8687c"],[.3,"#0d1020","#232a47","#6a4a58"],[.355,"#0d1020","#232a47","#6a4a58"],[.39,"#333b4a","#8792a6","#f4f7fc"],[.6,"#2d3442","#717c90","#dde3ec"],[.72,"#3f4756","#7f8898","#cfd2d4"],[.82,"#474957","#8c858a","#d6b99c"],[.91,"#2a1218","#6a2418","#d06a2a"],[1,"#1a0705","#7c2012","#f2933e"]],
       night: (p) => sm(.2,.28,p) * (1 - sm(.34,.37,p)),
-      cue: { at: .375, sound: "bell" },
+      cue: { at: .375, sound: "bell", label: "Ring the bell" },
       paint(g) {
         const { x, W, H, U, p, t, still, glow, put, pic, thing, clouds, mist } = g;
         const flicker = still ? 1 : .9 + .06 * Math.sin(t * 6) + .04 * Math.sin(t * 15);
@@ -259,6 +259,7 @@ const ScrollWorld = {
     },
     frankenstein: {
       names: ["ship", "tower", "towerlit", "alps", "alpssnow"],
+      cue: { at: .345, sound: "thunder", label: "Thunder" },
       // polar night, the storm over the university, then morning in the Alps
       sky: [[0,"#050b1a","#103052","#3c7a86"],[.24,"#070a18","#182544","#3a4a70"],[.45,"#07070f","#1c1a30","#3d3650"],[.62,"#0a0a14","#252238","#5a4e6a"],[.8,"#1a2740","#4f6a90","#b9c6d8"],[1,"#33263f","#a86478","#f2b98a"]],
       night: (p) => 1 - sm(.68,.84,p),
@@ -287,7 +288,8 @@ const ScrollWorld = {
         const town = sm(.18,.42,p) * (1 - sm(.66,.82,p)), tw = pic("tower");
         if (town && tw) {
           const w = Math.max(W, Math.min(H*1.05, W*1.3)), sh = (w*tw.height)/tw.width, b = H + (1-sm(.18,.42,p))*H*.35 + sm(.66,.82,p)*H*.4, top = b - sh;
-          const beat = still ? 0 : (t % 3.2) / 3.2, strike = p > .34 && !still && (beat < .07 || (beat > .12 && beat < .16));
+          // one flash every six seconds, timed from the thunderclap: slow enough not to trouble anyone sensitive to flashing
+          const beat = still ? 0 : (((t - ScrollWorld.struck) % 6) + 6) % 6, strike = p > .34 && !still && beat < .22;
           x.globalAlpha = town;
           glow(W/2, top + sh*.4, w*.3, strike ? "rgba(190,210,255,.8)" : "rgba(150,140,210,.35)");
           put("tower", "#08070f", W/2, b, w, 1);
@@ -379,6 +381,7 @@ const ScrollWorld = {
     },
   },
   heard: {},
+  struck: 0,   // when the last sound cue played, so lightning can keep time with it
   // The silhouettes, then the detailed objects (img/objects) that float past.
   pictures: (id) => {
     const { names, objects = [] } = ScrollWorld.SCENES[id];
@@ -477,8 +480,8 @@ const ScrollWorld = {
       button.type = "button";
       button.className = "sw-bell";
       button.hidden = true;
-      button.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3a1.5 1.5 0 0 1 1.5 1.5v.7A6 6 0 0 1 18 11v4l2 3H4l2-3v-4a6 6 0 0 1 4.500-5.800v-.7A1.500 1.500 0 0 1 12 3Zm-2.5 16h5a2.500 2.500 0 0 1-5 0Z"/></svg><span>Ring the bell</span>`;
-      button.addEventListener("click", () => Sound[scene.cue.sound](true));
+      button.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3a1.5 1.5 0 0 1 1.5 1.5v.7A6 6 0 0 1 18 11v4l2 3H4l2-3v-4a6 6 0 0 1 4.500-5.800v-.7A1.500 1.500 0 0 1 12 3Zm-2.5 16h5a2.500 2.500 0 0 1-5 0Z"/></svg><span>${scene.cue.label}</span>`;
+      button.addEventListener("click", () => { ScrollWorld.struck = still ? 0 : performance.now() / 1000; Sound[scene.cue.sound](true); });
       host.append(button);
     }
     const draw = (ms) => {
@@ -492,7 +495,10 @@ const ScrollWorld = {
       p = P;
       // A scene can make a sound as you scroll down past a point: once each time the site is opened.
       const cue = scene.cue;
-      if (cue && before !== null && before < cue.at && p >= cue.at && !ScrollWorld.heard[id]) ScrollWorld.heard[id] = Sound[cue.sound]();
+      if (cue && before !== null && before < cue.at && p >= cue.at) {
+        ScrollWorld.struck = t;
+        if (!ScrollWorld.heard[id]) ScrollWorld.heard[id] = Sound[cue.sound]();
+      }
       // and around that point there is a button to ring it by hand, for anyone the browser kept quiet
       if (button) button.hidden = !(p > cue.at - .05 && p < cue.at + .09);
       x.setTransform(D,0,0,D,0,0);
