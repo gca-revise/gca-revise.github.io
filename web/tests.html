@@ -1499,7 +1499,12 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
     const drawn = Object.values(AvatarPolish.staging({ ...Avatar.START, object: v })).join("");
     return drawn.length > 50 && !/undefined|NaN|<image/.test(drawn);
   }));
-  check("avatar polish: only a preview for now", !AvatarPolish.LIVE);
+  check("avatar polish: on for everyone", AvatarPolish.LIVE);
+  check("avatar polish: the shop shows a simple drawing of every object", Object.values(Avatar.TABS).find(([p]) => p === "object")[1].every(([v]) => {
+    if (!v || v === "none") return true;
+    const tile = AvatarPolish.tile(v);
+    return tile.length > 100 && !/undefined|NaN|<image/.test(tile);
+  }));
   check("avatar: 200 random looks are all real choices that fit", Array.from({ length: 200 }, () => Avatar.shuffle()).every((l) => AvatarArt.fits(l) && JSON.stringify(Avatar.clean(l)) === JSON.stringify({ ...Avatar.START, ...l })));
 
   // Boards.

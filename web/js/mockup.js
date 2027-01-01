@@ -1,7 +1,7 @@
 // The picture look (Look.detailed()): silhouettes behind the home cards, chest, league and dressing room, a symbolic
 // object on quotes that name one, and characters on stage directions about them. Colours and layout are in mockup.css.
 // To switch it off for everyone, set Look.NEW_PICTURES to false. trial() is only for devices that opened ?mockup=on:
-// the avatar options and the scrolling text pages, which students do not have yet.
+// the scrolling text pages, which students do not have yet.
 const Mockup = {
   // A symbolic object appears on a quote only when the quote itself names it, so it never gives away more than the words.
   OBJECTS: [[/dagger/i, "daggers"], [/candle|taper/i, "candle"], [/\bcrown/i, "goldcrown"], [/raven/i, "raven"], [/\bring\b/i, "ring"],
@@ -26,12 +26,6 @@ const Mockup = {
     });
   },
 
-  // The avatar holds a simple drawing; this is the detailed picture of the same thing.
-  card(name) {
-    const item = ObjectArt.items[name] || Avatar.INFO[name];
-    return item && item.svg ? `<div class="mk-card"><svg viewBox="0 0 60 60" aria-hidden="true">${item.svg}</svg></div>` : "";
-  },
-
   start() {
     if (typeof Mascots !== "undefined") {
       const speaker = Mascots.speakerOf.bind(Mascots);
@@ -44,20 +38,6 @@ const Mockup = {
     // The scrolling text worlds (the silhouette ones). Other texts keep their usual pages.
     const worlds = WorldScenes.on.bind(WorldScenes);
     WorldScenes.on = (id) => worlds(id) || !!(WorldScenes.DEFS[id] && WorldScenes.DEFS[id].scroll);
-    // The polished simple avatars.
-    if (typeof AvatarPolish !== "undefined") AvatarPolish.on = () => true;
-
-    const panel = Avatar.panelHtml.bind(Avatar);
-    Avatar.panelHtml = () => {
-      const html = panel();
-      return Avatar.tab === "Objects" && Avatar.trying.object ? this.card(Avatar.trying.object) + html : html;
-    };
-    const see = Avatar.see.bind(Avatar);
-    Avatar.see = (look, name) => {
-      see(look, name);
-      const title = document.getElementById("av-dialog-title"), object = Avatar.clean(look).object;
-      if (title && object) { Avatar.needArt(); title.insertAdjacentHTML("beforebegin", this.card(object)); }
-    };
   },
 };
 if (Look.detailed()) Mockup.start();

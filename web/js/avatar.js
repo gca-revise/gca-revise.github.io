@@ -288,7 +288,7 @@ const Avatar = {
     const look = this.trying, thing = this.INFO[value];
     const bare = ["hair", "face"].includes(part);   // take the hat off to choose hair or a face
     const pic = part === "object" && thing && thing.svg
-      ? `<span class="av-obj"><svg viewBox="0 0 60 60" aria-hidden="true">${thing.svg}</svg></span>`
+      ? `<span class="av-obj">${AvatarPolish.on() ? AvatarPolish.tile(value) : `<svg viewBox="0 0 60 60" aria-hidden="true">${thing.svg}</svg>`}</span>`
       : AvatarArt.svg({ ...look, hat: bare ? "" : look.hat, object: "", [part]: value }, bare);
     // Hairstyles show no words, only a price when there is one: the picture says it. Screen readers still hear the name.
     const words = part !== "hair" ? `<span>${name}</span>${this.tag(this.key(part, value))}` : Rubies.pickOpen() ? "" : this.tag(this.key(part, value));
@@ -334,6 +334,7 @@ const Avatar = {
     $("av-back").hidden = JSON.stringify(look) === JSON.stringify(this.look());
     $("av-tabs").innerHTML = Object.keys(this.TABS).map((t) => `<button type="button" id="av-tab-${t}" data-av-tab="${t}" aria-pressed="${t === this.tab}">${t}</button>`).join("");
     $("av-panel").innerHTML = this.panelHtml();
+    AvatarPolish.fit($("av-panel"));
   },
 
   // Change one thing. Whatever is owned is saved straight away; the rest is only being tried on.

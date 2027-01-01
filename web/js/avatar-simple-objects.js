@@ -1,6 +1,6 @@
 // Simple drawn objects for the avatars (used with avatar-polish.js): the same thick outline and flat colours as the students.
 // Each is drawn straight onto the avatar's 240 by 240 grid, in the same places and with the same reactions as avatar-objects.js.
-// The detailed Gemini pictures of the same objects stay on the dressing room's shelf.
+// The dressing room's shelf shows the same drawings (tile below). The detailed Gemini pictures appear on quotes and text pages.
 Object.assign(AvatarPolish, {
   // One dagger, floating with "the handle toward my hand" (Act 2, Scene 1). The guard is at 0, 0 and the blade points up.
   dagger() {
@@ -113,6 +113,28 @@ Object.assign(AvatarPolish, {
       + A.shape("M178 186C158 188 140 200 128 210L138 222C152 212 168 206 184 204Z", "#2E3650", "", undefined, 4) + A.p("M130 208Q118 204 110 214L102 222Q108 226 116 220L114 228Q122 230 126 222L138 220Z", "#C3C7BC", 4)
       + A.turned(232, 134, 64, A.shape("M-15 12L-17 -20H17L15 12Z", "#33333D", A.f("M4 -24H22V16H4Z", "#22222A") + A.line("M-17 5H17", "#7C1534", 7)) + A.p("M-26 11H26V18H-26Z", "#33333D", 4.5))
       + A.turned(72, 224, -14, A.line("M-30 0H18", A.INK, 11) + A.line("M-30 0H18", "#7A4424", 4.5) + A.p("M18 -6L26 -2L22 1L28 5L18 6Z", "#7A4424", 3)),
+  },
+
+  // The shop picture of an object: the same drawing the avatar holds, on its own.
+  tile(name) {
+    const A = this;
+    const art = {
+      daggers: () => `<g transform="rotate(30)">${A.dagger()}</g>`,
+      raven: () => A.raven(),
+      helmet: () => A.turned(44, 20, 0, A.SIMPLE.rifle(A)) + A.hatHtml("helmet"),
+      // The telephone's stand with its earpiece hung beside it.
+      phone: () => A.SIMPLE.phone(A) + A.turned(92, 180, 0, A.p("M-8 -10H8V32H-8Z", "#33333D") + A.p("M-15 -24H15L8 -8H-8Z", "#33333D") + A.p("M-17 -30H17V-22H-17Z", "#E0A93A", 4.2)),
+      boat: () => A.line("M62 176L20 212M178 176L220 212", A.INK, 12) + A.line("M62 176L20 212M178 176L220 212", "#C08A55", 6)
+        + A.p("M28 170Q120 188 212 170L190 214H52Z", "#7A4A26", 5) + A.line("M30 172Q120 190 210 172", "#C08A55", 5) + A.line("M46 196Q120 208 196 196", "#5A3419", 3.5),
+    }[name];
+    return `<svg class="av-tile" viewBox="0 0 240 240" aria-hidden="true"><g>${art ? art() : A.SIMPLE[name](A)}</g></svg>`;
+  },
+  // Each drawing is cropped to its own edges once it is on the page, so small and large things fill the tile alike.
+  fit(root) {
+    root.querySelectorAll("svg.av-tile").forEach((svg) => {
+      const r = svg.firstElementChild.getBBox(), side = Math.max(r.width, r.height) * 1.14;
+      if (side) svg.setAttribute("viewBox", `${r.x + r.width / 2 - side / 2} ${r.y + r.height / 2 - side / 2} ${side} ${side}`);
+    });
   },
 
   staging(look) {

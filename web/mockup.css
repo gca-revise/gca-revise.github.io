@@ -34,9 +34,6 @@ html.mockup .page-head:has(+ main [data-av-room]) {
 html.mockup-trial [data-av-room] .av-item:has(.av-obj) { background: #4A2F22; border-color: #2E1C14; border-bottom: 8px solid #8A5A33; color: #FBE9C0; }
 html.mockup-trial [data-av-room] .av-item:has(.av-obj) .av-obj { background: transparent; }
 html.mockup-trial [data-av-room] .av-item:has(.av-obj)[aria-pressed="true"] { border-color: #E9C46A; }
-html.mockup .mk-card { margin: 14px auto 0; max-width: 150px; padding: 12px; border-radius: 16px; background: #F3E9D2; border: 2px solid var(--mk-ink); }
-html.mockup .mk-card svg { display: block; width: 100%; }
-html.mockup .av-dialog .mk-card { max-width: 220px; }
 /* Wide screens: keep the skylines a sensible height, shown once. */
 @media (min-width: 700px) {
   html.mockup .chest-stage { background-size: auto 40%, auto !important; }

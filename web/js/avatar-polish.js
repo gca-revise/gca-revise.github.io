@@ -1,13 +1,14 @@
 // The avatars, polished: the same simple faces and the same choices as avatar-art.js, with smoother lines, nicer hair and clothes.
 //
-//  - A preview for now. ?avatars=new shows them on that device, ?avatars=old goes back. LIVE: true switches them on for everyone.
+//  - On for everyone (1 Jan 2027). ?avatars=old shows the first drawings on that device, ?avatars=new comes back.
+//  - The dressing room shop uses the same simple drawings of the objects (tile, fit).
 //  - Everything is drawn over the old measurements, so hats, objects, prices and saved avatars all still fit.
 //  - Simple drawn objects for these avatars to hold: avatar-simple-objects.js.
 //  - Whatever is not redrawn here (the scenes) is borrowed from AvatarArt.
 //
 // Each shape has flat colour, one darker shade, one lighter shine and an outline. No blur or gloss: they should stay plainly cartoon.
 const AvatarPolish = Object.assign(Object.create(AvatarArt), {
-  LIVE: false,   // true switches the polished avatars on for everyone
+  LIVE: true,   // false goes back to the first drawings for everyone
 
   on() {
     const choice = typeof Look !== "undefined" ? Look.remember("avatars", "gca-avatars") : "";
