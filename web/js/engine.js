@@ -368,7 +368,7 @@ class Session {
       this.bag.shift();
     }
     if (this.bag.length === 0) this.refill();
-    // Nothing to ask at all (an empty set in Revise everything): finish instead of crashing.
+    // Nothing to ask at all (an empty set in a revision round): finish instead of crashing.
     if (this.bag.length === 0) {
       this.current = null;
       this.options = null;

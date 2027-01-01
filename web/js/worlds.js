@@ -33,7 +33,6 @@ const Worlds = {
     return `
       <section class="w-more wrap">
         <h2 class="label">Practise everything</h2>
-        ${Screens.modeSwitch(Store.getMode())}
         ${Screens.modelCard(id)}
         <div class="card-grid">
           ${Screens.revisitCard(id)}

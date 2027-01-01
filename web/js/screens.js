@@ -396,15 +396,6 @@ const Screens = {
       </header>`;
   },
 
-  modeSwitch(mode) {
-    const btn = (value, label) =>
-      `<button type="button" class="mode-btn${mode === value ? " on" : ""}" data-mode="${value}" aria-pressed="${mode === value}">${label}</button>`;
-    const help = mode === "learn"
-      ? "Learn the set: asks only about what you haven’t learned yet."
-      : "Revise everything: asks about all of them, even ones you know. Your progress isn’t affected.";
-    return `<div class="mode-wrap"><div class="mode-switch">${btn("learn", "Learn the set")}${btn("free", "Revise everything")}</div><p class="mode-help">${help}</p></div>`;
-  },
-
   // A card with a heading, a progress bar and a row of practice buttons.
   modeCard(title, learned, total, unit, buttons) {
     const links = buttons.map(([label, href], i) =>
@@ -503,7 +494,6 @@ const Screens = {
       <main class="wrap" style="--accent:${look.colour};--tint:${look.tint}">
         ${Screens.setsSection(id)}
         ${Data.setsFor(id).length ? `<h2 class="label">Practise everything</h2>` : ""}
-        ${Screens.modeSwitch(Store.getMode())}
         ${Screens.modelCard(id)}
         <div class="card-grid">
           ${Screens.revisitCard(id)}
@@ -528,7 +518,6 @@ const Screens = {
     return `
       ${Screens.pageHead("Techniques", "Useful for every text.", NAVY, NAVY_TINT)}
       <main class="wrap" style="--accent:${NAVY};--tint:${NAVY_TINT}">
-        ${Screens.modeSwitch(Store.getMode())}
         <div class="card-grid">${cards}</div>
       </main>`;
   },

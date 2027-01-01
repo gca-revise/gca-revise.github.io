@@ -6,8 +6,8 @@
 //   a perfect Match them round earns +1 if it holds a word that has not earned a point this week
 //   +20 once for each set, the first time every step of it is done (the typed steps included, so
 //   multiple choice alone cannot earn it); the bonus is remembered for good and never repeats
-//   nothing in "Revise everything"; a wrong answer never takes points away
-//   "Due today" review answers earn points in the same way as "Learn the set"
+//   nothing in a revision round; a wrong answer never takes points away
+//   "Due today" review answers earn points in the same way as "learn"
 const Points = {
   // Bonus for completing a set. Edit the number to make finishing a set worth more or less.
   SET_BONUS: 20,
@@ -65,8 +65,8 @@ const Points = {
     };
   },
 
-  // Do answers in this game mode earn points? "learn" (Learn the set) and "review" (Due today) do;
-  // "free" (Revise everything) does not.
+  // Do answers in this game mode earn points? "learn" and "review" (Due today) do;
+  // "free" (a revision round) does not.
   counts(mode) {
     return mode === "learn" || mode === "review";
   },

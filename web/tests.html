@@ -968,11 +968,10 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   // ---- Saved progress helpers ----
   const saved = Store.load();
   Store.save({});
-  check("mode: Learn the set unless Revise everything was chosen", Store.getMode() === "learn");
-  Store.setMode("free");
-  check("mode: Revise everything is remembered", Store.getMode() === "free");
-  Store.setMode("something-odd");
-  check("mode: anything else counts as Learn the set", Store.getMode() === "learn");
+  check("revision: a game with anything left to learn asks only for that", Store.modeFor([{ id: "a" }, { id: "b" }]) === "learn" && Store.modeFor([]) === "learn");
+  Store.recordAnswer("a", true, true); Store.recordAnswer("b", true, true);
+  check("revision: once all of a game is learned it becomes a revision round", Store.modeFor([{ id: "a" }, { id: "b" }]) === "free" && Store.modeFor([{ id: "a" }, { id: "c" }]) === "learn");
+  Store.save({});
   Store.recordAnswer("a", false); Store.recordAnswer("b", false); Store.recordAnswer("b", true, true); Store.recordAnswer("c", true);
   const missed = Store.missedIds();
   check("missed: last answer wrong and not learned", missed.has("a") && !missed.has("b") && !missed.has("c") && missed.size === 1);
@@ -983,7 +982,7 @@ check("a quote id with colons keeps the whole id", Engine.parseCell("m:qm:mac-1-
   Store.setLessonWrong("set1", "choose", ["x"]); Store.setLessonWrong("set1", "type", []);
   check("lesson wrong list: kept per step", Store.lessonWrong("set1").choose[0] === "x" && Store.lessonWrong("set1").type.length === 0 && Store.lessonWrong("nope") === null);
   Store.reset();
-  check("reset: everything forgotten", Store.retiredIds().size === 0 && Store.getMode() === "learn" && Object.keys(Store.lessonFlags()).length === 0);
+  check("reset: everything forgotten", Store.retiredIds().size === 0 && Object.keys(Store.lessonFlags()).length === 0);
   check("model bonus: not paid yet", !Points.modelBonusPaid("set1"));
   const first = Points.modelBonus("set1"), again = Points.modelBonus("set1");
   check("model bonus: paid once, never twice", first === Points.MODEL_BONUS && again === 0 && Points.modelBonusPaid("set1"));

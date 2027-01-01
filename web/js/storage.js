@@ -44,15 +44,11 @@ const Store = {
     if (typeof Account !== "undefined") Account.queuePush({});
   },
 
-  // "learn" (Learn the set) or "free" (Revise everything)
-  getMode() {
-    return this.load().mode === "free" ? "free" : "learn";
-  },
-
-  setMode(mode) {
-    const state = this.load();
-    state.mode = mode;
-    this.save(state);
+  // A game asks only about what is still to learn. Once all of it is learned, it becomes a revision round
+  // ("free": endless, asks everything, nothing retires and no points).
+  modeFor(items) {
+    const learned = this.retiredIds();
+    return items.length && items.every((item) => learned.has(item.id)) ? "free" : "learn";
   },
 
   // Is the "ding" for right answers on? (On unless the student turned it off.)

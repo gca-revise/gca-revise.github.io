@@ -178,18 +178,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
 .page-head h1 { font-size: 36px; font-weight: 800; line-height: 1.05; }
 .page-head .sub { color: rgba(255, 255, 255, 0.85); }
 
-.mode-switch { display: flex; background: var(--track); border-radius: 14px; padding: 4px; gap: 4px; }
-.mode-btn {
-  flex: 1;
-  min-height: 44px;
-  border: 0;
-  border-radius: 11px;
-  background: transparent;
-  color: var(--muted);
-  font: 600 15px 'Figtree', sans-serif;
-  cursor: pointer;
-}
-.mode-btn.on { background: #fff; color: var(--navy); font-weight: 700; }
 
 .card-grid { display: flex; flex-direction: column; gap: 16px; }
 .card {
@@ -275,8 +263,6 @@ button.pill { border: 0; font-family: inherit; cursor: pointer; }
   .page-head h1 { font-size: 48px; }
   .page-head .sub { font-size: 18px; }
 
-  .mode-switch { align-self: flex-start; }
-  .mode-btn { padding: 0 20px; flex: none; }
   .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
   .card { border-radius: 22px; padding: 24px; gap: 16px; }
   .card h2 { font-size: 28px; }
@@ -789,10 +775,6 @@ button.choice:focus-visible { outline: 3px solid var(--yellow); outline-offset: 
 .switch-row[aria-checked="true"] .switch span { left: 23px; }
 .switch-word { min-width: 2em; color: var(--muted); }
 
-/* ---------- Mode switch with its one-line explanation ---------- */
-.mode-wrap { display: flex; flex-direction: column; gap: 8px; }
-.mode-help { font-size: 14px; color: var(--muted); }
-@media (min-width: 760px) { .mode-help { font-size: 15px; } }
 
 /* ---------- Save or restore my progress ---------- */
 .backup-card { display: flex; flex-direction: column; gap: 12px; }
@@ -2057,8 +2039,7 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
   padding-bottom: 24px;
 }
 .new-home .w-more .label { color: #94A3B8; }
-.new-home .w-more .card,
-.new-home .w-more .mode-switch {
+.new-home .w-more .card {
   background: #1E293B;
   border: 2px solid #334155;
   color: #F1F5F9;
@@ -2066,8 +2047,6 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-home .w-more .card p,
 .new-home .w-more .level-hint,
 .new-home .w-more .count { color: #94A3B8; }
-/* The switch sits on a dark panel in both themes: the option not chosen, and the line under it, need light text. */
-.new-home .w-more .mode-btn:not(.on), .new-home .w-more .mode-help { color: #CBD5E1; }
 
 .new-home .world.is-still .csteam,
 .new-home .world.is-still .cbub,
@@ -2399,16 +2378,12 @@ table.book td.book-done, table.book td.book-part, table.book td.book-none { min-
 .new-look.theme-dark .revisit-title,
 .new-look.theme-dark .set-quote-src,
 .new-look.theme-dark .credits-note,
-.new-look.theme-dark .mode-help,
-.new-look.theme-dark .mode-btn,
 .new-look.theme-dark .idk-btn,
 .new-look.theme-dark .g-menu-card .sub { color: var(--nl-muted); }
 .new-look.theme-dark .link-btn { color: #A5B4FC; }
 .new-look.theme-dark .account-form label { color: var(--nl-ink); }
 .new-look.theme-dark .pill.primary { background: #4F46E5; color: #fff; }
 .new-look.theme-dark .idk-btn:hover { color: var(--nl-ink); }
-.new-look.theme-dark .mode-switch { background: #1E293B; }
-.new-look.theme-dark .mode-btn.on { background: #4F46E5; color: #fff; }
 /* The Check button takes the text's bright dark-mode colour (cyan, amber...): white words on it are unreadable. */
 .new-look.theme-dark .check-btn { color: #0F172A; }
 

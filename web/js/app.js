@@ -13,9 +13,10 @@ function pick(list) {
 // `onlyMissed`: practise just the words that were wrong last time (always "learn the set").
 function startRun(textId, kind, setId, onlyMissed) {
   const missed = Store.missedIds();
+  const items = onlyMissed ? Data.itemsFor(textId, setId).filter((w) => missed.has(w.id)) : Data.itemsFor(textId, setId);
   const session = new Session({
-    items: onlyMissed ? Data.itemsFor(textId, setId).filter((w) => missed.has(w.id)) : Data.itemsFor(textId, setId),
-    mode: onlyMissed ? "learn" : Store.getMode(),
+    items,
+    mode: Store.modeFor(items),
     kind,
     retiredIds: Store.retiredIds(),
     missedIds: Store.missedIds(),
@@ -40,7 +41,7 @@ function startQuotes(textId, game) {
   const typed = game === "mgap" || game === "mfinish";
   const session = new Session({
     items,
-    mode: Store.getMode(),
+    mode: Store.modeFor(items),
     kind: typed ? "type" : "choose",
     retiredIds: Store.retiredIds(),
     missedIds: Store.missedIds(),
@@ -55,7 +56,7 @@ function startQuotes(textId, game) {
 function startMatch(textId, setId) {
   const game = new MatchGame({
     items: Data.itemsFor(textId, setId),
-    mode: Store.getMode(),
+    mode: Store.modeFor(Data.itemsFor(textId, setId)),
     retiredIds: Store.retiredIds(),
   });
   game.blankDefinitions = textId === "techniques";  // vocab definitions no longer contain the answer
@@ -395,7 +396,7 @@ document.addEventListener("keydown", (event) => {
   next.click();
 });
 
-// Clicks: the Learn the set / Revise everything switch, Next word, and Practise again.
+// Clicks: Next word and Practise again.
 // The Sound switch (on the Settings screen).
 document.addEventListener("click", (event) => {
   if (event.target.closest("[data-sound]")) Sound.toggle();
@@ -423,12 +424,6 @@ app.addEventListener("click", (event) => {
       Avatar.clear();
       route();
     }
-    return;
-  }
-  const modeButton = event.target.closest(".mode-btn");
-  if (modeButton) {
-    Store.setMode(modeButton.dataset.mode);
-    route();
     return;
   }
   const action = event.target.closest("[data-action]");
@@ -472,8 +467,6 @@ app.addEventListener("click", (event) => {
     if (run.review) useReviewItem();
     drawRun();
   } else if (action.dataset.action === "again") {
-    // Starting again after finishing a set goes to "Revise everything", so learned words stay learned.
-    Store.setMode("free");
     if (run.subject === "quote") startQuotes(run.textId, run.game);
     else startRun(run.textId, run.kind, run.setId, run.onlyMissed);
   }
@@ -485,7 +478,7 @@ function finishAnswer(result, choiceCount) {
   Store.recordAnswer(word.id, result.correct, result.retiredNow, choiceCount);
   // A Due today answer moves the item up the ladder (right) or back to 1 day (wrong).
   if (run.review) Review.onReviewAnswer(word.id, result.correct);
-  // Points: nothing in Revise everything; a retry after a miss scores nothing.
+  // Points: nothing in a revision round; a retry after a miss scores nothing.
   const session = run.session;
   const gained = Points.counts(session.mode) ? Points.forAnswer(word.id, result.correct, !session.missed[word.id], session.streak) : 0;
   run.earned = (run.earned || 0) + gained;

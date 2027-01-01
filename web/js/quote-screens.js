@@ -77,7 +77,7 @@ Object.assign(Screens, {
           <div class="run-left">
             <div class="mc-row">
               <span class="mc-chip">Choose the answer${learn ? Screens.dots(have, (run.session.needed || Session.CHOICES_TO_LEARN), "var(--run-fill)", "var(--run-line)") : ""}</span>
-              <span class="mc-hint">${learn ? (run.session.needed === 1 ? "Get it right to learn it" : "Get it right twice to learn it") : run.review ? "Due today review" : "Revising everything"}</span>
+              <span class="mc-hint">${learn ? (run.session.needed === 1 ? "Get it right to learn it" : "Get it right twice to learn it") : run.review ? "Due today review" : "Revision round"}</span>
             </div>
             <section class="q-card">
               <div class="q-label">${Screens.quoteLabel(run)}</div>
@@ -146,7 +146,7 @@ Object.assign(Screens, {
         ? Screens.learnedNote(run, "quote", run.level === "master" ? "mastered" : "learned")
         : `${needed - have === 1 ? "One more right answer" : `${needed - have} more right answers`} and you know this quote.`;
     } else if (right) {
-      message = "Nice one. Revise everything keeps going until you stop.";
+      message = "Nice one. This revision round keeps going until you stop.";
     } else {
       message = learn ? "This quote will come back later. No points this time." : "No points this time.";
     }
@@ -312,7 +312,7 @@ Object.assign(Screens, {
     if (run.review) {
       message = (near ? (finish ? "So close. A few words are off. " : "So close. Check the spelling. ") : "") + Screens.reviewNote(right, run);
     } else if (right) {
-      message = learn ? Screens.learnedNote(run, "quote", "mastered") : "Nice one. Revise everything keeps going until you stop.";
+      message = learn ? Screens.learnedNote(run, "quote", "mastered") : "Nice one. This revision round keeps going until you stop.";
     } else if (near) {
       message = finish ? "So close. A few words are off. " : "So close. Check the spelling. ";
       message += learn ? "No points this time, and this quote will come back later." : "No points this time.";

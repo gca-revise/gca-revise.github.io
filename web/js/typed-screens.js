@@ -117,7 +117,7 @@ Object.assign(Screens, {
       ? `${Data.setById(run.lesson.setId).name} · Step ${run.lesson.section + 1} of ${run.lesson.sections}: ${run.lesson.name}${run.lesson.revise ? " (revising)" : ""}`
       : null;
     const reviewTitle = run.review ? `Due today · Question ${Math.min(s.asked.size, total)} of ${total}` : null;
-    const title = reviewTitle || lessonTitle || `${run.textId === "techniques" ? `Techniques${Data.techniqueSet(run.setId).id === "all" ? "" : " · " + Data.techniqueSet(run.setId).name}` : `${t.name} · ${run.subject === "quote" ? (run.level === "master" ? "Quotes · Master it" : "Quotes") : "Key vocab"}`}${s.mode === "free" ? " (revise everything)" : ""}`;
+    const title = reviewTitle || lessonTitle || `${run.textId === "techniques" ? `Techniques${Data.techniqueSet(run.setId).id === "all" ? "" : " · " + Data.techniqueSet(run.setId).name}` : `${t.name} · ${run.subject === "quote" ? (run.level === "master" ? "Quotes · Master it" : "Quotes") : "Key vocab"}`}${s.mode === "free" ? " (revision)" : ""}`;
     // Revising (nothing is saved): no progress bar, just how it is going this visit.
     const revising = s.mode === "free";
     if (typeof Look !== "undefined" && Look.isNew) {
@@ -126,7 +126,7 @@ Object.assign(Screens, {
         ? `<a class="nl-close" href="${Screens.backHref(run)}" aria-label="Back to ${esc(t.name)}">${nlCloseIcon}</a>`
         : "";
       const middle = revising && !run.review
-        ? `<div class="nl-revising">Revising everything</div>`
+        ? `<div class="nl-revising">Revision round</div>`
         : `<div class="nl-track" role="img" aria-label="${learned} of ${total} ${run.review ? "answered" : "learned"}"><div class="nl-fill" style="width:${pct}%"></div></div>`;
       const fire = `<div class="nl-fire" aria-label="Streak: ${streak}">${nlFireIcon}<span>${streak}</span></div>`;
       const onFire = streak >= 3 ? `<div class="nl-onfire">ON FIRE · ${streak} IN A ROW</div>` : "";
@@ -222,7 +222,7 @@ Object.assign(Screens, {
     } else if (right) {
       note = s.mode === "learn"
         ? Screens.learnedNote(run, "word")
-        : "Nice one. Revise everything keeps going until you stop.";
+        : "Nice one. This revision round keeps going until you stop.";
     } else if (near) {
       note = s.mode === "learn"
         ? "So close. No points this time, and this word will come back later."
@@ -387,7 +387,7 @@ Object.assign(Screens, {
     return `
       <aside class="run-side">
         <div class="side-card">
-          <div class="side-label">${learn ? (run.subject === "quote" ? "This quote" : `This ${Screens.noun(run)}`) : run.review ? "Due today" : "Revise everything"}</div>
+          <div class="side-label">${learn ? (run.subject === "quote" ? "This quote" : `This ${Screens.noun(run)}`) : run.review ? "Due today" : "Revision"}</div>
           ${learn
             ? `<div class="side-need">${needed === 1 ? (have ? "Learned" : "Get it right to learn it") : `${Math.min(have, needed)} of ${needed} right answers`} ${Screens.dots(have, needed, "var(--run-fill)", "var(--run-line)")}</div>`
             : run.review
@@ -419,7 +419,7 @@ Object.assign(Screens, {
           <div class="run-left">
             <div class="mc-row">
               <span class="mc-chip">Choose the answer${learn ? Screens.dots(have, (run.session.needed || Session.CHOICES_TO_LEARN), "var(--run-fill)", "var(--run-line)") : ""}</span>
-              <span class="mc-hint">${learn ? (run.session.needed === 1 ? "Get it right to learn it" : "Get it right twice to learn it") : run.review ? "Due today review" : "Revising everything"}</span>
+              <span class="mc-hint">${learn ? (run.session.needed === 1 ? "Get it right to learn it" : "Get it right twice to learn it") : run.review ? "Due today review" : "Revision round"}</span>
             </div>
             <section class="q-card">
               <div class="q-label">Which ${Screens.noun(run)}${/\s/.test(w.word) && run.textId !== "techniques" ? " or phrase" : ""} means</div>
@@ -465,7 +465,7 @@ Object.assign(Screens, {
         ? Screens.learnedNote(run, "word")
         : `${needed - have === 1 ? "One more right answer" : `${needed - have} more right answers`} and “${esc(w.word)}” is learned.`;
     } else if (right) {
-      note = "Nice one. Revise everything keeps going until you stop.";
+      note = "Nice one. This revision round keeps going until you stop.";
     } else {
       note = learn ? "This word will come back later. No points this time." : "No points this time.";
     }
