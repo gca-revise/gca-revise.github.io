@@ -1,7 +1,7 @@
 // The scrolling worlds: a sky drawn in code with Gemini's silhouettes, changing as you scroll down the page.
 // Macbeth: a storm on the heath, the castle at night, then Birnam Wood advancing at dawn.
 // Jekyll and Hyde: the by-street in fog, Carew and Hyde by the river under a full moon, then the laboratory.
-// An Inspector Calls: the dining room, the streets of Brumley, then the Inspector in the doorway.
+// An Inspector Calls: the dining room, the Inspector arriving at the Birlings' house, the doorbell, then the works of Brumley.
 // Frankenstein: the ship in the ice, the garret in a storm, then the Alps. Power and Conflict: the
 // broken statue, the Light Brigade, then the poppies.
 // Used by world-scenes.js. With Reduce motion on, it only redraws when the page is scrolled.
@@ -139,7 +139,7 @@ const ScrollWorld = {
     },
     inspector: {
       objects: ["photo", "ring", "phone"],
-      names: ["dining", "town", "townlit", "door", "house", "houselit", "man"],
+      names: ["dining", "town", "townlit", "door", "mansion", "mansionlit", "walker"],
       // Priestley's lighting: "pink and intimate until the Inspector arrives, and then it should be brighter and harder".
       // The doorbell rings as the light changes. Then the Birling works smoking by day, and the fire he warns of.
       sky: [[0,"#2b121c","#6b2f42","#c0707a"],[.2,"#2a1220","#6a2c48","#b8687c"],[.3,"#0d1020","#232a47","#6a4a58"],[.355,"#0d1020","#232a47","#6a4a58"],[.39,"#333b4a","#8792a6","#f4f7fc"],[.6,"#2d3442","#717c90","#dde3ec"],[.72,"#3f4756","#7f8898","#cfd2d4"],[.82,"#474957","#8c858a","#d6b99c"],[.91,"#2a1218","#6a2418","#d06a2a"],[1,"#1a0705","#7c2012","#f2933e"]],
@@ -187,28 +187,34 @@ const ScrollWorld = {
           [-.077, .063].forEach((at) => { glow(W/2 + size*at, b - high*.5, size*.025, `rgba(255,214,130,${.95*flicker})`); });
           x.globalAlpha = 1;
         }
-        // outside the Birlings' house: the Inspector waits under the lamp
-        const come = sm(.13,.2,p), leave = sm(.355,.385,p), front = pic("house"), him = pic("man");
+        // the Inspector arrives: in past the lamp and the gates, and up the steps of the Birlings' mansion
+        const come = sm(.13,.2,p), leave = sm(.355,.385,p), front = pic("mansion"), him = pic("walker");
         if (come && leave < 1 && front && him) {
-          const w = Math.max(W, Math.min(H*1.15, W*1.2)), sh = (w*front.height)/front.width, b = H + (1-come)*H*.4, left = W/2 - w/2;
+          const walk = clamp((p - .17) / .175), up = sm(.8,1,walk);
+          // where he is, in the picture's own measurements: he walks right and away from us, getting smaller
+          const mx = mix(110, 780, walk), foot = mix(mix(590, 545, walk), 480, up), high = mix(215, 100, walk);
+          // on a narrow screen the view follows him along
+          const w = Math.max(W, Math.min(H*1.5, W*2)), k = w/1101, sh = 619*k, b = H + (1-come)*H*.4;
+          const left = Math.max(W - w, Math.min(0, W*.5 - mx*k)), at = (px, py) => [left + px*k, b - sh + py*k];
           x.globalAlpha = come * (1 - leave);
-          glow(W/2, b - sh*.35, w*.55, "rgba(170,140,190,.4)");
-          const lampX = left + w*.167, lampY = b - sh*.76;
-          glow(lampX, lampY, w*.2, `rgba(255,196,100,${.6*flicker})`);
-          x.fillStyle = "#0b0910"; x.fillRect(0, b - sh*.1, W, H);
-          put("house", "#0b0910", W/2, b, w, 1);
-          put("houselit", "#ffc0a0", W/2, b, w, 1);
-          x.fillStyle = `rgba(255,214,140,${.85*flicker})`; x.beginPath(); x.ellipse(lampX, lampY, w*.011, w*.018, 0, 0, 7); x.fill();
-          // he waits, lurking by the lamp, until the bell
-          const at = .3, tall = sh*.42, wide = (tall*him.width)/him.height;
-          glow(left + w*at, b - sh*.11 - tall*.55, tall*.55, "rgba(255,225,190,.32)");
-          put("man", "#050308", left + w*at, b - sh*.1, wide, 1);
+          glow(...at(780,380), w*.38, "rgba(190,150,190,.55)");
+          x.fillStyle = "#0b0910"; x.fillRect(0, b - sh*.12, W, H);
+          put("mansion", "#0b0910", left + w/2, b, w, 1);
+          put("mansionlit", "#f2b779", left + w/2, b, w, 1);
+          glow(...at(52,348), w*.09, `rgba(255,196,100,${.8*flicker})`);
+          glow(...at(780,403), w*.05, `rgba(255,214,140,${.8*flicker})`);
+          const bob = walk > 0 && walk < 1 ? Math.abs(Math.sin(walk*34))*high*k*.025 : 0;
+          const [hx, hy] = at(mx, foot), tall = high*k;
+          glow(hx, hy - tall*.55, tall*.65, "rgba(255,225,190,.55)");
+          x.shadowColor = "rgba(255,214,160,.95)"; x.shadowBlur = 7;
+          put("walker", "#030206", hx, hy - bob, (tall*him.width)/him.height, 1);
+          x.shadowBlur = 0;
           x.globalAlpha = 1;
         }
         // the bell: the Inspector is in the doorway, the family around him, and the light is hard and white
         const inside = sm(.36,.4,p) * (1 - sm(.62,.7,p)), art = pic("door");
         if (inside && art) {
-          const w = Math.max(W, Math.min(H*1.15, W*1.2)), sh = (w*art.height)/art.width, b = H + sm(.62,.7,p)*H*.5, top = b - sh;
+          const w = Math.max(W, Math.min(H*1.15, W*1.2)), sh = (w*art.height)/art.width, b = H, top = b - sh;
           x.globalAlpha = inside;
           const haze = x.createLinearGradient(0, top - sh*.3, 0, top + sh*.6);
           haze.addColorStop(0, "rgba(226,233,244,0)"); haze.addColorStop(1, "rgba(236,242,250,.92)");
