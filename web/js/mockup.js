@@ -8,6 +8,10 @@ const Mockup = {
     [/telephone/i, "phone"], [/photograph/i, "photo"], [/\bport\b|decanter/i, "decanter"], [/potion|phial/i, "vial"], [/\bcane\b/i, "cane"],
     [/\boak\b/i, "oak"], [/locket/i, "locket"], [/\bfire\b/i, "fire"], [/camera/i, "camera"], [/\bboat\b/i, "boat"]],
 
+  // Stage directions have no speaker, so no character appears. Here the person being described does.
+  ABOUT: { "aic-1-04": "mrBirling", "aic-1-05": "mrBirling", "aic-1-06": "mrsBirling", "aic-1-07": "mrsBirling", "aic-1-08": "sheila",
+    "aic-1-09": "gerald", "aic-1-10": "eric", "aic-4-02": "inspector", "aic-4-03": "inspector", "aic-6-11": "inspector" },
+
   objectFor(words) {
     const found = this.OBJECTS.find(([pattern]) => pattern.test(words));
     return found ? found[1] : "";
@@ -34,6 +38,11 @@ const Mockup = {
     WorldScenes.on = (id) => worlds(id) || !!(WorldScenes.DEFS[id] && WorldScenes.DEFS[id].scroll);
     // The polished simple avatars.
     if (typeof AvatarPolish !== "undefined") AvatarPolish.on = () => true;
+
+    if (typeof Mascots !== "undefined") {
+      const speaker = Mascots.speakerOf.bind(Mascots);
+      Mascots.speakerOf = (q) => speaker(q) || (q && this.ABOUT[q.id]) || "";
+    }
 
     const panel = Avatar.panelHtml.bind(Avatar);
     Avatar.panelHtml = () => {

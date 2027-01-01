@@ -16,15 +16,8 @@ html.mockup .text-card[data-text]:not([data-text="techniques"]) {
 html.mockup .text-card[data-text]:not([data-text="techniques"]) .badge { visibility: hidden; }
 html.mockup .text-card[data-text]:not([data-text="techniques"]) :is(.tc-name, .tc-tag, .tc-learned) { color: #fff !important; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
 
-/* Questions: the quote sits under a strip of the text's sky, on plain paper. */
-html.mockup .run .q-card {
-  position: relative; overflow: hidden; padding-top: 154px; background: var(--nl-tile, #fff); border: 2px solid var(--mk-ink);
-}
-html.mockup .run .q-card::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: 134px;
-  background: var(--mk-art) center bottom / 100% auto no-repeat, linear-gradient(var(--mk-sky) 25%, var(--mk-low));
-}
-html.mockup .mk-obj { position: absolute; top: 12px; left: 16px; height: 84px; max-width: 96px; object-fit: contain; }
+/* Questions: a symbolic object, only when the quote itself names it. No skyline: it did not help with the question. */
+html.mockup .mk-obj { align-self: center; height: 84px; max-width: 96px; object-fit: contain; }
 
 /* Chest: the same sky, a castle, and much less shine. */
 html.mockup .chest-stage { background: url("img/mockup/macbeth.webp") center bottom / 100% auto no-repeat, linear-gradient(#141127, #2F2B55 55%, #7A5270) !important; }
@@ -44,9 +37,8 @@ html.mockup [data-av-room] .av-item:has(.av-obj)[aria-pressed="true"] { border-c
 html.mockup .mk-card { margin: 14px auto 0; max-width: 150px; padding: 12px; border-radius: 16px; background: #F3E9D2; border: 2px solid var(--mk-ink); }
 html.mockup .mk-card svg { display: block; width: 100%; }
 html.mockup .av-dialog .mk-card { max-width: 220px; }
-/* Wide screens: keep the skylines a sensible height and repeat them sideways. */
+/* Wide screens: keep the skylines a sensible height, shown once. */
 @media (min-width: 700px) {
-  html.mockup .chest-stage { background-size: auto 40%, auto !important; background-repeat: repeat-x, no-repeat !important; }
-  html.mockup .page-head:has(+ main [data-board-tabs]), html.mockup .page-head:has(+ main [data-av-room]) { background-size: auto 180px, auto !important; background-repeat: repeat-x, no-repeat !important; }
-  html.mockup .run .q-card::before { background-size: auto 134px, auto; background-repeat: repeat-x, no-repeat; }
+  html.mockup .chest-stage { background-size: auto 40%, auto !important; }
+  html.mockup .page-head:has(+ main [data-board-tabs]), html.mockup .page-head:has(+ main [data-av-room]) { background-size: auto 180px, auto !important; }
 }
