@@ -1,4 +1,4 @@
-/* The trial look (?mockup=on). Every rule starts with html.mockup, so nobody else is affected. See js/mockup.js.
+/* The picture look. Every rule starts with html.mockup, so ?mockup=off (or Look.NEW_PICTURES) removes it. See js/mockup.js.
    One evening sky for everything: dark at the top, a warm line at the horizon, black paper-cut shapes in front.
    Flat colours, no gloss and no glows. */
 html.mockup { --mk-sky: #3A3566; --mk-low: #B9777A; --mk-ink: #141127; --mk-art: url("img/mockup/macbeth.webp"); }
@@ -30,10 +30,10 @@ html.mockup .page-head:has(+ main [data-board-tabs]),
 html.mockup .page-head:has(+ main [data-av-room]) {
   padding-bottom: 96px; background: url("img/mockup/macbeth.webp") center bottom / 100% auto no-repeat, linear-gradient(#1C1938, #4A3F72) !important;
 }
-/* Dressing room: objects stand on wooden shelves. */
-html.mockup [data-av-room] .av-item:has(.av-obj) { background: #4A2F22; border-color: #2E1C14; border-bottom: 8px solid #8A5A33; color: #FBE9C0; }
-html.mockup [data-av-room] .av-item:has(.av-obj) .av-obj { background: transparent; }
-html.mockup [data-av-room] .av-item:has(.av-obj)[aria-pressed="true"] { border-color: #E9C46A; }
+/* Trial only (?mockup=on), with the avatar options: objects stand on wooden shelves. */
+html.mockup-trial [data-av-room] .av-item:has(.av-obj) { background: #4A2F22; border-color: #2E1C14; border-bottom: 8px solid #8A5A33; color: #FBE9C0; }
+html.mockup-trial [data-av-room] .av-item:has(.av-obj) .av-obj { background: transparent; }
+html.mockup-trial [data-av-room] .av-item:has(.av-obj)[aria-pressed="true"] { border-color: #E9C46A; }
 html.mockup .mk-card { margin: 14px auto 0; max-width: 150px; padding: 12px; border-radius: 16px; background: #F3E9D2; border: 2px solid var(--mk-ink); }
 html.mockup .mk-card svg { display: block; width: 100%; }
 html.mockup .av-dialog .mk-card { max-width: 220px; }

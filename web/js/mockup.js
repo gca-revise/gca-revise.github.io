@@ -1,7 +1,7 @@
-// The trial look, shown only with ?mockup=on (Look.detailed()), so the teacher can send a link and ask for advice.
-// Nothing here runs for anyone else. The rule it tries: avatars and what they wear or hold are drawn simply;
-// backgrounds, chests and question pictures are more detailed, flat and lit the same way.
-// Colours and layout are in mockup.css. To remove the trial, delete these two files, img/mockup/ and the lines that name them.
+// The picture look (Look.detailed()): silhouettes behind the home cards, chest, league and dressing room, a symbolic
+// object on quotes that name one, and characters on stage directions about them. Colours and layout are in mockup.css.
+// To switch it off for everyone, set Look.NEW_PICTURES to false. trial() is only for devices that opened ?mockup=on:
+// the avatar options and the scrolling text pages, which students do not have yet.
 const Mockup = {
   // A symbolic object appears on a quote only when the quote itself names it, so it never gives away more than the words.
   OBJECTS: [[/dagger/i, "daggers"], [/candle|taper/i, "candle"], [/\bcrown/i, "goldcrown"], [/raven/i, "raven"], [/\bring\b/i, "ring"],
@@ -33,16 +33,19 @@ const Mockup = {
   },
 
   start() {
+    if (typeof Mascots !== "undefined") {
+      const speaker = Mascots.speakerOf.bind(Mascots);
+      Mascots.speakerOf = (q) => speaker(q) || (q && this.ABOUT[q.id]) || "";
+    }
+    new MutationObserver(() => this.decorate()).observe(document.getElementById("app"), { childList: true, subtree: true });
+  },
+
+  trial() {
     // The scrolling text worlds (the silhouette ones). Other texts keep their usual pages.
     const worlds = WorldScenes.on.bind(WorldScenes);
     WorldScenes.on = (id) => worlds(id) || !!(WorldScenes.DEFS[id] && WorldScenes.DEFS[id].scroll);
     // The polished simple avatars.
     if (typeof AvatarPolish !== "undefined") AvatarPolish.on = () => true;
-
-    if (typeof Mascots !== "undefined") {
-      const speaker = Mascots.speakerOf.bind(Mascots);
-      Mascots.speakerOf = (q) => speaker(q) || (q && this.ABOUT[q.id]) || "";
-    }
 
     const panel = Avatar.panelHtml.bind(Avatar);
     Avatar.panelHtml = () => {
@@ -55,8 +58,7 @@ const Mockup = {
       const title = document.getElementById("av-dialog-title"), object = Avatar.clean(look).object;
       if (title && object) { Avatar.needArt(); title.insertAdjacentHTML("beforebegin", this.card(object)); }
     };
-
-    new MutationObserver(() => this.decorate()).observe(document.getElementById("app"), { childList: true, subtree: true });
   },
 };
 if (Look.detailed()) Mockup.start();
+if (Look.trial()) Mockup.trial();

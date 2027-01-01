@@ -2,7 +2,7 @@
 // The new look (question screens, home screen, worlds, tab bar) is on for everyone (9 Dec).
 // ?new=off goes back to the old look on that device (?new=on turns it back on).
 // Add ?theme=dark to try dark mode (?theme=light to go back).
-// ?mockup=on is a trial of a more detailed look, to show people for advice (?mockup=off to leave).
+// ?mockup=off switches off the picture look on that device (see init for the other values).
 // The choice is remembered on this device, so it stays on while you move around the app.
 const Look = {
   remember(param, key) {
@@ -23,12 +23,19 @@ const Look = {
     root.toggle("new-home", this.isHome);
     root.toggle("theme-dark", this.dark);
     root.toggle("reduce-motion", this.reduceMotion());
-    // ?mockup=on shows the trial look (mockup.js) on that device; ?mockup=off leaves it. Off for everyone else.
-    this.mockup = this.remember("mockup", "gca-mockup") === "on" && this.isNew;
+    // The picture look (mockup.js, mockup.css): on for everyone. NEW_PICTURES: false switches it off for everyone;
+    // ?mockup=off switches it off on one device. ?mockup=on also shows the avatar and text-page trials there,
+    // and ?mockup=live goes back to what students see.
+    const choice = this.remember("mockup", "gca-mockup");
+    this.mockup = this.isNew && choice !== "off" && (this.NEW_PICTURES || choice === "on");
+    this.trialOn = this.isNew && choice === "on";
     root.toggle("mockup", this.mockup);
+    root.toggle("mockup-trial", this.trialOn);
   },
 
+  NEW_PICTURES: true,
   detailed() { return !!this.mockup; },
+  trial() { return !!this.trialOn; },
 
   setDark(on) {
     try { localStorage.setItem("gca-theme", on ? "dark" : "light"); } catch (e) {}
