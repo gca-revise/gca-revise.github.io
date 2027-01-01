@@ -139,7 +139,7 @@ const ScrollWorld = {
     },
     inspector: {
       objects: ["photo", "ring", "phone"],
-      names: ["dining", "town", "townlit", "door", "mansion", "mansionlit", "walker"],
+      names: ["dining", "town", "townlit", "door", "mansion", "mansionlit", "stander"],
       // Priestley's lighting: "pink and intimate until the Inspector arrives, and then it should be brighter and harder".
       // The doorbell rings as the light changes. Then the Birling works smoking by day, and the fire he warns of.
       sky: [[0,"#2b121c","#6b2f42","#c0707a"],[.2,"#2a1220","#6a2c48","#b8687c"],[.3,"#0d1020","#232a47","#6a4a58"],[.355,"#0d1020","#232a47","#6a4a58"],[.39,"#333b4a","#8792a6","#f4f7fc"],[.6,"#2d3442","#717c90","#dde3ec"],[.72,"#3f4756","#7f8898","#cfd2d4"],[.82,"#474957","#8c858a","#d6b99c"],[.91,"#2a1218","#6a2418","#d06a2a"],[1,"#1a0705","#7c2012","#f2933e"]],
@@ -187,29 +187,43 @@ const ScrollWorld = {
           [-.077, .063].forEach((at) => { glow(W/2 + size*at, b - high*.5, size*.025, `rgba(255,214,130,${.95*flicker})`); });
           x.globalAlpha = 1;
         }
-        // the Inspector arrives: in past the lamp and the gates, and up the steps of the Birlings' mansion
-        const come = sm(.13,.2,p), leave = sm(.355,.385,p), front = pic("mansion"), him = pic("walker");
+        // the Inspector arrives: out of the fog into the lamplight at the Birlings' gates, where he stands
+        // while his shadow climbs the front of the mansion. Nothing walks, so nothing can seem to go backwards.
+        const come = sm(.13,.2,p), leave = sm(.355,.385,p), front = pic("mansion"), him = pic("stander");
         if (come && leave < 1 && front && him) {
-          const walk = clamp((p - .17) / .175), up = sm(.8,1,walk);
-          // where he is, in the picture's own measurements: he walks right and away from us, getting smaller
-          const mx = mix(110, 780, walk), foot = mix(mix(590, 545, walk), 480, up), high = mix(215, 100, walk);
-          // on a narrow screen the view follows him along
-          const w = Math.max(W, Math.min(H*1.5, W*2)), k = w/1101, sh = 619*k, b = H + (1-come)*H*.4;
-          const left = Math.max(W - w, Math.min(0, W*.5 - mx*k)), at = (px, py) => [left + px*k, b - sh + py*k];
+          const w = Math.max(W, Math.min(H*1.5, W*1.6)), k = w/1101, sh = 619*k, b = H + (1-come)*H*.4;
+          const left = Math.max(W - w, Math.min(0, W*.5 - 500*k)), at = (px, py) => [left + px*k, b - sh + py*k];
+          const shape = (height) => (height*k*him.width)/him.height;
           x.globalAlpha = come * (1 - leave);
           glow(...at(780,380), w*.38, "rgba(190,150,190,.55)");
           x.fillStyle = "#0b0910"; x.fillRect(0, b - sh*.12, W, H);
           put("mansion", "#0b0910", left + w/2, b, w, 1);
           put("mansionlit", "#f2b779", left + w/2, b, w, 1);
-          glow(...at(52,348), w*.09, `rgba(255,196,100,${.8*flicker})`);
+          glow(...at(52,348), w*.17, `rgba(255,196,100,${.85*flicker})`);
           glow(...at(780,403), w*.05, `rgba(255,214,140,${.8*flicker})`);
-          const bob = walk > 0 && walk < 1 ? Math.abs(Math.sin(walk*34))*high*k*.025 : 0;
-          const [hx, hy] = at(mx, foot), tall = high*k;
-          glow(hx, hy - tall*.55, tall*.65, "rgba(255,225,190,.55)");
+          // his shadow, thrown by the lamp behind him, growing up the front of the house
+          const grow = sm(.24,.345,p);
+          if (grow) {
+            const tall = mix(200, 390, grow), [sx, sy] = at(mix(520, 770, grow), 530);
+            x.globalAlpha = come * (1 - leave) * .74 * clamp(grow*3);
+            x.filter = "blur(2px)";
+            put("stander", "#000000", sx, sy, shape(tall), 1);
+            x.filter = "none";
+            x.globalAlpha = come * (1 - leave);
+          }
+          const seen = sm(.17,.24,p), [hx, hy] = at(235, 578);
+          glow(hx, hy - 125*k, 170*k, `rgba(255,214,150,${.75*seen})`);
+          x.globalAlpha = come * (1 - leave) * seen;
           x.shadowColor = "rgba(255,214,160,.95)"; x.shadowBlur = 7;
-          put("walker", "#030206", hx, hy - bob, (tall*him.width)/him.height, 1);
+          put("stander", "#030206", hx, hy, shape(225), 1);
           x.shadowBlur = 0;
+          // the fog he steps out of, thinning to a low drift
+          const fog = (1 - .75*sm(.18,.28,p)) * come * (1 - leave);
           x.globalAlpha = 1;
+          [[150,470,150],[290,420,130],[230,560,170],[60,540,140],[400,550,130]].forEach(([fx, fy, r], i) => {
+            const [cx, cy] = at(fx + (still ? 0 : Math.sin(t*.4 + i*2)*22), fy);
+            glow(cx, cy, r*k, `rgba(196,190,205,${.6*fog})`);
+          });
         }
         // the bell: the Inspector is in the doorway, the family around him, and the light is hard and white
         const inside = sm(.36,.4,p) * (1 - sm(.62,.7,p)), art = pic("door");
@@ -457,6 +471,16 @@ const ScrollWorld = {
      if(rain&&!still){x.strokeStyle=`rgba(200,210,240,${.35*rain})`;x.lineWidth=1;x.beginPath();drops.forEach(([a,b,v])=>{const yy=((b+t*v*1.3)%1)*H,xx=((a+1-(t*v*.25)%1)%1)*W;x.moveTo(xx,yy);x.lineTo(xx-4,yy+16*v)});x.stroke();
       if(t>next){flash=1;next=t+4+Math.random()*5}if(flash>.01){x.fillStyle=`rgba(225,230,255,${flash*.35*rain})`;x.fillRect(0,0,W,H);flash*=.86}}
     };
+    let button = null;
+    if (scene.cue) {
+      button = document.createElement("button");
+      button.type = "button";
+      button.className = "sw-bell";
+      button.hidden = true;
+      button.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3a1.5 1.5 0 0 1 1.5 1.5v.7A6 6 0 0 1 18 11v4l2 3H4l2-3v-4a6 6 0 0 1 4.500-5.800v-.7A1.500 1.500 0 0 1 12 3Zm-2.5 16h5a2.500 2.500 0 0 1-5 0Z"/></svg><span>Ring the bell</span>`;
+      button.addEventListener("click", () => Sound[scene.cue.sound](true));
+      host.append(button);
+    }
     const draw = (ms) => {
       asked = false;
       if (!c.isConnected) return stop();
@@ -468,10 +492,9 @@ const ScrollWorld = {
       p = P;
       // A scene can make a sound as you scroll down past a point: once each time the site is opened.
       const cue = scene.cue;
-      if (cue && before !== null && before < cue.at && p >= cue.at && !ScrollWorld.heard[id]) {
-        ScrollWorld.heard[id] = true;
-        Sound[cue.sound]();
-      }
+      if (cue && before !== null && before < cue.at && p >= cue.at && !ScrollWorld.heard[id]) ScrollWorld.heard[id] = Sound[cue.sound]();
+      // and around that point there is a button to ring it by hand, for anyone the browser kept quiet
+      if (button) button.hidden = !(p > cue.at - .05 && p < cue.at + .09);
       x.setTransform(D,0,0,D,0,0);
       const S = sky(p), back = x.createLinearGradient(0,0,0,H*.82);
       back.addColorStop(0,S[0]); back.addColorStop(.6,S[1]); back.addColorStop(1,S[2]);

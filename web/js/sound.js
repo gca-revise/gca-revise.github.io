@@ -104,17 +104,19 @@ const Sound = {
       [1318.5, 0.26, 0.9], [1046.5, 0.26, 0.9], [783.99, 0.26, 0.9]], "triangle", 0.1);
   },
 
-  // A front door bell: a sharp, fast ringing, twice. Silent until the student has tapped or clicked the page,
-  // as the browser would otherwise hold the ring and play it late.
-  bell() {
-    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+  // A front door bell: a sharp, fast ringing, twice. Returns whether it rang. On its own it stays silent if
+  // Sound is off, or if the student has not yet tapped or clicked the page (the browser would hold the ring
+  // and play it late). `asked` is a tap on the bell itself, which always rings.
+  bell(asked) {
+    if (!asked && (!this.enabled() || (navigator.userActivation && !navigator.userActivation.hasBeenActive))) return false;
     const strikes = [0, 0.5].flatMap((from) => Array.from({ length: 7 }, (_, i) => from + i * 0.05));
-    this.tones(strikes.flatMap((at) => [[1480, at, 0.14], [2217, at, 0.09]]), "triangle", 0.07);
+    this.tones(strikes.flatMap((at) => [[1480, at, 0.14], [2217, at, 0.09]]), "triangle", 0.18, asked);
+    return true;
   },
 
   // Plays a list of [pitch, delay, length] notes.
-  tones(list, type, gain) {
-    if (!this.enabled()) return;
+  tones(list, type, gain, asked) {
+    if (!asked && !this.enabled()) return;
     try {
       const ctx = this.audio();
       if (!ctx) return;
