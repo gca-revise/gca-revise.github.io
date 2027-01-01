@@ -26,7 +26,23 @@ const Mockup = {
     });
   },
 
+  // The chest's skyline: the text being worked on; from anywhere else (home, Review, Techniques) the next one in turn.
+  turn: 0,
+  chestText(hash = location.hash) {
+    const here = (hash.match(/^#\/text\/([\w-]+)/) || [])[1];
+    if (here && Data.text(here)) return here;
+    const ids = Data.texts.map((t) => t.id).filter((id) => typeof Years === "undefined" || !Years.isLocked(id));
+    try { this.turn = Number(localStorage.getItem("gca-chest-scene")) || 0; localStorage.setItem("gca-chest-scene", this.turn + 1); } catch (e) { this.turn += 1; }
+    return ids[this.turn % ids.length] || "macbeth";
+  },
+
   start() {
+    const show = Chest.stage.show.bind(Chest.stage);
+    Chest.stage.show = (button) => {
+      const open = !!Chest.stage.el;
+      show(button);
+      if (!open && Chest.stage.el) Chest.stage.el.dataset.text = this.chestText();
+    };
     if (typeof Mascots !== "undefined") {
       const speaker = Mascots.speakerOf.bind(Mascots);
       Mascots.speakerOf = (q) => speaker(q) || (q && this.ABOUT[q.id]) || "";

@@ -19,8 +19,8 @@ html.mockup .text-card[data-text]:not([data-text="techniques"]) :is(.tc-name, .t
 /* Questions: a symbolic object, only when the quote itself names it. No skyline: it did not help with the question. */
 html.mockup .mk-obj { align-self: center; height: 84px; max-width: 96px; object-fit: contain; }
 
-/* Chest: the same sky, a castle, and much less shine. */
-html.mockup .chest-stage { background: url("img/mockup/macbeth.webp") center bottom / 100% auto no-repeat, linear-gradient(#141127, #2F2B55 55%, #7A5270) !important; }
+/* Chest: the sky and skyline of the text in play (mockup.js sets data-text), and much less shine. */
+html.mockup .chest-stage { background: var(--mk-art) center bottom / 100% auto no-repeat, linear-gradient(#141127, var(--mk-sky) 55%, var(--mk-low)) !important; }
 html.mockup .chest-stage::before { display: none; }
 html.mockup .chest-scene [data-part="rays"], html.mockup .chest-scene [data-part="glow"] { opacity: 0.25; }
 html.mockup .chest-scene { filter: saturate(0.8); }
