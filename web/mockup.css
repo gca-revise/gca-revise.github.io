@@ -2,10 +2,10 @@
    One evening sky for everything: dark at the top, a warm line at the horizon, black paper-cut shapes in front.
    Flat colours, no gloss and no glows. */
 html.mockup { --mk-sky: #3A3566; --mk-low: #B9777A; --mk-ink: #141127; --mk-art: url("img/mockup/macbeth.webp"); }
-html.mockup [data-text="macbeth"] { --mk-sky: #2F2B55; --mk-low: #9A5F78; --mk-art: url("img/mockup/macbeth.webp"); }
-html.mockup [data-text="inspector"] { --mk-sky: #4A2A3A; --mk-low: #C08255; --mk-art: url("img/mockup/inspector.webp"); }
-html.mockup [data-text="jekyll-hyde"] { --mk-sky: #22393F; --mk-low: #7F9A86; --mk-art: url("img/mockup/jekyll-hyde.webp"); }
-html.mockup [data-text="frankenstein"] { --mk-sky: #1F3355; --mk-low: #6E9CB0; --mk-art: url("img/mockup/frankenstein.webp"); }
+html.mockup [data-text="macbeth"] { --mk-sky: #2A1038; --mk-low: #B8404F; --mk-art: url("img/mockup/macbeth.webp"); }
+html.mockup [data-text="inspector"] { --mk-sky: #3A2E30; --mk-low: #E39138; --mk-art: url("img/mockup/inspector.webp"); }
+html.mockup [data-text="jekyll-hyde"] { --mk-sky: #0E2A24; --mk-low: #6DAA78; --mk-art: url("img/mockup/jekyll-hyde.webp"); }
+html.mockup [data-text="frankenstein"] { --mk-sky: #0E2C55; --mk-low: #86CBE0; --mk-art: url("img/mockup/frankenstein.webp"); }
 html.mockup [data-text="power-conflict"] { --mk-sky: #42294F; --mk-low: #C9805C; --mk-art: url("img/mockup/power-conflict.webp"); }
 
 /* Home: each text is a picture card. */
