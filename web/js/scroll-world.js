@@ -138,34 +138,47 @@ const ScrollWorld = {
       },
     },
     inspector: {
-      objects: ["ring"],
+      objects: ["photo", "ring", "phone"],
       names: ["dining", "town", "townlit", "door", "house", "houselit", "man"],
-      // pink and intimate, then the streets of Brumley, then the hard light and the fire the Inspector warns of
-      sky: [[0,"#2b121c","#6b2f42","#c0707a"],[.22,"#24101c","#5a2a44","#9a5a68"],[.42,"#0b101d","#1d2741","#5d4a50"],[.62,"#090b14","#201b2b","#6e4330"],[.8,"#141821","#474f60","#c4cad2"],[1,"#1a0705","#7c2012","#f2933e"]],
-      night: (p) => sm(.3,.45,p) * (1 - sm(.66,.8,p)),
+      // Priestley's lighting: "pink and intimate until the Inspector arrives, and then it should be brighter and harder".
+      // The doorbell rings as the light changes. Then the Birling works smoking by day, and the fire he warns of.
+      sky: [[0,"#2b121c","#6b2f42","#c0707a"],[.2,"#2a1220","#6a2c48","#b8687c"],[.3,"#0d1020","#232a47","#6a4a58"],[.355,"#0d1020","#232a47","#6a4a58"],[.39,"#333b4a","#8792a6","#f4f7fc"],[.6,"#2d3442","#717c90","#dde3ec"],[.72,"#3f4756","#7f8898","#cfd2d4"],[.82,"#474957","#8c858a","#d6b99c"],[.91,"#2a1218","#6a2418","#d06a2a"],[1,"#1a0705","#7c2012","#f2933e"]],
+      night: (p) => sm(.2,.28,p) * (1 - sm(.34,.37,p)),
+      cue: { at: .375, sound: "bell" },
       paint(g) {
         const { x, W, H, U, p, t, still, glow, put, pic, thing, clouds, mist } = g;
         const flicker = still ? 1 : .9 + .06 * Math.sin(t * 6) + .04 * Math.sin(t * 15);
-        // the town: far behind the party, then all around, then behind the Inspector
-        const out = sm(.36,.5,p), end = sm(.66,.88,p);
+        const hover = (speed) => (still ? 0 : Math.sin(t*speed)*9);
+        // Brumley by day once he has gone, the factory chimneys smoking, until the sky catches fire
+        const out = sm(.62,.74,p), fire = sm(.86,.98,p);
         if (out) {
-          const w = Math.max(W, 700*U) * mix(mix(.8,1.2,out),.95,end), base = mix(mix(H*.86,H*1.03,out),H*.84,end);
+          const w = Math.max(W, 700*U) * mix(.85,1.1,sm(.62,1,p)), base = H*mix(1.25,1,out);
           x.globalAlpha = out;
+          const h = (w*617)/1099, lamps = sm(.82,.92,p);
           [-1,0,1].forEach((i) => {
-            const cx = W/2 + i*(w-2);
+            // a phone looks at the mill end of the picture, where the chimneys are
+            const cx = W/2 + (W < H ? w*.22 : 0) + i*(w-2);
             if (cx - w/2 > W || cx + w/2 < 0) return;
+            // smoke from the factory chimneys (where each one stands in the picture)
+            [[.052,.396],[.106,.289],[.375,.378],[.896,.401]].forEach(([a,c], n) => {
+              for (let j = 0; j < 10; j++) {
+                const k = ((still ? 0 : t*.07) + j/10 + n*.23) % 1;
+                const sx = cx - w/2 + a*w + k*k*w*.11 + Math.sin(k*9 + n)*w*.006, sy = base - h*.86 + c*h - k*h*.42;
+                glow(sx, sy, w*(.012 + k*.05), `rgba(52,50,58,${out*.8*(1-k)})`);
+              }
+            });
             put("town", "#0b0a12", cx, base, w, .86);
-            x.globalAlpha = out * (1 - end*.8) * .7; put("townlit", "#ffc978", cx, base, w, .86); x.globalAlpha = out;
+            x.globalAlpha = out * lamps * .6; put("townlit", "#ffc978", cx, base, w, .86); x.globalAlpha = out;
           });
           const floor = base + ((w*617)/1099)*.13;
           x.fillStyle = "#0b0a12"; x.fillRect(0, floor, W, Math.max(0, H - floor));
           x.globalAlpha = 1;
-          clouds(end, "20,14,20");
+          clouds(fire, "20,14,20");
         }
         // the dining room: champagne, candles and a warm pink light
-        const gone = sm(.12,.24,p), room = pic("dining");
+        const gone = sm(.12,.22,p), room = pic("dining");
         if (gone < 1 && room) {
-          const w = Math.max(W, Math.min(H*1.05, W*1.12)) * (1 + gone*.5), sh = (w*room.height)/room.width, b = H + gone*H*.5;
+          const w = Math.max(W, Math.min(H*1.05, W*1.12)) * (1 + gone*.5), b = H + gone*H*.5;
           const size = Math.min(w, H*1.05), high = (size*room.height)/room.width;
           x.globalAlpha = 1 - sm(.5,1,gone);
           glow(W/2, b - high*.38, size*.6, `rgba(255,190,150,${.55*flicker})`);
@@ -174,11 +187,11 @@ const ScrollWorld = {
           [-.077, .063].forEach((at) => { glow(W/2 + size*at, b - high*.5, size*.025, `rgba(255,214,130,${.95*flicker})`); });
           x.globalAlpha = 1;
         }
-        // outside the Birlings' house: the Inspector waits under the lamp, then walks up to the door
-        const come = sm(.13,.22,p), leave = sm(.4,.5,p), front = pic("house"), him = pic("man");
+        // outside the Birlings' house: the Inspector waits under the lamp
+        const come = sm(.13,.2,p), leave = sm(.355,.385,p), front = pic("house"), him = pic("man");
         if (come && leave < 1 && front && him) {
-          const w = Math.max(W, Math.min(H*1.15, W*1.2)), sh = (w*front.height)/front.width, b = H + (1-come)*H*.4 + leave*H*.5, left = W/2 - w/2;
-          x.globalAlpha = come * (1 - sm(.6,1,leave));
+          const w = Math.max(W, Math.min(H*1.15, W*1.2)), sh = (w*front.height)/front.width, b = H + (1-come)*H*.4, left = W/2 - w/2;
+          x.globalAlpha = come * (1 - leave);
           glow(W/2, b - sh*.35, w*.55, "rgba(170,140,190,.4)");
           const lampX = left + w*.167, lampY = b - sh*.76;
           glow(lampX, lampY, w*.2, `rgba(255,196,100,${.6*flicker})`);
@@ -186,39 +199,40 @@ const ScrollWorld = {
           put("house", "#0b0910", W/2, b, w, 1);
           put("houselit", "#ffc0a0", W/2, b, w, 1);
           x.fillStyle = `rgba(255,214,140,${.85*flicker})`; x.beginPath(); x.ellipse(lampX, lampY, w*.011, w*.018, 0, 0, 7); x.fill();
-          // he moves as you scroll: a slight rise and fall with each step
-          const walk = sm(.25,.4,p), at = mix(.3,.73,walk), tall = sh*.42, wide = (tall*him.width)/him.height;
-          const step = walk > 0 && walk < 1 ? Math.abs(Math.sin(walk*26))*tall*.015 : 0;
+          // he waits, lurking by the lamp, until the bell
+          const at = .3, tall = sh*.42, wide = (tall*him.width)/him.height;
           glow(left + w*at, b - sh*.11 - tall*.55, tall*.55, "rgba(255,225,190,.32)");
-          put("man", "#050308", left + w*at, b - sh*.1 - step, wide, 1);
+          put("man", "#050308", left + w*at, b - sh*.1, wide, 1);
           x.globalAlpha = 1;
         }
-        // Gerald's ring
-        const ring = sm(.49,.55,p) * (1 - sm(.62,.68,p));
-        if (ring) {
-          const ry = H*.36 + (still ? 0 : Math.sin(t*1.4)*9);
-          x.globalAlpha = ring; glow(W*.5, ry, 140*U, "rgba(255,215,160,.4)"); x.globalAlpha = 1;
-          thing("ring", W*.5, ry, U*180, 0, ring);
-        }
-        // the Inspector in the doorway, the family around him
-        const door = sm(.68,.95,p), art = pic("door");
-        if (door && art) {
-          const w = Math.max(W, Math.min(H*1.1, W*1.14)), sh = (w*art.height)/art.width, b = H + (1-door)*H*.5, top = b - sh;
-          const fire = sm(.9,1,p);
-          x.globalAlpha = sm(0,.4,door);
-          const haze = x.createLinearGradient(0, top - sh*.2, 0, top + sh*.55);
-          const tone = fire > .5 ? "214,110,56" : "150,158,172";
-          haze.addColorStop(0, `rgba(${tone},0)`); haze.addColorStop(1, `rgba(${tone},.85)`);
-          x.fillStyle = haze; x.fillRect(0, top - sh*.2, W, H);
-          glow(W*.5, top + sh*.55, w*.3, fire > .5 ? `rgba(255,190,90,${.9*flicker})` : "rgba(255,255,255,.85)");
-          put("door", "#0b0708", W/2, b, w, 1);
-          x.fillStyle = "#0b0708"; x.fillRect(0, b - sh*.11, W, H);
-          if (!still && fire) for (let i = 0; i < 26; i++) {
-            const k = (t*(.1 + (i%5)*.02) + i*.137) % 1;
-            x.fillStyle = `rgba(255,${150 + (i%4)*25},60,${fire*(1-k)})`;
-            x.fillRect(((i*.381) % 1)*W + Math.sin(t*2 + i)*8, H - k*H*.85, 2.5, 2.5);
-          }
+        // the bell: the Inspector is in the doorway, the family around him, and the light is hard and white
+        const inside = sm(.36,.4,p) * (1 - sm(.62,.7,p)), art = pic("door");
+        if (inside && art) {
+          const w = Math.max(W, Math.min(H*1.15, W*1.2)), sh = (w*art.height)/art.width, b = H + sm(.62,.7,p)*H*.5, top = b - sh;
+          x.globalAlpha = inside;
+          const haze = x.createLinearGradient(0, top - sh*.3, 0, top + sh*.6);
+          haze.addColorStop(0, "rgba(226,233,244,0)"); haze.addColorStop(1, "rgba(236,242,250,.92)");
+          x.fillStyle = haze; x.fillRect(0, top - sh*.3, W, H);
+          glow(W*.5, top + sh*.5, w*.42, "rgba(255,255,255,.95)");
+          put("door", "#07080c", W/2, b, w, 1);
+          x.fillStyle = "#07080c"; x.fillRect(0, b - sh*.11, W, H);
           x.globalAlpha = 1;
+        }
+        const flash = sm(.355,.375,p) * (1 - sm(.375,.42,p));
+        if (flash) { x.fillStyle = `rgba(255,255,255,${.6*flash})`; x.fillRect(0, 0, W, H); }
+        // Gerald's ring at the dinner party, Eva Smith's photograph as he questions them, then the telephone rings
+        [["ring", .04, .1, H*.48, 120], ["photo", .47, .55, H*.3, 170], ["phone", .85, .94, H*.36, 170]].forEach(([name, from, to, y, tall]) => {
+          const a = sm(from, from + .03, p) * (1 - sm(to, to + .03, p));
+          if (!a) return;
+          const py = y + (name === "phone" ? 0 : hover(1.4));
+          x.globalAlpha = a; glow(W*.5, py, tall*.85*U, "rgba(255,225,180,.45)"); x.globalAlpha = 1;
+          thing(name, W*.5, py, U*tall, name === "phone" && !still ? Math.sin(t*36)*.05 : 0, a);
+        });
+        // sparks: "fire and blood and anguish"
+        if (!still && fire) for (let i = 0; i < 30; i++) {
+          const k = (t*(.1 + (i%5)*.02) + i*.137) % 1;
+          x.fillStyle = `rgba(255,${150 + (i%4)*25},60,${fire*(1-k)})`;
+          x.fillRect(((i*.381) % 1)*W + Math.sin(t*2 + i)*8, H - k*H*.85, 2.5, 2.5);
         }
         mist(.12*out, "170,150,160");
       },
@@ -344,6 +358,7 @@ const ScrollWorld = {
       },
     },
   },
+  heard: {},
   // The silhouettes, then the detailed objects (img/objects) that float past.
   pictures: (id) => {
     const { names, objects = [] } = ScrollWorld.SCENES[id];
@@ -442,8 +457,15 @@ const ScrollWorld = {
       size();
       t = still ? 0 : ms / 1000;
       const target = where();
+      const before = P;
       P = P === null || still ? target : P + (target - P) * 0.09;
       p = P;
+      // A scene can make a sound as you scroll down past a point: once each time the site is opened.
+      const cue = scene.cue;
+      if (cue && before !== null && before < cue.at && p >= cue.at && !ScrollWorld.heard[id]) {
+        ScrollWorld.heard[id] = true;
+        Sound[cue.sound]();
+      }
       x.setTransform(D,0,0,D,0,0);
       const S = sky(p), back = x.createLinearGradient(0,0,0,H*.82);
       back.addColorStop(0,S[0]); back.addColorStop(.6,S[1]); back.addColorStop(1,S[2]);
