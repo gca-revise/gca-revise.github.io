@@ -254,7 +254,7 @@ const Avatar = {
   howLine() {
     const target = Rubies.target() || Rubies.DEFAULT_TARGET;
     const paid = Rubies.read().weeks.includes(Points.weekKey());
-    const week = paid ? "You’ve won this week’s ruby. The next one starts on Monday." : `Reach ${target} points this week to win a ruby. You have ${Points.weekly()}.`;
+    const week = paid ? "You’ve won this week’s ruby. The next one starts on Monday." : `Reach ${target} points this week to win a ruby. You have ${plural(Points.weekly(), "point")} so far.`;
     return `${week} A chest sometimes hides one too.${this.giftLine()}${this.seenBy()}`;
   },
 
