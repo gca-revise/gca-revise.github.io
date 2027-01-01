@@ -6,7 +6,7 @@
 //  - Pictures: web/img/worlds/<text>-hero.webp, -ground.webp, -path.webp and one for each piece of scenery.
 //  - The symbolic objects (crown, daggers...) come from object-art.js.
 const WorldScenes = {
-  LIVE: [],
+  LIVE: ["macbeth", "jekyll-hyde", "inspector", "frankenstein", "power-conflict"],
   HEAD: { phone: 270, wide: 470 },
   // hero: where the building stands across the wide picture (0 to 1), so a phone can centre on it.
   // weather: the slow movement over the picture (weather()); it stops with Reduce motion.

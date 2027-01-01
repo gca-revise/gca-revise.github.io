@@ -455,31 +455,6 @@ const ScrollWorld = {
       if (ready()) scene.paint({ thing, x, W, H, U, p, t, still, night, glow, put, pic: (n) => art[n].naturalWidth ? art[n] : null, poly, land, clouds, mist, storm, drops, R1, R2, R3 });
       if (!still) ask();
     };
-    // The path: a winding line from each step to the next, solid gold once the step is done.
-    const NS = "http://www.w3.org/2000/svg", line = document.createElementNS(NS, "svg");
-    line.setAttribute("class", "sw-path");
-    line.setAttribute("aria-hidden", "true");
-    trail.prepend(line);
-    const path = () => {
-      if (!c.isConnected) return stop();
-      const box = trail.getBoundingClientRect();
-      const stops = [...trail.querySelectorAll(".sw-set")].map((el) => {
-        const r = el.querySelector(".sw-disc").getBoundingClientRect();
-        return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, done: el.classList.contains("is-complete"), group: el.parentElement };
-      });
-      line.setAttribute("width", box.width);
-      line.setAttribute("height", box.height);
-      line.innerHTML = stops.slice(1).map((b, i) => {
-        const a = stops[i], mid = (a.y + b.y) / 2;
-        // Between two groups the path goes round the quotation, down the left-hand edge.
-        const d = a.group === b.group
-          ? `M${a.x} ${a.y}C${a.x} ${mid} ${b.x} ${mid} ${b.x} ${b.y}`
-          : `M${a.x} ${a.y}C${a.x} ${a.y + 90} 7 ${a.y + 70} 7 ${a.y + 170}L7 ${b.y - 170}C7 ${b.y - 70} ${b.x} ${b.y - 90} ${b.x} ${b.y}`;
-        return `<path d="${d}"${a.done ? ` class="is-done"` : ""}/>`;
-      }).join("");
-    };
-    path();
-    if (window.ResizeObserver) new ResizeObserver(() => { if (c.isConnected) path(); }).observe(trail);
     const ask = () => { if (!asked) { asked = true; requestAnimationFrame(draw); } };
     const stop = () => { window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); };
     window.addEventListener("scroll", ask, { passive: true });

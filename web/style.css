@@ -2808,8 +2808,6 @@ body:has(#celebrate) .nl-onfire { visibility: hidden; }
 .world-scroll .sw-done { padding: 4px 14px; border-radius: 999px; background: rgba(12,8,20,.6); font-weight: 800; font-size: 13px; text-shadow: none; }
 .world-scroll .sw-sets { position: relative; display: flex; flex-direction: column; gap: 38px; padding: 12vh 0; }
 .world-scroll .sw-trail { position: relative; }
-.world-scroll .sw-path { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; stroke: #FFE3A3; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0 14; filter: drop-shadow(0 0 4px rgba(0,0,0,.9)); }
-.world-scroll .sw-path .is-done { stroke: #F2B632; stroke-dasharray: none; }
 .world-scroll .sw-set { display: flex; align-items: center; gap: 14px; width: min(300px, 86%); box-sizing: border-box; padding: 11px 14px; border: 1px solid rgba(244,239,230,.35); border-radius: 16px; background: rgba(14,11,22,.68); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #F4EFE6; text-decoration: none; font-weight: 800; font-size: 15px; line-height: 1.25; align-self: flex-start; }
 .world-scroll .sw-set:nth-child(even) { align-self: flex-end; flex-direction: row-reverse; text-align: right; }
 .world-scroll .sw-set:nth-child(even) .sw-name b { margin-left: auto; }
