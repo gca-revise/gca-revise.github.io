@@ -12,13 +12,13 @@ const mix = (a, b, t) => a + (b - a) * t;
 const ScrollWorld = {
   SCENES: {
     macbeth: {
+      objects: ["daggers"],
       names: ["heath", "castle", "windows", "wood"],
       // sky keyframes: progress, top, middle, horizon
       sky: [[0,"#151a2e","#3b3f63","#7d7190"],[.22,"#10142a","#343a5c","#6d7b74"],[.42,"#060a1e","#152046","#3a3f6e"],[.58,"#12060f","#4a0f1e","#a8332a"],[.74,"#1b1330","#7a3550","#e58a4e"],[1,"#27365c","#c46a5a","#f6c77a"]],
       night: (p) => sm(.2,.4,p) * (1 - sm(.66,.82,p)),
       paint(g) {
-        const { x, W, H, U, p, t, still, night, glow, put, poly, land, clouds, mist, R1, R2, R3, drops, storm } = g;
-        function dagger(px,py,s,a){x.save();x.globalAlpha=a;glow(px,py,120*s,'rgba(190,215,255,.35)');x.translate(px,py);x.rotate(Math.PI-.55);x.scale(s,s);const g=x.createLinearGradient(-8,0,8,0);g.addColorStop(0,'#8d9ab4');g.addColorStop(.5,'#f3f7ff');g.addColorStop(1,'#6b7690');x.fillStyle=g;poly([[0,-92],[8,-66],[6,18],[-6,18],[-8,-66]]);x.fillStyle='#c9a35a';poly([[-24,18],[24,18],[18,27],[-18,27]]);x.fillRect(-5,27,10,34);x.beginPath();x.arc(0,66,7,0,7);x.fill();x.fillStyle='rgba(150,10,20,.85)';poly([[0,-92],[8,-66],[6,-40],[1,-52],[-2,-34],[-8,-66]]);x.restore()}
+        const { x, W, H, U, p, t, still, night, glow, put, thing, poly, land, clouds, mist, R1, R2, R3, drops, storm } = g;
         // moon sinks, sun rises
         const my=H*mix(.5,.14,sm(.18,.45,p))+H*.6*sm(.6,.85,p),mx=W*mix(.8,.68,p);
         if(p<.86){glow(mx,my,90*U,'rgba(230,230,255,.35)');x.fillStyle=p>.52&&p<.7?'#e88a6c':'#eceafa';x.beginPath();x.arc(mx,my,26*U,0,7);x.fill()}
@@ -38,7 +38,7 @@ const ScrollWorld = {
           if(!still)for(let i=0;i<12;i++){const k=(t*.25+i/12)%1;x.fillStyle=`rgba(150,255,170,${.4*(1-k)})`;x.beginPath();x.arc(W/2+Math.sin(i*2+t)*hw*.035*(.4+k),gy-k*hw*.16,(.004+k*.012)*hw,0,7);x.fill()}
           x.globalAlpha=1}
         // the dagger
-        const da=sm(.5,.56,p)*(1-sm(.63,.69,p));if(da)dagger(W*.5,H*.4+(still?0:Math.sin(t*1.4)*10),U*1.15,da);
+        const da=sm(.5,.56,p)*(1-sm(.63,.69,p));if(da){const dy=H*.36+(still?0:Math.sin(t*1.4)*10);x.globalAlpha=da;glow(W*.5,dy,138*U,"rgba(190,215,255,.35)");x.globalAlpha=1;thing("daggers",W*.5,dy,U*210,Math.PI-.55,da)}
         // Birnam Wood: two ranks of the army, marching opposite ways, rise towards the castle
         const wood=sm(.66,.97,p);if(wood){const tw=Math.max(520*U,W*.75);
           [["#1c2829",.74,.86,1],["#0a1112",1,1,-1]].forEach(([colour,size,at,way],row)=>{const w=tw*size,y=H*at+(1-wood)*H*(.3+row*.1)+H*.02+(still?0:Math.sin(t*2.2+row*2)*2);
@@ -50,11 +50,12 @@ const ScrollWorld = {
       },
     },
     "jekyll-hyde": {
+      objects: ["cane"],
       names: ["street", "streetlit", "london", "londonlit", "lab"],
       sky: [[0,"#14161c","#2f3334","#75714c"],[.22,"#10131d","#262d3c","#5f6258"],[.42,"#070b18","#17213f","#48557a"],[.62,"#090a14","#1d1a33","#4f3550"],[.8,"#081512","#14362c","#4c7a50"],[1,"#2a2c45","#8a5a5e","#e3ab7c"]],
       night: (p) => sm(.24,.42,p) * (1 - sm(.7,.88,p)),
       paint(g) {
-        const { x, W, H, U, p, t, still, night, glow, put, pic, poly, clouds, mist } = g;
+        const { x, W, H, U, p, t, still, night, glow, put, pic, thing, clouds, mist } = g;
         const flicker = still ? 1 : .9 + .06 * Math.sin(t * 7) + .04 * Math.sin(t * 17);
         // a full moon climbs over the city, then sinks before dawn
         const up = sm(.2,.5,p), down = sm(.7,.9,p), mx = W * .74, my = H * mix(.46,.17,up) + H * .7 * down;
@@ -92,18 +93,8 @@ const ScrollWorld = {
         // Sir Danvers Carew: the stick, broken in two
         const cane = sm(.48,.54,p) * (1 - sm(.62,.68,p));
         if (cane) {
-          x.save(); x.globalAlpha = cane; x.translate(W*.5, H*.42); x.scale(U*1.1, U*1.1);
-          glow(0,0,110,"rgba(255,220,180,.3)");
-          const lean = still ? 0 : Math.sin(t*1.2)*.06;
-          [[-34,-14,-.95,true],[34,20,-.45,false]].forEach(([dx,dy,a,head]) => {
-            x.save(); x.translate(dx,dy); x.rotate(a + lean);
-            x.fillStyle = "#8a5a34"; x.fillRect(-44,-6,88,12); x.fillStyle = "#b98555"; x.fillRect(-44,-6,88,3);
-            x.fillStyle = "#d9b466";
-            if (head) { x.beginPath(); x.arc(-46,0,11,0,7); x.fill(); poly([[44,-6],[58,-4],[46,-1],[55,6],[44,6]]); }
-            else { x.fillRect(38,-6,10,12); poly([[-44,-6],[-55,-2],[-45,0],[-58,5],[-44,6]]); }
-            x.restore();
-          });
-          x.restore();
+          x.globalAlpha = cane; glow(W*.5, H*.36, 130*U, "rgba(255,220,180,.35)"); x.globalAlpha = 1;
+          thing("cane", W*.5, H*.36, U*190, still ? 0 : Math.sin(t*1.2)*.06, cane);
         }
         // the laboratory rises into view, its glass glowing green
         const lab = sm(.68,.95,p), art = pic("lab");
@@ -131,15 +122,16 @@ const ScrollWorld = {
       },
     },
     inspector: {
-      names: ["dining", "town", "townlit", "door"],
+      objects: ["ring"],
+      names: ["dining", "town", "townlit", "door", "house", "houselit", "man"],
       // pink and intimate, then the streets of Brumley, then the hard light and the fire the Inspector warns of
       sky: [[0,"#2b121c","#6b2f42","#c0707a"],[.22,"#24101c","#5a2a44","#9a5a68"],[.42,"#0b101d","#1d2741","#5d4a50"],[.62,"#090b14","#201b2b","#6e4330"],[.8,"#141821","#474f60","#c4cad2"],[1,"#1a0705","#7c2012","#f2933e"]],
       night: (p) => sm(.3,.45,p) * (1 - sm(.66,.8,p)),
       paint(g) {
-        const { x, W, H, U, p, t, still, glow, put, pic, clouds, mist } = g;
+        const { x, W, H, U, p, t, still, glow, put, pic, thing, clouds, mist } = g;
         const flicker = still ? 1 : .9 + .06 * Math.sin(t * 6) + .04 * Math.sin(t * 15);
         // the town: far behind the party, then all around, then behind the Inspector
-        const out = sm(.18,.42,p), end = sm(.66,.88,p);
+        const out = sm(.36,.5,p), end = sm(.66,.88,p);
         if (out) {
           const w = Math.max(W, 700*U) * mix(mix(.8,1.2,out),.95,end), base = mix(mix(H*.86,H*1.03,out),H*.84,end);
           x.globalAlpha = out;
@@ -155,25 +147,42 @@ const ScrollWorld = {
           clouds(end, "20,14,20");
         }
         // the dining room: champagne, candles and a warm pink light
-        const gone = sm(.16,.36,p);
-        if (gone < 1) {
-          const w = Math.max(W, Math.min(H*1.05, W*1.12)) * (1 + gone*.6), sh = (w*617)/1099, b = H + gone*H*.45;
-          x.globalAlpha = 1 - sm(.55,1,gone);
-          glow(W/2, b - sh*.38, w*.55, `rgba(255,190,150,${.55*flicker})`);
-          put("dining", "#14070c", W/2, b, w, 1);
-          [-.078, .058].forEach((at) => { glow(W/2 + w*at, b - sh*.5, w*.07, `rgba(255,200,110,${.7*flicker})`); });
+        const gone = sm(.12,.24,p), room = pic("dining");
+        if (gone < 1 && room) {
+          const w = Math.max(W, Math.min(H*1.05, W*1.12)) * (1 + gone*.5), sh = (w*room.height)/room.width, b = H + gone*H*.5;
+          const size = Math.min(w, H*1.05), high = (size*room.height)/room.width;
+          x.globalAlpha = 1 - sm(.5,1,gone);
+          glow(W/2, b - high*.38, size*.6, `rgba(255,190,150,${.55*flicker})`);
+          x.fillStyle = "#14070c"; x.fillRect(0, b - high*.12, W, H);
+          put("dining", "#14070c", W/2, b, size, 1);
+          [-.077, .063].forEach((at) => { glow(W/2 + size*at, b - high*.5, size*.025, `rgba(255,214,130,${.95*flicker})`); });
+          x.globalAlpha = 1;
+        }
+        // outside the Birlings' house: the Inspector waits under the lamp, then walks up to the door
+        const come = sm(.13,.22,p), leave = sm(.4,.5,p), front = pic("house"), him = pic("man");
+        if (come && leave < 1 && front && him) {
+          const w = Math.max(W, Math.min(H*1.15, W*1.2)), sh = (w*front.height)/front.width, b = H + (1-come)*H*.4 + leave*H*.5, left = W/2 - w/2;
+          x.globalAlpha = come * (1 - sm(.6,1,leave));
+          glow(W/2, b - sh*.35, w*.55, "rgba(170,140,190,.4)");
+          const lampX = left + w*.167, lampY = b - sh*.76;
+          glow(lampX, lampY, w*.2, `rgba(255,196,100,${.6*flicker})`);
+          x.fillStyle = "#0b0910"; x.fillRect(0, b - sh*.1, W, H);
+          put("house", "#0b0910", W/2, b, w, 1);
+          put("houselit", "#ffc0a0", W/2, b, w, 1);
+          x.fillStyle = `rgba(255,214,140,${.85*flicker})`; x.beginPath(); x.ellipse(lampX, lampY, w*.011, w*.018, 0, 0, 7); x.fill();
+          // he moves as you scroll: a slight rise and fall with each step
+          const walk = sm(.25,.4,p), at = mix(.3,.73,walk), tall = sh*.42, wide = (tall*him.width)/him.height;
+          const step = walk > 0 && walk < 1 ? Math.abs(Math.sin(walk*26))*tall*.015 : 0;
+          glow(left + w*at, b - sh*.11 - tall*.55, tall*.55, "rgba(255,225,190,.32)");
+          put("man", "#050308", left + w*at, b - sh*.1 - step, wide, 1);
           x.globalAlpha = 1;
         }
         // Gerald's ring
         const ring = sm(.49,.55,p) * (1 - sm(.62,.68,p));
         if (ring) {
-          x.save(); x.globalAlpha = ring; x.translate(W*.5, H*.42 + (still ? 0 : Math.sin(t*1.4)*9)); x.scale(U*1.15, U*1.15);
-          glow(0,0,120,"rgba(255,215,160,.35)");
-          x.lineWidth = 11; x.strokeStyle = "#d9ab4e"; x.beginPath(); x.ellipse(0,12,38,42,0,0,7); x.stroke();
-          x.lineWidth = 3; x.strokeStyle = "#ffe5a8"; x.beginPath(); x.ellipse(0,12,41,45,0,3.4,5); x.stroke();
-          x.fillStyle = "#eef6ff"; x.beginPath(); x.moveTo(-17,-38); x.lineTo(-8,-50); x.lineTo(8,-50); x.lineTo(17,-38); x.lineTo(0,-20); x.fill();
-          x.fillStyle = "#b9d3f0"; x.beginPath(); x.moveTo(-17,-38); x.lineTo(17,-38); x.lineTo(0,-20); x.fill();
-          x.restore();
+          const ry = H*.36 + (still ? 0 : Math.sin(t*1.4)*9);
+          x.globalAlpha = ring; glow(W*.5, ry, 140*U, "rgba(255,215,160,.4)"); x.globalAlpha = 1;
+          thing("ring", W*.5, ry, U*180, 0, ring);
         }
         // the Inspector in the doorway, the family around him
         const door = sm(.68,.95,p), art = pic("door");
@@ -319,7 +328,11 @@ const ScrollWorld = {
       },
     },
   },
-  pictures: (id) => ScrollWorld.SCENES[id].names.map((name) => `img/worlds/${id}-s-${name}.webp`),
+  // The silhouettes, then the detailed objects (img/objects) that float past.
+  pictures: (id) => {
+    const { names, objects = [] } = ScrollWorld.SCENES[id];
+    return [...names.map((name) => `img/worlds/${id}-s-${name}.webp`), ...objects.map((name) => `img/objects/${name}.webp`)];
+  },
   start(host) {
     const id = host.dataset.text, scene = ScrollWorld.SCENES[id];
     const c = host.querySelector("canvas"), body = host.querySelector(".sw-body"), trail = host.querySelector(".sw-trail");
@@ -341,7 +354,9 @@ const ScrollWorld = {
     };
     // Gemini's silhouettes, coloured in here. tint() keeps one coloured copy of each.
     const art = {}, tinted = {};
-    ScrollWorld.pictures(id).forEach((src, i) => { const img = new Image(); img.onload = () => ask(); img.src = src; art[scene.names[i]] = img; });
+    ScrollWorld.pictures(id).forEach((src, i) => { const img = new Image(); img.onload = () => ask(); img.src = src; art[[...scene.names, ...(scene.objects || [])][i]] = img; img.onerror = () => ask(); });
+    // Nothing of the scenery is drawn until every picture has arrived, so lit windows never float on their own.
+    const ready = () => Object.values(art).every((img) => img.complete);
     const tint = (name, colour) => {
       const key = name + colour, img = art[name];
       if (!tinted[key]) {
@@ -380,6 +395,13 @@ const ScrollWorld = {
     function land(r,base,amp,col){x.fillStyle=col;x.beginPath();x.moveTo(-10,H+10);const n=r.length-1;for(let i=0;i<=n;i++){const px=i/n*(W+20)-10,py=base-r[i]*amp;if(!i)x.lineTo(px,py);else{const qx=(i-.5)/n*(W+20)-10;x.bezierCurveTo(qx,base-r[i-1]*amp,qx,py,px,py)}}x.lineTo(W+10,H+10);x.fill()}
     function glow(px,py,r,col){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}
     function poly(pts){x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill()}
+    // A detailed object, h tall, turned about its middle.
+    const thing = (name, cx, cy, h, turn, fade) => {
+      const img = art[name];
+      if (!img.naturalWidth) return;
+      const w = (h * img.naturalWidth) / img.naturalHeight;
+      x.save(); x.globalAlpha = fade; x.translate(cx, cy); x.rotate(turn); x.drawImage(img, -w / 2, -h / 2, w, h); x.restore();
+    };
     let t = 0, p = 0;
     const clouds = (fade, colour) => {
       for (let i = 0; i < 7; i++) {
@@ -414,9 +436,34 @@ const ScrollWorld = {
       x.fillStyle = "#fff";
       stars.forEach(([a,b,r,f]) => { x.globalAlpha = night*(still ? .8 : .5+.5*Math.sin(t*1.5+f)); x.fillRect(a*W,b*H-p*60,r,r); });
       x.globalAlpha = 1;
-      scene.paint({ x, W, H, U, p, t, still, night, glow, put, pic: (n) => art[n].naturalWidth ? art[n] : null, poly, land, clouds, mist, storm, drops, R1, R2, R3 });
+      if (ready()) scene.paint({ thing, x, W, H, U, p, t, still, night, glow, put, pic: (n) => art[n].naturalWidth ? art[n] : null, poly, land, clouds, mist, storm, drops, R1, R2, R3 });
       if (!still) ask();
     };
+    // The path: a winding line from each step to the next, solid gold once the step is done.
+    const NS = "http://www.w3.org/2000/svg", line = document.createElementNS(NS, "svg");
+    line.setAttribute("class", "sw-path");
+    line.setAttribute("aria-hidden", "true");
+    trail.prepend(line);
+    const path = () => {
+      if (!c.isConnected) return stop();
+      const box = trail.getBoundingClientRect();
+      const stops = [...trail.querySelectorAll(".sw-set")].map((el) => {
+        const r = el.querySelector(".sw-disc").getBoundingClientRect();
+        return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, done: el.classList.contains("is-complete"), group: el.parentElement };
+      });
+      line.setAttribute("width", box.width);
+      line.setAttribute("height", box.height);
+      line.innerHTML = stops.slice(1).map((b, i) => {
+        const a = stops[i], mid = (a.y + b.y) / 2;
+        // Between two groups the path goes round the quotation, down the left-hand edge.
+        const d = a.group === b.group
+          ? `M${a.x} ${a.y}C${a.x} ${mid} ${b.x} ${mid} ${b.x} ${b.y}`
+          : `M${a.x} ${a.y}C${a.x} ${a.y + 90} 7 ${a.y + 70} 7 ${a.y + 170}L7 ${b.y - 170}C7 ${b.y - 70} ${b.x} ${b.y - 90} ${b.x} ${b.y}`;
+        return `<path d="${d}"${a.done ? ` class="is-done"` : ""}/>`;
+      }).join("");
+    };
+    path();
+    if (window.ResizeObserver) new ResizeObserver(() => { if (c.isConnected) path(); }).observe(trail);
     const ask = () => { if (!asked) { asked = true; requestAnimationFrame(draw); } };
     const stop = () => { window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); };
     window.addEventListener("scroll", ask, { passive: true });

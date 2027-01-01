@@ -17,12 +17,12 @@ const WorldScenes = {
       props: { stones: [366, 288], cauldron: [247, 324], tree: [311, 309, 1.25], thistles: [285, 293], spears: [251, 312] },
       objects: ["goldcrown", "daggers", "ghost", "candle"],
       // Drawn by scroll-world.js instead of pictures: the sets come in three groups, with a line from the play between.
-      // Every quotation is worded exactly as in web/data/quotes.json.
+      // Every quotation here is one of the text's core quotes, worded exactly as in web/data/quotes.json.
       quote: "Fair is foul and foul is fair",
       scroll: [
-        ["Stars hide your fires, let not light see my black and deep desires", "Macbeth, at Forres, Act 1"],
-        ["A dagger of the mind, a false creation", "Macbeth, at Inverness, Act 2"],
-        ["Out, out, brief candle!", "Macbeth, at Dunsinane, Act 5"],
+        ["Stars hide your fires, let not light see my black and deep desires", "Macbeth, Act 1"],
+        ["O full of scorpions is my mind dear wife", "Macbeth, Act 3"],
+        ["Out, damned spot! out, I say!", "Lady Macbeth, Act 5"],
       ],
     },
     "jekyll-hyde": {
@@ -31,9 +31,9 @@ const WorldScenes = {
       objects: ["vial", "cane", "will", "carew"],
       quote: "Man is not truly one, but truly two",
       scroll: [
-        ["If he be Mr Hyde, I shall be Mr Seek", "Mr Utterson, Chapter 2"],
+        ["The man trampled calmly over the child’s body", "Mr Enfield, Chapter 1"],
         ["With ape-like fury, he was… hailing down a storm of blows", "The narrator, Chapter 4"],
-        ["It was the curse of mankind that these polar twins should be continuously struggling", "Dr Jekyll, Chapter 10"],
+        ["My devil had been long caged, he came out roaring", "Dr Jekyll, Chapter 10"],
       ],
     },
     inspector: {
@@ -42,8 +42,8 @@ const WorldScenes = {
       objects: ["decanter", "ring", "photo", "phone", "paper"],
       quote: "We are members of one body",
       scroll: [
-        ["A chain of events", "Inspector Goole, Act 1"],
-        ["Public men, Mr Birling, have responsibilities as well as privileges", "Inspector Goole, Act 2"],
+        ["A man has to mind his own business and look after himself and his own", "Mr Birling, Act 1"],
+        ["But these girls aren’t cheap labour – they’re people", "Sheila, Act 1"],
         ["If men will not learn that lesson, then they will be taught it in fire and blood and anguish", "Inspector Goole, Act 3"],
       ],
     },
@@ -51,11 +51,11 @@ const WorldScenes = {
       weather: "snow", hero: 0.71, floor: "#33475C", edge: "#22303F", main: "#0891B2", mainEdge: "#0B5468",
       props: { sledge: [333, 257], pine: [263, 328, 1.35], ice: [293, 271], hut: [344, 288, 1.15], lantern: [196, 296] },
       objects: ["oak", "book", "locket", "instruments", "fire"],
-      quote: "Beware, for I am fearless and therefore powerful",
+      quote: "I too can create desolation",
       scroll: [
         ["I pursued nature to her hiding places", "Victor Frankenstein, Chapter 4"],
         ["I ought to be thy Adam, but I am rather the fallen angel", "The Creature, Chapter 10"],
-        ["Like the archangel who aspired to omnipotence, I am chained in an eternal hell", "Victor Frankenstein, Chapter 24"],
+        ["I, like the arch-fiend, bore a hell within me", "The Creature, Chapter 16"],
       ],
     },
     "power-conflict": {
@@ -64,9 +64,9 @@ const WorldScenes = {
       objects: ["stoneface", "portrait", "boat", "helmet", "camera"],
       quote: "Look on my Works, ye Mighty, and despair!",
       scroll: [
-        ["The lone and level sands stretch far away", "Ozymandias, Percy Shelley"],
-        ["Into the mouth of Hell", "The Charge of the Light Brigade, Alfred, Lord Tennyson"],
-        ["There was once a country… I left it as a child", "The Emigrée, Carol Rumens"],
+        ["Mind-forged manacles", "London, William Blake"],
+        ["Someone had blundered", "The Charge of the Light Brigade, Alfred, Lord Tennyson"],
+        ["Spasms of paper red", "Poppies, Jane Weir"],
       ],
     },
   },
@@ -111,20 +111,25 @@ const WorldScenes = {
     const def = this.DEFS[id], quotes = def.scroll;
     const sets = Data.setsFor(id), done = sets.filter((s) => Screens.setStatus(s).complete).length;
     const active = sets.findIndex((s) => !Screens.setStatus(s).complete);
+    // Core knowledge is the first step on the path (core.js leaves its card off these pages).
+    const core = typeof Core !== "undefined" && Core.enabled() ? Core.setFor(id) : null;
+    const coreDone = !!core && Mix.nextTarget(core).type === "complete";
+    const startAtCore = !!core && !coreDone;
+    const stone = (s, state, face, start, blurb) => `<a class="sw-set is-${state}${s.kind === "core" ? " is-core" : ""}" href="#/text/${esc(id)}/set/${esc(s.id)}" aria-label="${esc(s.name)} (${state})">
+          <span class="sw-disc" aria-hidden="true">${face}</span>
+          <span class="sw-name" aria-hidden="true">${start ? `<b>START</b>` : ""}<span>${esc(Worlds.keepActs(s.name))}</span>${blurb ? `<small>${esc(blurb)}</small>` : ""}</span></a>`;
     let i = 0;
     const groups = this.parts(sets.length, quotes.length).map((n, g) => {
       const stones = sets.slice(i, i + n).map((s) => {
         const at = i++;
         const complete = Screens.setStatus(s).complete;
-        const current = at === active || (active === -1 && at === sets.length - 1);
+        const current = !startAtCore && (at === active || (active === -1 && at === sets.length - 1));
         const state = complete ? "complete" : current ? "next" : "upcoming";
-        const face = complete ? "✓" : at + 1;
-        return `<a class="sw-set is-${state}" href="#/text/${esc(id)}/set/${esc(s.id)}" aria-label="${esc(s.name)} (${state})">
-          <span class="sw-disc" aria-hidden="true">${face}</span>
-          <span class="sw-name" aria-hidden="true">${at === active ? `<b>START</b>` : ""}<span>${esc(Worlds.keepActs(s.name))}</span>${current && s.blurb ? `<small>${esc(s.blurb)}</small>` : ""}</span></a>`;
+        return stone(s, state, complete ? "✓" : at + 1, current && at === active, current ? s.blurb : "");
       }).join("");
       const [words, who] = quotes[g];
-      return `<div class="sw-sets">${stones}</div><blockquote class="sw-quote">“${esc(words)}”<small>${esc(who)}</small></blockquote>`;
+      const first = g === 0 && core ? stone(core, coreDone ? "complete" : "next", coreDone ? "✓" : "★", startAtCore, core.blurb) : "";
+      return `<div class="sw-sets">${first}${stones}</div><blockquote class="sw-quote">“${esc(words)}”<small>${esc(who)}</small></blockquote>`;
     }).join("");
     setTimeout(() => {
       const host = document.querySelector(`.world-scroll[data-text="${id}"]`);

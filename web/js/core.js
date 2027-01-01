@@ -49,6 +49,8 @@ const Core = {
   Screens.text = (id) => {
     const html = text.call(Screens, id);
     if (!Core.enabled() || !Core.setFor(id)) return html;
+    // A scrolling world has Core knowledge on its path instead of a card above the page.
+    if (typeof WorldScenes !== "undefined" && WorldScenes.on(id) && WorldScenes.DEFS[id].scroll && typeof Look !== "undefined" && Look.isHome) return html;
     const card = Core.card(id);
     return /<main[^>]*>/.test(html) ? html.replace(/<main[^>]*>/, (m) => m + card) : card + html;
   };
